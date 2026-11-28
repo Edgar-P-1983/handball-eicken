@@ -1,5 +1,5 @@
 {
- "stand": "2026-11-28T17:20:00+01:00",
+ "stand": "2026-11-28T19:11:00+01:00",
  "saison": "2026/27",
  "team": "JSG Eicken-Buer-Oldendorf",
  "kurz": "JSG",
@@ -927,7 +927,8 @@
    "halle": "808103",
    "heim": "TSG 07 Burg Gretesch",
    "gast": "SSC Dodesheide",
-   "ergebnis": ""
+   "ergebnis": "20:38",
+   "meeting": 8265859
   },
   {
    "nr": 21,
