@@ -685,6 +685,20 @@ APP_URL = 'https://edgar-p-1983.github.io/handball-eicken/'
 PUSH_MAX_AGE_DAYS = 7  # ältere Ergebnisse (z. B. spät nachgetragen) nicht mehr per Push melden
 
 
+# Ungefähre Zeichenbreiten der iPhone-Systemschrift (in Schriftgröße), um abzuschätzen,
+# ob eine Zeile in eine Mitteilung passt. Abgeglichen mit Bildschirmfotos: Auf großen iPhones
+# passen etwa 15,9, auf normalen (6,1") etwa 13,6 – Grenze daher 13,5.
+_BREITE = {**{c: 0.55 for c in 'abcdeghknopqsuvxyzäöüß'}, **{c: 0.36 for c in 'fjrt'},
+           **{c: 0.25 for c in "il.,:;|!'"}, **{c: 0.82 for c in 'mw'},
+           **{c: 0.66 for c in 'ABCDEFGHKNOPRSTUVXYZÄÖÜ'}, **{c: 0.85 for c in 'MW'},
+           **{c: 0.32 for c in 'IJL'}, **{c: 0.58 for c in '0123456789'}, ' ': 0.27, '-': 0.38}
+ZEILE_MAX = 13.5
+
+
+def textbreite(t):
+    return sum(_BREITE.get(ch, 1.0 if ord(ch) > 0x2000 else 0.6) for ch in t)
+
+
 def kurzname(c):
     """„w. E-Jugend“, „m. C-Jugend“, „1. Herren“ – passt in die Titelzeile einer Mitteilung."""
     sub = (c.get('barSub') or '').strip()
@@ -727,9 +741,10 @@ def push_event(c, N, g, now, alter_pruefen=True):
     gegner = re.sub(r'\s+e\.\s?V\.', '', g['gast'] if heim else g['heim']).strip()
     kurz = kurzname(c)
     # Nur zwei Zeilen: Titel mit Sieg/Niederlage und Ergebnis, darunter Mannschaft und Gegner
-    # Zwei kurze Zeilen (mehr zeigt das iPhone im Banner nicht): „ESV 1. Herren vs“, darunter der Gegner
+    # Eine Zeile, wenn sie sicher passt, sonst Umbruch nach „vs“ (nie mitten im Namen)
+    eine = f'ESV {kurz} vs {gegner}'
     return {'team': c['id'], 'nr': str(g['nr']), 'title': f'{emo} {stand}',
-            'body': f'ESV {kurz} vs\n{gegner}',
+            'body': eine if textbreite(eine) <= ZEILE_MAX else f'ESV {kurz} vs\n{gegner}',
             'kurz': f'{emo} {stand} · ESV {kurz} vs {gegner}',
             'tag': f'erg-{c["id"]}-{g["nr"]}', 'url': f'{APP_URL}?t={c["id"]}&g={g["nr"]}'}
 
