@@ -1,5 +1,5 @@
 {
- "stand": "2026-11-28T17:20:00+01:00",
+ "stand": "2026-11-28T21:56:00+01:00",
  "saison": "2026/27",
  "team": "Eickener SpVg",
  "kurz": "ESV",
@@ -100,6 +100,17 @@
   },
   {
    "platz": 9,
+   "team": "FC Schüttorf 09",
+   "spiele": 8,
+   "s": 3,
+   "u": 0,
+   "n": 5,
+   "tore": "243:274",
+   "diff": -31,
+   "punkte": "6:10"
+  },
+  {
+   "platz": 10,
    "team": "HSG Nordhorn e.V. II",
    "spiele": 8,
    "s": 2,
@@ -110,26 +121,15 @@
    "punkte": "5:11"
   },
   {
-   "platz": 10,
-   "team": "FC Schüttorf 09",
-   "spiele": 7,
-   "s": 2,
-   "u": 0,
-   "n": 5,
-   "tore": "208:241",
-   "diff": -33,
-   "punkte": "4:10"
-  },
-  {
    "platz": 11,
    "team": "TV Georgsmarienhütte",
-   "spiele": 7,
+   "spiele": 8,
    "s": 1,
    "u": 1,
-   "n": 5,
-   "tore": "194:238",
-   "diff": -44,
-   "punkte": "3:11"
+   "n": 6,
+   "tore": "227:273",
+   "diff": -46,
+   "punkte": "3:13"
   }
  ],
  "spiele": [
@@ -1773,7 +1773,8 @@
    "halle": "803150",
    "heim": "FC Schüttorf 09",
    "gast": "TV Georgsmarienhütte",
-   "ergebnis": ""
+   "ergebnis": "35:33",
+   "meeting": 8280484
   },
   {
    "nr": 105055,
