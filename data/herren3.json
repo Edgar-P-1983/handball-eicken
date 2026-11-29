@@ -1,5 +1,5 @@
 {
- "stand": "2026-11-29T14:15:00+01:00",
+ "stand": "2026-11-29T15:37:00+01:00",
  "saison": "2026/27",
  "team": "Eickener SpVg III",
  "kurz": "ESV",
@@ -37,6 +37,17 @@
  "tabelle": [
   {
    "platz": 1,
+   "team": "Eickener SpVg II",
+   "spiele": 6,
+   "s": 5,
+   "u": 1,
+   "n": 0,
+   "tore": "187:128",
+   "diff": 59,
+   "punkte": "11:1"
+  },
+  {
+   "platz": 2,
    "team": "SV 1916 Osnabrück",
    "spiele": 7,
    "s": 5,
@@ -45,17 +56,6 @@
    "tore": "231:195",
    "diff": 36,
    "punkte": "11:3"
-  },
-  {
-   "platz": 2,
-   "team": "Eickener SpVg II",
-   "spiele": 5,
-   "s": 4,
-   "u": 1,
-   "n": 0,
-   "tore": "157:112",
-   "diff": 45,
-   "punkte": "9:1"
   },
   {
    "platz": 3,
@@ -104,13 +104,13 @@
   {
    "platz": 7,
    "team": "VfL Bad Iburg II",
-   "spiele": 6,
+   "spiele": 7,
    "s": 2,
    "u": 0,
-   "n": 4,
-   "tore": "165:158",
-   "diff": 7,
-   "punkte": "4:8"
+   "n": 5,
+   "tore": "181:188",
+   "diff": -7,
+   "punkte": "4:10"
   },
   {
    "platz": 8,
@@ -1205,7 +1205,7 @@
    "halle": "808129",
    "heim": "VfL Bad Iburg II",
    "gast": "Eickener SpVg II",
-   "ergebnis": "15:29",
+   "ergebnis": "16:30",
    "meeting": 8261100
   },
   {

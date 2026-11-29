@@ -1,5 +1,5 @@
 {
- "stand": "2026-11-29T15:30:00+01:00",
+ "stand": "2026-11-29T15:37:00+01:00",
  "saison": "2026/27",
  "team": "JSG Eicken-Buer-Oldendorf",
  "altersklasse": "Weibliche C-Jugend",
@@ -2120,7 +2120,8 @@
    "heim": "TSV Wallenhorst",
    "gast": "JSG Eicken-Buer-Oldendorf",
    "ergebnis": "17:16",
-   "meeting": 8267688
+   "meeting": 8267688,
+   "live": true
   },
   {
    "nr": 22,
@@ -2129,8 +2130,9 @@
    "halle": "808103",
    "heim": "TSG 07 Burg Gretesch II",
    "gast": "SG Teuto Handball II",
-   "ergebnis": "17:15",
-   "meeting": 8267643
+   "ergebnis": "13:12",
+   "meeting": 8267643,
+   "live": true
   },
   {
    "nr": 23,
@@ -2524,9 +2526,9 @@
  "mannschaft": "Weibliche C-Jugend",
  "verein": "JSG Eicken-Buer-Oldendorf",
  "letzteMeldung": {
-  "title": "😔 Niederlage 16:17",
-  "body": "ESV w. C-Jugend vs\nTSV Wallenhorst",
-  "url": "https://edgar-p-1983.github.io/handball-eicken/?t=wC&g=21",
-  "tag": "erg-wC-21"
+  "title": "🏆 Sieg 23:21",
+  "body": "ESV w. C-Jugend vs\nVfL Bad Iburg",
+  "url": "https://edgar-p-1983.github.io/handball-eicken/?t=wC&g=19",
+  "tag": "erg-wC-19"
  }
 }

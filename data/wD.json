@@ -1,5 +1,5 @@
 {
- "stand": "2026-11-29T14:05:00+01:00",
+ "stand": "2026-11-29T15:37:00+01:00",
  "saison": "2026/27",
  "team": "JSG Eicken-Buer-Oldendorf",
  "kurz": "JSG",
@@ -49,24 +49,24 @@
   {
    "platz": 2,
    "team": "TuS Lemförde",
-   "spiele": 5,
-   "s": 4,
+   "spiele": 6,
+   "s": 5,
    "u": 0,
    "n": 1,
-   "tore": "171:66",
-   "diff": 105,
-   "punkte": "8:2"
+   "tore": "215:94",
+   "diff": 121,
+   "punkte": "10:2"
   },
   {
    "platz": 3,
    "team": "SV SW Osterfeine",
-   "spiele": 5,
+   "spiele": 6,
    "s": 3,
    "u": 0,
-   "n": 2,
-   "tore": "125:105",
-   "diff": 20,
-   "punkte": "6:4"
+   "n": 3,
+   "tore": "153:149",
+   "diff": 4,
+   "punkte": "6:6"
   },
   {
    "platz": 4,
@@ -857,7 +857,7 @@
    "halle": "809143",
    "heim": "TuS Lemförde",
    "gast": "SV SW Osterfeine",
-   "ergebnis": "18:13",
+   "ergebnis": "44:28",
    "meeting": 8279040
   }
  ],

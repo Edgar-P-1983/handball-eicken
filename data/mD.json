@@ -1,5 +1,5 @@
 {
- "stand": "2026-11-29T15:30:00+01:00",
+ "stand": "2026-11-29T15:37:00+01:00",
  "saison": "2026/27",
  "team": "JSG Eicken-Buer-Oldendorf",
  "kurz": "JSG",
@@ -81,6 +81,17 @@
   },
   {
    "platz": 5,
+   "team": "JSG Eicken-Buer-Oldendorf",
+   "spiele": 6,
+   "s": 2,
+   "u": 0,
+   "n": 4,
+   "tore": "141:172",
+   "diff": -31,
+   "punkte": "4:8"
+  },
+  {
+   "platz": 6,
    "team": "HSG Grönegau-Melle II",
    "spiele": 6,
    "s": 2,
@@ -91,26 +102,15 @@
    "punkte": "4:8"
   },
   {
-   "platz": 6,
-   "team": "JSG Eicken-Buer-Oldendorf",
-   "spiele": 5,
-   "s": 1,
-   "u": 0,
-   "n": 4,
-   "tore": "112:146",
-   "diff": -34,
-   "punkte": "2:8"
-  },
-  {
    "platz": 7,
    "team": "TSG 07 Burg Gretesch II",
-   "spiele": 5,
+   "spiele": 6,
    "s": 1,
    "u": 0,
-   "n": 4,
-   "tore": "88:150",
-   "diff": -62,
-   "punkte": "2:8"
+   "n": 5,
+   "tore": "114:179",
+   "diff": -65,
+   "punkte": "2:10"
   }
  ],
  "spiele": [
@@ -814,8 +814,96 @@
    "halle": "808146",
    "heim": "JSG Eicken-Buer-Oldendorf",
    "gast": "TSG 07 Burg Gretesch II",
-   "ergebnis": "27:24",
-   "meeting": 8278692
+   "ergebnis": "29:26",
+   "meeting": 8278692,
+   "bericht": {
+    "tore": "29:26",
+    "halbzeit": "13:11",
+    "siebenm": [
+     [
+      2,
+      2
+     ],
+     [
+      6,
+      4
+     ]
+    ],
+    "kader": [
+     9,
+     10
+    ],
+    "verlauf": [
+     "01:30H",
+     "03:30H",
+     "04:02H",
+     "04:41G",
+     "05:01G",
+     "07:49G",
+     "08:08H",
+     "08:26G",
+     "08:40H",
+     "09:30G",
+     "10:47G",
+     "11:14H",
+     "13:19G",
+     "14:31H",
+     "16:15H",
+     "16:39G",
+     "17:15H",
+     "17:41G",
+     "18:01G",
+     "18:32H",
+     "20:50H",
+     "21:40G",
+     "21:55H",
+     "22:39H",
+     "26:08H",
+     "26:27G",
+     "27:34G",
+     "28:14G",
+     "28:48H",
+     "29:06G",
+     "31:06G",
+     "31:21H",
+     "31:59H",
+     "32:52G",
+     "33:23H",
+     "34:06H",
+     "34:44H",
+     "35:44H",
+     "36:47H",
+     "37:06G",
+     "37:49G",
+     "38:01H",
+     "38:38G",
+     "39:19H",
+     "40:44G",
+     "41:13H",
+     "42:16H",
+     "43:27G",
+     "44:08G",
+     "44:26H",
+     "44:58G",
+     "45:13H",
+     "46:04H",
+     "49:08G",
+     "49:47G"
+    ],
+    "ereignisse": [
+     [
+      "15:45",
+      "7m verworfen",
+      "G"
+     ],
+     [
+      "47:31",
+      "7m verworfen",
+      "G"
+     ]
+    ],
+    "meeting": 8278692
+   }
   }
  ],
  "hallen": {
@@ -865,7 +953,7 @@
   }
  },
  "letzteMeldung": {
-  "title": "🏆 Sieg 27:24",
+  "title": "🏆 Sieg 29:26",
   "body": "ESV m. D-Jugend vs\nTSG 07 Burg Gretesch II",
   "url": "https://edgar-p-1983.github.io/handball-eicken/?t=mD&g=21",
   "tag": "erg-mD-21"
