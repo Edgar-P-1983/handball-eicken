@@ -1,5 +1,5 @@
 {
- "stand": "2026-11-29T05:20:00+01:00",
+ "stand": "2026-11-29T10:52:00+01:00",
  "saison": "2026/27",
  "team": "JSG Eicken-Buer-Oldendorf",
  "liga": "Regionsliga MJE VR-4 (OS)",
@@ -18,20 +18,20 @@
   {
    "platz": 2,
    "team": "TV Wellingholzhausen",
-   "spiele": 5,
-   "s": 4,
+   "spiele": 6,
+   "s": 5,
    "u": 0,
    "n": 1,
-   "punkte": "8:2"
+   "punkte": "10:2"
   },
   {
    "platz": 3,
    "team": "SSC Dodesheide",
-   "spiele": 5,
+   "spiele": 6,
    "s": 4,
    "u": 0,
-   "n": 1,
-   "punkte": "8:2"
+   "n": 2,
+   "punkte": "8:4"
   },
   {
    "platz": 4,
