@@ -1,5 +1,5 @@
 {
- "stand": "2026-11-29T12:43:00+01:00",
+ "stand": "2026-11-29T14:05:00+01:00",
  "saison": "2026/27",
  "team": "JSG Eicken-Buer-Oldendorf",
  "kurz": "JSG",
@@ -687,7 +687,8 @@
    "halle": "808135",
    "heim": "SG Teuto Handball III",
    "gast": "TuS Lemförde II",
-   "ergebnis": ""
+   "ergebnis": "0:2",
+   "meeting": 8271000
   },
   {
    "nr": 21,
