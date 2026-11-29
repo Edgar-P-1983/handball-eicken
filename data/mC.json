@@ -1,5 +1,5 @@
 {
- "stand": "2026-11-29T17:31:00+01:00",
+ "stand": "2026-11-29T17:40:00+01:00",
  "saison": "2026/27",
  "team": "JSG Eicken-Buer-Oldendorf",
  "kurz": "JSG",
@@ -59,14 +59,14 @@
   },
   {
    "platz": 3,
-   "team": "SV Eversburg",
-   "spiele": 5,
+   "team": "JSG Eicken-Buer-Oldendorf",
+   "spiele": 6,
    "s": 3,
    "u": 0,
-   "n": 2,
-   "tore": "136:146",
-   "diff": -10,
-   "punkte": "6:4"
+   "n": 3,
+   "tore": "173:180",
+   "diff": -7,
+   "punkte": "6:6"
   },
   {
    "platz": 4,
@@ -81,14 +81,14 @@
   },
   {
    "platz": 5,
-   "team": "JSG Eicken-Buer-Oldendorf",
-   "spiele": 5,
-   "s": 2,
+   "team": "SV Eversburg",
+   "spiele": 6,
+   "s": 3,
    "u": 0,
    "n": 3,
-   "tore": "130:143",
-   "diff": -13,
-   "punkte": "4:6"
+   "tore": "173:189",
+   "diff": -16,
+   "punkte": "6:6"
   },
   {
    "platz": 6,
@@ -937,9 +937,7 @@
    "halle": "808146",
    "heim": "JSG Eicken-Buer-Oldendorf",
    "gast": "SV Eversburg",
-   "ergebnis": "35:28",
-   "meeting": 8265855,
-   "live": true
+   "ergebnis": ""
   }
  ],
  "hallen": {
