@@ -1,5 +1,5 @@
 {
- "stand": "2026-11-29T15:37:00+01:00",
+ "stand": "2026-11-29T17:15:00+01:00",
  "saison": "2026/27",
  "team": "JSG Eicken-Buer-Oldendorf",
  "kurz": "JSG",
@@ -937,7 +937,9 @@
    "halle": "808146",
    "heim": "JSG Eicken-Buer-Oldendorf",
    "gast": "SV Eversburg",
-   "ergebnis": ""
+   "ergebnis": "23:18",
+   "meeting": 8265855,
+   "live": true
   }
  ],
  "hallen": {

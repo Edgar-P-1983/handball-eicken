@@ -1,5 +1,5 @@
 {
- "stand": "2026-11-29T15:50:00+01:00",
+ "stand": "2026-11-29T17:15:00+01:00",
  "saison": "2026/27",
  "team": "JSG Eicken-Buer-Oldendorf",
  "altersklasse": "Weibliche C-Jugend",
@@ -32,6 +32,17 @@
   },
   {
    "platz": 3,
+   "team": "TSG 07 Burg Gretesch II",
+   "spiele": 5,
+   "s": 3,
+   "u": 0,
+   "n": 2,
+   "tore": "118:113",
+   "diff": 5,
+   "punkte": "6:4"
+  },
+  {
+   "platz": 4,
    "team": "HSG Osnabrück",
    "spiele": 5,
    "s": 3,
@@ -42,26 +53,15 @@
    "punkte": "6:4"
   },
   {
-   "platz": 4,
-   "team": "TSG 07 Burg Gretesch II",
-   "spiele": 4,
-   "s": 2,
-   "u": 0,
-   "n": 2,
-   "tore": "87:85",
-   "diff": 2,
-   "punkte": "4:4"
-  },
-  {
    "platz": 5,
    "team": "SG Teuto Handball II",
-   "spiele": 4,
+   "spiele": 5,
    "s": 2,
    "u": 0,
-   "n": 2,
-   "tore": "95:94",
-   "diff": 1,
-   "punkte": "4:4"
+   "n": 3,
+   "tore": "123:125",
+   "diff": -2,
+   "punkte": "4:6"
   },
   {
    "platz": 6,
@@ -2252,9 +2252,8 @@
    "halle": "808103",
    "heim": "TSG 07 Burg Gretesch II",
    "gast": "SG Teuto Handball II",
-   "ergebnis": "27:25",
-   "meeting": 8267643,
-   "live": true
+   "ergebnis": "31:28",
+   "meeting": 8267643
   },
   {
    "nr": 23,
