@@ -1,5 +1,5 @@
 {
- "stand": "2026-11-29T13:45:00+01:00",
+ "stand": "2026-11-29T13:55:00+01:00",
  "saison": "2026/27",
  "team": "JSG Eicken-Buer-Oldendorf",
  "kurz": "JSG",
@@ -753,7 +753,7 @@
    "halle": "808146",
    "heim": "JSG Eicken-Buer-Oldendorf",
    "gast": "SV Holdorf",
-   "ergebnis": "17:22",
+   "ergebnis": "20:26",
    "meeting": 8279050
   },
   {
@@ -763,7 +763,7 @@
    "halle": "809143",
    "heim": "TuS Lemförde",
    "gast": "SV SW Osterfeine",
-   "ergebnis": "7:6",
+   "ergebnis": "10:10",
    "meeting": 8279040
   }
  ],
@@ -798,7 +798,7 @@
   }
  },
  "letzteMeldung": {
-  "title": "😔 Niederlage 17:22",
+  "title": "😔 Niederlage 20:26",
   "body": "ESV w. D-Jugend vs\nSV Holdorf",
   "url": "https://edgar-p-1983.github.io/handball-eicken/?t=wD&g=20",
   "tag": "erg-wD-20"
