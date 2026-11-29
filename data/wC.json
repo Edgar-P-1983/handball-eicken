@@ -1,5 +1,5 @@
 {
- "stand": "2026-11-29T15:40:00+01:00",
+ "stand": "2026-11-29T15:50:00+01:00",
  "saison": "2026/27",
  "team": "JSG Eicken-Buer-Oldendorf",
  "altersklasse": "Weibliche C-Jugend",
@@ -65,6 +65,17 @@
   },
   {
    "platz": 6,
+   "team": "JSG Eicken-Buer-Oldendorf",
+   "spiele": 6,
+   "s": 2,
+   "u": 0,
+   "n": 4,
+   "tore": "133:145",
+   "diff": -12,
+   "punkte": "4:8"
+  },
+  {
+   "platz": 7,
    "team": "VfL Bad Iburg",
    "spiele": 4,
    "s": 1,
@@ -75,26 +86,15 @@
    "punkte": "2:6"
   },
   {
-   "platz": 7,
-   "team": "JSG Eicken-Buer-Oldendorf",
-   "spiele": 5,
-   "s": 1,
-   "u": 0,
-   "n": 4,
-   "tore": "112:126",
-   "diff": -14,
-   "punkte": "2:8"
-  },
-  {
    "platz": 8,
    "team": "TSV Wallenhorst",
-   "spiele": 5,
+   "spiele": 6,
    "s": 0,
    "u": 0,
-   "n": 5,
-   "tore": "72:111",
-   "diff": -39,
-   "punkte": "0:10"
+   "n": 6,
+   "tore": "91:132",
+   "diff": -41,
+   "punkte": "0:12"
   }
  ],
  "spiele": [
@@ -2119,7 +2119,131 @@
    "halle": "808151",
    "heim": "TSV Wallenhorst",
    "gast": "JSG Eicken-Buer-Oldendorf",
-   "ergebnis": ""
+   "ergebnis": "19:21",
+   "meeting": 8267688,
+   "bericht": {
+    "tore": "19:21",
+    "halbzeit": "13:11",
+    "siebenm": [
+     [
+      3,
+      0
+     ],
+     [
+      2,
+      0
+     ]
+    ],
+    "kader": [
+     12,
+     10
+    ],
+    "verlauf": [
+     "00:10G",
+     "00:45H",
+     "04:00G",
+     "04:53G",
+     "06:12H",
+     "06:57G",
+     "07:19H",
+     "08:17H",
+     "08:55G",
+     "09:41H",
+     "10:02G",
+     "10:34H",
+     "11:09G",
+     "11:31H",
+     "12:19G",
+     "14:33H",
+     "15:12G",
+     "16:28G",
+     "16:52H",
+     "18:05H",
+     "20:29H",
+     "21:22H",
+     "23:16G",
+     "24:41H",
+     "25:16H",
+     "27:00H",
+     "27:18G",
+     "28:15G",
+     "29:27G",
+     "32:56G",
+     "35:56H",
+     "38:16G",
+     "38:36H",
+     "44:13H",
+     "44:45G",
+     "45:37G",
+     "46:37G",
+     "46:53G",
+     "48:27H",
+     "48:55G"
+    ],
+    "ereignisse": [
+     [
+      "14:42",
+      "Auszeit",
+      "G"
+     ],
+     [
+      "20:18",
+      "Auszeit",
+      "H"
+     ],
+     [
+      "22:40",
+      "Verwarnung",
+      "H"
+     ],
+     [
+      "30:50",
+      "2 Minuten",
+      "G"
+     ],
+     [
+      "30:50",
+      "7m verworfen",
+      "H"
+     ],
+     [
+      "35:43",
+      "Auszeit",
+      "H"
+     ],
+     [
+      "36:32",
+      "7m verworfen",
+      "G"
+     ],
+     [
+      "37:06",
+      "7m verworfen",
+      "H"
+     ],
+     [
+      "38:42",
+      "Auszeit",
+      "G"
+     ],
+     [
+      "39:37",
+      "7m verworfen",
+      "G"
+     ],
+     [
+      "41:04",
+      "7m verworfen",
+      "H"
+     ],
+     [
+      "46:37",
+      "2 Minuten",
+      "G"
+     ]
+    ],
+    "meeting": 8267688
+   }
   },
   {
    "nr": 22,
@@ -2128,7 +2252,7 @@
    "halle": "808103",
    "heim": "TSG 07 Burg Gretesch II",
    "gast": "SG Teuto Handball II",
-   "ergebnis": "23:19",
+   "ergebnis": "27:25",
    "meeting": 8267643,
    "live": true
   },
@@ -2524,9 +2648,9 @@
  "mannschaft": "Weibliche C-Jugend",
  "verein": "JSG Eicken-Buer-Oldendorf",
  "letzteMeldung": {
-  "title": "🏆 Sieg 23:21",
-  "body": "ESV w. C-Jugend vs\nVfL Bad Iburg",
-  "url": "https://edgar-p-1983.github.io/handball-eicken/?t=wC&g=19",
-  "tag": "erg-wC-19"
+  "title": "🏆 Sieg 21:19",
+  "body": "ESV w. C-Jugend vs\nTSV Wallenhorst",
+  "url": "https://edgar-p-1983.github.io/handball-eicken/?t=wC&g=21",
+  "tag": "erg-wC-21"
  }
 }

@@ -1,5 +1,5 @@
 {
- "stand": "2026-11-29T15:40:00+01:00",
+ "stand": "2026-11-29T15:50:00+01:00",
  "teams": [
   {
    "id": "herren1",
@@ -97,9 +97,9 @@
    "dot": "#c2255c",
    "hz": 25,
    "team": "JSG Eicken-Buer-Oldendorf",
-   "platz": 7,
+   "platz": 6,
    "von": 8,
-   "punkte": "2:8"
+   "punkte": "4:8"
   },
   {
    "id": "wD",
