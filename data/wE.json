@@ -1,5 +1,5 @@
 {
- "stand": "2026-11-29T05:20:00+01:00",
+ "stand": "2026-11-29T12:43:00+01:00",
  "saison": "2026/27",
  "team": "JSG Eicken-Buer-Oldendorf",
  "kurz": "JSG",
@@ -73,15 +73,6 @@
   },
   {
    "platz": 5,
-   "team": "SG Teuto Handball III",
-   "spiele": 5,
-   "s": 2,
-   "u": 0,
-   "n": 3,
-   "punkte": "4:6"
-  },
-  {
-   "platz": 6,
    "team": "TV 01 Bohmte",
    "spiele": 6,
    "s": 2,
@@ -90,13 +81,22 @@
    "punkte": "4:8"
   },
   {
-   "platz": 7,
+   "platz": 6,
    "team": "TuS Lemförde II",
-   "spiele": 5,
-   "s": 1,
+   "spiele": 6,
+   "s": 2,
    "u": 0,
    "n": 4,
-   "punkte": "2:8"
+   "punkte": "4:8"
+  },
+  {
+   "platz": 7,
+   "team": "SG Teuto Handball III",
+   "spiele": 6,
+   "s": 2,
+   "u": 0,
+   "n": 4,
+   "punkte": "4:8"
   }
  ],
  "spiele": [

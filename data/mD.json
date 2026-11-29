@@ -1,5 +1,5 @@
 {
- "stand": "2026-11-29T05:20:00+01:00",
+ "stand": "2026-11-29T12:43:00+01:00",
  "saison": "2026/27",
  "team": "JSG Eicken-Buer-Oldendorf",
  "kurz": "JSG",
@@ -60,13 +60,13 @@
   {
    "platz": 3,
    "team": "SG Teuto Handball II",
-   "spiele": 5,
-   "s": 3,
+   "spiele": 6,
+   "s": 4,
    "u": 0,
    "n": 2,
-   "tore": "131:121",
-   "diff": 10,
-   "punkte": "6:4"
+   "tore": "173:146",
+   "diff": 27,
+   "punkte": "8:4"
   },
   {
    "platz": 4,
@@ -82,13 +82,13 @@
   {
    "platz": 5,
    "team": "HSG Grönegau-Melle II",
-   "spiele": 5,
+   "spiele": 6,
    "s": 2,
    "u": 0,
-   "n": 3,
-   "tore": "115:166",
-   "diff": -51,
-   "punkte": "4:6"
+   "n": 4,
+   "tore": "140:208",
+   "diff": -68,
+   "punkte": "4:8"
   },
   {
    "platz": 6,
@@ -794,7 +794,8 @@
    "halle": "808139",
    "heim": "HSG Grönegau-Melle II",
    "gast": "SG Teuto Handball II",
-   "ergebnis": ""
+   "ergebnis": "25:42",
+   "meeting": 8278707
   },
   {
    "nr": 20,
@@ -803,7 +804,8 @@
    "halle": "808158",
    "heim": "HSG Osnabrück",
    "gast": "SSC Dodesheide",
-   "ergebnis": ""
+   "ergebnis": "19:20",
+   "meeting": 8278701
   },
   {
    "nr": 21,
