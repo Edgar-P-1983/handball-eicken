@@ -1,5 +1,5 @@
 {
- "stand": "2026-11-29T14:15:00+01:00",
+ "stand": "2026-11-29T14:25:00+01:00",
  "teams": [
   {
    "id": "herren1",
@@ -47,9 +47,9 @@
    "dot": "#5c6670",
    "hz": 30,
    "team": "Eickener SpVg II",
-   "platz": 2,
+   "platz": 1,
    "von": 10,
-   "punkte": "9:1"
+   "punkte": "11:1"
   },
   {
    "id": "herren3",
