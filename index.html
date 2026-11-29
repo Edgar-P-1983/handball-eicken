@@ -375,6 +375,11 @@ body.has-a2hs .toast{bottom:calc(max(10px,env(safe-area-inset-bottom)) + 76px)}
 .hcur button{all:unset;cursor:pointer;flex:none;font-weight:700;font-size:14px;min-height:40px;padding:0 12px;border-radius:10px;background:#fff;box-shadow:inset 0 0 0 1px var(--accLine)}
 .or{display:flex;align-items:center;gap:10px;margin:14px 0;font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
 .or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
+.tickc{margin-top:12px;display:grid;gap:8px;justify-items:center}
+.tickc .rbtn{width:auto}
+#ticker-box{width:100%}
+#ticker-box:empty{display:none}
+iframe.ticker{display:block;width:100%;height:min(620px,70vh);border:0;border-radius:12px;background:var(--soft);box-shadow:inset 0 0 0 1px var(--line)}
 .prows{display:grid;gap:8px;margin-top:14px}
 .prow{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:12px;min-height:56px;padding:8px 12px 8px 14px;border-radius:12px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line)}
 .prow.all{background:var(--soft)}
@@ -475,6 +480,7 @@ body.has-a2hs .toast{bottom:calc(max(10px,env(safe-area-inset-bottom)) + 76px)}
    <p class="note" style="margin:0 0 6px">Die App zählt anonym, wie oft sie geöffnet wird, ob im Browser oder vom Home-Bildschirm, und welche Mannschaften als Favorit gewählt werden. Dafür wird der Dienst Umami genutzt: ohne Cookies, ohne Werbung und ohne Daten, die auf dich als Person schließen lassen. Wer im Browser „Nicht verfolgen“ eingestellt hat, wird nicht gezählt.</p>
    <p class="note" style="margin:0 0 6px">Deine Favoriten und Einstellungen bleiben nur auf deinem Gerät gespeichert.</p>
    <p class="note" style="margin:0">Fahrzeit zur Halle: Hast du unter Einstellungen einen Wohnort hinterlegt, schickt die App nur dessen auf etwa 100 m gerundete Koordinaten zusammen mit der Halle an einen kleinen Dienst der App bei Cloudflare. Der lässt die Strecke von openrouteservice (HeiGIT, Heidelberg) berechnen. Bei der Adresssuche geht der eingegebene Text an diesen Dienst und an OpenStreetMap. Gespeichert oder protokolliert wird dabei nichts.</p>
+   <p class="note" style="margin:6px 0 0">Live: Läuft gerade ein Spiel, fragt die App etwa jede Minute über denselben Dienst den Stand aus dem öffentlichen nuLiga-Spielplan ab – ohne Angaben über dich. Den offiziellen Live-Ticker lädt die App erst auf deinen Tipp; dann kommt er direkt von nuLiga, und es gelten deren Datenschutzhinweise.</p>
    <p class="note" style="margin:6px 0 0">Mitteilungen: Schaltest du sie ein, speichert derselbe Dienst die anonyme Empfangsadresse, die dein Gerät vom Push-Dienst seines Herstellers (Apple, Google oder Mozilla) bekommt, und die Mannschaften, für die du Mitteilungen willst – keinen Namen und keinen Wohnort. Schaltest du alle Mitteilungen aus, wird beides gelöscht.</p>
    <p class="note" style="margin:12px 0 0">Routen lassen sich in Apple Karten oder Google Maps öffnen; die Hallenadressen stammen von nuLiga, kurzfristige Änderungen sind möglich. Spielernamen werden hier bewusst nicht angezeigt. Verbindlich sind die Angaben auf nuLiga.</p>
   </div>
@@ -580,7 +586,7 @@ body.has-a2hs .toast{bottom:calc(max(10px,env(safe-area-inset-bottom)) + 76px)}
 {
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const BUILD = '20261129153723';
+const BUILD = '20261129171441';
 let TEAMS = [], TBY = {}, IDX = null;
 let FAV = [];
 try { FAV = JSON.parse(localStorage.getItem('hb-fav') || '[]'); if (!Array.isArray(FAV)) FAV = []; } catch (e) { FAV = []; }
@@ -734,6 +740,7 @@ function openGame(teamId, nr) {
   use(teamId);
   const g = (D.spiele || []).find(s => String(s.nr) === String(nr));
   if (!g) return;
+  DLG = {team: teamId, nr};
   const h = hall(g.halle), mine = isMe(g), home = g.heim === D.team, b = g.bericht, A = b ? analyse(b) : null;
   const sc = tore(g);
   const P = mine ? (g.gast === D.team ? 'G' : 'H') : (sc && sc[1] > sc[0] ? 'G' : 'H');
@@ -782,8 +789,9 @@ function openGame(teamId, nr) {
     const top = r => r ? (r.f - r.a > 0 ? '+' : '') + (r.f - r.a) + ' <small>' + (r.home ? r.f + ':' + r.a : r.a + ':' + r.f) + '</small>' : '–';
     const hd = '<div class="v hd">' + esc(short(g.heim)) + '</div><div class="k hd"></div><div class="v r hd">' + esc(short(g.gast)) + '</div>';
     tripHall = g.halle;
-    const lsc = liveSc(g), tick = lsc && g.meeting && D.berichtUrl ? '<div class="dl" style="margin-top:12px"><a href="' + esc(D.berichtUrl + g.meeting) + '" target="_blank" rel="noopener">Live-Ticker auf nuLiga ↗</a></div>' : '';
-    html = '<div class="card full"><div class="dsc">' + side(g.heim) + '<div class="big">' + (lsc ? lsc.join(':') + '<small>' + (when(g).getTime() + DAUER() > Date.now() ? 'Live-Stand' : 'vorläufig – Spielbericht folgt') + '</small>' : esc(g.zeit || '–') + '<small>' + (g.datum ? 'Anwurf' : 'Termin offen') + '</small>') + '</div>' + side(g.gast) + '</div>' + where + tick + '<div class="trip" id="trip" aria-live="polite"></div></div>' +
+    const lsc = liveSc(g), lv = mine && (lsc || imFenster(D, g)), tu = lv ? tickerUrl(teamId, g) : '';
+    const tick = tu ? '<div class="tickc"><button class="rbtn dark" type="button" id="ticker-open" data-url="' + esc(tu) + '">' + icon('list') + 'Live-Ticker von nuLiga anzeigen</button><div id="ticker-box"></div></div>' : '';
+    html = '<div class="card full"><div class="dsc">' + side(g.heim) + '<div class="big" id="dlg-live">' + (lv ? liveBig(g) : esc(g.zeit || '–') + '<small>' + (g.datum ? 'Anwurf' : 'Termin offen') + '</small>') + '</div>' + side(g.gast) + '</div>' + where + tick + '<div class="trip" id="trip" aria-live="polite"></div></div>' +
       '<div class="card full"><h3>Formcheck</h3><div class="cmp">' + hd +
       row('Tabellenplatz', pl(g.heim), pl(g.gast)) + row('Punkte', pk(g.heim), pk(g.gast)) + row('Siege–Unent.–Niederl.', sun(g.heim), sun(g.gast)) +
       row('Letzte 3 Spiele', last(L), last(R)) + '</div>' +
@@ -802,7 +810,7 @@ function openGame(teamId, nr) {
   if (tripHall) fillTrip(tripHall);
   if (A) { const svg = $('chart'), hzm = HZM(), draw = () => drawChart(svg, A, P, short(pn), short(on), hzm); if (chartRO) chartRO.disconnect(); chartRO = new ResizeObserver(draw); chartRO.observe(svg); draw(); }
 }
-function closeDlg() { const dl = $('dlg'); if (chartRO) { chartRO.disconnect(); chartRO = null; } try { dl.close(); } catch (e) { dl.removeAttribute('open'); } }
+function closeDlg() { const dl = $('dlg'); if (chartRO) { chartRO.disconnect(); chartRO = null; } try { dl.close(); } catch (e) { dl.removeAttribute('open'); } DLG = null; if (liveDirty) { liveDirty = false; render(); } }
 
 function matchRow(g, now, showTeam) {
   const d = when(g), mine = isMe(g), home = g.heim === D.team, h = hall(g.halle), lsc = liveSc(g), sc = tore(g) || lsc, done = has(g);
@@ -825,7 +833,7 @@ function heroCard(g, now, showTeam) {
   const d = when(g), h = hall(g.halle), home = g.heim === D.team, live = g.datum && d.getTime() <= now;
   const side = n => '<div class="t' + (n === D.team ? ' me' : '') + '">' + crest(n, 'l') + esc(n) + '</div>';
   return '<div class="card hero tap' + (home ? ' home' : '') + '" role="button" tabindex="0" data-team="' + T.id + '" data-nr="' + esc(g.nr) + '" aria-label="Details: ' + esc(g.heim + ' gegen ' + g.gast) + '"><div class="top">' + (showTeam ? tpill(T) : '') + '<span>' + esc(longDate(d)) + '</span>' + (live ? '<span class="pill live">Live</span>' : '') + '</div>' +
-    '<div class="vs">' + side(g.heim) + (liveSc(g) ? '<div class="c"><b>' + liveSc(g).join(':') + '</b><span>Live-Stand</span></div>' : '<div class="c"><b>' + esc(g.zeit || '–') + '</b><span>Anwurf</span></div>') + side(g.gast) + '</div>' +
+    '<div class="vs">' + side(g.heim) + (liveSc(g) ? '<div class="c"><b>' + liveSc(g).join(':') + '</b><span>Live-Stand' + (g.liveStand ? ' · ' + uhr(g.liveStand) : '') + '</span></div>' : '<div class="c"><b>' + esc(g.zeit || '–') + '</b><span>Anwurf</span></div>') + side(g.gast) + '</div>' +
     '<div class="foot">' + venue(home) + '<span style="flex:1 1 160px">' + esc(h.name) + ', ' + esc(ort(h)) + '</span><button type="button" data-rteam="' + T.id + '" data-rhall="' + esc(g.halle) + '">' + icon('route') + '&nbsp;Route</button><button type="button" data-team="' + T.id + '" data-nr="' + esc(g.nr) + '">Details ›</button></div></div>';
 }
 const standTxt = (d, kurz) => { const x = new Date(d.stand); return isNaN(x) ? '–' : kurz ? x.toLocaleString('de-DE', {day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit'}) + ' Uhr' : x.toLocaleString('de-DE', {dateStyle: 'medium', timeStyle: 'short'}) + ' Uhr'; };
@@ -976,6 +984,7 @@ async function load() {
   const ids = [...new Set(FAV.filter(id => TBY[id]).concat(TBY[view] ? [view] : []).concat(Object.keys(TD).filter(id => TBY[id])))];
   await Promise.all(ids.map(id => loadTeam(id).catch(() => {})));
   loading = false; lastLoad = Date.now();
+  Object.keys(LIVE).forEach(applyLive);
   const changed = before !== JSON.stringify([IDX && IDX.stand, Object.keys(TD).map(id => TD[id].stand)]);
   if (changed && !$('dlg').open) render();
   if (changed) newResults();
@@ -1166,6 +1175,77 @@ function useGps() {
       : 'Der Standort konnte gerade nicht ermittelt werden. Bitte noch einmal versuchen oder oben eine Adresse suchen.') + '</p>';
   }, {enableHighAccuracy: false, timeout: 20000, maximumAge: 300000});
 }
+// ---------- Live-Stände während laufender Spiele (A) und offizieller nuLiga-Ticker (B)
+const LIVE = {};          // Mannschaft -> {stand, spiele}
+let DLG = null;           // gerade geöffnetes Spiel {team, nr}
+const TICKER = 'https://hbde-live.liga.nu/nuScoreLive/#/groups/';
+// Spiel läuft gerade oder ist eben vorbei und noch ohne Spielbericht
+function imFenster(d, g) {
+  if (!g.datum || !g.zeit || g.bericht || (g.ergebnis && !g.live)) return false;
+  const t = new Date(g.datum + 'T' + g.zeit + ':00').getTime(), n = Date.now(), hz = (d && d.halbzeitMin) || 30;
+  return n >= t - 5 * 60e3 && n <= t + (2 * hz + 70) * 60e3;
+}
+const eigen = (d, g) => g.heim === d.team || g.gast === d.team;
+const liveTeams = () => Object.keys(TD).filter(id => TBY[id] && (TD[id].spiele || []).some(g => eigen(TD[id], g) && imFenster(TD[id], g)));
+const tickerUrl = (id, g) => TBY[id] && TBY[id].group ? TICKER + TBY[id].group + (g && g.meeting ? '/meetings/' + g.meeting : '') : '';
+const uhr = iso => { const x = new Date(iso); return isNaN(x) ? '' : x.toLocaleTimeString('de-DE', {hour: '2-digit', minute: '2-digit'}); };
+function applyLive(id) {
+  const d = TD[id], L = LIVE[id];
+  if (!d || !L) return false;
+  let changed = false;
+  for (const g of d.spiele || []) {
+    const e = L.spiele[String(g.nr)];
+    if (!e || !eigen(d, g) || g.bericht || !imFenster(d, {...g, live: true})) continue;
+    if (g.ergebnis !== e.erg || !g.live || g.liveStand !== L.stand) { g.ergebnis = e.erg; g.live = true; g.liveStand = L.stand; if (e.meeting) g.meeting = e.meeting; changed = true; }
+  }
+  return changed;
+}
+let livePolling = false;
+async function pollLive() {
+  if (livePolling || document.hidden) return;
+  const ids = liveTeams();
+  if (!ids.length) return;
+  livePolling = true;
+  let changed = false;
+  await Promise.all(ids.map(async id => {
+    try {
+      const r = await within(fetch(API + '/live?team=' + encodeURIComponent(id)), 15000);
+      if (!r.ok) return;
+      const j = await r.json();
+      if (!j || !j.spiele) return;
+      LIVE[id] = {stand: j.stand, spiele: j.spiele};
+      if (applyLive(id)) changed = true;
+    } catch (e) {}
+  }));
+  livePolling = false;
+  if (!changed) return;
+  if (!$('dlg').open) render();
+  else { liveDirty = true; if (DLG) updDlgLive(); }
+}
+let liveDirty = false;
+// Im offenen Spiel-Fenster nur Stand und Uhrzeit austauschen (der Ticker bleibt stehen)
+function updDlgLive() {
+  const el = $('dlg-live'); if (!el || !DLG) return;
+  use(DLG.team);
+  const g = (D.spiele || []).find(x => String(x.nr) === String(DLG.nr));
+  if (!g || !g.live) return;
+  el.innerHTML = liveBig(g);
+  const tb = $('ticker-open'); if (tb && g.meeting) tb.dataset.url = tickerUrl(DLG.team, g);
+}
+function liveBig(g) {
+  const sc = liveSc(g), lauf = when(g).getTime() + DAUER() > Date.now();
+  return sc ? sc.join(':') + '<small>' + (lauf ? 'Live-Stand' : 'vorläufig – Spielbericht folgt') + (g.liveStand ? ' · ' + uhr(g.liveStand) + ' Uhr' : '') + '</small>'
+    : esc(g.zeit || '–') + '<small>' + (when(g).getTime() <= Date.now() ? 'Spiel läuft' : 'Anwurf') + '</small>';
+}
+function showTicker(btn) {
+  const box = $('ticker-box'); if (!box) return;
+  const url = btn.dataset.url;
+  box.innerHTML = '<iframe class="ticker" src="' + esc(url) + '" title="Live-Ticker von nuLiga" referrerpolicy="no-referrer"></iframe>' +
+    '<p class="note" style="margin:8px 0 0">Der Ticker kommt direkt von nuLiga. Erscheint hier nichts, <a href="' + esc(url) + '" target="_blank" rel="noopener">öffne ihn in einem neuen Fenster ↗</a>.</p>';
+  btn.remove();
+  track('Live-Ticker geöffnet');
+}
+
 // ---------- Mitteilungen (Push) bei neuen Ergebnissen
 const PUSH_OK = 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window && location.protocol === 'https:';
 let PUSHT = [];
@@ -1490,6 +1570,8 @@ document.addEventListener('click', e => {
     return;
   }
   if (e.target.closest('[data-pushtest]')) { testPush(); return; }
+  const tk = e.target.closest('#ticker-open');
+  if (tk) { showTicker(tk); return; }
   if (e.target.closest('[data-goalle]')) { go('alle'); return; }
   if (e.target.closest('#push-box [data-guide]')) { showGuide(); return; }
   const hr = e.target.closest('[data-hres]');
@@ -1520,7 +1602,7 @@ $('r-apple').addEventListener('click', () => setTimeout(closeRoute, 300));
 $('r-google').addEventListener('click', () => setTimeout(closeRoute, 300));
 $('rdlg').addEventListener('click', e => { if (e.target === $('rdlg')) closeRoute(); });
 $('dlg').addEventListener('click', e => { if (e.target === $('dlg')) closeDlg(); });
-$('dlg').addEventListener('close', () => { if (chartRO) { chartRO.disconnect(); chartRO = null; } });
+$('dlg').addEventListener('close', () => { if (chartRO) { chartRO.disconnect(); chartRO = null; } DLG = null; if (liveDirty) { liveDirty = false; render(); } });
 $('f-me').addEventListener('click', () => setFilter(true));
 $('f-all').addEventListener('click', () => setFilter(false));
 $('share').addEventListener('click', shareMenu);
@@ -1568,6 +1650,10 @@ trackOpen();
 $('toast').addEventListener('click', e => { if (e.target.closest('.trow')) $('toast').hidden = true; });
 document.addEventListener('visibilitychange', () => { if (!document.hidden && Date.now() - lastLoad > 30e3) load(); });
 setInterval(() => { if (!document.hidden) load(); }, 5 * 60e3);
+// Live: jede Minute, solange ein Spiel unserer geladenen Mannschaften läuft
+setInterval(pollLive, 60e3);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) pollLive(); });
+setTimeout(pollLive, 3000);
 const tick = setInterval(() => { if (!$('dlg').open) render(); }, 60e3);
 $('f-me').setAttribute('aria-pressed', String(only)); $('f-all').setAttribute('aria-pressed', String(!only));
 render();

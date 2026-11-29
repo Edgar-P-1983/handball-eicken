@@ -9,6 +9,8 @@
 //   POST /push/test {endpoint, title?, body?, url?} → Test-Mitteilung an genau dieses Gerät
 //                                          (die App schickt das letzte Ergebnis als Beispiel mit)
 //   POST /notify {events, after}         → nur für die GitHub-Automatik (Bearer NOTIFY_KEY)
+//   GET /live?team=wC                    → {stand, spiele:{nr:{erg, datum, meeting}}} Live-Stände aus dem
+//                                          öffentlichen nuLiga-Spielplan (höchstens ~1 Abruf/Minute)
 //   Zeitplan alle 5 Minuten              → stößt die GitHub-Automatik an, wenn gerade ein Spiel der
 //                                          eigenen Mannschaften zu Ende ist (data/fenster.json)
 //
@@ -19,6 +21,7 @@
 // deren Schlüssel und die gewählten Mannschaften – beim Abschalten wird alles gelöscht.
 
 import {vapid, sendPush} from './push.js';
+import {parseLive} from './live.js';
 
 const ORIGINS = ['https://edgar-p-1983.github.io'];
 const ORS = 'https://api.heigit.org/openrouteservice/v2/directions/driving-car/json';
@@ -299,6 +302,42 @@ async function notify(req, env) {
   return {events, rest: subs.length, ...res, next: subs.length > BATCH ? page[page.length - 1].k : null};
 }
 
+// ---------- Live-Stände aus dem öffentlichen nuLiga-Spielplan (dieselbe Seite wie die Automatik)
+const NULIGA = 'https://hvnb-handball.liga.nu/cgi-bin/WebObjects/nuLigaHBDE.woa/wa/groupPage?displayTyp=vorrunde&displayDetail=meetings';
+const LIVE_TTL = 45000;
+const MEM = new Map();   // Zwischenspeicher pro Cloudflare-Instanz
+
+async function teamsIndex() {
+  const c = MEM.get('teams');
+  if (c && Date.now() - c.t < 10 * 60000) return c.v;
+  const r = await fetch(APP + 'data/teams.json?t=' + Math.floor(Date.now() / 600000));
+  if (!r.ok) throw new Fehler(502, 'teams-' + r.status);
+  const j = await r.json();
+  const v = {};
+  for (const t of j.teams || []) if (t.id && t.group && t.ch) v[t.id] = {group: String(t.group), ch: String(t.ch)};
+  MEM.set('teams', {t: Date.now(), v});
+  return v;
+}
+
+async function live(url) {
+  const id = url.searchParams.get('team') || '';
+  if (!/^[A-Za-z0-9]{1,16}$/.test(id)) throw new Fehler(400, 'team');
+  const t = (await teamsIndex())[id];
+  if (!t || !/^\d{3,9}$/.test(t.group)) throw new Fehler(404, 'unbekannt');
+  const key = 'live:' + t.group;
+  const c = MEM.get(key);
+  if (c && Date.now() - c.t < LIVE_TTL) return c.v;
+  if (!/^[A-Za-z0-9+%]{3,40}$/.test(t.ch)) throw new Fehler(404, 'unbekannt');
+  const q = NULIGA + '&championship=' + t.ch + '&group=' + t.group;
+  const r = await fetch(q, {headers: {'User-Agent': UA, 'Accept': 'text/html'}, cf: {cacheTtl: 40, cacheEverything: true}});
+  if (!r.ok) throw new Fehler(502, 'nuliga-' + r.status);
+  const spiele = parseLive(await r.text());
+  if (!spiele) throw new Fehler(502, 'spielplan');
+  const v = {team: id, stand: new Date().toISOString(), spiele};
+  MEM.set(key, {t: Date.now(), v});
+  return v;
+}
+
 // ---------- Anstoß der GitHub-Automatik (GitHub startet Zeitpläne oft nur stündlich)
 const GH_DISPATCH = 'https://api.github.com/repos/Edgar-P-1983/handball-eicken/actions/workflows/update.yml/dispatches';
 
@@ -382,6 +421,10 @@ export default {
     }
     if (req.method !== 'GET') return json({error: 'methode'}, 405, cors);
     if (url.pathname === '/' || url.pathname === '/health') return json({ok: true, ors: !!env.ORS_API_KEY, push: !!(env.VAPID_JWK && env.PUSH), notify: !!env.NOTIFY_KEY, anstoss: !!env.GH_DISPATCH_TOKEN}, 200, cors);
+    if (url.pathname === '/live') {
+      if (!allowed) return json({error: 'nur-fuer-die-app'}, 403, cors);
+      try { return json(await live(url), 200, {...cors, 'Cache-Control': 'no-store'}); } catch (e) { return json({error: e.code || 'fehler'}, e.status || 502, cors); }
+    }
     if (url.pathname !== '/route' && url.pathname !== '/geocode') return json({error: 'unbekannt'}, 404, cors);
     if (!allowed) return json({error: 'nur-fuer-die-app'}, 403, cors);
     try {

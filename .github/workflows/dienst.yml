@@ -130,6 +130,9 @@ jobs:
           echo "route:   $(curl -s -m 30 -H "$O" "$DIENST_URL/route?from=52.2165,8.3622&to=52.2726,8.0498")"
           echo "geocode: $(curl -s -m 30 -H "$O" "$DIENST_URL/geocode?q=Hauptstra%C3%9Fe%201%2C%20Melle" | jq -c '.results[0:2] // .')"
           echo "fremd:   $(curl -s -m 15 -o /dev/null -w '%{http_code}' -H 'Origin: https://example.com' "$DIENST_URL/route?from=52.2,8.3&to=52.3,8.1")"
+          echo "live:    $(curl -s -m 30 -H "$O" "$DIENST_URL/live?team=herren1" | jq -c '{team, stand, spiele: (.spiele // {} | length), error}')"
+          # Darf der öffentliche nuLiga-Ticker in die App eingebettet werden? (Kopfzeilen der Seite)
+          echo "ticker-kopf: $(curl -sI -m 20 https://hbde-live.liga.nu/nuScoreLive/ | grep -iE '^(HTTP|x-frame-options|content-security-policy)' | tr -d '\r' | tr '\n' ' ')"
           echo "pushkey: $(curl -s -m 15 -H "$O" "$DIENST_URL/push/key" | jq -c '{laenge: (.key // "" | length), error}')"
           NOTIFY_KEY=$(printf 'esv-notify:%s' "$CLOUDFLARE_API_TOKEN" | sha256sum | cut -c1-64)
           echo "::add-mask::$NOTIFY_KEY"
