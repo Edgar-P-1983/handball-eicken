@@ -466,6 +466,24 @@ def kickoff(g):
     return dt.datetime.strptime(g['datum'] + ' ' + g['zeit'], '%Y-%m-%d %H:%M').replace(tzinfo=BERLIN)
 
 
+LIVE_BIS_H = 4  # eigenes Spiel ohne Spielbericht gilt so lange nach Anwurf als möglicherweise noch laufend
+
+
+def ist_live(D, g, now):
+    """Steht ein Stand im Spielplan, ist das Spiel aber wohl noch nicht zu Ende? nuLiga zeigt mit
+    nuScoreLive den Zwischenstand während des Spiels wie ein Ergebnis an. Endgültig ist ein eigenes
+    Spiel erst mit Spielbericht (oder spätestens LIVE_BIS_H Stunden nach Anwurf), fremde Spiele
+    nach regulärer Spielzeit plus Puffer."""
+    if not g.get('ergebnis') or g.get('bericht'):
+        return False
+    k = kickoff(g)
+    if not k or now < k:
+        return False
+    if wants_report(D, g):
+        return now - k < dt.timedelta(hours=LIVE_BIS_H)
+    return now - k < dt.timedelta(minutes=2 * D.get('halbzeitMin', 30) + 25)
+
+
 def wants_report(D, g):
     return D.get('team') in (g['heim'], g['gast'])
 
@@ -565,6 +583,11 @@ def update_team(c, D, now, pool):
     N['spiele'] = games
     N['hallen'] = hallen
     N['halbzeitMin'] = infer_hz(N, HZ_DEFAULT.get(c.get('alter', 'A'), 30))
+    for g in games:
+        if ist_live(N, g, now):
+            g['live'] = True
+        else:
+            g.pop('live', None)
     if points_only and 'nur Punkte' not in N.get('hinweis', ''):
         N['hinweis'] = (N.get('hinweis', '') + ' In dieser Altersklasse zeigt nuLiga nur Punkte (2:0 = Sieg), keine Tore.').strip()
     return N, neu_erg, neu_ber
@@ -749,10 +772,29 @@ def push_event(c, N, g, now, alter_pruefen=True):
             'tag': f'erg-{c["id"]}-{g["nr"]}', 'url': f'{APP_URL}?t={c["id"]}&g={g["nr"]}'}
 
 
+def endgueltig_neu(c, D, N, now):
+    """Mitteilungen für eigene Spiele, die seit dem letzten Stand endgültig vorbei sind
+    (nicht beim Live-Stand, sondern erst mit Spielbericht bzw. nach Ablauf der Live-Zeit)."""
+    alt = {str(g['nr']): g for g in D.get('spiele', [])}
+    out = []
+    if not alt:
+        return out
+    for g in N.get('spiele', []):
+        if not g.get('ergebnis') or g.get('live'):
+            continue
+        o = alt.get(str(g['nr']))
+        if o and o.get('ergebnis') and not o.get('live'):
+            continue  # war schon vorher endgültig
+        ev = push_event(c, N, g, now)
+        if ev:
+            out.append(ev)
+    return out
+
+
 def letzte_meldung(c, N, now):
     """Mitteilung zum letzten Ergebnis der Mannschaft – für die Test-Mitteilung in der App."""
     me = N.get('team')
-    own = [g for g in N.get('spiele', []) if g.get('ergebnis') and me in (g.get('heim'), g.get('gast'))]
+    own = [g for g in N.get('spiele', []) if g.get('ergebnis') and not g.get('live') and me in (g.get('heim'), g.get('gast'))]
     own.sort(key=lambda g: (g.get('datum') or '', g.get('zeit') or ''))
     for g in reversed(own):
         ev = push_event(c, N, g, now, alter_pruefen=False)
@@ -862,10 +904,9 @@ def main():
             changed_files.append(path)
         entries.append(index_entry(c, N))
         for g in neu_erg:
-            summary.append(f'{c["label"]}: Ergebnis {g["heim"]} – {g["gast"]} {g["ergebnis"]}')
-            ev = push_event(c, N, g, now)
-            if ev:
-                push.append(ev)
+            art = 'Zwischenstand' if g.get('live') else 'Ergebnis'
+            summary.append(f'{c["label"]}: {art} {g["heim"]} – {g["gast"]} {g["ergebnis"]}')
+        push.extend(endgueltig_neu(c, D, N, now))
         for g in neu_ber:
             summary.append(f'{c["label"]}: Spielbericht {g["heim"]} – {g["gast"]}')
     if args.mode != 'auto':

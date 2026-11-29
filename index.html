@@ -580,7 +580,7 @@ body.has-a2hs .toast{bottom:calc(max(10px,env(safe-area-inset-bottom)) + 76px)}
 {
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const BUILD = '20261128155910';
+const BUILD = '20261129153723';
 let TEAMS = [], TBY = {}, IDX = null;
 let FAV = [];
 try { FAV = JSON.parse(localStorage.getItem('hb-fav') || '[]'); if (!Array.isArray(FAV)) FAV = []; } catch (e) { FAV = []; }
@@ -603,7 +603,9 @@ const when = g => g.datum ? new Date(g.datum + 'T' + (g.zeit || '00:00') + ':00'
 const key = d => d.getFullYear() + '-' + d.getMonth() + '-' + d.getDate();
 function rel(d) { const h = new Date(), m = new Date(); m.setDate(h.getDate() + 1); return key(d) === key(h) ? 'Heute' : key(d) === key(m) ? 'Morgen' : ''; }
 const longDate = d => d.getTime() === NODATE ? 'Termin offen' : (rel(d) ? rel(d) + ', ' : '') + d.toLocaleDateString('de-DE', {weekday: 'long', day: '2-digit', month: '2-digit', year: 'numeric'});
-const has = g => /^\d+:\d+$/.test(g.ergebnis || '');
+const has = g => !g.live && /^\d+:\d+$/.test(g.ergebnis || '');
+// Zwischenstand aus nuScoreLive (Spiel läuft oder Spielbericht noch nicht da)
+const liveSc = g => g.live && /^\d+:\d+$/.test(g.ergebnis || '') ? g.ergebnis.split(':').map(Number) : null;
 const isMe = g => g.heim === D.team || g.gast === D.team;
 const short = n => n === D.team ? (D.kurz || 'Wir') : n;
 function outcome(g, team) { const [a, b] = g.ergebnis.split(':').map(Number); if (a === b) return 'U'; return (a > b) === (g.heim === team) ? 'S' : 'N'; }
@@ -780,7 +782,8 @@ function openGame(teamId, nr) {
     const top = r => r ? (r.f - r.a > 0 ? '+' : '') + (r.f - r.a) + ' <small>' + (r.home ? r.f + ':' + r.a : r.a + ':' + r.f) + '</small>' : '–';
     const hd = '<div class="v hd">' + esc(short(g.heim)) + '</div><div class="k hd"></div><div class="v r hd">' + esc(short(g.gast)) + '</div>';
     tripHall = g.halle;
-    html = '<div class="card full"><div class="dsc">' + side(g.heim) + '<div class="big">' + esc(g.zeit || '–') + '<small>' + (g.datum ? 'Anwurf' : 'Termin offen') + '</small></div>' + side(g.gast) + '</div>' + where + '<div class="trip" id="trip" aria-live="polite"></div></div>' +
+    const lsc = liveSc(g), tick = lsc && g.meeting && D.berichtUrl ? '<div class="dl" style="margin-top:12px"><a href="' + esc(D.berichtUrl + g.meeting) + '" target="_blank" rel="noopener">Live-Ticker auf nuLiga ↗</a></div>' : '';
+    html = '<div class="card full"><div class="dsc">' + side(g.heim) + '<div class="big">' + (lsc ? lsc.join(':') + '<small>' + (when(g).getTime() + DAUER() > Date.now() ? 'Live-Stand' : 'vorläufig – Spielbericht folgt') + '</small>' : esc(g.zeit || '–') + '<small>' + (g.datum ? 'Anwurf' : 'Termin offen') + '</small>') + '</div>' + side(g.gast) + '</div>' + where + tick + '<div class="trip" id="trip" aria-live="polite"></div></div>' +
       '<div class="card full"><h3>Formcheck</h3><div class="cmp">' + hd +
       row('Tabellenplatz', pl(g.heim), pl(g.gast)) + row('Punkte', pk(g.heim), pk(g.gast)) + row('Siege–Unent.–Niederl.', sun(g.heim), sun(g.gast)) +
       row('Letzte 3 Spiele', last(L), last(R)) + '</div>' +
@@ -802,9 +805,9 @@ function openGame(teamId, nr) {
 function closeDlg() { const dl = $('dlg'); if (chartRO) { chartRO.disconnect(); chartRO = null; } try { dl.close(); } catch (e) { dl.removeAttribute('open'); } }
 
 function matchRow(g, now, showTeam) {
-  const d = when(g), mine = isMe(g), home = g.heim === D.team, h = hall(g.halle), sc = tore(g), done = has(g);
+  const d = when(g), mine = isMe(g), home = g.heim === D.team, h = hall(g.halle), lsc = liveSc(g), sc = tore(g) || lsc, done = has(g);
   const live = !done && g.datum && d.getTime() <= now && d.getTime() + DAUER() > now;
-  const st = esc(g.zeit || '–') + (live ? '<small><span class="pill live" style="padding:1px 7px;margin-top:3px">Live</span></small>' : '<small>' + (done ? 'Ende' : g.datum && d.getTime() + DAUER() <= now ? 'Ergebnis folgt' : '') + '</small>');
+  const st = esc(g.zeit || '–') + (live ? '<small><span class="pill live" style="padding:1px 7px;margin-top:3px">Live</span></small>' : '<small>' + (done ? 'Ende' : lsc ? 'vorläufig' : g.datum && d.getTime() + DAUER() <= now ? 'Ergebnis folgt' : '') + '</small>');
   const tl = n => '<div class="tl' + (n === D.team ? ' me' : '') + '">' + crest(n, 's') + '<span>' + esc(n) + '</span></div>';
   const win = sc ? (sc[0] > sc[1] ? 0 : sc[1] > sc[0] ? 1 : -1) : -1;
   const scHtml = '<div class="sc">' + (sc ? [0, 1].map(k => win === k ? '<b>' + sc[k] + '</b>' : '<span>' + sc[k] + '</span>').join('') : '') + '</div>';
@@ -822,7 +825,7 @@ function heroCard(g, now, showTeam) {
   const d = when(g), h = hall(g.halle), home = g.heim === D.team, live = g.datum && d.getTime() <= now;
   const side = n => '<div class="t' + (n === D.team ? ' me' : '') + '">' + crest(n, 'l') + esc(n) + '</div>';
   return '<div class="card hero tap' + (home ? ' home' : '') + '" role="button" tabindex="0" data-team="' + T.id + '" data-nr="' + esc(g.nr) + '" aria-label="Details: ' + esc(g.heim + ' gegen ' + g.gast) + '"><div class="top">' + (showTeam ? tpill(T) : '') + '<span>' + esc(longDate(d)) + '</span>' + (live ? '<span class="pill live">Live</span>' : '') + '</div>' +
-    '<div class="vs">' + side(g.heim) + '<div class="c"><b>' + esc(g.zeit || '–') + '</b><span>Anwurf</span></div>' + side(g.gast) + '</div>' +
+    '<div class="vs">' + side(g.heim) + (liveSc(g) ? '<div class="c"><b>' + liveSc(g).join(':') + '</b><span>Live-Stand</span></div>' : '<div class="c"><b>' + esc(g.zeit || '–') + '</b><span>Anwurf</span></div>') + side(g.gast) + '</div>' +
     '<div class="foot">' + venue(home) + '<span style="flex:1 1 160px">' + esc(h.name) + ', ' + esc(ort(h)) + '</span><button type="button" data-rteam="' + T.id + '" data-rhall="' + esc(g.halle) + '">' + icon('route') + '&nbsp;Route</button><button type="button" data-team="' + T.id + '" data-nr="' + esc(g.nr) + '">Details ›</button></div></div>';
 }
 const standTxt = (d, kurz) => { const x = new Date(d.stand); return isNaN(x) ? '–' : kurz ? x.toLocaleString('de-DE', {day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit'}) + ' Uhr' : x.toLocaleString('de-DE', {dateStyle: 'medium', timeStyle: 'short'}) + ' Uhr'; };
@@ -996,7 +999,7 @@ function newResults() {
   for (const id of FAV) {
     const t = TBY[id], d = TD[id];
     if (!t || !d || SRC[id] !== 'live') continue;
-    const games = (d.spiele || []).filter(g => g.ergebnis && (g.heim === d.team || g.gast === d.team));
+    const games = (d.spiele || []).filter(g => g.ergebnis && !g.live && (g.heim === d.team || g.gast === d.team));
     const keys = games.map(g => g.nr + ':' + g.ergebnis);
     if (Array.isArray(seen[id])) { const old = new Set(seen[id]); games.forEach((g, i) => { if (!old.has(keys[i])) fresh.push([t, g]); }); }
     seen[id] = keys;
