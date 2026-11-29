@@ -1,5 +1,5 @@
 {
- "stand": "2026-11-29T05:20:00+01:00",
+ "stand": "2026-11-29T14:15:00+01:00",
  "saison": "2026/27",
  "team": "Eickener SpVg II",
  "kurz": "ESV",
@@ -1097,7 +1097,8 @@
    "halle": "808129",
    "heim": "VfL Bad Iburg II",
    "gast": "Eickener SpVg II",
-   "ergebnis": ""
+   "ergebnis": "15:29",
+   "meeting": 8261100
   },
   {
    "nr": 13,
@@ -1678,9 +1679,9 @@
   }
  },
  "letzteMeldung": {
-  "title": "🏆 Sieg 37:20",
-  "body": "ESV 2. Herren vs\nSV Alemannia Salzbergen",
-  "url": "https://edgar-p-1983.github.io/handball-eicken/?t=herren2&g=25",
-  "tag": "erg-herren2-25"
+  "title": "🏆 Sieg 29:15",
+  "body": "ESV 2. Herren vs\nVfL Bad Iburg II",
+  "url": "https://edgar-p-1983.github.io/handball-eicken/?t=herren2&g=33",
+  "tag": "erg-herren2-33"
  }
 }
