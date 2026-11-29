@@ -1,5 +1,5 @@
 {
- "stand": "2026-11-29T10:52:00+01:00",
+ "stand": "2026-11-29T11:46:00+01:00",
  "saison": "2026/27",
  "team": "JSG Eicken-Buer-Oldendorf",
  "liga": "Regionsliga MJE VR-4 (OS)",
@@ -1504,7 +1504,8 @@
    "halle": "808149",
    "heim": "TV Wellingholzhausen",
    "gast": "SSC Dodesheide",
-   "ergebnis": ""
+   "ergebnis": "2:0",
+   "meeting": 8266119
   },
   {
    "nr": 21,
