@@ -1,5 +1,5 @@
 {
- "stand": "2026-11-28T19:11:00+01:00",
+ "stand": "2026-11-29T05:20:00+01:00",
  "saison": "2026/27",
  "team": "JSG Eicken-Buer-Oldendorf",
  "kurz": "JSG",
@@ -38,24 +38,24 @@
   {
    "platz": 1,
    "team": "SSC Dodesheide",
-   "spiele": 5,
-   "s": 5,
+   "spiele": 6,
+   "s": 6,
    "u": 0,
    "n": 0,
-   "tore": "169:87",
-   "diff": 82,
-   "punkte": "10:0"
+   "tore": "207:107",
+   "diff": 100,
+   "punkte": "12:0"
   },
   {
    "platz": 2,
    "team": "TSG 07 Burg Gretesch",
-   "spiele": 5,
+   "spiele": 6,
    "s": 4,
    "u": 0,
-   "n": 1,
-   "tore": "138:125",
-   "diff": 13,
-   "punkte": "8:2"
+   "n": 2,
+   "tore": "158:163",
+   "diff": -5,
+   "punkte": "8:4"
   },
   {
    "platz": 3,
