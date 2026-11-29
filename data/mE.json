@@ -1,5 +1,5 @@
 {
- "stand": "2026-11-29T11:46:00+01:00",
+ "stand": "2026-11-29T12:00:00+01:00",
  "saison": "2026/27",
  "team": "JSG Eicken-Buer-Oldendorf",
  "liga": "Regionsliga MJE VR-4 (OS)",
@@ -45,11 +45,11 @@
   {
    "platz": 5,
    "team": "JSG Eicken-Buer-Oldendorf",
-   "spiele": 5,
-   "s": 1,
+   "spiele": 6,
+   "s": 2,
    "u": 0,
    "n": 4,
-   "punkte": "2:8"
+   "punkte": "4:8"
   },
   {
    "platz": 6,
@@ -63,11 +63,11 @@
   {
    "platz": 7,
    "team": "TV Bissendorf-Holte II",
-   "spiele": 5,
+   "spiele": 6,
    "s": 0,
    "u": 0,
-   "n": 5,
-   "punkte": "0:10"
+   "n": 6,
+   "punkte": "0:12"
   }
  ],
  "spiele": [
@@ -1514,7 +1514,70 @@
    "halle": "808146",
    "heim": "JSG Eicken-Buer-Oldendorf",
    "gast": "TV Bissendorf-Holte II",
-   "ergebnis": ""
+   "ergebnis": "2:0",
+   "meeting": 8266116,
+   "bericht": {
+    "tore": "23:11",
+    "halbzeit": "8:5",
+    "siebenm": [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ]
+    ],
+    "kader": [
+     12,
+     9
+    ],
+    "verlauf": [
+     "00:22H",
+     "01:54G",
+     "02:33H",
+     "09:12G",
+     "09:57H",
+     "10:12H",
+     "12:25H",
+     "12:49G",
+     "13:27G",
+     "14:08H",
+     "15:45H",
+     "17:47G",
+     "19:13H",
+     "21:08H",
+     "21:47H",
+     "22:54H",
+     "23:30H",
+     "24:12H",
+     "24:33H",
+     "25:15H",
+     "27:50G",
+     "28:15H",
+     "28:31G",
+     "28:47H",
+     "29:08H",
+     "29:36H",
+     "29:53G",
+     "30:21H",
+     "33:38G",
+     "34:22G",
+     "35:22G",
+     "37:00H",
+     "37:59H",
+     "38:57H"
+    ],
+    "ereignisse": [
+     [
+      "25:21",
+      "Auszeit",
+      "G"
+     ]
+    ],
+    "meeting": 8266116
+   }
   }
  ],
  "hallen": {
@@ -1586,9 +1649,9 @@
  "altersklasse": "Männliche E-Jugend",
  "halbzeitMin": 20,
  "letzteMeldung": {
-  "title": "😔 Niederlage 9:30",
-  "body": "ESV m. E-Jugend vs\nSV Eversburg",
-  "url": "https://edgar-p-1983.github.io/handball-eicken/?t=mE&g=18",
-  "tag": "erg-mE-18"
+  "title": "🏆 Sieg 23:11",
+  "body": "ESV m. E-Jugend vs\nTV Bissendorf-Holte II",
+  "url": "https://edgar-p-1983.github.io/handball-eicken/?t=mE&g=21",
+  "tag": "erg-mE-21"
  }
 }
