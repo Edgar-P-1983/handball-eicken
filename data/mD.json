@@ -1,5 +1,5 @@
 {
- "stand": "2026-11-29T12:43:00+01:00",
+ "stand": "2026-11-29T15:30:00+01:00",
  "saison": "2026/27",
  "team": "JSG Eicken-Buer-Oldendorf",
  "kurz": "JSG",
@@ -38,13 +38,13 @@
   {
    "platz": 1,
    "team": "SSC Dodesheide",
-   "spiele": 5,
-   "s": 4,
+   "spiele": 6,
+   "s": 5,
    "u": 1,
    "n": 0,
-   "tore": "198:131",
-   "diff": 67,
-   "punkte": "9:1"
+   "tore": "231:159",
+   "diff": 72,
+   "punkte": "11:1"
   },
   {
    "platz": 2,
@@ -71,13 +71,13 @@
   {
    "platz": 4,
    "team": "HSG Osnabrück",
-   "spiele": 5,
+   "spiele": 6,
    "s": 2,
    "u": 0,
-   "n": 3,
-   "tore": "109:111",
-   "diff": -2,
-   "punkte": "4:6"
+   "n": 4,
+   "tore": "137:144",
+   "diff": -7,
+   "punkte": "4:8"
   },
   {
    "platz": 5,
@@ -804,7 +804,7 @@
    "halle": "808158",
    "heim": "HSG Osnabrück",
    "gast": "SSC Dodesheide",
-   "ergebnis": "19:20",
+   "ergebnis": "28:33",
    "meeting": 8278701
   },
   {
@@ -814,7 +814,8 @@
    "halle": "808146",
    "heim": "JSG Eicken-Buer-Oldendorf",
    "gast": "TSG 07 Burg Gretesch II",
-   "ergebnis": ""
+   "ergebnis": "27:24",
+   "meeting": 8278692
   }
  ],
  "hallen": {
@@ -864,9 +865,9 @@
   }
  },
  "letzteMeldung": {
-  "title": "😔 Niederlage 22:44",
-  "body": "ESV m. D-Jugend vs\nSSC Dodesheide",
-  "url": "https://edgar-p-1983.github.io/handball-eicken/?t=mD&g=16",
-  "tag": "erg-mD-16"
+  "title": "🏆 Sieg 27:24",
+  "body": "ESV m. D-Jugend vs\nTSG 07 Burg Gretesch II",
+  "url": "https://edgar-p-1983.github.io/handball-eicken/?t=mD&g=21",
+  "tag": "erg-mD-21"
  }
 }

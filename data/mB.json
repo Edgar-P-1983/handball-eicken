@@ -1,5 +1,5 @@
 {
- "stand": "2026-11-29T05:20:00+01:00",
+ "stand": "2026-11-29T15:30:00+01:00",
  "saison": "2026/27",
  "team": "JSG Eicken-Buer-Oldendorf",
  "kurz": "JSG",
@@ -38,24 +38,24 @@
   {
    "platz": 1,
    "team": "TuS Haren II",
-   "spiele": 5,
+   "spiele": 6,
    "s": 5,
-   "u": 0,
+   "u": 1,
    "n": 0,
-   "tore": "199:133",
+   "tore": "236:170",
    "diff": 66,
-   "punkte": "10:0"
+   "punkte": "11:1"
   },
   {
    "platz": 2,
    "team": "SSC Dodesheide",
-   "spiele": 4,
+   "spiele": 5,
    "s": 4,
-   "u": 0,
+   "u": 1,
    "n": 0,
-   "tore": "150:103",
+   "tore": "187:140",
    "diff": 47,
-   "punkte": "8:0"
+   "punkte": "9:1"
   },
   {
    "platz": 3,
@@ -991,7 +991,8 @@
    "halle": "808107",
    "heim": "SSC Dodesheide",
    "gast": "TuS Haren II",
-   "ergebnis": ""
+   "ergebnis": "37:37",
+   "meeting": 8283903
   },
   {
    "nr": 31,

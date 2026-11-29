@@ -1,5 +1,5 @@
 {
- "stand": "2026-11-29T14:05:00+01:00",
+ "stand": "2026-11-29T15:30:00+01:00",
  "saison": "2026/27",
  "team": "JSG Eicken-Buer-Oldendorf",
  "kurz": "JSG",
@@ -47,11 +47,11 @@
   {
    "platz": 2,
    "team": "SV SW Osterfeine II",
-   "spiele": 5,
-   "s": 3,
+   "spiele": 6,
+   "s": 4,
    "u": 0,
    "n": 2,
-   "punkte": "6:4"
+   "punkte": "8:4"
   },
   {
    "platz": 3,
@@ -64,24 +64,6 @@
   },
   {
    "platz": 4,
-   "team": "TV Wellingholzhausen",
-   "spiele": 5,
-   "s": 2,
-   "u": 0,
-   "n": 3,
-   "punkte": "4:6"
-  },
-  {
-   "platz": 5,
-   "team": "TV 01 Bohmte",
-   "spiele": 6,
-   "s": 2,
-   "u": 0,
-   "n": 4,
-   "punkte": "4:8"
-  },
-  {
-   "platz": 6,
    "team": "TuS Lemförde II",
    "spiele": 6,
    "s": 2,
@@ -90,8 +72,26 @@
    "punkte": "4:8"
   },
   {
-   "platz": 7,
+   "platz": 5,
    "team": "SG Teuto Handball III",
+   "spiele": 6,
+   "s": 2,
+   "u": 0,
+   "n": 4,
+   "punkte": "4:8"
+  },
+  {
+   "platz": 6,
+   "team": "TV 01 Bohmte",
+   "spiele": 6,
+   "s": 2,
+   "u": 0,
+   "n": 4,
+   "punkte": "4:8"
+  },
+  {
+   "platz": 7,
+   "team": "TV Wellingholzhausen",
    "spiele": 6,
    "s": 2,
    "u": 0,
@@ -697,7 +697,8 @@
    "halle": "809133",
    "heim": "SV SW Osterfeine II",
    "gast": "TV Wellingholzhausen",
-   "ergebnis": ""
+   "ergebnis": "2:0",
+   "meeting": 8270991
   }
  ],
  "hallen": {
