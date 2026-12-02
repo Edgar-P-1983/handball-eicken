@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-01T06:24:00+01:00",
+ "stand": "2026-12-02T06:29:00+01:00",
  "saison": "2026/27",
  "team": "Eickener SpVg II",
  "kurz": "ESV",
@@ -1229,8 +1229,8 @@
   },
   {
    "nr": 35,
-   "datum": "2026-12-05",
-   "zeit": "17:00",
+   "datum": "",
+   "zeit": "",
    "halle": "808134",
    "heim": "SG Teuto Handball II",
    "gast": "Eickener SpVg III",
