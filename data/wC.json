@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-02T06:29:00+01:00",
+ "stand": "2026-12-03T06:37:00+01:00",
  "saison": "2026/27",
  "team": "JSG Eicken-Buer-Oldendorf",
  "altersklasse": "Weibliche C-Jugend",
@@ -2285,8 +2285,8 @@
   {
    "nr": 6,
    "datum": "2026-12-13",
-   "zeit": "15:00",
-   "halle": "808129",
+   "zeit": "17:00",
+   "halle": "808130",
    "heim": "VfL Bad Iburg",
    "gast": "TSG 07 Burg Gretesch II",
    "ergebnis": "",
@@ -2616,6 +2616,10 @@
   "808183": {
    "name": "Sporthalle Lüstringen",
    "adresse": "Am Hallenbad 5, 49086 Osnabrück"
+  },
+  "808130": {
+   "name": "Bad Iburg Schulzentrum Halle 2",
+   "adresse": "Bielefelder Str. 15, 49186 Bad Iburg"
   }
  },
  "links": [

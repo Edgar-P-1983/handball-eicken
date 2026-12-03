@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-02T06:29:00+01:00",
+ "stand": "2026-12-03T06:37:00+01:00",
  "saison": "2026/27",
  "team": "Eickener SpVg",
  "kurz": "ESV",
@@ -1377,15 +1377,6 @@
    "meeting": 8280445
   },
   {
-   "nr": 105046,
-   "datum": "",
-   "zeit": "",
-   "halle": "406131",
-   "heim": "HSG Schaumburg II",
-   "gast": "SFN Vechta",
-   "ergebnis": ""
-  },
-  {
    "nr": 105047,
    "datum": "2026-11-15",
    "zeit": "17:00",
@@ -1865,6 +1856,16 @@
    "heim": "SFN Vechta",
    "gast": "HSG Nordhorn e.V. II",
    "ergebnis": ""
+  },
+  {
+   "nr": 105046,
+   "datum": "2027-01-23",
+   "zeit": "20:00",
+   "halle": "406131",
+   "heim": "HSG Schaumburg II",
+   "gast": "SFN Vechta",
+   "ergebnis": "",
+   "verlegt": true
   },
   {
    "nr": 105067,
