@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-04T05:39:00+01:00",
+ "stand": "2026-12-04T21:43:00+01:00",
  "saison": "2026/27",
  "team": "Eickener SpVg",
  "kurz": "ESV",
@@ -45,17 +45,6 @@
   },
   {
    "platz": 4,
-   "team": "SFN Vechta",
-   "spiele": 7,
-   "s": 4,
-   "u": 0,
-   "n": 3,
-   "tore": "197:189",
-   "diff": 8,
-   "punkte": "8:6"
-  },
-  {
-   "platz": 5,
    "team": "HSG Schaumburg II",
    "spiele": 8,
    "s": 4,
@@ -66,7 +55,7 @@
    "punkte": "8:8"
   },
   {
-   "platz": 6,
+   "platz": 5,
    "team": "HSG Hunte-Aue Löwen",
    "spiele": 8,
    "s": 4,
@@ -74,6 +63,17 @@
    "n": 4,
    "tore": "253:244",
    "diff": 9,
+   "punkte": "8:8"
+  },
+  {
+   "platz": 6,
+   "team": "SFN Vechta",
+   "spiele": 8,
+   "s": 4,
+   "u": 0,
+   "n": 4,
+   "tore": "222:218",
+   "diff": 4,
    "punkte": "8:8"
   },
   {
@@ -123,13 +123,13 @@
   {
    "platz": 11,
    "team": "TV Georgsmarienhütte",
-   "spiele": 8,
-   "s": 1,
+   "spiele": 9,
+   "s": 2,
    "u": 1,
    "n": 6,
-   "tore": "227:273",
-   "diff": -46,
-   "punkte": "3:13"
+   "tore": "256:298",
+   "diff": -42,
+   "punkte": "5:13"
   }
  ],
  "spiele": [
@@ -1774,7 +1774,8 @@
    "halle": "808132",
    "heim": "TV Georgsmarienhütte",
    "gast": "SFN Vechta",
-   "ergebnis": ""
+   "ergebnis": "29:25",
+   "meeting": 8280474
   },
   {
    "nr": 105056,
