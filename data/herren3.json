@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-03T06:37:00+01:00",
+ "stand": "2026-12-04T05:39:00+01:00",
  "saison": "2026/27",
  "team": "Eickener SpVg III",
  "kurz": "ESV",
@@ -1209,15 +1209,6 @@
    "meeting": 8261100
   },
   {
-   "nr": 13,
-   "datum": "",
-   "zeit": "",
-   "halle": "808186",
-   "heim": "TV Georgsmarienhütte IV",
-   "gast": "Eickener SpVg II",
-   "ergebnis": ""
-  },
-  {
    "nr": 34,
    "datum": "2026-12-05",
    "zeit": "16:45",
@@ -1234,6 +1225,16 @@
    "heim": "SG Teuto Handball II",
    "gast": "Eickener SpVg III",
    "ergebnis": ""
+  },
+  {
+   "nr": 13,
+   "datum": "2026-12-09",
+   "zeit": "20:15",
+   "halle": "808186",
+   "heim": "TV Georgsmarienhütte IV",
+   "gast": "Eickener SpVg II",
+   "ergebnis": "",
+   "verlegt": true
   },
   {
    "nr": 36,
