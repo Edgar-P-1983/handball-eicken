@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-05T05:25:00+01:00",
+ "stand": "2026-12-05T13:41:00+01:00",
  "saison": "2026/27",
  "team": "JSG Eicken-Buer-Oldendorf",
  "kurz": "JSG",
@@ -59,6 +59,17 @@
   },
   {
    "platz": 3,
+   "team": "TV Bissendorf-Holte III",
+   "spiele": 7,
+   "s": 4,
+   "u": 0,
+   "n": 3,
+   "tore": "236:213",
+   "diff": 23,
+   "punkte": "8:6"
+  },
+  {
+   "platz": 4,
    "team": "THC Westerkappeln",
    "spiele": 7,
    "s": 4,
@@ -69,25 +80,14 @@
    "punkte": "8:6"
   },
   {
-   "platz": 4,
-   "team": "JMSG Teuto Osnabrück",
-   "spiele": 5,
-   "s": 3,
-   "u": 0,
-   "n": 2,
-   "tore": "173:168",
-   "diff": 5,
-   "punkte": "6:4"
-  },
-  {
    "platz": 5,
-   "team": "TV Bissendorf-Holte III",
+   "team": "JMSG Teuto Osnabrück",
    "spiele": 6,
    "s": 3,
    "u": 0,
    "n": 3,
-   "tore": "200:182",
-   "diff": 18,
+   "tore": "204:204",
+   "diff": 0,
    "punkte": "6:6"
   },
   {
@@ -1001,7 +1001,9 @@
    "halle": "808121",
    "heim": "TV Bissendorf-Holte III",
    "gast": "JMSG Teuto Osnabrück",
-   "ergebnis": ""
+   "ergebnis": "36:31",
+   "meeting": 8283893,
+   "live": true
   },
   {
    "nr": 33,
