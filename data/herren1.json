@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-05T19:40:00+01:00",
+ "stand": "2026-12-05T19:50:00+01:00",
  "saison": "2026/27",
  "team": "Eickener SpVg",
  "kurz": "ESV",
@@ -1794,7 +1794,9 @@
    "halle": "808128",
    "heim": "TuS Bramsche",
    "gast": "Eickener SpVg",
-   "ergebnis": ""
+   "ergebnis": "34:34",
+   "meeting": 8280376,
+   "live": true
   },
   {
    "nr": 105058,
@@ -1803,7 +1805,7 @@
    "halle": "803150",
    "heim": "FC Schüttorf 09",
    "gast": "SG Teuto Handball",
-   "ergebnis": "17:16",
+   "ergebnis": "20:17",
    "meeting": 8280432,
    "live": true
   },
@@ -1814,7 +1816,7 @@
    "halle": "803138",
    "heim": "HSG Nordhorn e.V. II",
    "gast": "TSG 07 Burg Gretesch",
-   "ergebnis": "3:5",
+   "ergebnis": "9:8",
    "meeting": 8280357,
    "live": true
   },
