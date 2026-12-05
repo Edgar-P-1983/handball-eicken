@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-04T05:39:00+01:00",
+ "stand": "2026-12-05T05:25:00+01:00",
  "saison": "2026/27",
  "team": "JSG Eicken-Buer-Oldendorf",
  "kurz": "JSG",
@@ -38,13 +38,13 @@
   {
    "platz": 1,
    "team": "SSC Dodesheide",
-   "spiele": 6,
-   "s": 6,
+   "spiele": 5,
+   "s": 5,
    "u": 0,
    "n": 0,
-   "tore": "207:107",
-   "diff": 100,
-   "punkte": "12:0"
+   "tore": "167:86",
+   "diff": 81,
+   "punkte": "10:0"
   },
   {
    "platz": 2,
@@ -59,6 +59,17 @@
   },
   {
    "platz": 3,
+   "team": "TV Georgsmarienhütte II",
+   "spiele": 5,
+   "s": 3,
+   "u": 0,
+   "n": 2,
+   "tore": "125:122",
+   "diff": 3,
+   "punkte": "6:4"
+  },
+  {
+   "platz": 4,
    "team": "JSG Eicken-Buer-Oldendorf",
    "spiele": 6,
    "s": 3,
@@ -66,17 +77,6 @@
    "n": 3,
    "tore": "173:180",
    "diff": -7,
-   "punkte": "6:6"
-  },
-  {
-   "platz": 4,
-   "team": "TV Georgsmarienhütte II",
-   "spiele": 6,
-   "s": 3,
-   "u": 0,
-   "n": 3,
-   "tore": "146:162",
-   "diff": -16,
    "punkte": "6:6"
   },
   {
@@ -785,8 +785,7 @@
    "halle": "808107",
    "heim": "SSC Dodesheide",
    "gast": "TV Georgsmarienhütte II",
-   "ergebnis": "40:21",
-   "meeting": 8265851
+   "ergebnis": ""
   },
   {
    "nr": 18,
