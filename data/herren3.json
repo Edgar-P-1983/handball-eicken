@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-05T05:25:00+01:00",
+ "stand": "2026-12-05T18:15:00+01:00",
  "saison": "2026/27",
  "team": "Eickener SpVg III",
  "kurz": "ESV",
@@ -93,13 +93,13 @@
   {
    "platz": 6,
    "team": "SV Alemannia Salzbergen",
-   "spiele": 6,
-   "s": 3,
+   "spiele": 7,
+   "s": 4,
    "u": 0,
    "n": 3,
-   "tore": "136:170",
-   "diff": -34,
-   "punkte": "6:6"
+   "tore": "170:185",
+   "diff": -15,
+   "punkte": "8:6"
   },
   {
    "platz": 7,
@@ -137,13 +137,13 @@
   {
    "platz": 10,
    "team": "TSG 07 Burg Gretesch III",
-   "spiele": 6,
+   "spiele": 7,
    "s": 0,
    "u": 0,
-   "n": 6,
-   "tore": "131:195",
-   "diff": -64,
-   "punkte": "0:12"
+   "n": 7,
+   "tore": "146:229",
+   "diff": -83,
+   "punkte": "0:14"
   }
  ],
  "spiele": [
@@ -1215,7 +1215,8 @@
    "halle": "803159",
    "heim": "SV Alemannia Salzbergen",
    "gast": "TSG 07 Burg Gretesch III",
-   "ergebnis": ""
+   "ergebnis": "34:15",
+   "meeting": 8261106
   },
   {
    "nr": 35,
