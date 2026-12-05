@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-05T19:31:00+01:00",
+ "stand": "2026-12-05T19:40:00+01:00",
  "saison": "2026/27",
  "team": "Eickener SpVg",
  "kurz": "ESV",
@@ -13,24 +13,24 @@
   {
    "platz": 1,
    "team": "TuS Bramsche",
-   "spiele": 8,
+   "spiele": 9,
    "s": 7,
-   "u": 0,
+   "u": 1,
    "n": 1,
-   "tore": "257:202",
+   "tore": "291:236",
    "diff": 55,
-   "punkte": "14:2"
+   "punkte": "15:3"
   },
   {
    "platz": 2,
    "team": "Eickener SpVg",
-   "spiele": 8,
+   "spiele": 9,
    "s": 6,
-   "u": 1,
+   "u": 2,
    "n": 1,
-   "tore": "286:242",
+   "tore": "320:276",
    "diff": 44,
-   "punkte": "13:3"
+   "punkte": "14:4"
   },
   {
    "platz": 3,
@@ -1814,7 +1814,9 @@
    "halle": "803138",
    "heim": "HSG Nordhorn e.V. II",
    "gast": "TSG 07 Burg Gretesch",
-   "ergebnis": ""
+   "ergebnis": "3:5",
+   "meeting": 8280357,
+   "live": true
   },
   {
    "nr": 105061,
