@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-05T19:50:00+01:00",
+ "stand": "2026-12-05T20:00:00+01:00",
  "saison": "2026/27",
  "team": "Eickener SpVg",
  "kurz": "ESV",
@@ -1796,7 +1796,172 @@
    "gast": "Eickener SpVg",
    "ergebnis": "34:34",
    "meeting": 8280376,
-   "live": true
+   "bericht": {
+    "tore": "34:34",
+    "halbzeit": "15:16",
+    "siebenm": [
+     [
+      6,
+      4
+     ],
+     [
+      7,
+      4
+     ]
+    ],
+    "kader": [
+     13,
+     13
+    ],
+    "verlauf": [
+     "01:03G",
+     "01:54G",
+     "02:56H",
+     "03:42G",
+     "04:07H",
+     "05:30H",
+     "06:01H",
+     "07:30G",
+     "08:16H",
+     "09:42G",
+     "10:50G",
+     "13:35G",
+     "14:11H",
+     "14:46H",
+     "15:36G",
+     "16:22H",
+     "17:21G",
+     "17:47H",
+     "17:57G",
+     "18:25H",
+     "18:45G",
+     "19:20G",
+     "23:34G",
+     "23:43H",
+     "25:58H",
+     "26:14G",
+     "26:18H",
+     "27:00G",
+     "27:48G",
+     "29:19H",
+     "30:00H",
+     "30:49G",
+     "31:44H",
+     "32:45G",
+     "33:27H",
+     "34:15H",
+     "34:26G",
+     "35:03H",
+     "35:33G",
+     "36:24G",
+     "36:31H",
+     "37:51G",
+     "38:28H",
+     "38:55G",
+     "39:06H",
+     "40:18H",
+     "40:32G",
+     "40:59H",
+     "43:30G",
+     "43:42G",
+     "43:56G",
+     "45:12G",
+     "45:50G",
+     "46:24G",
+     "47:29H",
+     "48:12H",
+     "49:02G",
+     "49:54H",
+     "50:33H",
+     "50:54H",
+     "51:23G",
+     "51:50H",
+     "52:13G",
+     "53:00H",
+     "54:12H",
+     "56:37H",
+     "57:39G",
+     "59:44H"
+    ],
+    "ereignisse": [
+     [
+      "01:33",
+      "2 Minuten",
+      "H"
+     ],
+     [
+      "02:28",
+      "Verwarnung",
+      "G"
+     ],
+     [
+      "04:07",
+      "2 Minuten",
+      "G"
+     ],
+     [
+      "07:28",
+      "7m verworfen",
+      "G"
+     ],
+     [
+      "08:51",
+      "7m verworfen",
+      "G"
+     ],
+     [
+      "13:03",
+      "Verwarnung",
+      "H"
+     ],
+     [
+      "13:49",
+      "Auszeit",
+      "H"
+     ],
+     [
+      "28:18",
+      "7m verworfen",
+      "H"
+     ],
+     [
+      "29:47",
+      "Auszeit",
+      "G"
+     ],
+     [
+      "41:16",
+      "2 Minuten",
+      "H"
+     ],
+     [
+      "41:16",
+      "7m verworfen",
+      "G"
+     ],
+     [
+      "44:00",
+      "Auszeit",
+      "H"
+     ],
+     [
+      "55:55",
+      "7m verworfen",
+      "H"
+     ],
+     [
+      "56:59",
+      "Auszeit",
+      "G"
+     ],
+     [
+      "59:27",
+      "Auszeit",
+      "H"
+     ]
+    ],
+    "meeting": 8280376
+   }
   },
   {
    "nr": 105058,
@@ -1805,7 +1970,7 @@
    "halle": "803150",
    "heim": "FC Schüttorf 09",
    "gast": "SG Teuto Handball",
-   "ergebnis": "20:17",
+   "ergebnis": "22:20",
    "meeting": 8280432,
    "live": true
   },
@@ -1816,7 +1981,7 @@
    "halle": "803138",
    "heim": "HSG Nordhorn e.V. II",
    "gast": "TSG 07 Burg Gretesch",
-   "ergebnis": "9:8",
+   "ergebnis": "14:11",
    "meeting": 8280357,
    "live": true
   },
@@ -2451,9 +2616,9 @@
  "berichtUrl": "https://hvnb-handball.liga.nu/cgi-bin/WebObjects/nuLigaHBDE.woa/wa/groupMeetingReport?championship=HVNB+26%2F27&group=489364&meeting=",
  "berichtPdf": "https://hvnb-handball.liga.nu/cgi-bin/WebObjects/nuLigaDokumentHBDE.woa/wa/nuDokument?dokument=meetingReportHB&meeting=",
  "letzteMeldung": {
-  "title": "😔 Niederlage 34:35",
-  "body": "ESV 1. Herren vs\nHSG Nordhorn II",
-  "url": "https://edgar-p-1983.github.io/handball-eicken/?t=herren1&g=105050",
-  "tag": "erg-herren1-105050"
+  "title": "🤝 Unentschieden 34:34",
+  "body": "ESV 1. Herren vs\nTuS Bramsche",
+  "url": "https://edgar-p-1983.github.io/handball-eicken/?t=herren1&g=105057",
+  "tag": "erg-herren1-105057"
  }
 }
