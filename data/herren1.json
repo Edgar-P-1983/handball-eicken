@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-05T05:25:00+01:00",
+ "stand": "2026-12-05T15:42:00+01:00",
  "saison": "2026/27",
  "team": "Eickener SpVg",
  "kurz": "ESV",
@@ -34,6 +34,17 @@
   },
   {
    "platz": 3,
+   "team": "HSG Schaumburg II",
+   "spiele": 9,
+   "s": 5,
+   "u": 0,
+   "n": 4,
+   "tore": "329:302",
+   "diff": 27,
+   "punkte": "10:8"
+  },
+  {
+   "platz": 4,
    "team": "TV 01 Bohmte",
    "spiele": 9,
    "s": 5,
@@ -44,29 +55,7 @@
    "punkte": "10:8"
   },
   {
-   "platz": 4,
-   "team": "HSG Schaumburg II",
-   "spiele": 8,
-   "s": 4,
-   "u": 0,
-   "n": 4,
-   "tore": "286:267",
-   "diff": 19,
-   "punkte": "8:8"
-  },
-  {
    "platz": 5,
-   "team": "HSG Hunte-Aue Löwen",
-   "spiele": 8,
-   "s": 4,
-   "u": 0,
-   "n": 4,
-   "tore": "253:244",
-   "diff": 9,
-   "punkte": "8:8"
-  },
-  {
-   "platz": 6,
    "team": "SFN Vechta",
    "spiele": 8,
    "s": 4,
@@ -75,6 +64,17 @@
    "tore": "222:218",
    "diff": 4,
    "punkte": "8:8"
+  },
+  {
+   "platz": 6,
+   "team": "HSG Hunte-Aue Löwen",
+   "spiele": 9,
+   "s": 4,
+   "u": 0,
+   "n": 5,
+   "tore": "288:287",
+   "diff": 1,
+   "punkte": "8:10"
   },
   {
    "platz": 7,
@@ -1784,7 +1784,8 @@
    "halle": "406131",
    "heim": "HSG Schaumburg II",
    "gast": "HSG Hunte-Aue Löwen",
-   "ergebnis": ""
+   "ergebnis": "43:35",
+   "meeting": 8280446
   },
   {
    "nr": 105057,
