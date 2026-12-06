@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-06T05:20:00+01:00",
+ "stand": "2026-12-06T18:00:00+01:00",
  "saison": "2026/27",
  "team": "JSG Eicken-Buer-Oldendorf",
  "kurz": "JSG",
@@ -1006,13 +1006,12 @@
   },
   {
    "nr": 33,
-   "datum": "2026-12-06",
-   "zeit": "17:00",
+   "datum": "",
+   "zeit": "",
    "halle": "808146",
    "heim": "JSG Eicken-Buer-Oldendorf",
    "gast": "SSC Dodesheide",
-   "ergebnis": "",
-   "verlegt": true
+   "ergebnis": ""
   },
   {
    "nr": 35,
