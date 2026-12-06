@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-05T05:25:00+01:00",
+ "stand": "2026-12-06T05:20:00+01:00",
  "saison": "2026/27",
  "team": "JSG Eicken-Buer-Oldendorf",
  "kurz": "JSG",
@@ -46,6 +46,15 @@
   },
   {
    "platz": 2,
+   "team": "HSG Grönegau-Melle II",
+   "spiele": 8,
+   "s": 6,
+   "u": 1,
+   "n": 1,
+   "punkte": "13:3"
+  },
+  {
+   "platz": 3,
    "team": "HSG Grönegau-Melle",
    "spiele": 8,
    "s": 5,
@@ -54,40 +63,31 @@
    "punkte": "12:4"
   },
   {
-   "platz": 3,
-   "team": "HSG Grönegau-Melle II",
-   "spiele": 6,
-   "s": 5,
-   "u": 1,
-   "n": 0,
-   "punkte": "11:1"
-  },
-  {
    "platz": 4,
    "team": "JSG Eicken-Buer-Oldendorf",
-   "spiele": 6,
-   "s": 4,
+   "spiele": 8,
+   "s": 5,
    "u": 0,
-   "n": 2,
-   "punkte": "8:4"
+   "n": 3,
+   "punkte": "10:6"
   },
   {
    "platz": 5,
+   "team": "SG Teuto Handball",
+   "spiele": 8,
+   "s": 4,
+   "u": 1,
+   "n": 3,
+   "punkte": "9:7"
+  },
+  {
+   "platz": 6,
    "team": "TV Wellingholzhausen",
    "spiele": 8,
    "s": 4,
    "u": 0,
    "n": 4,
    "punkte": "8:8"
-  },
-  {
-   "platz": 6,
-   "team": "SG Teuto Handball",
-   "spiele": 6,
-   "s": 3,
-   "u": 1,
-   "n": 2,
-   "punkte": "7:5"
   },
   {
    "platz": 7,
@@ -705,7 +705,8 @@
    "halle": "808135",
    "heim": "SG Teuto Handball",
    "gast": "HSG Grönegau-Melle II",
-   "ergebnis": ""
+   "ergebnis": "2:0",
+   "meeting": 8282272
   },
   {
    "nr": 34,
@@ -724,7 +725,45 @@
    "halle": "808135",
    "heim": "HSG Grönegau-Melle II",
    "gast": "JSG Eicken-Buer-Oldendorf",
-   "ergebnis": ""
+   "ergebnis": "2:0",
+   "meeting": 8282267,
+   "bericht": {
+    "tore": "8:7",
+    "halbzeit": "4:1",
+    "siebenm": [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ]
+    ],
+    "kader": [
+     10,
+     10
+    ],
+    "verlauf": [
+     "01:09H",
+     "04:37G",
+     "05:08H",
+     "09:19H",
+     "14:46H",
+     "15:36G",
+     "16:24H",
+     "19:52G",
+     "22:39H",
+     "24:00G",
+     "24:16G",
+     "25:15G",
+     "25:36H",
+     "29:03H",
+     "30:00G"
+    ],
+    "ereignisse": [],
+    "meeting": 8282267
+   }
   },
   {
    "nr": 36,
@@ -733,7 +772,45 @@
    "halle": "808135",
    "heim": "JSG Eicken-Buer-Oldendorf",
    "gast": "SG Teuto Handball",
-   "ergebnis": ""
+   "ergebnis": "2:0",
+   "meeting": 8282279,
+   "bericht": {
+    "tore": "8:7",
+    "halbzeit": "2:2",
+    "siebenm": [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ]
+    ],
+    "kader": [
+     10,
+     11
+    ],
+    "verlauf": [
+     "02:00G",
+     "05:20H",
+     "07:14H",
+     "14:22G",
+     "15:26G",
+     "16:03G",
+     "16:13G",
+     "16:44G",
+     "17:54G",
+     "18:56H",
+     "20:57H",
+     "23:09H",
+     "25:43H",
+     "28:21H",
+     "29:54H"
+    ],
+    "ereignisse": [],
+    "meeting": 8282279
+   }
   }
  ],
  "hallen": {
@@ -771,9 +848,9 @@
   }
  },
  "letzteMeldung": {
-  "title": "😔 Niederlage 5:7",
-  "body": "ESV m. F-Jugend vs\nHSG Grönegau-Melle",
-  "url": "https://edgar-p-1983.github.io/handball-eicken/?t=mF&g=23",
-  "tag": "erg-mF-23"
+  "title": "🏆 Sieg 8:7",
+  "body": "ESV m. F-Jugend vs\nSG Teuto Handball",
+  "url": "https://edgar-p-1983.github.io/handball-eicken/?t=mF&g=36",
+  "tag": "erg-mF-36"
  }
 }

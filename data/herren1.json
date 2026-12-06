@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-05T20:00:00+01:00",
+ "stand": "2026-12-06T05:20:00+01:00",
  "saison": "2026/27",
  "team": "Eickener SpVg",
  "kurz": "ESV",
@@ -78,47 +78,47 @@
   },
   {
    "platz": 7,
-   "team": "SG Teuto Handball",
-   "spiele": 8,
-   "s": 3,
-   "u": 1,
-   "n": 4,
-   "tore": "237:251",
-   "diff": -14,
-   "punkte": "7:9"
+   "team": "FC Schüttorf 09",
+   "spiele": 9,
+   "s": 4,
+   "u": 0,
+   "n": 5,
+   "tore": "275:304",
+   "diff": -29,
+   "punkte": "8:10"
   },
   {
    "platz": 8,
-   "team": "TSG 07 Burg Gretesch",
-   "spiele": 8,
+   "team": "SG Teuto Handball",
+   "spiele": 9,
    "s": 3,
-   "u": 0,
+   "u": 1,
    "n": 5,
-   "tore": "226:244",
-   "diff": -18,
-   "punkte": "6:10"
+   "tore": "267:283",
+   "diff": -16,
+   "punkte": "7:11"
   },
   {
    "platz": 9,
-   "team": "FC Schüttorf 09",
-   "spiele": 8,
+   "team": "HSG Nordhorn e.V. II",
+   "spiele": 9,
    "s": 3,
-   "u": 0,
+   "u": 1,
    "n": 5,
-   "tore": "243:274",
-   "diff": -31,
-   "punkte": "6:10"
+   "tore": "280:297",
+   "diff": -17,
+   "punkte": "7:11"
   },
   {
    "platz": 10,
-   "team": "HSG Nordhorn e.V. II",
-   "spiele": 8,
-   "s": 2,
-   "u": 1,
-   "n": 5,
-   "tore": "248:271",
-   "diff": -23,
-   "punkte": "5:11"
+   "team": "TSG 07 Burg Gretesch",
+   "spiele": 9,
+   "s": 3,
+   "u": 0,
+   "n": 6,
+   "tore": "252:276",
+   "diff": -24,
+   "punkte": "6:12"
   },
   {
    "platz": 11,
@@ -1970,9 +1970,8 @@
    "halle": "803150",
    "heim": "FC Schüttorf 09",
    "gast": "SG Teuto Handball",
-   "ergebnis": "22:20",
-   "meeting": 8280432,
-   "live": true
+   "ergebnis": "32:30",
+   "meeting": 8280432
   },
   {
    "nr": 105059,
@@ -1981,9 +1980,8 @@
    "halle": "803138",
    "heim": "HSG Nordhorn e.V. II",
    "gast": "TSG 07 Burg Gretesch",
-   "ergebnis": "14:11",
-   "meeting": 8280357,
-   "live": true
+   "ergebnis": "32:26",
+   "meeting": 8280357
   },
   {
    "nr": 105061,

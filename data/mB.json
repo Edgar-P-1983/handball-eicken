@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-05T13:41:00+01:00",
+ "stand": "2026-12-06T05:20:00+01:00",
  "saison": "2026/27",
  "team": "JSG Eicken-Buer-Oldendorf",
  "kurz": "JSG",
@@ -1002,8 +1002,7 @@
    "heim": "TV Bissendorf-Holte III",
    "gast": "JMSG Teuto Osnabrück",
    "ergebnis": "36:31",
-   "meeting": 8283893,
-   "live": true
+   "meeting": 8283893
   },
   {
    "nr": 33,
