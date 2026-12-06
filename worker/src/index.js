@@ -303,7 +303,7 @@ async function notify(req, env) {
 }
 
 // ---------- Live-Stände aus dem öffentlichen nuLiga-Spielplan (dieselbe Seite wie die Automatik)
-const NULIGA = 'https://hvnb-handball.liga.nu/cgi-bin/WebObjects/nuLigaHBDE.woa/wa/groupPage?displayTyp=vorrunde&displayDetail=meetings';
+const NULIGA = 'https://hvnb-handball.liga.nu/cgi-bin/WebObjects/nuLigaHBDE.woa/wa/groupPage?displayTyp=gesamt&displayDetail=meetings';
 const LIVE_TTL = 45000;
 const MEM = new Map();   // Zwischenspeicher pro Cloudflare-Instanz
 

@@ -586,7 +586,7 @@ iframe.ticker{display:block;width:100%;height:min(620px,70vh);border:0;border-ra
 {
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const BUILD = '20261129171441';
+const BUILD = '20261206203246';
 let TEAMS = [], TBY = {}, IDX = null;
 let FAV = [];
 try { FAV = JSON.parse(localStorage.getItem('hb-fav') || '[]'); if (!Array.isArray(FAV)) FAV = []; } catch (e) { FAV = []; }
@@ -635,7 +635,8 @@ const venue = home => '<span class="pill ' + (home ? 'hp' : 'ap') + '">' + icon(
 const secs = t => { const [m, s] = t.split(':').map(Number); return m * 60 + s; };
 const minute = s => Math.min(2 * HZM(), Math.floor(s / 60) + 1) + '.';
 const tore = g => g.bericht ? g.bericht.tore.split(':').map(Number) : has(g) ? g.ergebnis.split(':').map(Number) : null;
-const offen = (g, now) => !has(g) && when(g).getTime() + DAUER() > now;
+// Ohne festgelegte Uhrzeit gilt das Spiel bis zum Ende des Spieltags als kommend
+const offen = (g, now) => !has(g) && (g.datum && !g.zeit ? new Date(g.datum + 'T23:59:59').getTime() : when(g).getTime() + DAUER()) > now;
 const sorted = () => (D.spiele || []).slice().sort((x, y) => when(x) - when(y) || (x.nr || 0) - (y.nr || 0));
 
 function analyse(b) {
@@ -791,7 +792,7 @@ function openGame(teamId, nr) {
     tripHall = g.halle;
     const lsc = liveSc(g), lv = mine && (lsc || imFenster(D, g)), tu = lv ? tickerUrl(teamId, g) : '';
     const tick = tu ? '<div class="tickc"><button class="rbtn dark" type="button" id="ticker-open" data-url="' + esc(tu) + '">' + icon('list') + 'Live-Ticker von nuLiga anzeigen</button><div id="ticker-box"></div></div>' : '';
-    html = '<div class="card full"><div class="dsc">' + side(g.heim) + '<div class="big" id="dlg-live">' + (lv ? liveBig(g) : esc(g.zeit || '–') + '<small>' + (g.datum ? 'Anwurf' : 'Termin offen') + '</small>') + '</div>' + side(g.gast) + '</div>' + where + tick + '<div class="trip" id="trip" aria-live="polite"></div></div>' +
+    html = '<div class="card full"><div class="dsc">' + side(g.heim) + '<div class="big" id="dlg-live">' + (lv ? liveBig(g) : esc(g.zeit || '–') + '<small>' + (g.datum ? (g.zeit ? 'Anwurf' : 'Uhrzeit offen') : 'Termin offen') + '</small>') + '</div>' + side(g.gast) + '</div>' + where + tick + '<div class="trip" id="trip" aria-live="polite"></div></div>' +
       '<div class="card full"><h3>Formcheck</h3><div class="cmp">' + hd +
       row('Tabellenplatz', pl(g.heim), pl(g.gast)) + row('Punkte', pk(g.heim), pk(g.gast)) + row('Siege–Unent.–Niederl.', sun(g.heim), sun(g.gast)) +
       row('Letzte 3 Spiele', last(L), last(R)) + '</div>' +
@@ -814,7 +815,7 @@ function closeDlg() { const dl = $('dlg'); if (chartRO) { chartRO.disconnect(); 
 
 function matchRow(g, now, showTeam) {
   const d = when(g), mine = isMe(g), home = g.heim === D.team, h = hall(g.halle), lsc = liveSc(g), sc = tore(g) || lsc, done = has(g);
-  const live = !done && g.datum && d.getTime() <= now && d.getTime() + DAUER() > now;
+  const live = !done && g.datum && g.zeit && d.getTime() <= now && d.getTime() + DAUER() > now;
   const st = esc(g.zeit || '–') + (live ? '<small><span class="pill live" style="padding:1px 7px;margin-top:3px">Live</span></small>' : '<small>' + (done ? 'Ende' : lsc ? 'vorläufig' : g.datum && d.getTime() + DAUER() <= now ? 'Ergebnis folgt' : '') + '</small>');
   const tl = n => '<div class="tl' + (n === D.team ? ' me' : '') + '">' + crest(n, 's') + '<span>' + esc(n) + '</span></div>';
   const win = sc ? (sc[0] > sc[1] ? 0 : sc[1] > sc[0] ? 1 : -1) : -1;
@@ -833,7 +834,7 @@ function heroCard(g, now, showTeam) {
   const d = when(g), h = hall(g.halle), home = g.heim === D.team, live = g.datum && d.getTime() <= now;
   const side = n => '<div class="t' + (n === D.team ? ' me' : '') + '">' + crest(n, 'l') + esc(n) + '</div>';
   return '<div class="card hero tap' + (home ? ' home' : '') + '" role="button" tabindex="0" data-team="' + T.id + '" data-nr="' + esc(g.nr) + '" aria-label="Details: ' + esc(g.heim + ' gegen ' + g.gast) + '"><div class="top">' + (showTeam ? tpill(T) : '') + '<span>' + esc(longDate(d)) + '</span>' + (live ? '<span class="pill live">Live</span>' : '') + '</div>' +
-    '<div class="vs">' + side(g.heim) + (liveSc(g) ? '<div class="c"><b>' + liveSc(g).join(':') + '</b><span>Live-Stand' + (g.liveStand ? ' · ' + uhr(g.liveStand) : '') + '</span></div>' : '<div class="c"><b>' + esc(g.zeit || '–') + '</b><span>Anwurf</span></div>') + side(g.gast) + '</div>' +
+    '<div class="vs">' + side(g.heim) + (liveSc(g) ? '<div class="c"><b>' + liveSc(g).join(':') + '</b><span>Live-Stand' + (g.liveStand ? ' · ' + uhr(g.liveStand) : '') + '</span></div>' : '<div class="c"><b>' + esc(g.zeit || '–') + '</b><span>' + (g.zeit ? 'Anwurf' : 'Uhrzeit offen') + '</span></div>') + side(g.gast) + '</div>' +
     '<div class="foot">' + venue(home) + '<span style="flex:1 1 160px">' + esc(h.name) + ', ' + esc(ort(h)) + '</span><button type="button" data-rteam="' + T.id + '" data-rhall="' + esc(g.halle) + '">' + icon('route') + '&nbsp;Route</button><button type="button" data-team="' + T.id + '" data-nr="' + esc(g.nr) + '">Details ›</button></div></div>';
 }
 const standTxt = (d, kurz) => { const x = new Date(d.stand); return isNaN(x) ? '–' : kurz ? x.toLocaleString('de-DE', {day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit'}) + ' Uhr' : x.toLocaleString('de-DE', {dateStyle: 'medium', timeStyle: 'short'}) + ' Uhr'; };

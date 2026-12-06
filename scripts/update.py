@@ -89,12 +89,26 @@ def meetings(url, versuche=3):
     Abrufen kurz hintereinander), nach einer Pause erneut versuchen."""
     for i in range(versuche):
         try:
-            return parse_meetings(fetch(url))
+            games = parse_meetings(fetch(url))
+            for g in games:
+                if g.get('zeit') == '00:00':   # nuLiga: Uhrzeit noch nicht festgelegt
+                    g['zeit'] = ''
+            return games
         except ValueError:
             if i == versuche - 1:
                 raise
             _CACHE.pop(url, None)
             time.sleep(10 + 10 * i)
+
+
+def spielplan(q, versuche=3):
+    """Kompletter Spielplan einer Staffel (Vor- und Rückrunde). Die Ansicht „Vorrunde“ enthält bei
+    Staffeln, die erst nach dem Jahreswechsel spielen (z. B. Jugend nach der Neueinteilung), keine
+    Spiele. Ersatz, falls die Gesamtansicht einmal nicht lesbar ist: die Vorrunde."""
+    try:
+        return meetings(f'{BASE}groupPage?displayTyp=gesamt&displayDetail=meetings&{q}', versuche)
+    except ValueError:
+        return meetings(f'{BASE}groupPage?displayTyp=vorrunde&displayDetail=meetings&{q}', 1)
 
 
 def txt(el):
@@ -377,7 +391,7 @@ def discover():
 def staffel_info(st, now, versuche=1):
     """Spielplan einer Staffel kurz auswerten: nächstes offenes Spiel, letztes gespieltes."""
     try:
-        games = meetings(f'{BASE}groupPage?displayTyp=vorrunde&displayDetail=meetings&championship={st["ch"]}&group={st["group"]}', versuche)
+        games = spielplan(f'championship={st["ch"]}&group={st["group"]}', versuche)
     except Exception:  # noqa: BLE001  (z. B. noch kein Spielplan veröffentlicht)
         return None
     today = now.date()
@@ -421,7 +435,7 @@ def team_links(c):
     q = f'championship={c["ch"]}&group={c["group"]}'
     return [
         {'titel': 'Tabelle & aktuelle Spiele', 'info': 'nuLiga · ' + c['liga'], 'url': f'{BASE}groupPage?{q}'},
-        {'titel': 'Kompletter Spielplan', 'info': 'nuLiga · alle Spiele der Staffel', 'url': f'{BASE}groupPage?displayTyp=vorrunde&displayDetail=meetings&{q}'},
+        {'titel': 'Kompletter Spielplan', 'info': 'nuLiga · alle Spiele der Staffel', 'url': f'{BASE}groupPage?displayTyp=gesamt&displayDetail=meetings&{q}'},
         {'titel': 'Alle Mannschaften: ' + c['verein'], 'info': 'nuLiga', 'url': f'{BASE}clubTeams?club={c["club"]}'},
         {'titel': 'Handball beim ESV', 'info': 'eickener-sv.de · Mannschaften und Training', 'url': WEB},
     ]
@@ -523,7 +537,7 @@ def infer_hz(D, default):
 
 def update_team(c, D, now, pool):
     url_q = f'championship={c["ch"]}&group={c["group"]}'
-    games = meetings(f'{BASE}groupPage?displayTyp=vorrunde&displayDetail=meetings&{url_q}')
+    games = spielplan(url_q)
     tabelle = parse_table(fetch(f'{BASE}groupPage?{url_q}'))
     old = {str(g['nr']): g for g in D.get('spiele', [])}
     if old and len(games) < 0.8 * len(old):
