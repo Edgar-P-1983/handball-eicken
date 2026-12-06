@@ -5,6 +5,12 @@
   "lon": 9.4023,
   "genau": true
  },
+ "803109": {
+  "adresse": "Lägen Diek, 49824 Emlichheim",
+  "lat": 52.60399,
+  "lon": 6.85547,
+  "genau": true
+ },
  "803117": {
   "adresse": "Jahnstraße 1, 49733 Haren",
   "lat": 52.78902,
@@ -41,6 +47,12 @@
   "lon": 7.33992,
   "genau": true
  },
+ "803163": {
+  "adresse": "Jahnstr. 8, 49835 Wietmarschen (Lohne)",
+  "lat": 52.49771,
+  "lon": 7.23216,
+  "genau": true
+ },
  "803178": {
   "adresse": "Schulstraße 6, 49828 Neuenhaus",
   "lat": 52.49591,
@@ -63,6 +75,12 @@
   "adresse": "Hiärm-Grupe-Straße 8, 49080 Osnabrück",
   "lat": 52.26766,
   "lon": 8.02404,
+  "genau": true
+ },
+ "808105": {
+  "adresse": "Grüner Weg, 49090 Osnabrück (OT Eversburg)",
+  "lat": 52.29867,
+  "lon": 8.003,
   "genau": true
  },
  "808107": {
@@ -93,6 +111,12 @@
   "adresse": "Jahnstraße, 49163 Bohmte",
   "lat": 52.37271,
   "lon": 8.31241,
+  "genau": true
+ },
+ "808126": {
+  "adresse": "Malgartener Straße 52, 49565 Bramsche",
+  "lat": 52.41334,
+  "lon": 7.9953,
   "genau": true
  },
  "808128": {
@@ -209,10 +233,28 @@
   "lon": 8.18131,
   "genau": true
  },
+ "809107": {
+  "adresse": "Schulstraße, 49413 Dinklage",
+  "lat": 52.6587,
+  "lon": 8.12653,
+  "genau": true
+ },
+ "809108": {
+  "adresse": "Schulstraße, 49413 Dinklage",
+  "lat": 52.6587,
+  "lon": 8.12653,
+  "genau": true
+ },
  "809118": {
   "adresse": "Große Eschstraße, 49451 Holdorf",
   "lat": 52.58003,
   "lon": 8.13369,
+  "genau": true
+ },
+ "809130": {
+  "adresse": "Am Schulplatz, 49439 Steinfeld (OT Mühlen)",
+  "lat": 52.61505,
+  "lon": 8.21645,
   "genau": true
  },
  "809133": {

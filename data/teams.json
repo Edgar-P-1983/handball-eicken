@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-06T18:00:00+01:00",
+ "stand": "2026-12-06T20:33:00+01:00",
  "teams": [
   {
    "id": "herren1",
@@ -109,9 +109,9 @@
    "gruppe": "Weibliche Jugend",
    "kurz": "JSG",
    "verein": "JSG Eicken-Buer-Oldendorf",
-   "liga": "Regionsliga WJD VR-4 (VEC,DH,OS)",
+   "liga": "Weibliche D-Jugend Regionsklasse Süd",
    "ch": "HRWN+26%2F27",
-   "group": "505367",
+   "group": "489421",
    "club": "32655",
    "klasse": "Weibliche D-Jugend",
    "alter": "D",
@@ -120,11 +120,11 @@
    "saison": "2026/27",
    "file": "data/wD.json",
    "dot": "#e64980",
-   "hz": 25,
+   "hz": 20,
    "team": "JSG Eicken-Buer-Oldendorf",
-   "platz": 6,
-   "von": 7,
-   "punkte": "2:10"
+   "platz": 3,
+   "von": 10,
+   "punkte": "0:0"
   },
   {
    "id": "wE",
@@ -134,9 +134,9 @@
    "gruppe": "Weibliche Jugend",
    "kurz": "JSG",
    "verein": "JSG Eicken-Buer-Oldendorf",
-   "liga": "Regionsklasse WJE VR-4 (VEC,DH,OS)",
+   "liga": "Weibliche E-Jugend Regionsliga Süd",
    "ch": "HRWN+26%2F27",
-   "group": "489946",
+   "group": "489233",
    "club": "32655",
    "klasse": "Weibliche E-Jugend",
    "alter": "E",
@@ -147,9 +147,9 @@
    "dot": "#f06595",
    "hz": 20,
    "team": "JSG Eicken-Buer-Oldendorf",
-   "platz": 1,
-   "von": 7,
-   "punkte": "12:0"
+   "platz": 2,
+   "von": 9,
+   "punkte": "0:0"
   },
   {
    "id": "mB",
@@ -184,9 +184,9 @@
    "gruppe": "Männliche Jugend",
    "kurz": "JSG",
    "verein": "JSG Eicken-Buer-Oldendorf",
-   "liga": "ROL/ReL MJC VR-3 (OS,ST)",
+   "liga": "Männliche C-Jugend Regionsliga Südost",
    "ch": "HRWN+26%2F27",
-   "group": "505338",
+   "group": "489938",
    "club": "32655",
    "klasse": "Männliche C-Jugend",
    "alter": "C",
@@ -197,9 +197,9 @@
    "dot": "#1098ad",
    "hz": 25,
    "team": "JSG Eicken-Buer-Oldendorf",
-   "platz": 4,
-   "von": 7,
-   "punkte": "6:6"
+   "platz": 7,
+   "von": 8,
+   "punkte": "0:0"
   },
   {
    "id": "mD",
@@ -209,9 +209,9 @@
    "gruppe": "Männliche Jugend",
    "kurz": "JSG",
    "verein": "JSG Eicken-Buer-Oldendorf",
-   "liga": "Regionsliga MJD VR-4 (OS)",
+   "liga": "Männliche D-Jugend Regionsliga Süd",
    "ch": "HRWN+26%2F27",
-   "group": "505343",
+   "group": "489825",
    "club": "32655",
    "klasse": "Männliche D-Jugend",
    "alter": "D",
@@ -220,11 +220,11 @@
    "saison": "2026/27",
    "file": "data/mD.json",
    "dot": "#7048e8",
-   "hz": 25,
+   "hz": 20,
    "team": "JSG Eicken-Buer-Oldendorf",
-   "platz": 5,
-   "von": 7,
-   "punkte": "4:8"
+   "platz": 7,
+   "von": 8,
+   "punkte": "0:0"
   },
   {
    "id": "mE",
@@ -234,9 +234,9 @@
    "gruppe": "Männliche Jugend",
    "kurz": "JSG",
    "verein": "JSG Eicken-Buer-Oldendorf",
-   "liga": "Regionsliga MJE VR-4 (OS)",
+   "liga": "Männliche E-Jugend Regionsliga Süd",
    "ch": "HRWN+26%2F27",
-   "group": "506735",
+   "group": "529233",
    "club": "32655",
    "klasse": "Männliche E-Jugend",
    "alter": "E",
@@ -247,9 +247,9 @@
    "dot": "#6741d9",
    "hz": 20,
    "team": "JSG Eicken-Buer-Oldendorf",
-   "platz": 5,
-   "von": 7,
-   "punkte": "4:8"
+   "platz": 2,
+   "von": 8,
+   "punkte": "0:0"
   },
   {
    "id": "mF",
