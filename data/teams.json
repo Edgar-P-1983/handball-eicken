@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-06T20:33:00+01:00",
+ "stand": "2026-12-07T05:38:00+01:00",
  "teams": [
   {
    "id": "herren1",
@@ -259,9 +259,9 @@
    "gruppe": "Männliche Jugend",
    "kurz": "JSG",
    "verein": "JSG Eicken-Buer-Oldendorf",
-   "liga": "MJF Vorrunde-6 (OS)",
+   "liga": "Männliche/Gemischte F-Jugend F Regionsliga Süd",
    "ch": "HRWN+26%2F27",
-   "group": "506478",
+   "group": "489381",
    "club": "32655",
    "klasse": "Männliche F-Jugend",
    "alter": "F",
@@ -272,9 +272,9 @@
    "dot": "#4263eb",
    "hz": 15,
    "team": "JSG Eicken-Buer-Oldendorf",
-   "platz": 4,
-   "von": 9,
-   "punkte": "10:6"
+   "platz": 6,
+   "von": 8,
+   "punkte": "0:0"
   }
  ]
 }
