@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-07T05:38:00+01:00",
+ "stand": "2026-12-08T05:28:00+01:00",
  "saison": "2026/27",
  "team": "JSG Eicken-Buer-Oldendorf",
  "kurz": "JSG",
@@ -135,15 +135,6 @@
    "ergebnis": ""
   },
   {
-   "nr": 2,
-   "datum": "2027-01-22",
-   "zeit": "",
-   "halle": "808146",
-   "heim": "JSG Eicken-Buer-Oldendorf",
-   "gast": "TuS Lemförde",
-   "ergebnis": ""
-  },
-  {
    "nr": 4,
    "datum": "2027-01-22",
    "zeit": "",
@@ -267,6 +258,15 @@
    "halle": "808129",
    "heim": "VfL Bad Iburg",
    "gast": "SV Eversburg",
+   "ergebnis": ""
+  },
+  {
+   "nr": 2,
+   "datum": "2027-03-07",
+   "zeit": "14:30",
+   "halle": "808146",
+   "heim": "JSG Eicken-Buer-Oldendorf",
+   "gast": "TuS Lemförde",
    "ergebnis": ""
   },
   {

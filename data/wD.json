@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-07T05:38:00+01:00",
+ "stand": "2026-12-08T05:28:00+01:00",
  "saison": "2026/27",
  "team": "JSG Eicken-Buer-Oldendorf",
  "kurz": "JSG",
@@ -166,15 +166,6 @@
    "ergebnis": ""
   },
   {
-   "nr": 4,
-   "datum": "2027-01-08",
-   "zeit": "",
-   "halle": "808151",
-   "heim": "TSV Wallenhorst",
-   "gast": "TV Bissendorf-Holte II",
-   "ergebnis": ""
-  },
-  {
    "nr": 5,
    "datum": "2027-01-08",
    "zeit": "",
@@ -190,6 +181,15 @@
    "halle": "808128",
    "heim": "TuS Bramsche",
    "gast": "TuS Lemförde II",
+   "ergebnis": ""
+  },
+  {
+   "nr": 4,
+   "datum": "2027-01-10",
+   "zeit": "15:00",
+   "halle": "808151",
+   "heim": "TSV Wallenhorst",
+   "gast": "TV Bissendorf-Holte II",
    "ergebnis": ""
   },
   {
@@ -211,15 +211,6 @@
    "ergebnis": ""
   },
   {
-   "nr": 9,
-   "datum": "2027-01-22",
-   "zeit": "",
-   "halle": "808121",
-   "heim": "TV Bissendorf-Holte II",
-   "gast": "HSG Grönegau-Melle",
-   "ergebnis": ""
-  },
-  {
    "nr": 10,
    "datum": "2027-01-22",
    "zeit": "",
@@ -235,6 +226,15 @@
    "halle": "808146",
    "heim": "JSG Eicken-Buer-Oldendorf",
    "gast": "TuS Bramsche",
+   "ergebnis": ""
+  },
+  {
+   "nr": 9,
+   "datum": "2027-01-24",
+   "zeit": "09:00",
+   "halle": "808121",
+   "heim": "TV Bissendorf-Holte II",
+   "gast": "HSG Grönegau-Melle",
    "ergebnis": ""
   },
   {
@@ -283,15 +283,6 @@
    "ergebnis": ""
   },
   {
-   "nr": 16,
-   "datum": "2027-02-12",
-   "zeit": "",
-   "halle": "808121",
-   "heim": "TV Bissendorf-Holte II",
-   "gast": "TuS Bramsche",
-   "ergebnis": ""
-  },
-  {
    "nr": 17,
    "datum": "2027-02-12",
    "zeit": "",
@@ -310,12 +301,12 @@
    "ergebnis": ""
   },
   {
-   "nr": 20,
-   "datum": "2027-02-12",
-   "zeit": "",
-   "halle": "808151",
-   "heim": "TSV Wallenhorst",
-   "gast": "HSG Grönegau-Melle",
+   "nr": 16,
+   "datum": "2027-02-13",
+   "zeit": "11:30",
+   "halle": "808121",
+   "heim": "TV Bissendorf-Holte II",
+   "gast": "TuS Bramsche",
    "ergebnis": ""
   },
   {
@@ -328,12 +319,12 @@
    "ergebnis": ""
   },
   {
-   "nr": 21,
-   "datum": "2027-02-19",
-   "zeit": "",
-   "halle": "808128",
-   "heim": "TuS Bramsche",
-   "gast": "SG Teuto Handball II",
+   "nr": 20,
+   "datum": "2027-02-13",
+   "zeit": "16:00",
+   "halle": "808151",
+   "heim": "TSV Wallenhorst",
+   "gast": "HSG Grönegau-Melle",
    "ergebnis": ""
   },
   {
@@ -364,6 +355,15 @@
    "ergebnis": ""
   },
   {
+   "nr": 21,
+   "datum": "2027-02-21",
+   "zeit": "13:15",
+   "halle": "808128",
+   "heim": "TuS Bramsche",
+   "gast": "SG Teuto Handball II",
+   "ergebnis": ""
+  },
+  {
    "nr": 23,
    "datum": "2027-02-21",
    "zeit": "13:30",
@@ -373,30 +373,12 @@
    "ergebnis": ""
   },
   {
-   "nr": 26,
-   "datum": "2027-03-05",
-   "zeit": "",
-   "halle": "808151",
-   "heim": "TSV Wallenhorst",
-   "gast": "TuS Bramsche",
-   "ergebnis": ""
-  },
-  {
    "nr": 27,
    "datum": "2027-03-05",
    "zeit": "",
    "halle": "",
    "heim": "SG Teuto Handball II",
    "gast": "TuS Lemförde II",
-   "ergebnis": ""
-  },
-  {
-   "nr": 28,
-   "datum": "2027-03-05",
-   "zeit": "",
-   "halle": "808121",
-   "heim": "TV Bissendorf-Holte II",
-   "gast": "JSG Eicken-Buer-Oldendorf",
    "ergebnis": ""
   },
   {
@@ -415,6 +397,24 @@
    "halle": "808144",
    "heim": "HSG Grönegau-Melle",
    "gast": "SG Teuto Handball",
+   "ergebnis": ""
+  },
+  {
+   "nr": 28,
+   "datum": "2027-03-06",
+   "zeit": "11:00",
+   "halle": "808121",
+   "heim": "TV Bissendorf-Holte II",
+   "gast": "JSG Eicken-Buer-Oldendorf",
+   "ergebnis": ""
+  },
+  {
+   "nr": 26,
+   "datum": "2027-03-07",
+   "zeit": "17:00",
+   "halle": "808151",
+   "heim": "TSV Wallenhorst",
+   "gast": "TuS Bramsche",
    "ergebnis": ""
   },
   {
@@ -447,7 +447,7 @@
   {
    "nr": 31,
    "datum": "2027-03-13",
-   "zeit": "12:00",
+   "zeit": "10:30",
    "halle": "808128",
    "heim": "TuS Bramsche",
    "gast": "HSG Grönegau-Melle",
@@ -481,15 +481,6 @@
    "ergebnis": ""
   },
   {
-   "nr": 38,
-   "datum": "2027-04-09",
-   "zeit": "",
-   "halle": "808151",
-   "heim": "TSV Wallenhorst",
-   "gast": "JSG Eicken-Buer-Oldendorf",
-   "ergebnis": ""
-  },
-  {
    "nr": 39,
    "datum": "2027-04-09",
    "zeit": "",
@@ -505,6 +496,15 @@
    "halle": "808104",
    "heim": "HSG Osnabrück",
    "gast": "TV Bissendorf-Holte II",
+   "ergebnis": ""
+  },
+  {
+   "nr": 38,
+   "datum": "2027-04-11",
+   "zeit": "10:00",
+   "halle": "808151",
+   "heim": "TSV Wallenhorst",
+   "gast": "JSG Eicken-Buer-Oldendorf",
    "ergebnis": ""
   },
   {
@@ -536,8 +536,8 @@
   },
   {
    "nr": 45,
-   "datum": "2027-04-16",
-   "zeit": "",
+   "datum": "2027-04-17",
+   "zeit": "13:00",
    "halle": "808121",
    "heim": "TV Bissendorf-Holte II",
    "gast": "SG Teuto Handball II",

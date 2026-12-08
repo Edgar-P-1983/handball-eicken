@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-07T05:38:00+01:00",
+ "stand": "2026-12-08T05:28:00+01:00",
  "saison": "2026/27",
  "team": "JSG Eicken-Buer-Oldendorf",
  "kurz": "JSG",
@@ -156,20 +156,11 @@
   },
   {
    "nr": 2,
-   "datum": "2027-01-09",
-   "zeit": "17:00",
+   "datum": "2027-01-10",
+   "zeit": "13:00",
    "halle": "809105",
    "heim": "SV Rot-Weiß Damme",
    "gast": "GW Mühlen",
-   "ergebnis": ""
-  },
-  {
-   "nr": 6,
-   "datum": "2027-01-22",
-   "zeit": "",
-   "halle": "809130",
-   "heim": "GW Mühlen",
-   "gast": "TSG 07 Burg Gretesch",
    "ergebnis": ""
   },
   {
@@ -179,15 +170,6 @@
    "halle": "808146",
    "heim": "JSG Eicken-Buer-Oldendorf",
    "gast": "spielfrei",
-   "ergebnis": ""
-  },
-  {
-   "nr": 8,
-   "datum": "2027-01-22",
-   "zeit": "",
-   "halle": "809133",
-   "heim": "SV SW Osterfeine",
-   "gast": "SV Rot-Weiß Damme",
    "ergebnis": ""
   },
   {
@@ -206,6 +188,24 @@
    "halle": "809143",
    "heim": "TuS Lemförde",
    "gast": "SSC Dodesheide",
+   "ergebnis": ""
+  },
+  {
+   "nr": 6,
+   "datum": "2027-01-24",
+   "zeit": "13:00",
+   "halle": "809130",
+   "heim": "GW Mühlen",
+   "gast": "TSG 07 Burg Gretesch",
+   "ergebnis": ""
+  },
+  {
+   "nr": 8,
+   "datum": "2027-01-24",
+   "zeit": "14:00",
+   "halle": "809133",
+   "heim": "SV SW Osterfeine",
+   "gast": "SV Rot-Weiß Damme",
    "ergebnis": ""
   },
   {
@@ -398,24 +398,6 @@
    "ergebnis": ""
   },
   {
-   "nr": 33,
-   "datum": "2027-03-12",
-   "zeit": "",
-   "halle": "809130",
-   "heim": "GW Mühlen",
-   "gast": "TuS Lemförde",
-   "ergebnis": ""
-  },
-  {
-   "nr": 34,
-   "datum": "2027-03-12",
-   "zeit": "",
-   "halle": "809133",
-   "heim": "SV SW Osterfeine",
-   "gast": "HSG Hunte-Aue Löwen",
-   "ergebnis": ""
-  },
-  {
    "nr": "",
    "datum": "2027-03-12",
    "zeit": "",
@@ -425,12 +407,30 @@
    "ergebnis": ""
   },
   {
+   "nr": 33,
+   "datum": "2027-03-13",
+   "zeit": "13:30",
+   "halle": "809130",
+   "heim": "GW Mühlen",
+   "gast": "TuS Lemförde",
+   "ergebnis": ""
+  },
+  {
    "nr": 32,
    "datum": "2027-03-14",
    "zeit": "11:45",
    "halle": "808146",
    "heim": "JSG Eicken-Buer-Oldendorf",
    "gast": "SSC Dodesheide",
+   "ergebnis": ""
+  },
+  {
+   "nr": 34,
+   "datum": "2027-03-14",
+   "zeit": "14:00",
+   "halle": "809133",
+   "heim": "SV SW Osterfeine",
+   "gast": "HSG Hunte-Aue Löwen",
    "ergebnis": ""
   },
   {
@@ -488,17 +488,17 @@
    "ergebnis": ""
   },
   {
-   "nr": 43,
+   "nr": 45,
    "datum": "2027-04-16",
    "zeit": "",
-   "halle": "809130",
-   "heim": "GW Mühlen",
-   "gast": "TV Georgsmarienhütte",
+   "halle": "809137",
+   "heim": "HSG Hunte-Aue Löwen",
+   "gast": "TuS Lemförde",
    "ergebnis": ""
   },
   {
    "nr": 44,
-   "datum": "2027-04-16",
+   "datum": "2027-04-17",
    "zeit": "",
    "halle": "809133",
    "heim": "SV SW Osterfeine",
@@ -506,12 +506,12 @@
    "ergebnis": ""
   },
   {
-   "nr": 45,
-   "datum": "2027-04-16",
-   "zeit": "",
-   "halle": "809137",
-   "heim": "HSG Hunte-Aue Löwen",
-   "gast": "TuS Lemförde",
+   "nr": 43,
+   "datum": "2027-04-17",
+   "zeit": "13:30",
+   "halle": "809130",
+   "heim": "GW Mühlen",
+   "gast": "TV Georgsmarienhütte",
    "ergebnis": ""
   },
   {

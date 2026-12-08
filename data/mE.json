@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-07T05:38:00+01:00",
+ "stand": "2026-12-08T05:28:00+01:00",
  "saison": "2026/27",
  "team": "JSG Eicken-Buer-Oldendorf",
  "kurz": "JSG",
@@ -155,15 +155,6 @@
    "ergebnis": ""
   },
   {
-   "nr": 7,
-   "datum": "2027-02-05",
-   "zeit": "",
-   "halle": "808121",
-   "heim": "TV Bissendorf-Holte II",
-   "gast": "THC Westerkappeln",
-   "ergebnis": ""
-  },
-  {
    "nr": 8,
    "datum": "2027-02-05",
    "zeit": "",
@@ -179,6 +170,15 @@
    "halle": "808146",
    "heim": "JSG Eicken-Buer-Oldendorf",
    "gast": "TSG 07 Burg Gretesch II",
+   "ergebnis": ""
+  },
+  {
+   "nr": 7,
+   "datum": "2027-02-07",
+   "zeit": "09:00",
+   "halle": "808121",
+   "heim": "TV Bissendorf-Holte II",
+   "gast": "THC Westerkappeln",
    "ergebnis": ""
   },
   {
@@ -227,15 +227,6 @@
    "ergebnis": ""
   },
   {
-   "nr": 14,
-   "datum": "2027-02-26",
-   "zeit": "",
-   "halle": "808121",
-   "heim": "TV Bissendorf-Holte II",
-   "gast": "JSG Eicken-Buer-Oldendorf",
-   "ergebnis": ""
-  },
-  {
    "nr": 15,
    "datum": "2027-02-26",
    "zeit": "",
@@ -251,6 +242,15 @@
    "halle": "",
    "heim": "SG Teuto Handball II",
    "gast": "THC Westerkappeln",
+   "ergebnis": ""
+  },
+  {
+   "nr": 14,
+   "datum": "2027-02-28",
+   "zeit": "09:00",
+   "halle": "808121",
+   "heim": "TV Bissendorf-Holte II",
+   "gast": "JSG Eicken-Buer-Oldendorf",
    "ergebnis": ""
   },
   {
@@ -344,21 +344,21 @@
    "ergebnis": ""
   },
   {
-   "nr": 28,
-   "datum": "2027-04-23",
-   "zeit": "",
-   "halle": "808121",
-   "heim": "TV Bissendorf-Holte II",
-   "gast": "HSG Osnabrück II",
-   "ergebnis": ""
-  },
-  {
    "nr": 26,
    "datum": "2027-04-24",
    "zeit": "16:15",
    "halle": "808146",
    "heim": "JSG Eicken-Buer-Oldendorf",
    "gast": "THC Westerkappeln",
+   "ergebnis": ""
+  },
+  {
+   "nr": 28,
+   "datum": "2027-04-25",
+   "zeit": "09:30",
+   "halle": "808121",
+   "heim": "TV Bissendorf-Holte II",
+   "gast": "HSG Osnabrück II",
    "ergebnis": ""
   }
  ],
