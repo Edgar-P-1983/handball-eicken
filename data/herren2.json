@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-09T21:35:00+01:00",
+ "stand": "2026-12-09T21:37:00+01:00",
  "saison": "2026/27",
  "team": "Eickener SpVg II",
  "kurz": "ESV",
@@ -1235,8 +1235,10 @@
    "halle": "808132",
    "heim": "TV Georgsmarienhütte IV",
    "gast": "Eickener SpVg II",
-   "ergebnis": "",
-   "verlegt": true
+   "ergebnis": "20:32",
+   "meeting": 8261042,
+   "verlegt": true,
+   "live": true
   },
   {
    "nr": 36,
