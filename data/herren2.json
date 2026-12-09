@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-09T21:37:00+01:00",
+ "stand": "2026-12-09T21:45:00+01:00",
  "saison": "2026/27",
  "team": "Eickener SpVg II",
  "kurz": "ESV",
@@ -1235,10 +1235,154 @@
    "halle": "808132",
    "heim": "TV Georgsmarienhütte IV",
    "gast": "Eickener SpVg II",
-   "ergebnis": "20:32",
+   "ergebnis": "23:34",
    "meeting": 8261042,
    "verlegt": true,
-   "live": true
+   "bericht": {
+    "tore": "23:34",
+    "halbzeit": "8:22",
+    "siebenm": [
+     [
+      7,
+      4
+     ],
+     [
+      4,
+      2
+     ]
+    ],
+    "kader": [
+     10,
+     16
+    ],
+    "verlauf": [
+     "01:37G",
+     "02:08G",
+     "02:52G",
+     "03:32G",
+     "05:23G",
+     "05:57H",
+     "06:25G",
+     "07:08G",
+     "07:57G",
+     "09:12G",
+     "10:30G",
+     "12:04G",
+     "12:32G",
+     "13:11H",
+     "15:01G",
+     "15:44G",
+     "16:24G",
+     "18:07G",
+     "19:27G",
+     "19:49H",
+     "20:33G",
+     "22:16H",
+     "22:45G",
+     "23:22H",
+     "24:08G",
+     "24:57H",
+     "26:17H",
+     "26:33G",
+     "27:09H",
+     "29:23G",
+     "31:08G",
+     "31:35H",
+     "32:04H",
+     "33:41G",
+     "34:40H",
+     "35:11G",
+     "36:29H",
+     "38:58G",
+     "39:37H",
+     "40:39H",
+     "45:17G",
+     "46:09H",
+     "47:26H",
+     "47:39G",
+     "48:35H",
+     "50:23G",
+     "50:45G",
+     "51:33H",
+     "51:41G",
+     "53:05H",
+     "53:35G",
+     "54:00H",
+     "54:57H",
+     "55:48H",
+     "56:39G",
+     "58:09H",
+     "59:18G"
+    ],
+    "ereignisse": [
+     [
+      "03:32",
+      "2 Minuten",
+      "H"
+     ],
+     [
+      "08:07",
+      "Auszeit",
+      "H"
+     ],
+     [
+      "20:29",
+      "7m verworfen",
+      "G"
+     ],
+     [
+      "27:40",
+      "2 Minuten",
+      "G"
+     ],
+     [
+      "28:53",
+      "7m verworfen",
+      "G"
+     ],
+     [
+      "37:55",
+      "7m verworfen",
+      "H"
+     ],
+     [
+      "38:09",
+      "7m verworfen",
+      "H"
+     ],
+     [
+      "44:53",
+      "Auszeit",
+      "G"
+     ],
+     [
+      "44:53",
+      "2 Minuten",
+      "H"
+     ],
+     [
+      "51:11",
+      "7m verworfen",
+      "H"
+     ],
+     [
+      "52:10",
+      "Auszeit",
+      "H"
+     ],
+     [
+      "55:39",
+      "2 Minuten",
+      "G"
+     ],
+     [
+      "58:37",
+      "2 Minuten",
+      "G"
+     ]
+    ],
+    "meeting": 8261042
+   }
   },
   {
    "nr": 36,
@@ -1792,9 +1936,9 @@
   }
  },
  "letzteMeldung": {
-  "title": "🏆 Sieg 30:16",
-  "body": "ESV 2. Herren vs\nVfL Bad Iburg II",
-  "url": "https://edgar-p-1983.github.io/handball-eicken/?t=herren2&g=33",
-  "tag": "erg-herren2-33"
+  "title": "🏆 Sieg 34:23",
+  "body": "ESV 2. Herren vs\nTV Georgsmarienhütte IV",
+  "url": "https://edgar-p-1983.github.io/handball-eicken/?t=herren2&g=13",
+  "tag": "erg-herren2-13"
  }
 }
