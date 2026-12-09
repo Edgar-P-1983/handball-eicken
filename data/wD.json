@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-08T05:28:00+01:00",
+ "stand": "2026-12-09T05:53:00+01:00",
  "saison": "2026/27",
  "team": "JSG Eicken-Buer-Oldendorf",
  "kurz": "JSG",
@@ -211,21 +211,21 @@
    "ergebnis": ""
   },
   {
-   "nr": 10,
-   "datum": "2027-01-22",
-   "zeit": "",
-   "halle": "",
-   "heim": "SG Teuto Handball II",
-   "gast": "TSV Wallenhorst",
-   "ergebnis": ""
-  },
-  {
    "nr": 6,
    "datum": "2027-01-23",
    "zeit": "14:00",
    "halle": "808146",
    "heim": "JSG Eicken-Buer-Oldendorf",
    "gast": "TuS Bramsche",
+   "ergebnis": ""
+  },
+  {
+   "nr": 10,
+   "datum": "2027-01-23",
+   "zeit": "15:30",
+   "halle": "808135",
+   "heim": "SG Teuto Handball II",
+   "gast": "TSV Wallenhorst",
    "ergebnis": ""
   },
   {
@@ -247,15 +247,6 @@
    "ergebnis": ""
   },
   {
-   "nr": 13,
-   "datum": "2027-02-05",
-   "zeit": "",
-   "halle": "",
-   "heim": "SG Teuto Handball",
-   "gast": "TV Bissendorf-Holte II",
-   "ergebnis": ""
-  },
-  {
    "nr": 14,
    "datum": "2027-02-05",
    "zeit": "",
@@ -271,6 +262,15 @@
    "halle": "808104",
    "heim": "HSG Osnabrück",
    "gast": "TSV Wallenhorst",
+   "ergebnis": ""
+  },
+  {
+   "nr": 13,
+   "datum": "2027-02-06",
+   "zeit": "16:00",
+   "halle": "808135",
+   "heim": "SG Teuto Handball",
+   "gast": "TV Bissendorf-Holte II",
    "ergebnis": ""
   },
   {
@@ -401,8 +401,8 @@
   },
   {
    "nr": 28,
-   "datum": "2027-03-06",
-   "zeit": "11:00",
+   "datum": "2027-03-07",
+   "zeit": "16:00",
    "halle": "808121",
    "heim": "TV Bissendorf-Holte II",
    "gast": "JSG Eicken-Buer-Oldendorf",
@@ -537,7 +537,7 @@
   {
    "nr": 45,
    "datum": "2027-04-17",
-   "zeit": "13:00",
+   "zeit": "11:30",
    "halle": "808121",
    "heim": "TV Bissendorf-Holte II",
    "gast": "SG Teuto Handball II",
@@ -609,6 +609,10 @@
   "808126": {
    "name": "Sporthalle Bramsche Gymnasium",
    "adresse": "Malgartener Straße 52, 49565 Bramsche"
+  },
+  "808135": {
+   "name": "Sporthalle Alt Hasbergen",
+   "adresse": "Schulstraße, 49205 Hasbergen"
   }
  }
 }

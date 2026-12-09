@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-08T05:28:00+01:00",
+ "stand": "2026-12-09T05:53:00+01:00",
  "saison": "2026/27",
  "team": "JSG Eicken-Buer-Oldendorf",
  "kurz": "JSG",
@@ -129,29 +129,20 @@
   },
   {
    "nr": 3,
-   "datum": "2027-01-22",
-   "zeit": "",
-   "halle": "",
+   "datum": "2027-01-23",
+   "zeit": "14:00",
+   "halle": "808135",
    "heim": "SG Teuto Handball II",
    "gast": "TV Bissendorf-Holte II",
    "ergebnis": ""
   },
   {
    "nr": 4,
-   "datum": "2027-01-22",
-   "zeit": "",
+   "datum": "2027-01-23",
+   "zeit": "14:30",
    "halle": "808103",
    "heim": "TSG 07 Burg Gretesch II",
    "gast": "HSG Osnabrück II",
-   "ergebnis": ""
-  },
-  {
-   "nr": 5,
-   "datum": "2027-02-05",
-   "zeit": "",
-   "halle": "808103",
-   "heim": "TSG 07 Burg Gretesch",
-   "gast": "VfL Bad Iburg",
    "ergebnis": ""
   },
   {
@@ -182,6 +173,15 @@
    "ergebnis": ""
   },
   {
+   "nr": 5,
+   "datum": "2027-02-07",
+   "zeit": "10:00",
+   "halle": "808103",
+   "heim": "TSG 07 Burg Gretesch",
+   "gast": "VfL Bad Iburg",
+   "ergebnis": ""
+  },
+  {
    "nr": 9,
    "datum": "2027-02-19",
    "zeit": "",
@@ -201,8 +201,8 @@
   },
   {
    "nr": 12,
-   "datum": "2027-02-19",
-   "zeit": "",
+   "datum": "2027-02-21",
+   "zeit": "09:30",
    "halle": "808103",
    "heim": "TSG 07 Burg Gretesch II",
    "gast": "SG Teuto Handball II",
@@ -227,15 +227,6 @@
    "ergebnis": ""
   },
   {
-   "nr": 15,
-   "datum": "2027-02-26",
-   "zeit": "",
-   "halle": "808103",
-   "heim": "TSG 07 Burg Gretesch",
-   "gast": "TSG 07 Burg Gretesch II",
-   "ergebnis": ""
-  },
-  {
    "nr": 16,
    "datum": "2027-02-26",
    "zeit": "",
@@ -254,21 +245,21 @@
    "ergebnis": ""
   },
   {
+   "nr": 15,
+   "datum": "2027-02-28",
+   "zeit": "12:30",
+   "halle": "808103",
+   "heim": "TSG 07 Burg Gretesch",
+   "gast": "TSG 07 Burg Gretesch II",
+   "ergebnis": ""
+  },
+  {
    "nr": 17,
    "datum": "2027-03-12",
    "zeit": "",
    "halle": "808129",
    "heim": "VfL Bad Iburg",
    "gast": "SG Teuto Handball II",
-   "ergebnis": ""
-  },
-  {
-   "nr": 19,
-   "datum": "2027-03-12",
-   "zeit": "",
-   "halle": "808103",
-   "heim": "TSG 07 Burg Gretesch",
-   "gast": "TV Bissendorf-Holte II",
    "ergebnis": ""
   },
   {
@@ -287,6 +278,15 @@
    "halle": "808146",
    "heim": "JSG Eicken-Buer-Oldendorf",
    "gast": "HSG Osnabrück II",
+   "ergebnis": ""
+  },
+  {
+   "nr": 19,
+   "datum": "2027-03-14",
+   "zeit": "10:00",
+   "halle": "808103",
+   "heim": "TSG 07 Burg Gretesch",
+   "gast": "TV Bissendorf-Holte II",
    "ergebnis": ""
   },
   {
@@ -335,15 +335,6 @@
    "ergebnis": ""
   },
   {
-   "nr": 27,
-   "datum": "2027-04-23",
-   "zeit": "",
-   "halle": "808103",
-   "heim": "TSG 07 Burg Gretesch",
-   "gast": "SG Teuto Handball II",
-   "ergebnis": ""
-  },
-  {
    "nr": 26,
    "datum": "2027-04-24",
    "zeit": "16:15",
@@ -359,6 +350,15 @@
    "halle": "808121",
    "heim": "TV Bissendorf-Holte II",
    "gast": "HSG Osnabrück II",
+   "ergebnis": ""
+  },
+  {
+   "nr": 27,
+   "datum": "2027-04-25",
+   "zeit": "10:00",
+   "halle": "808103",
+   "heim": "TSG 07 Burg Gretesch",
+   "gast": "SG Teuto Handball II",
    "ergebnis": ""
   }
  ],
@@ -410,6 +410,10 @@
   "808104": {
    "name": "Vereinssporthalle OSC",
    "adresse": "Hiärm-Grupe-Straße 8, 49080 Osnabrück"
+  },
+  "808135": {
+   "name": "Sporthalle Alt Hasbergen",
+   "adresse": "Schulstraße, 49205 Hasbergen"
   }
  }
 }
