@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-09T05:53:00+01:00",
+ "stand": "2026-12-10T06:05:00+01:00",
  "saison": "2026/27",
  "team": "JSG Eicken-Buer-Oldendorf",
  "kurz": "JSG",
@@ -1179,11 +1179,12 @@
   {
    "nr": 56,
    "datum": "2027-02-28",
-   "zeit": "10:30",
+   "zeit": "13:00",
    "halle": "808121",
    "heim": "TV Bissendorf-Holte III",
    "gast": "SSC Dodesheide",
-   "ergebnis": ""
+   "ergebnis": "",
+   "verlegt": true
   },
   {
    "nr": 57,

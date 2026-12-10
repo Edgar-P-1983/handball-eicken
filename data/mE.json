@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-09T05:53:00+01:00",
+ "stand": "2026-12-10T06:05:00+01:00",
  "saison": "2026/27",
  "team": "JSG Eicken-Buer-Oldendorf",
  "kurz": "JSG",
@@ -182,15 +182,6 @@
    "ergebnis": ""
   },
   {
-   "nr": 9,
-   "datum": "2027-02-19",
-   "zeit": "",
-   "halle": "808129",
-   "heim": "VfL Bad Iburg",
-   "gast": "TV Bissendorf-Holte II",
-   "ergebnis": ""
-  },
-  {
    "nr": 11,
    "datum": "2027-02-19",
    "zeit": "",
@@ -218,6 +209,15 @@
    "ergebnis": ""
   },
   {
+   "nr": 9,
+   "datum": "2027-02-21",
+   "zeit": "12:00",
+   "halle": "808129",
+   "heim": "VfL Bad Iburg",
+   "gast": "TV Bissendorf-Holte II",
+   "ergebnis": ""
+  },
+  {
    "nr": 13,
    "datum": "2027-02-26",
    "zeit": "",
@@ -228,7 +228,7 @@
   },
   {
    "nr": 16,
-   "datum": "2027-02-26",
+   "datum": "2027-02-27",
    "zeit": "",
    "halle": "",
    "heim": "SG Teuto Handball II",
@@ -251,15 +251,6 @@
    "halle": "808103",
    "heim": "TSG 07 Burg Gretesch",
    "gast": "TSG 07 Burg Gretesch II",
-   "ergebnis": ""
-  },
-  {
-   "nr": 17,
-   "datum": "2027-03-12",
-   "zeit": "",
-   "halle": "808129",
-   "heim": "VfL Bad Iburg",
-   "gast": "SG Teuto Handball II",
    "ergebnis": ""
   },
   {
@@ -290,21 +281,21 @@
    "ergebnis": ""
   },
   {
+   "nr": 17,
+   "datum": "2027-03-14",
+   "zeit": "11:00",
+   "halle": "808129",
+   "heim": "VfL Bad Iburg",
+   "gast": "SG Teuto Handball II",
+   "ergebnis": ""
+  },
+  {
    "nr": 21,
    "datum": "2027-04-09",
    "zeit": "",
    "halle": "808177",
    "heim": "THC Westerkappeln",
    "gast": "VfL Bad Iburg",
-   "ergebnis": ""
-  },
-  {
-   "nr": 22,
-   "datum": "2027-04-09",
-   "zeit": "",
-   "halle": "",
-   "heim": "SG Teuto Handball II",
-   "gast": "JSG Eicken-Buer-Oldendorf",
    "ergebnis": ""
   },
   {
@@ -323,6 +314,15 @@
    "halle": "808103",
    "heim": "TSG 07 Burg Gretesch II",
    "gast": "TV Bissendorf-Holte II",
+   "ergebnis": ""
+  },
+  {
+   "nr": 22,
+   "datum": "2027-04-11",
+   "zeit": "11:00",
+   "halle": "808134",
+   "heim": "SG Teuto Handball II",
+   "gast": "JSG Eicken-Buer-Oldendorf",
    "ergebnis": ""
   },
   {

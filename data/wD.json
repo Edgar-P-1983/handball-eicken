@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-09T05:53:00+01:00",
+ "stand": "2026-12-10T06:05:00+01:00",
  "saison": "2026/27",
  "team": "JSG Eicken-Buer-Oldendorf",
  "kurz": "JSG",
@@ -148,15 +148,6 @@
  ],
  "spiele": [
   {
-   "nr": 2,
-   "datum": "2027-01-08",
-   "zeit": "",
-   "halle": "",
-   "heim": "SG Teuto Handball",
-   "gast": "JSG Eicken-Buer-Oldendorf",
-   "ergebnis": ""
-  },
-  {
    "nr": 3,
    "datum": "2027-01-08",
    "zeit": "",
@@ -172,6 +163,15 @@
    "halle": "808104",
    "heim": "HSG Osnabrück",
    "gast": "SG Teuto Handball II",
+   "ergebnis": ""
+  },
+  {
+   "nr": 2,
+   "datum": "2027-01-10",
+   "zeit": "11:00",
+   "halle": "808134",
+   "heim": "SG Teuto Handball",
+   "gast": "JSG Eicken-Buer-Oldendorf",
    "ergebnis": ""
   },
   {
@@ -211,21 +211,21 @@
    "ergebnis": ""
   },
   {
+   "nr": 10,
+   "datum": "2027-01-23",
+   "zeit": "12:30",
+   "halle": "808135",
+   "heim": "SG Teuto Handball II",
+   "gast": "TSV Wallenhorst",
+   "ergebnis": ""
+  },
+  {
    "nr": 6,
    "datum": "2027-01-23",
    "zeit": "14:00",
    "halle": "808146",
    "heim": "JSG Eicken-Buer-Oldendorf",
    "gast": "TuS Bramsche",
-   "ergebnis": ""
-  },
-  {
-   "nr": 10,
-   "datum": "2027-01-23",
-   "zeit": "15:30",
-   "halle": "808135",
-   "heim": "SG Teuto Handball II",
-   "gast": "TSV Wallenhorst",
    "ergebnis": ""
   },
   {
@@ -337,21 +337,21 @@
    "ergebnis": ""
   },
   {
-   "nr": 24,
-   "datum": "2027-02-19",
-   "zeit": "",
-   "halle": "",
-   "heim": "SG Teuto Handball",
-   "gast": "TSV Wallenhorst",
-   "ergebnis": ""
-  },
-  {
    "nr": 25,
    "datum": "2027-02-19",
    "zeit": "",
    "halle": "808104",
    "heim": "HSG Osnabrück",
    "gast": "HSG Grönegau-Melle",
+   "ergebnis": ""
+  },
+  {
+   "nr": 24,
+   "datum": "2027-02-20",
+   "zeit": "14:00",
+   "halle": "808134",
+   "heim": "SG Teuto Handball",
+   "gast": "TSV Wallenhorst",
    "ergebnis": ""
   },
   {
@@ -373,15 +373,6 @@
    "ergebnis": ""
   },
   {
-   "nr": 27,
-   "datum": "2027-03-05",
-   "zeit": "",
-   "halle": "",
-   "heim": "SG Teuto Handball II",
-   "gast": "TuS Lemförde II",
-   "ergebnis": ""
-  },
-  {
    "nr": 29,
    "datum": "2027-03-05",
    "zeit": "",
@@ -397,6 +388,15 @@
    "halle": "808144",
    "heim": "HSG Grönegau-Melle",
    "gast": "SG Teuto Handball",
+   "ergebnis": ""
+  },
+  {
+   "nr": 27,
+   "datum": "2027-03-07",
+   "zeit": "13:30",
+   "halle": "808134",
+   "heim": "SG Teuto Handball II",
+   "gast": "TuS Lemförde II",
    "ergebnis": ""
   },
   {
@@ -436,21 +436,21 @@
    "ergebnis": ""
   },
   {
-   "nr": 35,
-   "datum": "2027-03-12",
-   "zeit": "",
-   "halle": "",
-   "heim": "SG Teuto Handball",
-   "gast": "HSG Osnabrück",
-   "ergebnis": ""
-  },
-  {
    "nr": 31,
    "datum": "2027-03-13",
    "zeit": "10:30",
    "halle": "808128",
    "heim": "TuS Bramsche",
    "gast": "HSG Grönegau-Melle",
+   "ergebnis": ""
+  },
+  {
+   "nr": 35,
+   "datum": "2027-03-13",
+   "zeit": "14:00",
+   "halle": "808135",
+   "heim": "SG Teuto Handball",
+   "gast": "HSG Osnabrück",
    "ergebnis": ""
   },
   {
@@ -463,30 +463,12 @@
    "ergebnis": ""
   },
   {
-   "nr": 36,
-   "datum": "2027-04-09",
-   "zeit": "",
-   "halle": "",
-   "heim": "SG Teuto Handball",
-   "gast": "TuS Bramsche",
-   "ergebnis": ""
-  },
-  {
    "nr": 37,
    "datum": "2027-04-09",
    "zeit": "",
    "halle": "808144",
    "heim": "HSG Grönegau-Melle",
    "gast": "TuS Lemförde II",
-   "ergebnis": ""
-  },
-  {
-   "nr": 39,
-   "datum": "2027-04-09",
-   "zeit": "",
-   "halle": "",
-   "heim": "SG Teuto Handball II",
-   "gast": "TV 01 Bohmte",
    "ergebnis": ""
   },
   {
@@ -499,12 +481,30 @@
    "ergebnis": ""
   },
   {
+   "nr": 39,
+   "datum": "2027-04-10",
+   "zeit": "13:30",
+   "halle": "808134",
+   "heim": "SG Teuto Handball II",
+   "gast": "TV 01 Bohmte",
+   "ergebnis": ""
+  },
+  {
    "nr": 38,
    "datum": "2027-04-11",
    "zeit": "10:00",
    "halle": "808151",
    "heim": "TSV Wallenhorst",
    "gast": "JSG Eicken-Buer-Oldendorf",
+   "ergebnis": ""
+  },
+  {
+   "nr": 36,
+   "datum": "2027-04-11",
+   "zeit": "15:45",
+   "halle": "808134",
+   "heim": "SG Teuto Handball",
+   "gast": "TuS Bramsche",
    "ergebnis": ""
   },
   {
@@ -613,6 +613,10 @@
   "808135": {
    "name": "Sporthalle Alt Hasbergen",
    "adresse": "Schulstraße, 49205 Hasbergen"
+  },
+  "808134": {
+   "name": "Sporthalle Gellenbeck",
+   "adresse": "Görsmannstraße 14, 49170 Hagen a.T.W."
   }
  }
 }

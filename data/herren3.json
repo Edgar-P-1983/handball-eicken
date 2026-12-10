@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-09T21:25:00+01:00",
+ "stand": "2026-12-10T06:05:00+01:00",
  "saison": "2026/27",
  "team": "Eickener SpVg III",
  "kurz": "ESV",
@@ -38,13 +38,13 @@
   {
    "platz": 1,
    "team": "Eickener SpVg II",
-   "spiele": 6,
-   "s": 5,
+   "spiele": 7,
+   "s": 6,
    "u": 1,
    "n": 0,
-   "tore": "187:128",
-   "diff": 59,
-   "punkte": "11:1"
+   "tore": "221:151",
+   "diff": 70,
+   "punkte": "13:1"
   },
   {
    "platz": 2,
@@ -82,13 +82,13 @@
   {
    "platz": 5,
    "team": "TV Georgsmarienhütte IV",
-   "spiele": 6,
+   "spiele": 7,
    "s": 4,
    "u": 0,
-   "n": 2,
-   "tore": "212:191",
-   "diff": 21,
-   "punkte": "8:4"
+   "n": 3,
+   "tore": "235:225",
+   "diff": 10,
+   "punkte": "8:6"
   },
   {
    "platz": 6,
@@ -1234,10 +1234,9 @@
    "halle": "808132",
    "heim": "TV Georgsmarienhütte IV",
    "gast": "Eickener SpVg II",
-   "ergebnis": "20:32",
+   "ergebnis": "23:34",
    "meeting": 8261042,
-   "verlegt": true,
-   "live": true
+   "verlegt": true
   },
   {
    "nr": 36,

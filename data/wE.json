@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-09T05:53:00+01:00",
+ "stand": "2026-12-10T06:05:00+01:00",
  "saison": "2026/27",
  "team": "JSG Eicken-Buer-Oldendorf",
  "kurz": "JSG",
@@ -263,15 +263,6 @@
    "ergebnis": ""
   },
   {
-   "nr": 17,
-   "datum": "2027-02-12",
-   "zeit": "",
-   "halle": "809133",
-   "heim": "SV SW Osterfeine",
-   "gast": "JSG Eicken-Buer-Oldendorf",
-   "ergebnis": ""
-  },
-  {
    "nr": "",
    "datum": "2027-02-12",
    "zeit": "",
@@ -296,6 +287,15 @@
    "halle": "808107",
    "heim": "SSC Dodesheide",
    "gast": "TV Georgsmarienhütte",
+   "ergebnis": ""
+  },
+  {
+   "nr": 17,
+   "datum": "2027-02-13",
+   "zeit": "17:00",
+   "halle": "809133",
+   "heim": "SV SW Osterfeine",
+   "gast": "JSG Eicken-Buer-Oldendorf",
    "ergebnis": ""
   },
   {
@@ -497,21 +497,21 @@
    "ergebnis": ""
   },
   {
-   "nr": 44,
-   "datum": "2027-04-17",
-   "zeit": "",
-   "halle": "809133",
-   "heim": "SV SW Osterfeine",
-   "gast": "SSC Dodesheide",
-   "ergebnis": ""
-  },
-  {
    "nr": 43,
    "datum": "2027-04-17",
    "zeit": "13:30",
    "halle": "809130",
    "heim": "GW Mühlen",
    "gast": "TV Georgsmarienhütte",
+   "ergebnis": ""
+  },
+  {
+   "nr": 44,
+   "datum": "2027-04-17",
+   "zeit": "14:00",
+   "halle": "809133",
+   "heim": "SV SW Osterfeine",
+   "gast": "SSC Dodesheide",
    "ergebnis": ""
   },
   {

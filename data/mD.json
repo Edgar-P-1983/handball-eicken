@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-09T05:53:00+01:00",
+ "stand": "2026-12-10T06:05:00+01:00",
  "saison": "2026/27",
  "team": "JSG Eicken-Buer-Oldendorf",
  "kurz": "JSG",
@@ -162,21 +162,21 @@
    "ergebnis": ""
   },
   {
-   "nr": 6,
-   "datum": "2027-02-05",
-   "zeit": "",
-   "halle": "803109",
-   "heim": "SC Union Emlichheim",
-   "gast": "HSG Nordhorn e.V. II",
-   "ergebnis": ""
-  },
-  {
    "nr": 8,
    "datum": "2027-02-05",
    "zeit": "",
    "halle": "808104",
    "heim": "HSG Osnabrück",
    "gast": "SG Teuto Handball II",
+   "ergebnis": ""
+  },
+  {
+   "nr": 6,
+   "datum": "2027-02-06",
+   "zeit": "15:30",
+   "halle": "803109",
+   "heim": "SC Union Emlichheim",
+   "gast": "HSG Nordhorn e.V. II",
    "ergebnis": ""
   },
   {
@@ -207,15 +207,6 @@
    "ergebnis": ""
   },
   {
-   "nr": 10,
-   "datum": "2027-02-19",
-   "zeit": "",
-   "halle": "803109",
-   "heim": "SC Union Emlichheim",
-   "gast": "TV Dinklage",
-   "ergebnis": ""
-  },
-  {
    "nr": 12,
    "datum": "2027-02-19",
    "zeit": "",
@@ -225,9 +216,18 @@
    "ergebnis": ""
   },
   {
+   "nr": 10,
+   "datum": "2027-02-21",
+   "zeit": "12:00",
+   "halle": "803109",
+   "heim": "SC Union Emlichheim",
+   "gast": "TV Dinklage",
+   "ergebnis": ""
+  },
+  {
    "nr": 11,
-   "datum": "2027-02-20",
-   "zeit": "14:30",
+   "datum": "2027-02-21",
+   "zeit": "15:15",
    "halle": "808146",
    "heim": "JSG Eicken-Buer-Oldendorf",
    "gast": "HSG Osnabrück",
@@ -280,8 +280,8 @@
   },
   {
    "nr": 18,
-   "datum": "2027-03-12",
-   "zeit": "",
+   "datum": "2027-03-13",
+   "zeit": "16:15",
    "halle": "803109",
    "heim": "SC Union Emlichheim",
    "gast": "HSG Osnabrück",
@@ -303,15 +303,6 @@
    "halle": "808146",
    "heim": "JSG Eicken-Buer-Oldendorf",
    "gast": "HSG Nordhorn e.V. II",
-   "ergebnis": ""
-  },
-  {
-   "nr": 22,
-   "datum": "2027-04-09",
-   "zeit": "",
-   "halle": "",
-   "heim": "SG Teuto Handball II",
-   "gast": "SC Union Emlichheim",
    "ergebnis": ""
   },
   {
@@ -339,6 +330,15 @@
    "halle": "808146",
    "heim": "JSG Eicken-Buer-Oldendorf",
    "gast": "SG Lingen-Lohne II",
+   "ergebnis": ""
+  },
+  {
+   "nr": 22,
+   "datum": "2027-04-10",
+   "zeit": "15:30",
+   "halle": "808135",
+   "heim": "SG Teuto Handball II",
+   "gast": "SC Union Emlichheim",
    "ergebnis": ""
   },
   {
