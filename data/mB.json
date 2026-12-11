@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-10T06:05:00+01:00",
+ "stand": "2026-12-11T05:59:00+01:00",
  "saison": "2026/27",
  "team": "JSG Eicken-Buer-Oldendorf",
  "kurz": "JSG",
@@ -1014,15 +1014,6 @@
    "ergebnis": ""
   },
   {
-   "nr": 35,
-   "datum": "2026-12-12",
-   "zeit": "17:00",
-   "halle": "808107",
-   "heim": "SSC Dodesheide",
-   "gast": "HSG Haselünne/Herzlake",
-   "ergebnis": ""
-  },
-  {
    "nr": 36,
    "datum": "2026-12-13",
    "zeit": "15:00",
@@ -1084,6 +1075,16 @@
    "heim": "HSG Haselünne/Herzlake",
    "gast": "JMSG Teuto Osnabrück",
    "ergebnis": ""
+  },
+  {
+   "nr": 35,
+   "datum": "2027-01-15",
+   "zeit": "19:00",
+   "halle": "808107",
+   "heim": "SSC Dodesheide",
+   "gast": "HSG Haselünne/Herzlake",
+   "ergebnis": "",
+   "verlegt": true
   },
   {
    "nr": 45,

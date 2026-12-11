@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-10T06:05:00+01:00",
+ "stand": "2026-12-11T05:59:00+01:00",
  "saison": "2026/27",
  "team": "JSG Eicken-Buer-Oldendorf",
  "kurz": "JSG",
@@ -119,15 +119,6 @@
    "ergebnis": ""
   },
   {
-   "nr": 2,
-   "datum": "2027-01-22",
-   "zeit": "01:00",
-   "halle": "808146",
-   "heim": "JSG Eicken-Buer-Oldendorf",
-   "gast": "TV Bissendorf-Holte",
-   "ergebnis": ""
-  },
-  {
    "nr": 3,
    "datum": "2027-01-22",
    "zeit": "01:00",
@@ -146,12 +137,48 @@
    "ergebnis": ""
   },
   {
+   "nr": 2,
+   "datum": "2027-01-24",
+   "zeit": "10:30",
+   "halle": "808146",
+   "heim": "JSG Eicken-Buer-Oldendorf",
+   "gast": "TV Bissendorf-Holte",
+   "ergebnis": ""
+  },
+  {
    "nr": 6,
-   "datum": "2027-02-12",
-   "zeit": "01:00",
+   "datum": "2027-02-07",
+   "zeit": "09:00",
    "halle": "808121",
    "heim": "TV Bissendorf-Holte",
    "gast": "SG Teuto Handball",
+   "ergebnis": ""
+  },
+  {
+   "nr": 5,
+   "datum": "2027-02-07",
+   "zeit": "10:00",
+   "halle": "808121",
+   "heim": "JSG Eicken-Buer-Oldendorf",
+   "gast": "SSC Dodesheide",
+   "ergebnis": ""
+  },
+  {
+   "nr": 8,
+   "datum": "2027-02-07",
+   "zeit": "11:00",
+   "halle": "808121",
+   "heim": "SG Teuto Handball",
+   "gast": "JSG Eicken-Buer-Oldendorf",
+   "ergebnis": ""
+  },
+  {
+   "nr": 7,
+   "datum": "2027-02-07",
+   "zeit": "12:00",
+   "halle": "808121",
+   "heim": "SSC Dodesheide",
+   "gast": "TV Bissendorf-Holte",
    "ergebnis": ""
   },
   {
@@ -164,15 +191,6 @@
    "ergebnis": ""
   },
   {
-   "nr": 5,
-   "datum": "2027-02-12",
-   "zeit": "02:00",
-   "halle": "808121",
-   "heim": "JSG Eicken-Buer-Oldendorf",
-   "gast": "SSC Dodesheide",
-   "ergebnis": ""
-  },
-  {
    "nr": 10,
    "datum": "2027-02-12",
    "zeit": "02:01",
@@ -182,30 +200,12 @@
    "ergebnis": ""
   },
   {
-   "nr": 8,
-   "datum": "2027-02-12",
-   "zeit": "03:00",
-   "halle": "808121",
-   "heim": "SG Teuto Handball",
-   "gast": "JSG Eicken-Buer-Oldendorf",
-   "ergebnis": ""
-  },
-  {
    "nr": 11,
    "datum": "2027-02-12",
    "zeit": "03:01",
    "halle": "808144",
    "heim": "HSG Osnabrück",
    "gast": "HSG Grönegau-Melle II",
-   "ergebnis": ""
-  },
-  {
-   "nr": 7,
-   "datum": "2027-02-12",
-   "zeit": "04:00",
-   "halle": "808121",
-   "heim": "SSC Dodesheide",
-   "gast": "TV Bissendorf-Holte",
    "ergebnis": ""
   },
   {
@@ -227,30 +227,12 @@
    "ergebnis": ""
   },
   {
-   "nr": 17,
-   "datum": "2027-03-12",
-   "zeit": "01:01",
-   "halle": "808146",
-   "heim": "HSG Grönegau-Melle",
-   "gast": "JSG Eicken-Buer-Oldendorf",
-   "ergebnis": ""
-  },
-  {
    "nr": 14,
    "datum": "2027-03-12",
    "zeit": "02:00",
    "halle": "808107",
    "heim": "SG Teuto Handball",
    "gast": "HSG Osnabrück II",
-   "ergebnis": ""
-  },
-  {
-   "nr": 18,
-   "datum": "2027-03-12",
-   "zeit": "02:01",
-   "halle": "808146",
-   "heim": "HSG Grönegau-Melle II",
-   "gast": "TV Bissendorf-Holte",
    "ergebnis": ""
   },
   {
@@ -263,15 +245,6 @@
    "ergebnis": ""
   },
   {
-   "nr": 19,
-   "datum": "2027-03-12",
-   "zeit": "03:01",
-   "halle": "808146",
-   "heim": "TV Bissendorf-Holte",
-   "gast": "HSG Grönegau-Melle",
-   "ergebnis": ""
-  },
-  {
    "nr": 15,
    "datum": "2027-03-12",
    "zeit": "04:00",
@@ -281,9 +254,36 @@
    "ergebnis": ""
   },
   {
+   "nr": 17,
+   "datum": "2027-03-13",
+   "zeit": "11:30",
+   "halle": "808146",
+   "heim": "HSG Grönegau-Melle",
+   "gast": "JSG Eicken-Buer-Oldendorf",
+   "ergebnis": ""
+  },
+  {
+   "nr": 18,
+   "datum": "2027-03-13",
+   "zeit": "12:30",
+   "halle": "808146",
+   "heim": "HSG Grönegau-Melle II",
+   "gast": "TV Bissendorf-Holte",
+   "ergebnis": ""
+  },
+  {
+   "nr": 19,
+   "datum": "2027-03-13",
+   "zeit": "13:30",
+   "halle": "808146",
+   "heim": "TV Bissendorf-Holte",
+   "gast": "HSG Grönegau-Melle",
+   "ergebnis": ""
+  },
+  {
    "nr": 20,
-   "datum": "2027-03-12",
-   "zeit": "04:01",
+   "datum": "2027-03-13",
+   "zeit": "14:30",
    "halle": "808146",
    "heim": "JSG Eicken-Buer-Oldendorf",
    "gast": "HSG Grönegau-Melle II",

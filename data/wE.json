@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-10T06:05:00+01:00",
+ "stand": "2026-12-11T05:59:00+01:00",
  "saison": "2026/27",
  "team": "JSG Eicken-Buer-Oldendorf",
  "kurz": "JSG",
@@ -299,15 +299,6 @@
    "ergebnis": ""
   },
   {
-   "nr": 23,
-   "datum": "2027-02-19",
-   "zeit": "",
-   "halle": "809130",
-   "heim": "GW Mühlen",
-   "gast": "SV SW Osterfeine",
-   "ergebnis": ""
-  },
-  {
    "nr": 25,
    "datum": "2027-02-19",
    "zeit": "",
@@ -341,6 +332,15 @@
    "halle": "809105",
    "heim": "SV Rot-Weiß Damme",
    "gast": "SSC Dodesheide",
+   "ergebnis": ""
+  },
+  {
+   "nr": 23,
+   "datum": "2027-02-28",
+   "zeit": "14:30",
+   "halle": "809130",
+   "heim": "GW Mühlen",
+   "gast": "SV SW Osterfeine",
    "ergebnis": ""
   },
   {
@@ -472,7 +472,7 @@
   {
    "nr": 36,
    "datum": "2027-04-11",
-   "zeit": "09:00",
+   "zeit": "11:00",
    "halle": "809105",
    "heim": "SV Rot-Weiß Damme",
    "gast": "TSG 07 Burg Gretesch",

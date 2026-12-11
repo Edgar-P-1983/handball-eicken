@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-10T06:05:00+01:00",
+ "stand": "2026-12-11T05:59:00+01:00",
  "saison": "2026/27",
  "team": "JSG Eicken-Buer-Oldendorf",
  "kurz": "JSG",
@@ -110,24 +110,6 @@
  ],
  "spiele": [
   {
-   "nr": 1,
-   "datum": "2027-01-22",
-   "zeit": "",
-   "halle": "808129",
-   "heim": "VfL Bad Iburg",
-   "gast": "JSG Eicken-Buer-Oldendorf",
-   "ergebnis": ""
-  },
-  {
-   "nr": 2,
-   "datum": "2027-01-22",
-   "zeit": "",
-   "halle": "808177",
-   "heim": "THC Westerkappeln",
-   "gast": "TSG 07 Burg Gretesch",
-   "ergebnis": ""
-  },
-  {
    "nr": 3,
    "datum": "2027-01-23",
    "zeit": "14:00",
@@ -143,6 +125,24 @@
    "halle": "808103",
    "heim": "TSG 07 Burg Gretesch II",
    "gast": "HSG Osnabrück II",
+   "ergebnis": ""
+  },
+  {
+   "nr": 1,
+   "datum": "2027-01-24",
+   "zeit": "09:30",
+   "halle": "808129",
+   "heim": "VfL Bad Iburg",
+   "gast": "JSG Eicken-Buer-Oldendorf",
+   "ergebnis": ""
+  },
+  {
+   "nr": 2,
+   "datum": "2027-01-24",
+   "zeit": "13:30",
+   "halle": "808177",
+   "heim": "THC Westerkappeln",
+   "gast": "TSG 07 Burg Gretesch",
    "ergebnis": ""
   },
   {
@@ -164,15 +164,6 @@
    "ergebnis": ""
   },
   {
-   "nr": 7,
-   "datum": "2027-02-07",
-   "zeit": "09:00",
-   "halle": "808121",
-   "heim": "TV Bissendorf-Holte II",
-   "gast": "THC Westerkappeln",
-   "ergebnis": ""
-  },
-  {
    "nr": 5,
    "datum": "2027-02-07",
    "zeit": "10:00",
@@ -182,12 +173,12 @@
    "ergebnis": ""
   },
   {
-   "nr": 11,
-   "datum": "2027-02-19",
-   "zeit": "",
-   "halle": "808177",
-   "heim": "THC Westerkappeln",
-   "gast": "HSG Osnabrück II",
+   "nr": 7,
+   "datum": "2027-02-07",
+   "zeit": "13:15",
+   "halle": "808121",
+   "heim": "TV Bissendorf-Holte II",
+   "gast": "THC Westerkappeln",
    "ergebnis": ""
   },
   {
@@ -215,6 +206,15 @@
    "halle": "808129",
    "heim": "VfL Bad Iburg",
    "gast": "TV Bissendorf-Holte II",
+   "ergebnis": ""
+  },
+  {
+   "nr": 11,
+   "datum": "2027-02-21",
+   "zeit": "13:00",
+   "halle": "808177",
+   "heim": "THC Westerkappeln",
+   "gast": "HSG Osnabrück II",
    "ergebnis": ""
   },
   {
@@ -255,8 +255,8 @@
   },
   {
    "nr": 20,
-   "datum": "2027-03-12",
-   "zeit": "",
+   "datum": "2027-03-13",
+   "zeit": "15:00",
    "halle": "808177",
    "heim": "THC Westerkappeln",
    "gast": "TSG 07 Burg Gretesch II",
@@ -290,15 +290,6 @@
    "ergebnis": ""
   },
   {
-   "nr": 21,
-   "datum": "2027-04-09",
-   "zeit": "",
-   "halle": "808177",
-   "heim": "THC Westerkappeln",
-   "gast": "VfL Bad Iburg",
-   "ergebnis": ""
-  },
-  {
    "nr": 23,
    "datum": "2027-04-09",
    "zeit": "",
@@ -314,6 +305,15 @@
    "halle": "808103",
    "heim": "TSG 07 Burg Gretesch II",
    "gast": "TV Bissendorf-Holte II",
+   "ergebnis": ""
+  },
+  {
+   "nr": 21,
+   "datum": "2027-04-11",
+   "zeit": "10:10",
+   "halle": "808177",
+   "heim": "THC Westerkappeln",
+   "gast": "VfL Bad Iburg",
    "ergebnis": ""
   },
   {

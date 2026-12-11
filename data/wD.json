@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-10T06:05:00+01:00",
+ "stand": "2026-12-11T05:59:00+01:00",
  "saison": "2026/27",
  "team": "JSG Eicken-Buer-Oldendorf",
  "kurz": "JSG",
@@ -166,15 +166,6 @@
    "ergebnis": ""
   },
   {
-   "nr": 2,
-   "datum": "2027-01-10",
-   "zeit": "11:00",
-   "halle": "808134",
-   "heim": "SG Teuto Handball",
-   "gast": "JSG Eicken-Buer-Oldendorf",
-   "ergebnis": ""
-  },
-  {
    "nr": 1,
    "datum": "2027-01-10",
    "zeit": "11:30",
@@ -190,6 +181,15 @@
    "halle": "808151",
    "heim": "TSV Wallenhorst",
    "gast": "TV Bissendorf-Holte II",
+   "ergebnis": ""
+  },
+  {
+   "nr": 2,
+   "datum": "2027-01-15",
+   "zeit": "18:15",
+   "halle": "808134",
+   "heim": "SG Teuto Handball",
+   "gast": "JSG Eicken-Buer-Oldendorf",
    "ergebnis": ""
   },
   {
@@ -211,6 +211,15 @@
    "ergebnis": ""
   },
   {
+   "nr": 9,
+   "datum": "2027-01-23",
+   "zeit": "12:00",
+   "halle": "808121",
+   "heim": "TV Bissendorf-Holte II",
+   "gast": "HSG Grönegau-Melle",
+   "ergebnis": ""
+  },
+  {
    "nr": 10,
    "datum": "2027-01-23",
    "zeit": "12:30",
@@ -226,15 +235,6 @@
    "halle": "808146",
    "heim": "JSG Eicken-Buer-Oldendorf",
    "gast": "TuS Bramsche",
-   "ergebnis": ""
-  },
-  {
-   "nr": 9,
-   "datum": "2027-01-24",
-   "zeit": "09:00",
-   "halle": "808121",
-   "heim": "TV Bissendorf-Holte II",
-   "gast": "HSG Grönegau-Melle",
    "ergebnis": ""
   },
   {
@@ -283,30 +283,21 @@
    "ergebnis": ""
   },
   {
-   "nr": 17,
-   "datum": "2027-02-12",
-   "zeit": "",
-   "halle": "808125",
-   "heim": "TV 01 Bohmte",
-   "gast": "TuS Lemförde II",
-   "ergebnis": ""
-  },
-  {
-   "nr": 19,
-   "datum": "2027-02-12",
-   "zeit": "",
-   "halle": "",
-   "heim": "SG Teuto Handball II",
-   "gast": "SG Teuto Handball",
-   "ergebnis": ""
-  },
-  {
    "nr": 16,
    "datum": "2027-02-13",
    "zeit": "11:30",
    "halle": "808121",
    "heim": "TV Bissendorf-Holte II",
    "gast": "TuS Bramsche",
+   "ergebnis": ""
+  },
+  {
+   "nr": 17,
+   "datum": "2027-02-13",
+   "zeit": "13:30",
+   "halle": "808125",
+   "heim": "TV 01 Bohmte",
+   "gast": "TuS Lemförde II",
    "ergebnis": ""
   },
   {
@@ -325,6 +316,15 @@
    "halle": "808151",
    "heim": "TSV Wallenhorst",
    "gast": "HSG Grönegau-Melle",
+   "ergebnis": ""
+  },
+  {
+   "nr": 19,
+   "datum": "2027-02-15",
+   "zeit": "17:30",
+   "halle": "808134",
+   "heim": "SG Teuto Handball II",
+   "gast": "SG Teuto Handball",
    "ergebnis": ""
   },
   {
@@ -373,21 +373,21 @@
    "ergebnis": ""
   },
   {
-   "nr": 29,
-   "datum": "2027-03-05",
-   "zeit": "",
-   "halle": "808125",
-   "heim": "TV 01 Bohmte",
-   "gast": "HSG Osnabrück",
-   "ergebnis": ""
-  },
-  {
    "nr": 30,
    "datum": "2027-03-05",
    "zeit": "",
    "halle": "808144",
    "heim": "HSG Grönegau-Melle",
    "gast": "SG Teuto Handball",
+   "ergebnis": ""
+  },
+  {
+   "nr": 29,
+   "datum": "2027-03-06",
+   "zeit": "13:30",
+   "halle": "808125",
+   "heim": "TV 01 Bohmte",
+   "gast": "HSG Osnabrück",
    "ergebnis": ""
   },
   {
@@ -427,21 +427,21 @@
    "ergebnis": ""
   },
   {
-   "nr": 34,
-   "datum": "2027-03-12",
-   "zeit": "",
-   "halle": "808125",
-   "heim": "TV 01 Bohmte",
-   "gast": "TV Bissendorf-Holte II",
-   "ergebnis": ""
-  },
-  {
    "nr": 31,
    "datum": "2027-03-13",
    "zeit": "10:30",
    "halle": "808128",
    "heim": "TuS Bramsche",
    "gast": "HSG Grönegau-Melle",
+   "ergebnis": ""
+  },
+  {
+   "nr": 34,
+   "datum": "2027-03-13",
+   "zeit": "13:30",
+   "halle": "808125",
+   "heim": "TV 01 Bohmte",
+   "gast": "TV Bissendorf-Holte II",
    "ergebnis": ""
   },
   {
@@ -526,18 +526,9 @@
    "ergebnis": ""
   },
   {
-   "nr": 44,
-   "datum": "2027-04-16",
-   "zeit": "",
-   "halle": "808125",
-   "heim": "TV 01 Bohmte",
-   "gast": "TSV Wallenhorst",
-   "ergebnis": ""
-  },
-  {
    "nr": 45,
    "datum": "2027-04-17",
-   "zeit": "11:30",
+   "zeit": "11:00",
    "halle": "808121",
    "heim": "TV Bissendorf-Holte II",
    "gast": "SG Teuto Handball II",
@@ -550,6 +541,15 @@
    "halle": "808146",
    "heim": "JSG Eicken-Buer-Oldendorf",
    "gast": "HSG Grönegau-Melle",
+   "ergebnis": ""
+  },
+  {
+   "nr": 44,
+   "datum": "2027-04-18",
+   "zeit": "17:00",
+   "halle": "808125",
+   "heim": "TV 01 Bohmte",
+   "gast": "TSV Wallenhorst",
    "ergebnis": ""
   }
  ],

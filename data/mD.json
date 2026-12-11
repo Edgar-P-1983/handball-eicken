@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-10T06:05:00+01:00",
+ "stand": "2026-12-11T05:59:00+01:00",
  "saison": "2026/27",
  "team": "JSG Eicken-Buer-Oldendorf",
  "kurz": "JSG",
@@ -126,15 +126,6 @@
  ],
  "spiele": [
   {
-   "nr": 1,
-   "datum": "2027-01-22",
-   "zeit": "",
-   "halle": "803163",
-   "heim": "SG Lingen-Lohne II",
-   "gast": "SC Union Emlichheim",
-   "ergebnis": ""
-  },
-  {
    "nr": 3,
    "datum": "2027-01-22",
    "zeit": "",
@@ -150,6 +141,15 @@
    "halle": "803137",
    "heim": "HSG Nordhorn e.V. II",
    "gast": "HSG Osnabrück",
+   "ergebnis": ""
+  },
+  {
+   "nr": 1,
+   "datum": "2027-01-24",
+   "zeit": "12:00",
+   "halle": "803163",
+   "heim": "SG Lingen-Lohne II",
+   "gast": "SC Union Emlichheim",
    "ergebnis": ""
   },
   {
@@ -198,15 +198,6 @@
    "ergebnis": ""
   },
   {
-   "nr": 9,
-   "datum": "2027-02-19",
-   "zeit": "",
-   "halle": "803163",
-   "heim": "SG Lingen-Lohne II",
-   "gast": "TuS Bramsche",
-   "ergebnis": ""
-  },
-  {
    "nr": 12,
    "datum": "2027-02-19",
    "zeit": "",
@@ -231,6 +222,15 @@
    "halle": "808146",
    "heim": "JSG Eicken-Buer-Oldendorf",
    "gast": "HSG Osnabrück",
+   "ergebnis": ""
+  },
+  {
+   "nr": 9,
+   "datum": "2027-02-21",
+   "zeit": "17:00",
+   "halle": "803126",
+   "heim": "SG Lingen-Lohne II",
+   "gast": "TuS Bramsche",
    "ergebnis": ""
   },
   {
@@ -270,21 +270,21 @@
    "ergebnis": ""
   },
   {
-   "nr": 17,
-   "datum": "2027-03-12",
-   "zeit": "",
-   "halle": "803163",
-   "heim": "SG Lingen-Lohne II",
-   "gast": "SG Teuto Handball II",
-   "ergebnis": ""
-  },
-  {
    "nr": 18,
    "datum": "2027-03-13",
    "zeit": "16:15",
    "halle": "803109",
    "heim": "SC Union Emlichheim",
    "gast": "HSG Osnabrück",
+   "ergebnis": ""
+  },
+  {
+   "nr": 17,
+   "datum": "2027-03-14",
+   "zeit": "11:00",
+   "halle": "803163",
+   "heim": "SG Lingen-Lohne II",
+   "gast": "SG Teuto Handball II",
    "ergebnis": ""
   },
   {
@@ -342,15 +342,6 @@
    "ergebnis": ""
   },
   {
-   "nr": 25,
-   "datum": "2027-04-23",
-   "zeit": "",
-   "halle": "803163",
-   "heim": "SG Lingen-Lohne II",
-   "gast": "HSG Nordhorn e.V. II",
-   "ergebnis": ""
-  },
-  {
    "nr": 26,
    "datum": "2027-04-23",
    "zeit": "",
@@ -375,6 +366,15 @@
    "halle": "808126",
    "heim": "TuS Bramsche",
    "gast": "HSG Osnabrück",
+   "ergebnis": ""
+  },
+  {
+   "nr": 25,
+   "datum": "2027-04-25",
+   "zeit": "17:00",
+   "halle": "803163",
+   "heim": "SG Lingen-Lohne II",
+   "gast": "HSG Nordhorn e.V. II",
    "ergebnis": ""
   }
  ],
@@ -454,6 +454,10 @@
   "809108": {
    "name": "Dinklage, SH 2 SZ",
    "adresse": "Schulstraße, 49413 Dinklage"
+  },
+  "803126": {
+   "name": "Lingen, G Johanneum",
+   "adresse": "Kardinal-von-Galen-Straße 7, 49809 Lingen"
   }
  }
 }
