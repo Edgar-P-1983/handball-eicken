@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-12T17:41:00+01:00",
+ "stand": "2026-12-12T17:56:00+01:00",
  "saison": "2026/27",
  "team": "Eickener SpVg",
  "kurz": "ESV",
@@ -2000,9 +2000,8 @@
    "halle": "808103",
    "heim": "TSG 07 Burg Gretesch",
    "gast": "TuS Bramsche",
-   "ergebnis": "28:21",
-   "meeting": 8280470,
-   "live": true
+   "ergebnis": "31:25",
+   "meeting": 8280470
   },
   {
    "nr": 105063,
