@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-12T20:00:00+01:00",
+ "stand": "2026-12-12T20:11:00+01:00",
  "saison": "2026/27",
  "team": "Eickener SpVg",
  "kurz": "ESV",
@@ -12,6 +12,17 @@
  "tabelle": [
   {
    "platz": 1,
+   "team": "Eickener SpVg",
+   "spiele": 10,
+   "s": 7,
+   "u": 2,
+   "n": 1,
+   "tore": "358:309",
+   "diff": 49,
+   "punkte": "16:4"
+  },
+  {
+   "platz": 2,
    "team": "TuS Bramsche",
    "spiele": 10,
    "s": 7,
@@ -20,17 +31,6 @@
    "tore": "316:268",
    "diff": 48,
    "punkte": "15:5"
-  },
-  {
-   "platz": 2,
-   "team": "Eickener SpVg",
-   "spiele": 9,
-   "s": 6,
-   "u": 2,
-   "n": 1,
-   "tore": "320:276",
-   "diff": 44,
-   "punkte": "14:4"
   },
   {
    "platz": 3,
@@ -46,13 +46,13 @@
   {
    "platz": 4,
    "team": "TV 01 Bohmte",
-   "spiele": 9,
+   "spiele": 10,
    "s": 5,
    "u": 0,
-   "n": 4,
-   "tore": "276:279",
-   "diff": -3,
-   "punkte": "10:8"
+   "n": 5,
+   "tore": "309:317",
+   "diff": -8,
+   "punkte": "10:10"
   },
   {
    "platz": 5,
@@ -2010,7 +2010,147 @@
    "halle": "808146",
    "heim": "Eickener SpVg",
    "gast": "TV 01 Bohmte",
-   "ergebnis": ""
+   "ergebnis": "38:33",
+   "meeting": 8280369,
+   "bericht": {
+    "tore": "38:33",
+    "halbzeit": "18:13",
+    "siebenm": [
+     [
+      1,
+      1
+     ],
+     [
+      5,
+      4
+     ]
+    ],
+    "kader": [
+     15,
+     12
+    ],
+    "verlauf": [
+     "02:06H",
+     "03:45H",
+     "04:24H",
+     "06:08H",
+     "06:52H",
+     "07:52H",
+     "08:08H",
+     "09:52H",
+     "10:27H",
+     "10:55G",
+     "11:42H",
+     "12:08G",
+     "13:24H",
+     "13:57G",
+     "15:14G",
+     "15:49G",
+     "18:39H",
+     "19:59G",
+     "20:39H",
+     "20:50G",
+     "21:10G",
+     "21:20G",
+     "21:55H",
+     "22:30H",
+     "24:45G",
+     "25:44H",
+     "26:11H",
+     "27:22G",
+     "28:05H",
+     "28:20G",
+     "29:17G",
+     "30:32G",
+     "30:42H",
+     "30:53G",
+     "31:40H",
+     "32:50H",
+     "36:00H",
+     "36:37G",
+     "36:53G",
+     "37:33H",
+     "37:45G",
+     "38:35G",
+     "39:26G",
+     "39:54H",
+     "40:23H",
+     "40:59G",
+     "41:31G",
+     "42:39G",
+     "43:28H",
+     "45:59G",
+     "46:48H",
+     "47:23H",
+     "47:54G",
+     "48:03H",
+     "50:22G",
+     "50:33H",
+     "51:35H",
+     "51:45G",
+     "52:12H",
+     "53:08H",
+     "53:44G",
+     "53:53H",
+     "54:28G",
+     "54:56H",
+     "55:11G",
+     "56:22H",
+     "56:28G",
+     "57:30H",
+     "58:58G",
+     "59:12H",
+     "59:51G"
+    ],
+    "ereignisse": [
+     [
+      "05:56",
+      "2 Minuten",
+      "G"
+     ],
+     [
+      "07:01",
+      "Auszeit",
+      "G"
+     ],
+     [
+      "18:42",
+      "Verwarnung",
+      "G"
+     ],
+     [
+      "19:50",
+      "2 Minuten",
+      "H"
+     ],
+     [
+      "24:50",
+      "Auszeit",
+      "H"
+     ],
+     [
+      "33:56",
+      "7m verworfen",
+      "G"
+     ],
+     [
+      "40:55",
+      "2 Minuten",
+      "H"
+     ],
+     [
+      "41:37",
+      "Auszeit",
+      "H"
+     ],
+     [
+      "50:02",
+      "Auszeit",
+      "G"
+     ]
+    ],
+    "meeting": 8280369
+   }
   },
   {
    "nr": 105064,
@@ -2019,7 +2159,7 @@
    "halle": "809137",
    "heim": "HSG Hunte-Aue Löwen",
    "gast": "FC Schüttorf 09",
-   "ergebnis": "13:11",
+   "ergebnis": "14:11",
    "meeting": 8280447,
    "live": true
   },
@@ -2030,7 +2170,9 @@
    "halle": "809140",
    "heim": "SFN Vechta",
    "gast": "HSG Nordhorn e.V. II",
-   "ergebnis": ""
+   "ergebnis": "3:1",
+   "meeting": 8280405,
+   "live": true
   },
   {
    "nr": 105046,
@@ -2618,9 +2760,9 @@
  "berichtUrl": "https://hvnb-handball.liga.nu/cgi-bin/WebObjects/nuLigaHBDE.woa/wa/groupMeetingReport?championship=HVNB+26%2F27&group=489364&meeting=",
  "berichtPdf": "https://hvnb-handball.liga.nu/cgi-bin/WebObjects/nuLigaDokumentHBDE.woa/wa/nuDokument?dokument=meetingReportHB&meeting=",
  "letzteMeldung": {
-  "title": "🤝 Unentschieden 34:34",
-  "body": "ESV 1. Herren vs\nTuS Bramsche",
-  "url": "https://edgar-p-1983.github.io/handball-eicken/?t=herren1&g=105057",
-  "tag": "erg-herren1-105057"
+  "title": "🏆 Sieg 38:33",
+  "body": "ESV 1. Herren vs\nTV 01 Bohmte",
+  "url": "https://edgar-p-1983.github.io/handball-eicken/?t=herren1&g=105063",
+  "tag": "erg-herren1-105063"
  }
 }
