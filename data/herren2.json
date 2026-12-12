@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-12T17:56:00+01:00",
+ "stand": "2026-12-12T18:07:00+01:00",
  "saison": "2026/27",
  "team": "Eickener SpVg II",
  "kurz": "ESV",
@@ -1548,7 +1548,9 @@
    "halle": "808180",
    "heim": "TV Georgsmarienhütte IV",
    "gast": "SV Alemannia Salzbergen",
-   "ergebnis": ""
+   "ergebnis": "2:6",
+   "meeting": 8261045,
+   "live": true
   },
   {
    "nr": 37,

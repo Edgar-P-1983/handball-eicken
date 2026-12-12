@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-12T17:56:00+01:00",
+ "stand": "2026-12-12T18:07:00+01:00",
  "saison": "2026/27",
  "team": "JSG Eicken-Buer-Oldendorf",
  "altersklasse": "Weibliche C-Jugend",
@@ -32,6 +32,17 @@
   },
   {
    "platz": 3,
+   "team": "HSG Osnabrück",
+   "spiele": 6,
+   "s": 4,
+   "u": 0,
+   "n": 2,
+   "tore": "163:152",
+   "diff": 11,
+   "punkte": "8:4"
+  },
+  {
+   "platz": 4,
    "team": "TSG 07 Burg Gretesch II",
    "spiele": 5,
    "s": 3,
@@ -39,17 +50,6 @@
    "n": 2,
    "tore": "118:113",
    "diff": 5,
-   "punkte": "6:4"
-  },
-  {
-   "platz": 4,
-   "team": "HSG Osnabrück",
-   "spiele": 5,
-   "s": 3,
-   "u": 0,
-   "n": 2,
-   "tore": "118:133",
-   "diff": -15,
    "punkte": "6:4"
   },
   {
@@ -77,13 +77,13 @@
   {
    "platz": 7,
    "team": "VfL Bad Iburg",
-   "spiele": 4,
+   "spiele": 5,
    "s": 1,
    "u": 0,
-   "n": 3,
-   "tore": "58:88",
-   "diff": -30,
-   "punkte": "2:6"
+   "n": 4,
+   "tore": "77:133",
+   "diff": -56,
+   "punkte": "2:8"
   },
   {
    "platz": 8,
@@ -2346,9 +2346,7 @@
    "halle": "808104",
    "heim": "HSG Osnabrück",
    "gast": "VfL Bad Iburg",
-   "ergebnis": "45:19",
-   "meeting": 8267664,
-   "live": true
+   "ergebnis": ""
   },
   {
    "nr": 25,
