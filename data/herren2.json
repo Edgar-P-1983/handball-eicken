@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-12T17:10:00+01:00",
+ "stand": "2026-12-12T17:20:00+01:00",
  "saison": "2026/27",
  "team": "Eickener SpVg II",
  "kurz": "ESV",
@@ -38,13 +38,13 @@
   {
    "platz": 1,
    "team": "Eickener SpVg II",
-   "spiele": 7,
-   "s": 6,
+   "spiele": 8,
+   "s": 7,
    "u": 1,
    "n": 0,
-   "tore": "221:151",
-   "diff": 70,
-   "punkte": "13:1"
+   "tore": "268:168",
+   "diff": 100,
+   "punkte": "15:1"
   },
   {
    "platz": 2,
@@ -115,13 +115,13 @@
   {
    "platz": 8,
    "team": "SV Concordia Belm-Powe e.V. II",
-   "spiele": 7,
+   "spiele": 8,
    "s": 2,
    "u": 0,
-   "n": 5,
-   "tore": "163:245",
-   "diff": -82,
-   "punkte": "4:10"
+   "n": 6,
+   "tore": "180:292",
+   "diff": -112,
+   "punkte": "4:12"
   },
   {
    "platz": 9,
@@ -1382,9 +1382,155 @@
    "halle": "808146",
    "heim": "Eickener SpVg II",
    "gast": "SV Concordia Belm-Powe e.V. II",
-   "ergebnis": "45:16",
+   "ergebnis": "47:17",
    "meeting": 8261036,
-   "live": true
+   "bericht": {
+    "tore": "47:17",
+    "halbzeit": "22:6",
+    "siebenm": [
+     [
+      7,
+      5
+     ],
+     [
+      5,
+      0
+     ]
+    ],
+    "kader": [
+     16,
+     11
+    ],
+    "verlauf": [
+     "00:29H",
+     "04:24H",
+     "04:49G",
+     "05:42H",
+     "08:23H",
+     "08:51H",
+     "10:02H",
+     "10:43G",
+     "11:03H",
+     "11:32H",
+     "12:36H",
+     "13:01H",
+     "13:34H",
+     "14:46G",
+     "15:43H",
+     "17:06H",
+     "17:21H",
+     "17:53G",
+     "18:26H",
+     "19:48H",
+     "20:12G",
+     "22:20H",
+     "22:51H",
+     "24:21G",
+     "24:28H",
+     "26:06H",
+     "27:20H",
+     "28:47H",
+     "30:24G",
+     "31:26H",
+     "33:01H",
+     "34:03H",
+     "35:42G",
+     "35:51H",
+     "36:12G",
+     "36:20H",
+     "37:11G",
+     "37:37H",
+     "37:58G",
+     "39:09G",
+     "40:20G",
+     "42:13H",
+     "42:45H",
+     "44:29H",
+     "45:30H",
+     "46:07H",
+     "47:22H",
+     "48:27H",
+     "49:24H",
+     "50:19H",
+     "51:52H",
+     "52:18G",
+     "52:28H",
+     "52:57H",
+     "53:41H",
+     "54:28H",
+     "55:55H",
+     "56:16G",
+     "56:59H",
+     "57:21G",
+     "57:37H",
+     "58:59H",
+     "59:23G",
+     "60:00H"
+    ],
+    "ereignisse": [
+     [
+      "03:29",
+      "Verwarnung",
+      "G"
+     ],
+     [
+      "08:06",
+      "7m verworfen",
+      "G"
+     ],
+     [
+      "09:47",
+      "2 Minuten",
+      "G"
+     ],
+     [
+      "21:08",
+      "7m verworfen",
+      "H"
+     ],
+     [
+      "21:11",
+      "Auszeit",
+      "G"
+     ],
+     [
+      "21:38",
+      "7m verworfen",
+      "G"
+     ],
+     [
+      "38:38",
+      "7m verworfen",
+      "H"
+     ],
+     [
+      "43:11",
+      "2 Minuten",
+      "H"
+     ],
+     [
+      "45:19",
+      "7m verworfen",
+      "G"
+     ],
+     [
+      "45:59",
+      "7m verworfen",
+      "G"
+     ],
+     [
+      "49:12",
+      "Auszeit",
+      "H"
+     ],
+     [
+      "54:13",
+      "7m verworfen",
+      "G"
+     ]
+    ],
+    "meeting": 8261036
+   }
   },
   {
    "nr": 38,
@@ -1939,9 +2085,9 @@
   }
  },
  "letzteMeldung": {
-  "title": "🏆 Sieg 34:23",
-  "body": "ESV 2. Herren vs\nTV Georgsmarienhütte IV",
-  "url": "https://edgar-p-1983.github.io/handball-eicken/?t=herren2&g=13",
-  "tag": "erg-herren2-13"
+  "title": "🏆 Sieg 47:17",
+  "body": "ESV 2. Herren vs\nSV Concordia Belm-Powe II",
+  "url": "https://edgar-p-1983.github.io/handball-eicken/?t=herren2&g=36",
+  "tag": "erg-herren2-36"
  }
 }
