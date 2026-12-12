@@ -21,7 +21,7 @@
 // deren Schlüssel und die gewählten Mannschaften – beim Abschalten wird alles gelöscht.
 
 import {vapid, sendPush} from './push.js';
-import {parseLive} from './live.js';
+import {parseLive, seitenZeit} from './live.js';
 
 const ORIGINS = ['https://edgar-p-1983.github.io'];
 const ORS = 'https://api.heigit.org/openrouteservice/v2/directions/driving-car/json';
@@ -304,7 +304,12 @@ async function notify(req, env) {
 
 // ---------- Live-Stände aus dem öffentlichen nuLiga-Spielplan (dieselbe Seite wie die Automatik)
 const NULIGA = 'https://hvnb-handball.liga.nu/cgi-bin/WebObjects/nuLigaHBDE.woa/wa/groupPage?displayTyp=gesamt&displayDetail=meetings';
-const LIVE_TTL = 45000;
+// nuLiga liefert die Seite über einen Zwischenspeicher (gemessen: max-age=900, also 15 Minuten).
+// Schneller abfragen bringt nichts – der Dienst hält den Stand deshalb bis nuLiga ihn freigibt,
+// holt dann sofort neu und meldet der App, von wann der Stand ist (seite) und wann der nächste kommt (neu).
+const LIVE_TTL = 45000;        // falls nuLiga keine Zeitangaben schickt
+const LIVE_MIN = 20000;        // frühestens so oft erneut bei nuLiga nachfragen
+const LIVE_MAX = 15 * 60000;   // höchstens so lange festhalten
 const MEM = new Map();   // Zwischenspeicher pro Cloudflare-Instanz
 
 async function teamsIndex() {
@@ -326,16 +331,21 @@ async function live(url) {
   if (!t || !/^\d{3,9}$/.test(t.group)) throw new Fehler(404, 'unbekannt');
   const key = 'live:' + t.group;
   const c = MEM.get(key);
-  if (c && Date.now() - c.t < LIVE_TTL) return c.v;
+  const jetzt = Date.now();
+  if (c && jetzt < c.bis) return {...c.v, team: id};
   if (!/^[A-Za-z0-9+%]{3,40}$/.test(t.ch)) throw new Fehler(404, 'unbekannt');
   const q = NULIGA + '&championship=' + t.ch + '&group=' + t.group;
-  const r = await fetch(q, {headers: {'User-Agent': UA, 'Accept': 'text/html'}, cf: {cacheTtl: 40, cacheEverything: true}});
+  const r = await fetch(q, {headers: {'User-Agent': UA, 'Accept': 'text/html'}});
   if (!r.ok) throw new Fehler(502, 'nuliga-' + r.status);
   const spiele = parseLive(await r.text());
   if (!spiele) throw new Fehler(502, 'spielplan');
-  const v = {team: id, stand: new Date().toISOString(), spiele};
-  MEM.set(key, {t: Date.now(), v});
-  return v;
+  const {seite, neu} = seitenZeit(r.headers, jetzt, LIVE_TTL);
+  // Nie einen älteren Stand übernehmen (falls nuLiga mehrere Zwischenspeicher mit verschiedenem Alter hat)
+  const v = c && c.seite > seite ? {...c.v, stand: new Date(jetzt).toISOString()}
+    : {team: id, stand: new Date(jetzt).toISOString(), seite: new Date(seite).toISOString(), neu: new Date(neu).toISOString(), spiele};
+  const bis = jetzt + Math.min(LIVE_MAX, Math.max(LIVE_MIN, neu - jetzt + 2000));
+  MEM.set(key, {bis, seite: Math.max(seite, c ? c.seite : 0), v});
+  return {...v, team: id};
 }
 
 // ---------- Anstoß der GitHub-Automatik (GitHub startet Zeitpläne oft nur stündlich)

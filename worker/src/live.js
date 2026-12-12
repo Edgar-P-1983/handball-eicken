@@ -33,3 +33,15 @@ export function parseLive(html) {
   return null;
 }
 
+
+// Von wann ist der Stand auf der nuLiga-Seite und wann gibt nuLiga den nächsten frei?
+// nuLiga liefert über einen Zwischenspeicher aus: Date − Age = Zeitpunkt des Stands, plus max-age = nächster Stand.
+export function seitenZeit(h, jetzt = Date.now(), ersatz = 45000) {
+  const date = Date.parse(h.get('Date') || '');
+  const age = parseInt(h.get('Age') || '0', 10);
+  const m = /max-age=(\d+)/i.exec(h.get('Cache-Control') || '');
+  let seite = isFinite(date) ? date - (age > 0 ? age * 1000 : 0) : jetzt;
+  if (seite > jetzt + 60000 || seite < jetzt - 86400000) seite = jetzt;   // unplausible Serverzeit
+  const neu = m && +m[1] > 0 ? seite + parseInt(m[1], 10) * 1000 : jetzt + ersatz;
+  return {seite, neu};
+}
