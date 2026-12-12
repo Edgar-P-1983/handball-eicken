@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-11T05:59:00+01:00",
+ "stand": "2026-12-12T05:51:00+01:00",
  "saison": "2026/27",
  "team": "JSG Eicken-Buer-Oldendorf",
  "kurz": "JSG",
@@ -1014,15 +1014,6 @@
    "ergebnis": ""
   },
   {
-   "nr": 36,
-   "datum": "2026-12-13",
-   "zeit": "15:00",
-   "halle": "808134",
-   "heim": "JMSG Teuto Osnabrück",
-   "gast": "TuS Haren II",
-   "ergebnis": ""
-  },
-  {
    "nr": 37,
    "datum": "2026-12-19",
    "zeit": "13:00",
@@ -1048,6 +1039,16 @@
    "heim": "SSC Dodesheide",
    "gast": "SG Neuenhaus/Uelsen II",
    "ergebnis": ""
+  },
+  {
+   "nr": 36,
+   "datum": "2026-12-31",
+   "zeit": "23:00",
+   "halle": "808134",
+   "heim": "JMSG Teuto Osnabrück",
+   "gast": "TuS Haren II",
+   "ergebnis": "",
+   "verlegt": true
   },
   {
    "nr": 42,

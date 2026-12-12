@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-11T05:59:00+01:00",
+ "stand": "2026-12-12T05:51:00+01:00",
  "saison": "2026/27",
  "team": "JSG Eicken-Buer-Oldendorf",
  "kurz": "JSG",
@@ -252,21 +252,21 @@
    "ergebnis": ""
   },
   {
+   "nr": 14,
+   "datum": "2027-02-28",
+   "zeit": "11:00",
+   "halle": "808128",
+   "heim": "TuS Bramsche",
+   "gast": "SC Union Emlichheim",
+   "ergebnis": ""
+  },
+  {
    "nr": 15,
    "datum": "2027-02-28",
    "zeit": "12:00",
    "halle": "809107",
    "heim": "TV Dinklage",
    "gast": "HSG Nordhorn e.V. II",
-   "ergebnis": ""
-  },
-  {
-   "nr": 14,
-   "datum": "2027-02-28",
-   "zeit": "15:00",
-   "halle": "808126",
-   "heim": "TuS Bramsche",
-   "gast": "SC Union Emlichheim",
    "ergebnis": ""
   },
   {

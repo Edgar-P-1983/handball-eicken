@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-11T05:59:00+01:00",
+ "stand": "2026-12-12T05:51:00+01:00",
  "saison": "2026/27",
  "team": "JSG Eicken-Buer-Oldendorf",
  "kurz": "JSG",
@@ -153,15 +153,6 @@
    "ergebnis": ""
   },
   {
-   "nr": 5,
-   "datum": "2027-02-05",
-   "zeit": "",
-   "halle": "809143",
-   "heim": "TuS Lemförde",
-   "gast": "SV Eversburg",
-   "ergebnis": ""
-  },
-  {
    "nr": 7,
    "datum": "2027-02-05",
    "zeit": "",
@@ -177,6 +168,15 @@
    "halle": "808125",
    "heim": "TV 01 Bohmte",
    "gast": "SSC Dodesheide II",
+   "ergebnis": ""
+  },
+  {
+   "nr": 5,
+   "datum": "2027-02-06",
+   "zeit": "15:30",
+   "halle": "809143",
+   "heim": "TuS Lemförde",
+   "gast": "SV Eversburg",
    "ergebnis": ""
   },
   {
@@ -234,15 +234,6 @@
    "ergebnis": ""
   },
   {
-   "nr": 15,
-   "datum": "2027-02-26",
-   "zeit": "",
-   "halle": "809143",
-   "heim": "TuS Lemförde",
-   "gast": "SSC Dodesheide II",
-   "ergebnis": ""
-  },
-  {
    "nr": 16,
    "datum": "2027-02-28",
    "zeit": "11:00",
@@ -258,6 +249,15 @@
    "halle": "808129",
    "heim": "VfL Bad Iburg",
    "gast": "SV Eversburg",
+   "ergebnis": ""
+  },
+  {
+   "nr": 15,
+   "datum": "2027-02-28",
+   "zeit": "13:00",
+   "halle": "809143",
+   "heim": "TuS Lemförde",
+   "gast": "SSC Dodesheide II",
    "ergebnis": ""
   },
   {
@@ -279,15 +279,6 @@
    "ergebnis": ""
   },
   {
-   "nr": 19,
-   "datum": "2027-03-12",
-   "zeit": "",
-   "halle": "809143",
-   "heim": "TuS Lemförde",
-   "gast": "TV Georgsmarienhütte II",
-   "ergebnis": ""
-  },
-  {
    "nr": 18,
    "datum": "2027-03-13",
    "zeit": "15:15",
@@ -303,6 +294,15 @@
    "halle": "808146",
    "heim": "JSG Eicken-Buer-Oldendorf",
    "gast": "SSC Dodesheide II",
+   "ergebnis": ""
+  },
+  {
+   "nr": 19,
+   "datum": "2027-03-13",
+   "zeit": "18:00",
+   "halle": "809143",
+   "heim": "TuS Lemförde",
+   "gast": "TV Georgsmarienhütte II",
    "ergebnis": ""
   },
   {
@@ -351,21 +351,21 @@
    "ergebnis": ""
   },
   {
-   "nr": 27,
-   "datum": "2027-04-23",
-   "zeit": "",
-   "halle": "809143",
-   "heim": "TuS Lemförde",
-   "gast": "THC Westerkappeln",
-   "ergebnis": ""
-  },
-  {
    "nr": 28,
    "datum": "2027-04-23",
    "zeit": "",
    "halle": "808132",
    "heim": "TV Georgsmarienhütte II",
    "gast": "VfL Bad Iburg",
+   "ergebnis": ""
+  },
+  {
+   "nr": 27,
+   "datum": "2027-04-24",
+   "zeit": "15:30",
+   "halle": "809143",
+   "heim": "TuS Lemförde",
+   "gast": "THC Westerkappeln",
    "ergebnis": ""
   },
   {

@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-11T05:59:00+01:00",
+ "stand": "2026-12-12T05:51:00+01:00",
  "saison": "2026/27",
  "team": "JSG Eicken-Buer-Oldendorf",
  "kurz": "JSG",
@@ -182,15 +182,6 @@
    "ergebnis": ""
   },
   {
-   "nr": 10,
-   "datum": "2027-01-22",
-   "zeit": "",
-   "halle": "809143",
-   "heim": "TuS Lemförde",
-   "gast": "SSC Dodesheide",
-   "ergebnis": ""
-  },
-  {
    "nr": 6,
    "datum": "2027-01-24",
    "zeit": "13:00",
@@ -206,6 +197,15 @@
    "halle": "809133",
    "heim": "SV SW Osterfeine",
    "gast": "SV Rot-Weiß Damme",
+   "ergebnis": ""
+  },
+  {
+   "nr": 10,
+   "datum": "2027-01-24",
+   "zeit": "15:20",
+   "halle": "809143",
+   "heim": "TuS Lemförde",
+   "gast": "SSC Dodesheide",
    "ergebnis": ""
   },
   {
@@ -272,21 +272,21 @@
    "ergebnis": ""
   },
   {
-   "nr": 19,
-   "datum": "2027-02-12",
-   "zeit": "",
-   "halle": "809143",
-   "heim": "TuS Lemförde",
-   "gast": "SV Rot-Weiß Damme",
-   "ergebnis": ""
-  },
-  {
    "nr": 20,
    "datum": "2027-02-12",
    "zeit": "",
    "halle": "808107",
    "heim": "SSC Dodesheide",
    "gast": "TV Georgsmarienhütte",
+   "ergebnis": ""
+  },
+  {
+   "nr": 19,
+   "datum": "2027-02-13",
+   "zeit": "13:30",
+   "halle": "809143",
+   "heim": "TuS Lemförde",
+   "gast": "SV Rot-Weiß Damme",
    "ergebnis": ""
   },
   {
@@ -353,15 +353,6 @@
    "ergebnis": ""
   },
   {
-   "nr": 27,
-   "datum": "2027-03-05",
-   "zeit": "",
-   "halle": "809143",
-   "heim": "TuS Lemförde",
-   "gast": "JSG Eicken-Buer-Oldendorf",
-   "ergebnis": ""
-  },
-  {
    "nr": 28,
    "datum": "2027-03-05",
    "zeit": "",
@@ -386,6 +377,15 @@
    "halle": "808132",
    "heim": "TV Georgsmarienhütte",
    "gast": "SV Rot-Weiß Damme",
+   "ergebnis": ""
+  },
+  {
+   "nr": 27,
+   "datum": "2027-03-06",
+   "zeit": "14:45",
+   "halle": "809143",
+   "heim": "TuS Lemförde",
+   "gast": "JSG Eicken-Buer-Oldendorf",
    "ergebnis": ""
   },
   {
@@ -452,21 +452,21 @@
    "ergebnis": ""
   },
   {
-   "nr": 39,
-   "datum": "2027-04-09",
-   "zeit": "",
-   "halle": "809143",
-   "heim": "TuS Lemförde",
-   "gast": "SV SW Osterfeine",
-   "ergebnis": ""
-  },
-  {
    "nr": 40,
    "datum": "2027-04-09",
    "zeit": "",
    "halle": "",
    "heim": "spielfrei",
    "gast": "HSG Hunte-Aue Löwen",
+   "ergebnis": ""
+  },
+  {
+   "nr": 39,
+   "datum": "2027-04-10",
+   "zeit": "13:00",
+   "halle": "809143",
+   "heim": "TuS Lemförde",
+   "gast": "SV SW Osterfeine",
    "ergebnis": ""
   },
   {
