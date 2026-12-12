@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-12T15:41:00+01:00",
+ "stand": "2026-12-12T17:10:00+01:00",
  "saison": "2026/27",
  "team": "Eickener SpVg II",
  "kurz": "ESV",
@@ -1382,7 +1382,9 @@
    "halle": "808146",
    "heim": "Eickener SpVg II",
    "gast": "SV Concordia Belm-Powe e.V. II",
-   "ergebnis": ""
+   "ergebnis": "45:16",
+   "meeting": 8261036,
+   "live": true
   },
   {
    "nr": 38,
