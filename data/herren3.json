@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-12T18:40:00+01:00",
+ "stand": "2026-12-12T19:11:00+01:00",
  "saison": "2026/27",
  "team": "Eickener SpVg III",
  "kurz": "ESV",
@@ -1246,7 +1246,8 @@
    "halle": "808102",
    "heim": "SV 1916 Osnabrück",
    "gast": "TSG 07 Burg Gretesch III",
-   "ergebnis": ""
+   "ergebnis": "37:16",
+   "meeting": 8261095
   },
   {
    "nr": 39,
@@ -1255,7 +1256,7 @@
    "halle": "808180",
    "heim": "TV Georgsmarienhütte IV",
    "gast": "SV Alemannia Salzbergen",
-   "ergebnis": "17:20",
+   "ergebnis": "24:31",
    "meeting": 8261045,
    "live": true
   },
