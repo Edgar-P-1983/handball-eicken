@@ -35,6 +35,7 @@
 :root{color-scheme:light;--bg:#f2f3f5;--card:#fff;--ink:#1c2024;--muted:#687079;--line:#e7e9ec;--soft:#f6f7f8;--win:#1f9d55;--loss:#e5484d;--draw:#8a9199;
  --acc:#ffcc00;--accInk:#1c2024;--accSoft:#fff2b8;--accLine:#f5d24a}
 *{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums;overflow-x:clip}
 a{color:inherit}
 button{font:inherit;color:inherit}
@@ -386,17 +387,28 @@ body.has-a2hs .toast{bottom:calc(max(10px,env(safe-area-inset-bottom)) + 76px)}
 .hcur button{all:unset;cursor:pointer;flex:none;font-weight:700;font-size:14px;min-height:40px;padding:0 12px;border-radius:10px;background:#fff;box-shadow:inset 0 0 0 1px var(--accLine)}
 .or{display:flex;align-items:center;gap:10px;margin:14px 0;font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
 .or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
-.tickc{margin-top:12px;display:grid;gap:8px;justify-items:center}
-.tickc .rbtn{width:auto}
-.tickc .note{margin:0;text-align:center}
-.tickc .note:empty{display:none}
+.dbd .card.tkc{padding:0}
+.tkh{display:flex;align-items:center;gap:10px;padding:12px 16px}
+.tkh b{display:flex;align-items:center;gap:9px;flex:1;font-size:15px}
+.tkh a{font-size:13px;font-weight:600;color:var(--muted);text-decoration:none;padding:6px 2px}
+.ldot{flex:none;width:9px;height:9px;border-radius:50%;background:#b4bac1}
+.ldot.an{background:var(--loss);animation:ldp 1.6s ease-out infinite}
+@keyframes ldp{0%{box-shadow:0 0 0 0 rgba(229,72,77,.55)}70%,100%{box-shadow:0 0 0 7px rgba(229,72,77,0)}}
+.tkb{display:grid;gap:10px;justify-items:center;padding:0 16px 16px}
+.tkb .rbtn{width:auto}
+.tkb .note{margin:0;text-align:center;font-size:13px;line-height:1.45}
+.tkb .note:empty{display:none}
+.tkc iframe.ticker{display:block;width:100%;height:min(500px,64vh);border:0;border-top:1px solid var(--line);background:#fff}
+.tkfoot{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 12px;padding:10px 16px 12px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
+.tkfoot .lnkb{font-weight:600}
+.lvb{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border-radius:99px;background:var(--loss);color:#fff;font-size:18px;font-weight:800;letter-spacing:.06em;line-height:1}
+.lvb i{width:8px;height:8px;border-radius:50%;background:#fff;animation:lvb 1.4s ease-in-out infinite}
+@keyframes lvb{50%{opacity:.25}}
+@media (prefers-reduced-motion:reduce){.ldot.an,.lvb i{animation:none}}
 .tauto{display:flex;align-items:center;gap:8px;font-size:13.5px;color:var(--muted);cursor:pointer}
 .tauto input{width:18px;height:18px;margin:0;accent-color:#1f9d55}
 .lnkb{all:unset;cursor:pointer;color:inherit;font-weight:600;text-decoration:underline}
 .lnkb:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-#ticker-box{width:100%}
-#ticker-box:empty{display:none}
-iframe.ticker{display:block;width:100%;height:min(620px,70vh);border:0;border-radius:12px;background:var(--soft);box-shadow:inset 0 0 0 1px var(--line)}
 .prows{display:grid;gap:8px;margin-top:14px}
 .prow{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:12px;min-height:56px;padding:8px 12px 8px 14px;border-radius:12px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line)}
 .prow.all{background:var(--soft)}
@@ -608,7 +620,7 @@ iframe.ticker{display:block;width:100%;height:min(620px,70vh);border:0;border-ra
 {
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const BUILD = '20261212180700';
+const BUILD = '20261212183851';
 let TEAMS = [], TBY = {}, IDX = null;
 let FAV = [];
 try { FAV = JSON.parse(localStorage.getItem('hb-fav') || '[]'); if (!Array.isArray(FAV)) FAV = []; } catch (e) { FAV = []; }
@@ -814,9 +826,11 @@ function openGame(teamId, nr, opt) {
     tripHall = g.halle;
     const lsc = liveSc(g), lv = mine && (lsc || imFenster(D, g)), tu = lv ? tickerUrl(teamId, g) : '';
     tickLoad = tu && (tickAuto() || (opt && opt.ticker)) ? (opt && opt.ticker ? 'knopf' : 'auto') : '';
-    const tick = tu ? '<div class="tickc"><p class="note" id="dlg-next">' + nextTxt(g) + '</p>' + (tickLoad ? '' : '<button class="rbtn dark" type="button" id="ticker-open" data-url="' + esc(tu) + '">' + icon('list') + 'Live-Ticker anzeigen</button>' +
-      '<label class="tauto"><input type="checkbox" id="ticker-auto"> Künftig bei laufenden Spielen direkt laden</label>') + '<div id="ticker-box" data-url="' + esc(tu) + '"></div></div>' : '';
-    html = '<div class="card full"><div class="dsc">' + side(g.heim) + '<div class="big" id="dlg-live">' + (lv ? liveBig(g) : esc(g.zeit || '–') + '<small>' + (g.datum ? (g.zeit ? 'Anwurf' : 'Uhrzeit offen') : 'Termin offen') + '</small>') + '</div>' + side(g.gast) + '</div>' + where + tick + '<div class="trip" id="trip" aria-live="polite">' + routeBtn(T.id, g.halle) + '</div></div>' +
+    const tick = tu ? '<div class="card full tkc" id="tick-card" data-url="' + esc(tu) + '"><div class="tkh"><b><span class="ldot' + (laeuft(g) ? ' an' : '') + '" aria-hidden="true"></span>Live-Ticker</b>' +
+      '<a href="' + esc(tu) + '" target="_blank" rel="noopener" id="ticker-ext" aria-label="Live-Ticker bei nuLiga in neuem Fenster öffnen">nuLiga ↗</a></div>' +
+      '<div class="tkb" id="ticker-box"><p class="note" id="dlg-next">' + nextTxt(g) + '</p>' + (tickLoad ? '' : '<button class="rbtn dark" type="button" id="ticker-open" data-url="' + esc(tu) + '">' + icon('list') + 'Live-Ticker anzeigen</button>' +
+      '<label class="tauto"><input type="checkbox" id="ticker-auto"> Künftig bei laufenden Spielen direkt laden</label>') + '</div></div>' : '';
+    html = '<div class="card full"><div class="dsc">' + side(g.heim) + '<div class="big" id="dlg-live">' + (lv ? liveBig(g) : esc(g.zeit || '–') + '<small>' + (g.datum ? (g.zeit ? 'Anwurf' : 'Uhrzeit offen') : 'Termin offen') + '</small>') + '</div>' + side(g.gast) + '</div>' + where + '<div class="trip" id="trip" aria-live="polite">' + routeBtn(T.id, g.halle) + '</div></div>' + tick +
       '<div class="card full"><h3>Formcheck</h3><div class="cmp">' + hd +
       row('Tabellenplatz', pl(g.heim), pl(g.gast)) + row('Punkte', pk(g.heim), pk(g.gast)) + row('Siege–Unent.–Niederl.', sun(g.heim), sun(g.gast)) +
       row('Letzte 3 Spiele', last(L), last(R)) + '</div>' +
@@ -833,7 +847,7 @@ function openGame(teamId, nr, opt) {
   const dl = $('dlg'); try { if (!dl.open) dl.showModal(); } catch (e) { dl.setAttribute('open', ''); }
   dl.scrollTop = 0;
   if (tripHall) fillTrip(tripHall, teamId);
-  if (tickLoad) { const tb = $('ticker-box'); loadTicker(tb.dataset.url, tickLoad); }
+  if (tickLoad) loadTicker($('tick-card').dataset.url, tickLoad);
   if (A) { const svg = $('chart'), hzm = HZM(), draw = () => drawChart(svg, A, P, short(pn), short(on), hzm); if (chartRO) chartRO.disconnect(); chartRO = new ResizeObserver(draw); chartRO.observe(svg); draw(); }
 }
 function closeDlg() { const dl = $('dlg'); if (chartRO) { chartRO.disconnect(); chartRO = null; } try { dl.close(); } catch (e) { dl.removeAttribute('open'); } DLG = null; if (liveDirty) { liveDirty = false; render(); } }
@@ -1273,10 +1287,15 @@ function updDlgLive() {
   if (!g || !g.live) return;
   el.innerHTML = liveBig(g);
   const nx = $('dlg-next'); if (nx) nx.innerHTML = nextTxt(g);
-  const tb = $('ticker-open'); if (tb && g.meeting) tb.dataset.url = tickerUrl(DLG.team, g);
-  const bx = $('ticker-box'); if (bx && g.meeting && !bx.firstChild) bx.dataset.url = tickerUrl(DLG.team, g);
+  if (g.meeting && !DLG.tk) {
+    const u = tickerUrl(DLG.team, g), tb = $('ticker-open'), tc = $('tick-card'), te = $('ticker-ext');
+    if (tb) tb.dataset.url = u; if (tc) tc.dataset.url = u; if (te) te.href = u;
+  }
 }
+const laeuft = g => !!(g.datum && g.zeit && when(g).getTime() <= Date.now() && when(g).getTime() + DAUER() > Date.now());
+// Ist der Ticker offen und läuft das Spiel, steht oben nur "Live" – den Stand zeigt der Ticker (sonst zwei verschiedene Stände)
 function liveBig(g) {
+  if (DLG && DLG.tk && laeuft(g)) return '<span class="lvb"><i aria-hidden="true"></i>LIVE</span><small>Spielstand im Ticker</small>';
   const sc = liveSc(g), lauf = when(g).getTime() + DAUER() > Date.now();
   return sc ? sc.join(':') + '<small>' + (lauf ? (g.liveStand ? 'Stand ' + uhr(g.liveStand) + ' Uhr' : 'Live-Stand') : 'vorläufig – Spielbericht folgt') + '</small>'
     : esc(g.zeit || '–') + '<small>' + (when(g).getTime() <= Date.now() ? 'Spiel läuft' : 'Anwurf') + '</small>';
@@ -1284,9 +1303,9 @@ function liveBig(g) {
 // Hinweis unter dem Stand: wie alt der Spielplan-Stand ist und wann der nächste kommt
 function nextTxt(g) {
   const now = Date.now(), lauf = g.datum && g.zeit && when(g).getTime() <= now && when(g).getTime() + DAUER() > now;
-  if (!lauf) return g.datum && g.zeit && when(g).getTime() > now ? 'Jedes Tor siehst du im offiziellen Live-Ticker.' : '';
+  if (!lauf) return g.datum && g.zeit && when(g).getTime() > now ? 'Im offiziellen Ticker von nuLiga siehst du während des Spiels jedes Tor sofort.' : '';
   const n = Date.parse(g.liveNeu || ''), t = Math.round((g.liveTakt || 0) / 60e3), min = t >= 2 && t <= 60 ? t : 15;
-  return 'nuLiga aktualisiert den Spielplan nur etwa alle ' + min + ' Minuten' + (isFinite(n) && n > now ? ', der nächste Stand kommt gegen ' + uhr(g.liveNeu) + ' Uhr' : '') + '. Aktueller ist der Live-Ticker.';
+  return 'Der Stand oben kommt aus dem nuLiga-Spielplan und wird nur etwa alle ' + min + ' Minuten aktualisiert' + (isFinite(n) && n > now ? ' (nächster gegen ' + uhr(g.liveNeu) + ' Uhr)' : '') + '. Im Ticker siehst du jedes Tor sofort.';
 }
 let tickLoad = '';
 const tickAuto = () => getPref('hb-ticker-auto') === 'an';
@@ -1301,13 +1320,17 @@ function renderTickSw() {
   sw.setAttribute('aria-checked', String(tickAuto())); $('tick-st').textContent = tickAuto() ? 'An – der Ticker lädt bei laufenden Spielen sofort' : 'Aus';
 }
 function loadTicker(url, wie) {
-  const box = $('ticker-box'); if (!box || !url) return;
-  box.innerHTML = '<iframe class="ticker" src="' + esc(url) + '" title="Live-Ticker von nuLiga" referrerpolicy="no-referrer"></iframe>' +
-    '<p class="note" style="margin:8px 0 0">Der Ticker kommt direkt von nuLiga. Erscheint hier nichts, <a href="' + esc(url) + '" target="_blank" rel="noopener">öffne ihn in einem neuen Fenster ↗</a>.' +
-    (tickAuto() ? ' <button type="button" class="lnkb" data-tickoff>Nicht mehr automatisch laden</button>' : '') + '</p>';
-  const b = $('ticker-open'); if (b) b.remove();
-  const a = document.querySelector('.tauto'); if (a) a.remove();
+  const box = $('ticker-box'), card = $('tick-card'); if (!box || !card || !url) return;
+  box.outerHTML = '<iframe class="ticker" src="' + esc(url) + '" title="Live-Ticker von nuLiga" referrerpolicy="no-referrer"></iframe>' +
+    '<div class="tkfoot"><span>Direkt von nuLiga. Lädt nichts? Oben auf „nuLiga ↗“ tippen.</span>' +
+    (tickAuto() ? '<button type="button" class="lnkb" data-tickoff>Nicht mehr automatisch laden</button>' : '') + '</div>';
+  const te = $('ticker-ext'); if (te) te.href = url;
   tickLoad = '';
+  if (DLG) {
+    DLG.tk = true;
+    const g = (D.spiele || []).find(x => String(x.nr) === String(DLG.nr)), el = $('dlg-live');
+    if (g && el && laeuft(g)) el.innerHTML = liveBig(g);
+  }
   track(wie === 'auto' ? 'Live-Ticker automatisch' : 'Live-Ticker geöffnet');
 }
 
