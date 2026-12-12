@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-12T16:00:00+01:00",
+ "stand": "2026-12-12T16:10:00+01:00",
  "saison": "2026/27",
  "team": "JSG Eicken-Buer-Oldendorf",
  "altersklasse": "Weibliche C-Jugend",
@@ -22,13 +22,13 @@
   {
    "platz": 2,
    "team": "SSC Dodesheide",
-   "spiele": 5,
-   "s": 4,
+   "spiele": 6,
+   "s": 5,
    "u": 0,
    "n": 1,
-   "tore": "114:67",
-   "diff": 47,
-   "punkte": "8:2"
+   "tore": "139:78",
+   "diff": 61,
+   "punkte": "10:2"
   },
   {
    "platz": 3,
@@ -66,13 +66,13 @@
   {
    "platz": 6,
    "team": "JSG Eicken-Buer-Oldendorf",
-   "spiele": 6,
+   "spiele": 7,
    "s": 2,
    "u": 0,
-   "n": 4,
-   "tore": "133:145",
-   "diff": -12,
-   "punkte": "4:8"
+   "n": 5,
+   "tore": "144:170",
+   "diff": -26,
+   "punkte": "4:10"
   },
   {
    "platz": 7,
@@ -2262,9 +2262,82 @@
    "halle": "808107",
    "heim": "SSC Dodesheide",
    "gast": "JSG Eicken-Buer-Oldendorf",
-   "ergebnis": "19:8",
+   "ergebnis": "25:11",
    "meeting": 8267641,
-   "live": true
+   "bericht": {
+    "tore": "25:11",
+    "halbzeit": "12:5",
+    "siebenm": [
+     [
+      1,
+      1
+     ],
+     [
+      3,
+      2
+     ]
+    ],
+    "kader": [
+     11,
+     11
+    ],
+    "verlauf": [
+     "02:10H",
+     "03:12G",
+     "03:27H",
+     "05:21G",
+     "05:43H",
+     "06:24G",
+     "08:58H",
+     "13:25H",
+     "14:52H",
+     "15:40G",
+     "18:10H",
+     "18:51H",
+     "19:15G",
+     "19:40H",
+     "20:25H",
+     "20:57H",
+     "25:00H",
+     "27:04G",
+     "27:41H",
+     "29:02H",
+     "32:29H",
+     "33:10H",
+     "34:23H",
+     "34:42G",
+     "35:02H",
+     "36:08H",
+     "37:53G",
+     "41:30G",
+     "42:13H",
+     "42:53G",
+     "43:20H",
+     "43:56H",
+     "46:51H",
+     "47:49H",
+     "48:06G",
+     "49:12H"
+    ],
+    "ereignisse": [
+     [
+      "13:23",
+      "2 Minuten",
+      "G"
+     ],
+     [
+      "18:16",
+      "Auszeit",
+      "G"
+     ],
+     [
+      "46:22",
+      "7m verworfen",
+      "G"
+     ]
+    ],
+    "meeting": 8267641
+   }
   },
   {
    "nr": 24,
@@ -2653,9 +2726,9 @@
  "mannschaft": "Weibliche C-Jugend",
  "verein": "JSG Eicken-Buer-Oldendorf",
  "letzteMeldung": {
-  "title": "🏆 Sieg 21:19",
-  "body": "ESV w. C-Jugend vs\nTSV Wallenhorst",
-  "url": "https://edgar-p-1983.github.io/handball-eicken/?t=wC&g=21",
-  "tag": "erg-wC-21"
+  "title": "😔 Niederlage 11:25",
+  "body": "ESV w. C-Jugend vs\nSSC Dodesheide",
+  "url": "https://edgar-p-1983.github.io/handball-eicken/?t=wC&g=23",
+  "tag": "erg-wC-23"
  }
 }
