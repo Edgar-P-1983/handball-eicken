@@ -105,10 +105,12 @@ main{max-width:760px;margin:0 auto;padding:20px 12px 40px}
 .vs .c span{font-size:12px;color:var(--muted)}
 .hero .foot{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;border-top:1px solid var(--line);padding-top:10px;font-size:13px;color:var(--muted)}
 .hero .foot a,.hero .foot button{all:unset;cursor:pointer;font-weight:700;color:var(--ink);min-height:36px;display:inline-flex;align-items:center}
-.hero .foot .acts{display:flex;gap:8px;flex:1 1 100%}
-.hero .foot .acts button{box-sizing:border-box;flex:1 1 0;justify-content:center;gap:6px;min-height:42px;padding:0 12px;border-radius:10px;font-size:14px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line)}
+.hero .foot .acts{display:flex;gap:8px;flex:1 1 100%;justify-content:flex-end}
+.hero .foot .acts button{box-sizing:border-box;flex:1 1 0;justify-content:center;gap:6px;min-height:40px;padding:0 14px;border-radius:999px;font-size:14px;background:var(--soft);box-shadow:inset 0 0 0 1px var(--line)}
 .hero .foot .acts button.route{background:var(--ink);color:#fff;box-shadow:none}
+.hero .foot .acts button .chev{font-size:17px;line-height:1;margin-left:1px}
 .hero .foot .acts button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media (min-width:600px){.hero .foot .acts button{flex:0 0 auto;min-width:136px}}
 .hero.home{box-shadow:inset 0 0 0 2px var(--accLine)}
 .hero+.hero{margin-top:10px}
 .hero.tap{cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .08s ease,box-shadow .15s ease}
@@ -606,7 +608,7 @@ iframe.ticker{display:block;width:100%;height:min(620px,70vh);border:0;border-ra
 {
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const BUILD = '20261212175539';
+const BUILD = '20261212180700';
 let TEAMS = [], TBY = {}, IDX = null;
 let FAV = [];
 try { FAV = JSON.parse(localStorage.getItem('hb-fav') || '[]'); if (!Array.isArray(FAV)) FAV = []; } catch (e) { FAV = []; }
@@ -860,7 +862,7 @@ function heroCard(g, now, showTeam) {
   return '<div class="card hero tap' + (home ? ' home' : '') + '" role="button" tabindex="0" data-team="' + T.id + '" data-nr="' + esc(g.nr) + '" aria-label="Details: ' + esc(g.heim + ' gegen ' + g.gast) + '"><div class="top">' + (showTeam ? tpill(T) : '') + '<span>' + esc(longDate(d)) + '</span>' + (live ? '<span class="pill live">Live</span>' : '') + '</div>' +
     '<div class="vs">' + side(g.heim) + (liveSc(g) ? '<div class="c"><b>' + liveSc(g).join(':') + '</b><span>' + (g.liveStand ? 'Stand ' + uhr(g.liveStand) + ' Uhr' : 'Live-Stand') + '</span></div>' : '<div class="c"><b>' + esc(g.zeit || '–') + '</b><span>' + (g.zeit ? 'Anwurf' : 'Uhrzeit offen') + '</span></div>') + side(g.gast) + '</div>' +
     '<div class="foot">' + venue(home) + '<span style="flex:1 1 160px">' + esc(h.name) + ', ' + esc(ort(h)) + '</span><div class="acts"><button type="button" class="route" data-rteam="' + T.id + '" data-rhall="' + esc(g.halle) + '">' + icon('route') + 'Route</button>' +
-    (tk ? '<button type="button" data-tteam="' + T.id + '" data-tnr="' + esc(g.nr) + '">' + icon('list') + 'Live-Ticker</button>' : '<button type="button" data-team="' + T.id + '" data-nr="' + esc(g.nr) + '">Details ›</button>') + '</div></div></div>';
+    (tk ? '<button type="button" data-tteam="' + T.id + '" data-tnr="' + esc(g.nr) + '">' + icon('list') + 'Live-Ticker</button>' : '<button type="button" data-team="' + T.id + '" data-nr="' + esc(g.nr) + '">Details<span class="chev" aria-hidden="true">›</span></button>') + '</div></div></div>';
 }
 const standTxt = (d, kurz) => { const x = new Date(d.stand); return isNaN(x) ? '–' : kurz ? x.toLocaleString('de-DE', {day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit'}) + ' Uhr' : x.toLocaleString('de-DE', {dateStyle: 'medium', timeStyle: 'short'}) + ' Uhr'; };
 
