@@ -105,6 +105,10 @@ main{max-width:760px;margin:0 auto;padding:20px 12px 40px}
 .vs .c span{font-size:12px;color:var(--muted)}
 .hero .foot{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;border-top:1px solid var(--line);padding-top:10px;font-size:13px;color:var(--muted)}
 .hero .foot a,.hero .foot button{all:unset;cursor:pointer;font-weight:700;color:var(--ink);min-height:36px;display:inline-flex;align-items:center}
+.hero .foot .acts{display:flex;gap:8px;flex:1 1 100%}
+.hero .foot .acts button{box-sizing:border-box;flex:1 1 0;justify-content:center;gap:6px;min-height:42px;padding:0 12px;border-radius:10px;font-size:14px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line)}
+.hero .foot .acts button.route{background:var(--ink);color:#fff;box-shadow:none}
+.hero .foot .acts button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .hero.home{box-shadow:inset 0 0 0 2px var(--accLine)}
 .hero+.hero{margin-top:10px}
 .hero.tap{cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .08s ease,box-shadow .15s ease}
@@ -339,14 +343,19 @@ body.has-a2hs .toast{bottom:calc(max(10px,env(safe-area-inset-bottom)) + 76px)}
 .hbtns .icon-btn{width:40px}
 @media(max-width:360px){.brand{gap:10px}.brand .crest.l{width:44px;height:44px}.hbtns .icon-btn{width:38px}}
 /* Fahrzeit im Spiel-Fenster */
-.trip{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:4px 8px;margin-top:10px;font-size:14px;line-height:1.35;text-align:center}
+.trip{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:10px 12px;margin-top:12px;font-size:14px;line-height:1.35;text-align:center}
+.trip .ti{flex:1 1 140px;min-width:0;display:flex;align-items:flex-start;gap:8px;text-align:left}
+.trip .ti>span{min-width:0}
+.trip .ti small{display:block;margin-top:2px}
+.trip .ti b{display:block;font-size:15px;white-space:nowrap}
 .trip svg{width:20px;height:20px;flex:none}
 .trip b{font-weight:800}
-.trip small{flex-basis:100%;font-size:12px;color:var(--muted)}
+.trip small{font-size:12px;color:var(--muted)}
 .trip .wait{color:var(--muted)}
 .trip:empty{display:none}
 .trip button{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 12px;border-radius:10px;font-size:13px;font-weight:600;color:var(--ink);background:var(--soft);box-shadow:inset 0 0 0 1px var(--line)}
 .trip button svg{width:18px;height:18px}
+.trip button.route{flex:none;min-height:42px;padding:0 12px;font-size:14px;font-weight:700;background:var(--ink);color:#fff;box-shadow:none}
 /* Einstellungen */
 .setc{padding:16px}
 .setc h3{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;margin:0;font-size:17px}
@@ -597,7 +606,7 @@ iframe.ticker{display:block;width:100%;height:min(620px,70vh);border:0;border-ra
 {
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const BUILD = '20261212173838';
+const BUILD = '20261212175539';
 let TEAMS = [], TBY = {}, IDX = null;
 let FAV = [];
 try { FAV = JSON.parse(localStorage.getItem('hb-fav') || '[]'); if (!Array.isArray(FAV)) FAV = []; } catch (e) { FAV = []; }
@@ -760,7 +769,7 @@ function openGame(teamId, nr, opt) {
   dlgTitle(g);
   const side = n => '<div class="t' + (n === D.team ? ' me' : '') + '">' + crest(n, 'l') + esc(n) + '</div>';
   const where = '<div class="where">' + (mine ? venue(home) : '') + '<span>' + esc(h.name) + ', ' + esc(ort(h)) + '</span></div>';
-  const links = '<div class="dl"><button class="route" type="button" data-rteam="' + T.id + '" data-rhall="' + esc(g.halle) + '">' + icon('route') + 'Route planen</button>' +
+  const links = '<div class="dl">' + (b || sc ? '<button class="route" type="button" data-rteam="' + T.id + '" data-rhall="' + esc(g.halle) + '">' + icon('route') + 'Route planen</button>' : '') +
     (g.meeting && D.berichtUrl && has(g) ? '<a href="' + esc(D.berichtUrl + g.meeting) + '" target="_blank" rel="noopener">Offizieller Spielbericht ↗</a>' : '') +
     (g.meeting && D.berichtPdf && has(g) ? '<a href="' + esc(D.berichtPdf + g.meeting) + '" target="_blank" rel="noopener">PDF ↗</a>' : '') + '</div>';
   const vorl = g.vorlaeufig ? '<p class="note" style="margin:10px 0 0">Vorläufig: Der Spielbericht ist noch nicht vom Verband genehmigt.</p>' : '';
@@ -805,7 +814,7 @@ function openGame(teamId, nr, opt) {
     tickLoad = tu && (tickAuto() || (opt && opt.ticker)) ? (opt && opt.ticker ? 'knopf' : 'auto') : '';
     const tick = tu ? '<div class="tickc"><p class="note" id="dlg-next">' + nextTxt(g) + '</p>' + (tickLoad ? '' : '<button class="rbtn dark" type="button" id="ticker-open" data-url="' + esc(tu) + '">' + icon('list') + 'Live-Ticker anzeigen</button>' +
       '<label class="tauto"><input type="checkbox" id="ticker-auto"> Künftig bei laufenden Spielen direkt laden</label>') + '<div id="ticker-box" data-url="' + esc(tu) + '"></div></div>' : '';
-    html = '<div class="card full"><div class="dsc">' + side(g.heim) + '<div class="big" id="dlg-live">' + (lv ? liveBig(g) : esc(g.zeit || '–') + '<small>' + (g.datum ? (g.zeit ? 'Anwurf' : 'Uhrzeit offen') : 'Termin offen') + '</small>') + '</div>' + side(g.gast) + '</div>' + where + tick + '<div class="trip" id="trip" aria-live="polite"></div></div>' +
+    html = '<div class="card full"><div class="dsc">' + side(g.heim) + '<div class="big" id="dlg-live">' + (lv ? liveBig(g) : esc(g.zeit || '–') + '<small>' + (g.datum ? (g.zeit ? 'Anwurf' : 'Uhrzeit offen') : 'Termin offen') + '</small>') + '</div>' + side(g.gast) + '</div>' + where + tick + '<div class="trip" id="trip" aria-live="polite">' + routeBtn(T.id, g.halle) + '</div></div>' +
       '<div class="card full"><h3>Formcheck</h3><div class="cmp">' + hd +
       row('Tabellenplatz', pl(g.heim), pl(g.gast)) + row('Punkte', pk(g.heim), pk(g.gast)) + row('Siege–Unent.–Niederl.', sun(g.heim), sun(g.gast)) +
       row('Letzte 3 Spiele', last(L), last(R)) + '</div>' +
@@ -816,12 +825,12 @@ function openGame(teamId, nr, opt) {
       row('Höchster Sieg', top(L.best), top(R.best)) + row('Höchste Niederlage', top(L.worst), top(R.worst)) + '</div></div>';
     const h2h = (D.spiele || []).filter(x => x !== g && has(x) && ((x.heim === g.heim && x.gast === g.gast) || (x.heim === g.gast && x.gast === g.heim)));
     html += '<div class="card full"><h3>Direkter Vergleich</h3>' + (h2h.length ? '<ul class="h2h">' + h2h.map(x => '<li><span>' + esc(new Date(when(x)).toLocaleDateString('de-DE', {day: '2-digit', month: '2-digit', year: '2-digit'})) + ' · ' + esc(short(x.heim)) + ' – ' + esc(short(x.gast)) + '</span><b>' + esc(x.bericht ? x.bericht.tore : x.ergebnis) + '</b></li>').join('') + '</ul>' : '<p class="note" style="margin:0">In dieser Saison noch kein Spiel gegeneinander.</p>') +
-      '<p class="note" style="margin:10px 0 0">Ergebnis und Spielbericht erscheinen hier nach dem Spiel.</p></div>' + links;
+      '<p class="note" style="margin:10px 0 0">Ergebnis und Spielbericht erscheinen hier nach dem Spiel.</p></div>';
   }
   $('dlg-body').innerHTML = html;
   const dl = $('dlg'); try { if (!dl.open) dl.showModal(); } catch (e) { dl.setAttribute('open', ''); }
   dl.scrollTop = 0;
-  if (tripHall) fillTrip(tripHall);
+  if (tripHall) fillTrip(tripHall, teamId);
   if (tickLoad) { const tb = $('ticker-box'); loadTicker(tb.dataset.url, tickLoad); }
   if (A) { const svg = $('chart'), hzm = HZM(), draw = () => drawChart(svg, A, P, short(pn), short(on), hzm); if (chartRO) chartRO.disconnect(); chartRO = new ResizeObserver(draw); chartRO.observe(svg); draw(); }
 }
@@ -850,8 +859,8 @@ function heroCard(g, now, showTeam) {
   const side = n => '<div class="t' + (n === D.team ? ' me' : '') + '">' + crest(n, 'l') + esc(n) + '</div>';
   return '<div class="card hero tap' + (home ? ' home' : '') + '" role="button" tabindex="0" data-team="' + T.id + '" data-nr="' + esc(g.nr) + '" aria-label="Details: ' + esc(g.heim + ' gegen ' + g.gast) + '"><div class="top">' + (showTeam ? tpill(T) : '') + '<span>' + esc(longDate(d)) + '</span>' + (live ? '<span class="pill live">Live</span>' : '') + '</div>' +
     '<div class="vs">' + side(g.heim) + (liveSc(g) ? '<div class="c"><b>' + liveSc(g).join(':') + '</b><span>' + (g.liveStand ? 'Stand ' + uhr(g.liveStand) + ' Uhr' : 'Live-Stand') + '</span></div>' : '<div class="c"><b>' + esc(g.zeit || '–') + '</b><span>' + (g.zeit ? 'Anwurf' : 'Uhrzeit offen') + '</span></div>') + side(g.gast) + '</div>' +
-    '<div class="foot">' + venue(home) + '<span style="flex:1 1 160px">' + esc(h.name) + ', ' + esc(ort(h)) + '</span><button type="button" data-rteam="' + T.id + '" data-rhall="' + esc(g.halle) + '">' + icon('route') + '&nbsp;Route</button>' +
-    (tk ? '<button type="button" data-tteam="' + T.id + '" data-tnr="' + esc(g.nr) + '">' + icon('list') + '&nbsp;Live-Ticker</button>' : '<button type="button" data-team="' + T.id + '" data-nr="' + esc(g.nr) + '">Details ›</button>') + '</div></div>';
+    '<div class="foot">' + venue(home) + '<span style="flex:1 1 160px">' + esc(h.name) + ', ' + esc(ort(h)) + '</span><div class="acts"><button type="button" class="route" data-rteam="' + T.id + '" data-rhall="' + esc(g.halle) + '">' + icon('route') + 'Route</button>' +
+    (tk ? '<button type="button" data-tteam="' + T.id + '" data-tnr="' + esc(g.nr) + '">' + icon('list') + 'Live-Ticker</button>' : '<button type="button" data-team="' + T.id + '" data-nr="' + esc(g.nr) + '">Details ›</button>') + '</div></div></div>';
 }
 const standTxt = (d, kurz) => { const x = new Date(d.stand); return isNaN(x) ? '–' : kurz ? x.toLocaleString('de-DE', {day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit'}) + ' Uhr' : x.toLocaleString('de-DE', {dateStyle: 'medium', timeStyle: 'short'}) + ' Uhr'; };
 
@@ -1127,21 +1136,23 @@ function travel(pos) {
   }
   return RT_PENDING[key];
 }
-async function fillTrip(hallId) {
+const routeBtn = (teamId, hallId) => '<button type="button" class="route" data-rteam="' + esc(teamId) + '" data-rhall="' + esc(hallId) + '">' + icon('route') + 'Route planen</button>';
+async function fillTrip(hallId, teamId) {
   const el = $('trip'); if (!el) return;
-  if (!HOME) { el.innerHTML = '<button type="button" data-goset>' + icon('car') + 'Fahrzeit ab Wohnort anzeigen</button>'; return; }
+  const rb = routeBtn(teamId, hallId);
+  if (!HOME) { el.innerHTML = '<button type="button" data-goset>' + icon('car') + 'Fahrzeit ab Wohnort</button>' + rb; return; }
   const geo = await loadGeo();
   if ($('trip') !== el) return;
   const pos = geo[hallId];
-  if (!pos || !isFinite(pos.lat) || !isFinite(pos.lon)) { el.innerHTML = ''; return; }
+  if (!pos || !isFinite(pos.lat) || !isFinite(pos.lon)) { el.innerHTML = rb; return; }
   const lf = luft(HOME, pos), grob = pos.genau === false ? '<small>Ungefähr: Für diese Halle ist nur der Ort bekannt.</small>' : '';
-  const show = (b, x) => { if ($('trip') === el) el.innerHTML = icon('car') + '<span>' + b + ' ab Wohnort</span>' + x; };
-  if (!RT[rtKey(pos)]) show('<b>' + kmTxt(lf) + '</b> Luftlinie', '<small class="wait">Fahrzeit wird berechnet …</small>');
+  const show = (b, x) => { if ($('trip') === el) el.innerHTML = '<div class="ti">' + icon('car') + '<span>' + b + x + '</span></div>' + rb; };
+  if (!RT[rtKey(pos)]) show('<b>' + kmTxt(lf) + ' Luftlinie</b>', '<small>ab Wohnort</small><small class="wait">Fahrzeit wird berechnet …</small>');
   try {
     const r = await travel(pos);
-    show('<b>' + kmTxt(r.km) + ' · ' + minTxt(r.min) + '</b>', '<small>Richtwert mit dem Auto, ohne aktuellen Verkehr</small>' + grob);
+    show('<b>' + minTxt(r.min) + '</b>', '<small>' + kmTxt(r.km) + ' ab Wohnort</small><small>Richtwert, ohne aktuellen Verkehr</small>' + grob);
   } catch (e) {
-    show('<b>ca. ' + kmTxt(lf) + '</b> Luftlinie', '<small>Die Fahrzeit ist gerade nicht abrufbar.</small>' + grob);
+    show('<b>ca. ' + kmTxt(lf) + ' Luftlinie</b>', '<small>ab Wohnort</small><small>Die Fahrzeit ist gerade nicht abrufbar.</small>' + grob);
   }
 }
 function renderEinst() {
