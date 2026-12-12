@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-12T19:40:00+01:00",
+ "stand": "2026-12-12T19:51:00+01:00",
  "saison": "2026/27",
  "team": "Eickener SpVg",
  "kurz": "ESV",
@@ -2010,7 +2010,7 @@
    "halle": "808146",
    "heim": "Eickener SpVg",
    "gast": "TV 01 Bohmte",
-   "ergebnis": "29:25",
+   "ergebnis": "35:29",
    "meeting": 8280369,
    "live": true
   },
@@ -2021,7 +2021,7 @@
    "halle": "809137",
    "heim": "HSG Hunte-Aue Löwen",
    "gast": "FC Schüttorf 09",
-   "ergebnis": "7:5",
+   "ergebnis": "10:9",
    "meeting": 8280447,
    "live": true
   },
