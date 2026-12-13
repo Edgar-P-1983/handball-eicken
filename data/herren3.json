@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-13T17:20:00+01:00",
+ "stand": "2026-12-13T17:41:00+01:00",
  "saison": "2026/27",
  "team": "Eickener SpVg III",
  "kurz": "ESV",
@@ -1277,7 +1277,136 @@
    "halle": "808146",
    "heim": "Eickener SpVg III",
    "gast": "VfL Bad Iburg II",
-   "ergebnis": ""
+   "ergebnis": "26:29",
+   "meeting": 8261111,
+   "bericht": {
+    "tore": "26:29",
+    "halbzeit": "11:14",
+    "siebenm": [
+     [
+      2,
+      1
+     ],
+     [
+      7,
+      6
+     ]
+    ],
+    "kader": [
+     13,
+     11
+    ],
+    "verlauf": [
+     "00:32H",
+     "00:54G",
+     "01:34G",
+     "01:59H",
+     "02:23G",
+     "03:55G",
+     "04:28G",
+     "05:22G",
+     "06:15G",
+     "07:25G",
+     "09:53G",
+     "11:13H",
+     "12:20G",
+     "12:42H",
+     "14:54H",
+     "16:20H",
+     "17:18H",
+     "18:02G",
+     "20:15G",
+     "20:23G",
+     "22:46H",
+     "27:02H",
+     "27:31G",
+     "29:07H",
+     "30:00H",
+     "30:58H",
+     "32:40H",
+     "34:29H",
+     "36:23H",
+     "37:27H",
+     "38:30G",
+     "39:04G",
+     "39:49H",
+     "40:18G",
+     "40:55G",
+     "42:21G",
+     "42:50H",
+     "43:58H",
+     "45:26G",
+     "45:54H",
+     "46:19G",
+     "46:50H",
+     "47:14G",
+     "47:24H",
+     "47:50G",
+     "49:31G",
+     "50:40G",
+     "50:54H",
+     "51:35H",
+     "51:59G",
+     "54:32H",
+     "55:00G",
+     "56:08G",
+     "56:31H",
+     "57:25G"
+    ],
+    "ereignisse": [
+     [
+      "06:03",
+      "Verwarnung",
+      "H"
+     ],
+     [
+      "09:53",
+      "2 Minuten",
+      "H"
+     ],
+     [
+      "17:21",
+      "Auszeit",
+      "G"
+     ],
+     [
+      "27:59",
+      "2 Minuten",
+      "G"
+     ],
+     [
+      "39:04",
+      "2 Minuten",
+      "H"
+     ],
+     [
+      "39:49",
+      "2 Minuten",
+      "G"
+     ],
+     [
+      "42:09",
+      "7m verworfen",
+      "G"
+     ],
+     [
+      "48:17",
+      "7m verworfen",
+      "H"
+     ],
+     [
+      "52:59",
+      "Auszeit",
+      "H"
+     ],
+     [
+      "56:08",
+      "2 Minuten",
+      "H"
+     ]
+    ],
+    "meeting": 8261111
+   }
   },
   {
    "nr": 41,
@@ -1795,9 +1924,9 @@
   }
  },
  "letzteMeldung": {
-  "title": "🤝 Unentschieden 26:26",
-  "body": "ESV 3. Herren vs\nTHC Westerkappeln II",
-  "url": "https://edgar-p-1983.github.io/handball-eicken/?t=herren3&g=27",
-  "tag": "erg-herren3-27"
+  "title": "😔 Niederlage 26:29",
+  "body": "ESV 3. Herren vs\nVfL Bad Iburg II",
+  "url": "https://edgar-p-1983.github.io/handball-eicken/?t=herren3&g=40",
+  "tag": "erg-herren3-40"
  }
 }
