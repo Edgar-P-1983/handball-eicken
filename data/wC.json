@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-13T10:07:00+01:00",
+ "stand": "2026-12-13T14:35:00+01:00",
  "saison": "2026/27",
  "team": "JSG Eicken-Buer-Oldendorf",
  "altersklasse": "Weibliche C-Jugend",
@@ -11,13 +11,13 @@
   {
    "platz": 1,
    "team": "SV Quitt Ankum",
-   "spiele": 6,
-   "s": 6,
+   "spiele": 7,
+   "s": 7,
    "u": 0,
    "n": 0,
-   "tore": "153:105",
-   "diff": 48,
-   "punkte": "12:0"
+   "tore": "181:125",
+   "diff": 56,
+   "punkte": "14:0"
   },
   {
    "platz": 2,
@@ -55,13 +55,13 @@
   {
    "platz": 5,
    "team": "SG Teuto Handball II",
-   "spiele": 5,
+   "spiele": 6,
    "s": 2,
    "u": 0,
-   "n": 3,
-   "tore": "123:125",
-   "diff": -2,
-   "punkte": "4:6"
+   "n": 4,
+   "tore": "143:153",
+   "diff": -10,
+   "punkte": "4:8"
   },
   {
    "platz": 6,
@@ -2355,7 +2355,8 @@
    "halle": "808134",
    "heim": "SG Teuto Handball II",
    "gast": "SV Quitt Ankum",
-   "ergebnis": ""
+   "ergebnis": "20:28",
+   "meeting": 8267610
   },
   {
    "nr": 6,
