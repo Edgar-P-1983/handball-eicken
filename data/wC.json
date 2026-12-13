@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-13T14:35:00+01:00",
+ "stand": "2026-12-13T17:48:00+01:00",
  "saison": "2026/27",
  "team": "JSG Eicken-Buer-Oldendorf",
  "altersklasse": "Weibliche C-Jugend",
@@ -2365,8 +2365,10 @@
    "halle": "808130",
    "heim": "VfL Bad Iburg",
    "gast": "TSG 07 Burg Gretesch II",
-   "ergebnis": "",
-   "verlegt": true
+   "ergebnis": "14:18",
+   "meeting": 8267640,
+   "verlegt": true,
+   "live": true
   },
   {
    "nr": 26,
