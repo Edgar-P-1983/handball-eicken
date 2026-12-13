@@ -620,7 +620,7 @@ body.has-a2hs .toast{bottom:calc(max(10px,env(safe-area-inset-bottom)) + 76px)}
 {
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const BUILD = '20261212191023';
+const BUILD = '20261213174709';
 let TEAMS = [], TBY = {}, IDX = null;
 let FAV = [];
 try { FAV = JSON.parse(localStorage.getItem('hb-fav') || '[]'); if (!Array.isArray(FAV)) FAV = []; } catch (e) { FAV = []; }
@@ -1478,8 +1478,16 @@ function pushFavChanged(id, on, before) {
 }
 // Beim Start still abgleichen (abgelaufene Abos erneuern, einmal im Monat bestätigen)
 function pushStartup() {
+  chromeHinweisWeg();
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) chromeHinweisWeg(); });
   if (!PUSH_OK || !PUSHT.length || perm() !== 'granted') return;
   setTimeout(() => syncPush(pushOn(), false).catch(() => {}), 2500);
+}
+// Übrig gebliebene Chrome-Hinweise "Website im Hintergrund aktualisiert" beim Öffnen der App wegräumen
+function chromeHinweisWeg() {
+  if (!('serviceWorker' in navigator)) return;
+  navigator.serviceWorker.getRegistration().then(r => r && r.getNotifications ? r.getNotifications({tag: 'user_visible_auto_notification'}) : [])
+    .then(l => l.forEach(n => n.close())).catch(() => {});
 }
 // Spiel aus einer Mitteilung öffnen (?t=Mannschaft&g=Spielnummer)
 async function openLink(t, g) {

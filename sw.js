@@ -23,17 +23,35 @@ self.addEventListener('fetch', e => {
 
 // ---------- Mitteilungen bei neuen Ergebnissen
 const API = 'https://esv-handball.esv-eicken.workers.dev';
+// Chrome prüft genau beim Abschluss des Push-Ereignisses, ob eine Mitteilung sichtbar ist. Bei installierten
+// Apps unter Android ist unsere Mitteilung in diesem Moment manchmal noch nicht eingetragen – dann zeigt Chrome
+// zusätzlich seinen eigenen Hinweis "Website im Hintergrund aktualisiert". Deshalb das Ereignis nach dem
+// Anzeigen kurz offen halten, bis die Mitteilung sicher da ist.
+const CHROME_ERSATZ = 'user_visible_auto_notification';
+const warte = ms => new Promise(r => setTimeout(r, ms));
+async function ersatzWeg() {
+  try { (await self.registration.getNotifications({tag: CHROME_ERSATZ})).forEach(n => n.close()); } catch (x) {}
+}
 self.addEventListener('push', e => {
   let d = {};
   try { d = e.data ? e.data.json() : {}; } catch (x) { d = {body: e.data ? e.data.text() : ''}; }
-  e.waitUntil(self.registration.showNotification(d.title || 'ESV Handball', {
-    body: d.body || '',
-    icon: 'icon-192.png',
-    badge: 'badge-96.png',
-    tag: d.tag || undefined,
-    renotify: !!d.tag,
-    data: {url: d.url || self.registration.scope},
-  }));
+  const tag = d.tag || undefined;
+  e.waitUntil((async () => {
+    await self.registration.showNotification(d.title || 'ESV Handball', {
+      body: d.body || '',
+      icon: 'icon-192.png',
+      badge: 'badge-96.png',
+      tag,
+      renotify: !!tag,
+      data: {url: d.url || self.registration.scope},
+    });
+    try {
+      const bis = Date.now() + 3000;
+      while (Date.now() < bis && !(await self.registration.getNotifications(tag ? {tag} : {})).length) await warte(150);
+    } catch (x) {}
+    await warte(1500);
+    await ersatzWeg();   // Reste früherer Chrome-Hinweise aufräumen
+  })());
 });
 self.addEventListener('notificationclick', e => {
   e.notification.close();
