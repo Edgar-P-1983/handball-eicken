@@ -122,7 +122,7 @@ jobs:
       - name: Seite zusammenstellen
         run: |
           mkdir _site
-          cp index.html version.json manifest.webmanifest apple-touch-icon.png icon-192.png icon-512.png esv-rund.png sw.js .nojekyll _site/
+          cp index.html version.json manifest.webmanifest apple-touch-icon.png icon-192.png icon-512.png esv-rund.png badge-96.png sw.js .nojekyll _site/
           cp -r data _site/
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
