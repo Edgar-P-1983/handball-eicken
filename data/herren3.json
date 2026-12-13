@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-13T13:02:00+01:00",
+ "stand": "2026-12-13T17:10:00+01:00",
  "saison": "2026/27",
  "team": "Eickener SpVg III",
  "kurz": "ESV",
@@ -1277,7 +1277,9 @@
    "halle": "808146",
    "heim": "Eickener SpVg III",
    "gast": "VfL Bad Iburg II",
-   "ergebnis": ""
+   "ergebnis": "24:26",
+   "meeting": 8261111,
+   "live": true
   },
   {
    "nr": 41,
