@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-13T10:07:00+01:00",
+ "stand": "2026-12-13T13:02:00+01:00",
  "saison": "2026/27",
  "team": "Eickener SpVg II",
  "kurz": "ESV",
@@ -59,6 +59,17 @@
   },
   {
    "platz": 3,
+   "team": "SG Teuto Handball II",
+   "spiele": 7,
+   "s": 5,
+   "u": 0,
+   "n": 2,
+   "tore": "212:162",
+   "diff": 50,
+   "punkte": "10:4"
+  },
+  {
+   "platz": 4,
    "team": "SV Alemannia Salzbergen",
    "spiele": 8,
    "s": 5,
@@ -69,26 +80,15 @@
    "punkte": "10:6"
   },
   {
-   "platz": 4,
+   "platz": 5,
    "team": "THC Westerkappeln II",
-   "spiele": 7,
+   "spiele": 8,
    "s": 4,
    "u": 1,
-   "n": 2,
-   "tore": "235:190",
-   "diff": 45,
-   "punkte": "9:5"
-  },
-  {
-   "platz": 5,
-   "team": "SG Teuto Handball II",
-   "spiele": 6,
-   "s": 4,
-   "u": 0,
-   "n": 2,
-   "tore": "173:141",
-   "diff": 32,
-   "punkte": "8:4"
+   "n": 3,
+   "tore": "256:229",
+   "diff": 27,
+   "punkte": "9:7"
   },
   {
    "platz": 6,
@@ -1559,7 +1559,8 @@
    "halle": "808134",
    "heim": "SG Teuto Handball II",
    "gast": "THC Westerkappeln II",
-   "ergebnis": "",
+   "ergebnis": "39:21",
+   "meeting": 8261055,
    "verlegt": true
   },
   {
