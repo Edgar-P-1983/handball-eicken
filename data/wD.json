@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-13T17:48:00+01:00",
+ "stand": "2026-12-13T20:10:00+01:00",
  "saison": "2026/27",
  "team": "JSG Eicken-Buer-Oldendorf",
  "kurz": "JSG",
@@ -292,21 +292,21 @@
    "ergebnis": ""
   },
   {
-   "nr": 18,
-   "datum": "2027-02-13",
-   "zeit": "16:00",
-   "halle": "808146",
-   "heim": "JSG Eicken-Buer-Oldendorf",
-   "gast": "HSG Osnabrück",
-   "ergebnis": ""
-  },
-  {
    "nr": 20,
    "datum": "2027-02-13",
    "zeit": "16:00",
    "halle": "808151",
    "heim": "TSV Wallenhorst",
    "gast": "HSG Grönegau-Melle",
+   "ergebnis": ""
+  },
+  {
+   "nr": 18,
+   "datum": "2027-02-14",
+   "zeit": "16:30",
+   "halle": "808146",
+   "heim": "JSG Eicken-Buer-Oldendorf",
+   "gast": "HSG Osnabrück",
    "ergebnis": ""
   },
   {
