@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-12T20:11:00+01:00",
+ "stand": "2026-12-13T06:19:00+01:00",
  "saison": "2026/27",
  "team": "Eickener SpVg",
  "kurz": "ESV",
@@ -45,6 +45,28 @@
   },
   {
    "platz": 4,
+   "team": "SFN Vechta",
+   "spiele": 9,
+   "s": 5,
+   "u": 0,
+   "n": 4,
+   "tore": "253:246",
+   "diff": 7,
+   "punkte": "10:8"
+  },
+  {
+   "platz": 5,
+   "team": "HSG Hunte-Aue Löwen",
+   "spiele": 10,
+   "s": 5,
+   "u": 0,
+   "n": 5,
+   "tore": "318:314",
+   "diff": 4,
+   "punkte": "10:10"
+  },
+  {
+   "platz": 6,
    "team": "TV 01 Bohmte",
    "spiele": 10,
    "s": 5,
@@ -55,7 +77,7 @@
    "punkte": "10:10"
   },
   {
-   "platz": 5,
+   "platz": 7,
    "team": "SG Teuto Handball",
    "spiele": 10,
    "s": 4,
@@ -66,40 +88,7 @@
    "punkte": "9:11"
   },
   {
-   "platz": 6,
-   "team": "SFN Vechta",
-   "spiele": 8,
-   "s": 4,
-   "u": 0,
-   "n": 4,
-   "tore": "222:218",
-   "diff": 4,
-   "punkte": "8:8"
-  },
-  {
-   "platz": 7,
-   "team": "HSG Hunte-Aue Löwen",
-   "spiele": 9,
-   "s": 4,
-   "u": 0,
-   "n": 5,
-   "tore": "288:287",
-   "diff": 1,
-   "punkte": "8:10"
-  },
-  {
    "platz": 8,
-   "team": "FC Schüttorf 09",
-   "spiele": 9,
-   "s": 4,
-   "u": 0,
-   "n": 5,
-   "tore": "275:304",
-   "diff": -29,
-   "punkte": "8:10"
-  },
-  {
-   "platz": 9,
    "team": "TSG 07 Burg Gretesch",
    "spiele": 10,
    "s": 4,
@@ -110,15 +99,26 @@
    "punkte": "8:12"
   },
   {
+   "platz": 9,
+   "team": "FC Schüttorf 09",
+   "spiele": 10,
+   "s": 4,
+   "u": 0,
+   "n": 6,
+   "tore": "302:334",
+   "diff": -32,
+   "punkte": "8:12"
+  },
+  {
    "platz": 10,
    "team": "HSG Nordhorn e.V. II",
-   "spiele": 9,
+   "spiele": 10,
    "s": 3,
    "u": 1,
-   "n": 5,
-   "tore": "280:297",
-   "diff": -17,
-   "punkte": "7:11"
+   "n": 6,
+   "tore": "308:328",
+   "diff": -20,
+   "punkte": "7:13"
   },
   {
    "platz": 11,
@@ -2159,9 +2159,8 @@
    "halle": "809137",
    "heim": "HSG Hunte-Aue Löwen",
    "gast": "FC Schüttorf 09",
-   "ergebnis": "14:11",
-   "meeting": 8280447,
-   "live": true
+   "ergebnis": "30:27",
+   "meeting": 8280447
   },
   {
    "nr": 105065,
@@ -2170,9 +2169,8 @@
    "halle": "809140",
    "heim": "SFN Vechta",
    "gast": "HSG Nordhorn e.V. II",
-   "ergebnis": "3:1",
-   "meeting": 8280405,
-   "live": true
+   "ergebnis": "31:28",
+   "meeting": 8280405
   },
   {
    "nr": 105046,

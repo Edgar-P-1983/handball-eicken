@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-12T19:11:00+01:00",
+ "stand": "2026-12-13T06:19:00+01:00",
  "saison": "2026/27",
  "team": "Eickener SpVg III",
  "kurz": "ESV",
@@ -49,16 +49,27 @@
   {
    "platz": 2,
    "team": "SV 1916 Osnabrück",
-   "spiele": 7,
-   "s": 5,
+   "spiele": 8,
+   "s": 6,
    "u": 1,
    "n": 1,
-   "tore": "231:195",
-   "diff": 36,
-   "punkte": "11:3"
+   "tore": "268:211",
+   "diff": 57,
+   "punkte": "13:3"
   },
   {
    "platz": 3,
+   "team": "SV Alemannia Salzbergen",
+   "spiele": 8,
+   "s": 5,
+   "u": 0,
+   "n": 3,
+   "tore": "205:213",
+   "diff": -8,
+   "punkte": "10:6"
+  },
+  {
+   "platz": 4,
    "team": "THC Westerkappeln II",
    "spiele": 7,
    "s": 4,
@@ -69,7 +80,7 @@
    "punkte": "9:5"
   },
   {
-   "platz": 4,
+   "platz": 5,
    "team": "SG Teuto Handball II",
    "spiele": 6,
    "s": 4,
@@ -80,26 +91,15 @@
    "punkte": "8:4"
   },
   {
-   "platz": 5,
-   "team": "TV Georgsmarienhütte IV",
-   "spiele": 7,
-   "s": 4,
-   "u": 0,
-   "n": 3,
-   "tore": "235:225",
-   "diff": 10,
-   "punkte": "8:6"
-  },
-  {
    "platz": 6,
-   "team": "SV Alemannia Salzbergen",
-   "spiele": 7,
+   "team": "TV Georgsmarienhütte IV",
+   "spiele": 8,
    "s": 4,
    "u": 0,
-   "n": 3,
-   "tore": "170:185",
-   "diff": -15,
-   "punkte": "8:6"
+   "n": 4,
+   "tore": "263:260",
+   "diff": 3,
+   "punkte": "8:8"
   },
   {
    "platz": 7,
@@ -137,13 +137,13 @@
   {
    "platz": 10,
    "team": "TSG 07 Burg Gretesch III",
-   "spiele": 7,
+   "spiele": 8,
    "s": 0,
    "u": 0,
-   "n": 7,
-   "tore": "146:229",
-   "diff": -83,
-   "punkte": "0:14"
+   "n": 8,
+   "tore": "162:266",
+   "diff": -104,
+   "punkte": "0:16"
   }
  ],
  "spiele": [
@@ -1256,9 +1256,8 @@
    "halle": "808180",
    "heim": "TV Georgsmarienhütte IV",
    "gast": "SV Alemannia Salzbergen",
-   "ergebnis": "24:31",
-   "meeting": 8261045,
-   "live": true
+   "ergebnis": "28:35",
+   "meeting": 8261045
   },
   {
    "nr": 37,
