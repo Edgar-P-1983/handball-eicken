@@ -23,9 +23,7 @@
 <meta name="theme-color" content="#ffffff">
 <script defer src="https://cloud.umami.is/script.js" data-website-id="69e2fbd4-4ee9-46af-8850-2bb3a8e236a5" data-domains="edgar-p-1983.github.io" data-do-not-track="true"></script>
 <meta name="apple-mobile-web-app-title" content="ESV Handball">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 /* VOICE: Vereins-App – kompakt, ruhig, Ergebnisse auf einen Blick.
    IDEA: eine Sport-App für drei Mannschaften aus Eicken; die gewählte Mannschaft steht immer sichtbar oben.
@@ -36,6 +34,9 @@
  --acc:#ffcc00;--accInk:#1c2024;--accSoft:#fff2b8;--accLine:#f5d24a}
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+/* Schrift Inter liegt in der App selbst (SIL Open Font License, fonts/OFL.txt) – keine Verbindung zu Google */
+@font-face{font-family:Inter;font-style:normal;font-display:swap;font-weight:100 900;src:url(fonts/inter-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Inter;font-style:normal;font-display:swap;font-weight:100 900;src:url(fonts/inter-latin-ext-wght-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums;overflow-x:clip}
 a{color:inherit}
 button{font:inherit;color:inherit}
@@ -620,7 +621,7 @@ body.has-a2hs .toast{bottom:calc(max(10px,env(safe-area-inset-bottom)) + 76px)}
 {
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const BUILD = '20261213174709';
+const BUILD = '20261213200941';
 let TEAMS = [], TBY = {}, IDX = null;
 let FAV = [];
 try { FAV = JSON.parse(localStorage.getItem('hb-fav') || '[]'); if (!Array.isArray(FAV)) FAV = []; } catch (e) { FAV = []; }
