@@ -103,16 +103,12 @@ def alle(obj, *keys):
         for v in obj: out += alle(v, *keys)
     return out
 
-st, body = get('10_accessrights', '/2014/persons/clubAccessRights')
-ar = js(body)
-paare = []
-if isinstance(ar, (dict, list)):
-    feds = alle(ar, 'fedNickname', 'federationNickname'); nrs = alle(ar, 'clubNr', 'clubNumber')
-    print('  Zugriffsrechte: Verbände', sorted(set(feds)), '| Vereinsnummern gefunden:', len(set(nrs)))
-    for f in sorted(set(feds)) or ['HVNB']:
-        for n in sorted(set(nrs)): paare.append((f, n))
-if not paare: print('  keine Vereinsnummer aus den Zugriffsrechten')
-
+paare = [('HVNB', '462')]
+import subprocess
+html = subprocess.run(['curl', '-s', 'https://hvnb-handball.liga.nu/cgi-bin/WebObjects/nuLigaHBDE.woa/wa/clubInfoDisplay?club=32655'], capture_output=True).stdout.decode('utf-8', 'replace')
+m = re.search(r'VNr\.?:?\s*(\d+)', html)
+if m: paare.append(('HVNB', m.group(1))); print('  JSG-Vereinsnummer gefunden')
+else: print('  JSG-Vereinsnummer nicht gefunden')
 meeting_ids = ['8280447', '8267610', '8261055']
 for i, (fed, nr) in enumerate(paare[:4]):
     pre = f'/2014/federations/{q(fed, safe="")}/clubs/{q(nr, safe="")}'
