@@ -9,15 +9,6 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v5
-      - name: Gegentest Erreichbarkeit
-        env:
-          NULIGA_CLIENT_ID: ${{ secrets.NULIGA_CLIENT_ID }}
-          NULIGA_CLIENT_SECRET: ${{ secrets.NULIGA_CLIENT_SECRET }}
-        run: |
-          echo "Doku per curl:      $(curl -s -o /dev/null -w '%{http_code}' https://hbde-portal.liga.nu/rs/documentation/)"
-          echo "Öff. Spielplan curl: $(curl -s -o /dev/null -w '%{http_code}' 'https://hvnb-handball.liga.nu/cgi-bin/WebObjects/nuLigaHBDE.woa/wa/clubTeams?club=32392')"
-          echo "Anmeldung per curl: $(curl -s -o /dev/null -w '%{http_code}' -X POST https://hbde-portal.liga.nu/rs/auth/token -H 'Content-Type: application/x-www-form-urlencoded' --data-urlencode grant_type=client_credentials --data-urlencode "client_id=$NULIGA_CLIENT_ID" --data-urlencode "client_secret=$NULIGA_CLIENT_SECRET" --data-urlencode scope=nuPortalRS_club)"
-          echo "Eigene IP-Region:   $(curl -s https://api.github.com/meta -o /dev/null -w '%{http_code}') (GitHub-Runner)"
       - name: Schnittstelle abfragen
         env:
           NULIGA_CLIENT_ID: ${{ secrets.NULIGA_CLIENT_ID }}

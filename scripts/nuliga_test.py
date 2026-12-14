@@ -11,16 +11,21 @@ if not CID or not SEC:
 print('::add-mask::' + SEC)
 
 def call(name, url, data=None, headers=None):
-    h = {'Accept': 'application/json', 'User-Agent': 'ESV-Handball-App (Vereins-App Eickener SpVg)'}
+    """Abruf per curl – Akamai vor der Schnittstelle weist Pythons eigenes Netzmodul ab."""
+    import subprocess, tempfile
+    h = {'Accept': 'application/json'}
     h.update(headers or {})
-    req = urllib.request.Request(url, data=data, headers=h)
-    try:
-        with urllib.request.urlopen(req, timeout=40) as r:
-            st, body, hd = r.status, r.read().decode('utf-8', 'replace'), dict(r.headers)
-    except urllib.error.HTTPError as e:
-        st, body, hd = e.code, e.read().decode('utf-8', 'replace'), dict(e.headers)
-    except Exception as e:
-        st, body, hd = 0, repr(e), {}
+    with tempfile.NamedTemporaryFile() as body_f, tempfile.NamedTemporaryFile() as hd_f:
+        args = ['curl', '-s', '-S', '--max-time', '40', '-D', hd_f.name, '-o', body_f.name, '-w', '%{http_code}']
+        for k, v in h.items(): args += ['-H', f'{k}: {v}']
+        if data is not None: args += ['--data-binary', '@-']
+        r = subprocess.run(args + [url], input=data or b'', capture_output=True)
+        try: st = int(r.stdout.decode().strip() or 0)
+        except ValueError: st = 0
+        body = open(body_f.name, 'rb').read().decode('utf-8', 'replace')
+        hd = {}
+        for line in open(hd_f.name, 'rb').read().decode('latin-1').splitlines():
+            if ':' in line: k, v = line.split(':', 1); hd[k.strip()] = v.strip()
     return st, body, hd
 
 def save(name, url, st, body, hd):
