@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-14T06:08:00+01:00",
+ "stand": "2026-12-14T20:01:00+01:00",
  "saison": "2026/27",
  "team": "Eickener SpVg III",
  "kurz": "ESV",
@@ -1436,15 +1436,6 @@
    "ergebnis": ""
   },
   {
-   "nr": 44,
-   "datum": "2026-12-20",
-   "zeit": "15:00",
-   "halle": "808122",
-   "heim": "SV Concordia Belm-Powe e.V. II",
-   "gast": "Eickener SpVg III",
-   "ergebnis": ""
-  },
-  {
    "nr": 45,
    "datum": "2026-12-20",
    "zeit": "17:00",
@@ -1597,6 +1588,16 @@
    "heim": "VfL Bad Iburg II",
    "gast": "SV Alemannia Salzbergen",
    "ergebnis": ""
+  },
+  {
+   "nr": 44,
+   "datum": "2027-02-21",
+   "zeit": "17:00",
+   "halle": "808122",
+   "heim": "SV Concordia Belm-Powe e.V. II",
+   "gast": "Eickener SpVg III",
+   "ergebnis": "",
+   "verlegt": true
   },
   {
    "nr": 61,

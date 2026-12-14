@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-14T06:08:00+01:00",
+ "stand": "2026-12-14T20:01:00+01:00",
  "saison": "2026/27",
  "team": "JSG Eicken-Buer-Oldendorf",
  "kurz": "JSG",
@@ -181,8 +181,8 @@
   },
   {
    "nr": 8,
-   "datum": "2027-02-07",
-   "zeit": "12:00",
+   "datum": "2027-02-14",
+   "zeit": "17:00",
    "halle": "808129",
    "heim": "VfL Bad Iburg",
    "gast": "THC Westerkappeln",

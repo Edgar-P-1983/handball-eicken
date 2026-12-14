@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-14T06:08:00+01:00",
+ "stand": "2026-12-14T20:01:00+01:00",
  "saison": "2026/27",
  "team": "JSG Eicken-Buer-Oldendorf",
  "kurz": "JSG",
@@ -182,6 +182,15 @@
    "ergebnis": ""
   },
   {
+   "nr": 10,
+   "datum": "2027-01-23",
+   "zeit": "15:30",
+   "halle": "809143",
+   "heim": "TuS Lemförde",
+   "gast": "SSC Dodesheide",
+   "ergebnis": ""
+  },
+  {
    "nr": 6,
    "datum": "2027-01-24",
    "zeit": "13:00",
@@ -197,15 +206,6 @@
    "halle": "809133",
    "heim": "SV SW Osterfeine",
    "gast": "SV Rot-Weiß Damme",
-   "ergebnis": ""
-  },
-  {
-   "nr": 10,
-   "datum": "2027-01-24",
-   "zeit": "15:20",
-   "halle": "809143",
-   "heim": "TuS Lemförde",
-   "gast": "SSC Dodesheide",
    "ergebnis": ""
   },
   {

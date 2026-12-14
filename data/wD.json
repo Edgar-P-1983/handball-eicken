@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-14T06:08:00+01:00",
+ "stand": "2026-12-14T20:01:00+01:00",
  "saison": "2026/27",
  "team": "JSG Eicken-Buer-Oldendorf",
  "kurz": "JSG",
@@ -221,20 +221,11 @@
   },
   {
    "nr": 7,
-   "datum": "2027-01-23",
-   "zeit": "14:00",
+   "datum": "2027-01-24",
+   "zeit": "13:50",
    "halle": "809143",
    "heim": "TuS Lemförde II",
    "gast": "HSG Osnabrück",
-   "ergebnis": ""
-  },
-  {
-   "nr": 15,
-   "datum": "2027-02-05",
-   "zeit": "",
-   "halle": "808104",
-   "heim": "HSG Osnabrück",
-   "gast": "TSV Wallenhorst",
    "ergebnis": ""
   },
   {
@@ -244,6 +235,15 @@
    "halle": "809143",
    "heim": "TuS Lemförde II",
    "gast": "JSG Eicken-Buer-Oldendorf",
+   "ergebnis": ""
+  },
+  {
+   "nr": 15,
+   "datum": "2027-02-06",
+   "zeit": "10:00",
+   "halle": "808158",
+   "heim": "HSG Osnabrück",
+   "gast": "TSV Wallenhorst",
    "ergebnis": ""
   },
   {
@@ -319,21 +319,21 @@
    "ergebnis": ""
   },
   {
-   "nr": 25,
-   "datum": "2027-02-19",
-   "zeit": "",
-   "halle": "808104",
-   "heim": "HSG Osnabrück",
-   "gast": "HSG Grönegau-Melle",
-   "ergebnis": ""
-  },
-  {
    "nr": 24,
    "datum": "2027-02-20",
    "zeit": "14:00",
    "halle": "808134",
    "heim": "SG Teuto Handball",
    "gast": "TSV Wallenhorst",
+   "ergebnis": ""
+  },
+  {
+   "nr": 25,
+   "datum": "2027-02-20",
+   "zeit": "15:00",
+   "halle": "808158",
+   "heim": "HSG Osnabrück",
+   "gast": "HSG Grönegau-Melle",
    "ergebnis": ""
   },
   {
@@ -464,9 +464,9 @@
   },
   {
    "nr": 40,
-   "datum": "2027-04-09",
-   "zeit": "",
-   "halle": "808104",
+   "datum": "2027-04-10",
+   "zeit": "10:00",
+   "halle": "808158",
    "heim": "HSG Osnabrück",
    "gast": "TV Bissendorf-Holte II",
    "ergebnis": ""
@@ -617,6 +617,10 @@
   "808134": {
    "name": "Sporthalle Gellenbeck",
    "adresse": "Görsmannstraße 14, 49170 Hagen a.T.W."
+  },
+  "808158": {
+   "name": "Ballsporthalle Große Schulstraße",
+   "adresse": "Große Schulstr. 83 A, 49078 Osnabrück"
   }
  }
 }
