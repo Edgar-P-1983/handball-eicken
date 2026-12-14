@@ -1,0 +1,86 @@
+"""Einmaliger Test der offiziellen nuLiga-Schnittstelle (nuPortalRS).
+Ins öffentliche Protokoll kommen nur Statuscodes und Größen. Die Antworten
+selbst werden verschlüsselt abgelegt (können Personendaten enthalten)."""
+import json, os, pathlib, sys, urllib.error, urllib.parse, urllib.request
+
+BASE = 'https://hbde-portal.liga.nu/rs'
+OUT = pathlib.Path('nuliga-out'); OUT.mkdir(exist_ok=True)
+CID, SEC = os.environ.get('NULIGA_CLIENT_ID', '').strip(), os.environ.get('NULIGA_CLIENT_SECRET', '').strip()
+if not CID or not SEC:
+    print('::error::NULIGA_CLIENT_ID oder NULIGA_CLIENT_SECRET fehlt'); sys.exit(1)
+print('::add-mask::' + SEC)
+
+def call(name, url, data=None, headers=None):
+    h = {'Accept': 'application/json', 'User-Agent': 'ESV-Handball-App (Vereins-App Eickener SpVg)'}
+    h.update(headers or {})
+    req = urllib.request.Request(url, data=data, headers=h)
+    try:
+        with urllib.request.urlopen(req, timeout=40) as r:
+            st, body, hd = r.status, r.read().decode('utf-8', 'replace'), dict(r.headers)
+    except urllib.error.HTTPError as e:
+        st, body, hd = e.code, e.read().decode('utf-8', 'replace'), dict(e.headers)
+    except Exception as e:
+        st, body, hd = 0, repr(e), {}
+    return st, body, hd
+
+def save(name, url, st, body, hd):
+    (OUT / f'{name}.txt').write_text(f'URL {url}\nSTATUS {st}\nHEADERS {json.dumps(hd)}\n\n{body}', encoding='utf-8')
+    print(f'{name:40s} HTTP {st}  {len(body):7d} Zeichen')
+
+# 1) Anmelden
+form = urllib.parse.urlencode({'grant_type': 'client_credentials', 'client_id': CID, 'client_secret': SEC, 'scope': 'nuPortalRS_club'}).encode()
+st, body, hd = call('token', BASE + '/auth/token', form, {'Content-Type': 'application/x-www-form-urlencoded'})
+tok = None
+try:
+    j = json.loads(body); tok = j.get('access_token')
+    for k in ('access_token', 'refresh_token'):
+        if j.get(k): print('::add-mask::' + j[k]); j[k] = '<entfernt>'
+    print('Anmeldung: HTTP', st, '| Felder:', sorted(j.keys()), '| expires_in:', j.get('expires_in'), '| scope:', j.get('scope'))
+    body = json.dumps(j, indent=1)
+except Exception:
+    print('Anmeldung: HTTP', st, '| keine JSON-Antwort')
+save('00_token', BASE + '/auth/token', st, body if st == 200 else body[:2000], hd)
+if not tok:
+    sys.exit(0)
+A = {'Authorization': 'Bearer ' + tok}
+
+def get(name, path):
+    url = BASE + path
+    st, body, hd = call(name, url, headers=A)
+    save(name, url, st, body, hd)
+    return st, body
+
+def first(obj, *keys):
+    if isinstance(obj, dict):
+        for k in keys:
+            if k in obj and obj[k] not in (None, ''): return obj[k]
+        for v in obj.values():
+            r = first(v, *keys)
+            if r is not None: return r
+    if isinstance(obj, list):
+        for v in obj:
+            r = first(v, *keys)
+            if r is not None: return r
+    return None
+
+q = urllib.parse.quote
+for cid, kurz in (('32392', 'esv'), ('32655', 'jsg')):
+    st, body = get(f'10_club_{kurz}', f'/2014/clubs/{cid}')
+    nr = None
+    try: nr = first(json.loads(body), 'clubNr', 'clubNumber', 'number')
+    except Exception: pass
+    print(f'  {kurz}: clubNr gefunden: {"ja" if nr else "nein"}')
+    for s in ('26/27', '2026/27', 'HVNB 26/27'):
+        if not nr: break
+        st, _ = get(f'20_meet_{kurz}_{s.replace("/", "-").replace(" ", "_")}', f'/2014/federations/HVNB/seasons/{q(s, safe="")}/clubs/{q(str(nr), safe="")}/meetings')
+        if st == 200:
+            get(f'21_teams_{kurz}', f'/2014/federations/HVNB/seasons/{q(s, safe="")}/clubs/{q(str(nr), safe="")}/teams')
+            get(f'22_champ_{kurz}', f'/2014/federations/HVNB/seasons/{q(s, safe="")}/championships')
+            break
+
+for mid in ('8280447', '8280405', '8267610', '8267640', '8261055'):
+    get(f'30_meeting_{mid}', f'/2014/meetings/{mid}')
+    get(f'31_events_{mid}', f'/2014/meetings/{mid}/meetingEvents')
+
+st, body, hd = call('wadl', BASE + '/documentation/application.wadl', headers={'Accept': 'application/xml'})
+save('90_wadl', BASE + '/documentation/application.wadl', st, body, hd)

@@ -1,0 +1,30 @@
+name: nuLiga-Schnittstelle testen (vorübergehend)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - name: Schnittstelle abfragen
+        env:
+          NULIGA_CLIENT_ID: ${{ secrets.NULIGA_CLIENT_ID }}
+          NULIGA_CLIENT_SECRET: ${{ secrets.NULIGA_CLIENT_SECRET }}
+        run: python3 scripts/nuliga_test.py
+      - name: Antworten verschlüsseln
+        run: |
+          tar czf out.tgz nuliga-out
+          openssl rand -hex 32 > k.txt
+          openssl enc -aes-256-cbc -pbkdf2 -salt -in out.tgz -out out.tgz.enc -pass file:k.txt
+          openssl pkeyutl -encrypt -pubin -inkey .github/nuliga-test.pub.pem -pkeyopt rsa_padding_mode:oaep -in k.txt -out k.enc
+          rm -rf out.tgz k.txt nuliga-out
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nuliga-test
+          path: |
+            out.tgz.enc
+            k.enc
+          retention-days: 1
