@@ -27,9 +27,29 @@ def save(name, url, st, body, hd):
     (OUT / f'{name}.txt').write_text(f'URL {url}\nSTATUS {st}\nHEADERS {json.dumps(hd)}\n\n{body}', encoding='utf-8')
     print(f'{name:40s} HTTP {st}  {len(body):7d} Zeichen')
 
-# 1) Anmelden
-form = urllib.parse.urlencode({'grant_type': 'client_credentials', 'client_id': CID, 'client_secret': SEC, 'scope': 'nuPortalRS_club'}).encode()
-st, body, hd = call('token', BASE + '/auth/token', form, {'Content-Type': 'application/x-www-form-urlencoded'})
+import base64, re
+def kurzfehler(st, body, hd):
+    """Fehlermeldung ohne Zugangsdaten fürs öffentliche Protokoll."""
+    t = body.replace(CID, '<id>').replace(SEC, '<pw>')
+    try:
+        j = json.loads(t); return {k: j.get(k) for k in ('error', 'error_description', 'message', 'status') if k in j}
+    except Exception:
+        m = re.search(r'<title>(.*?)</title>', t, re.S | re.I)
+        return (m.group(1).strip() if m else re.sub(r'\s+', ' ', t)[:200]) + ' | Server: ' + str(hd.get('Server', '')) + ' ' + str(hd.get('Via', ''))
+
+# 1) Anmelden – drei übliche Varianten
+H = {'Content-Type': 'application/x-www-form-urlencoded'}
+basic = 'Basic ' + base64.b64encode(f'{CID}:{SEC}'.encode()).decode()
+print('::add-mask::' + basic.split(' ')[1])
+varianten = [
+    ('formular+scope', {'grant_type': 'client_credentials', 'client_id': CID, 'client_secret': SEC, 'scope': 'nuPortalRS_club'}, {}),
+    ('basic+scope', {'grant_type': 'client_credentials', 'scope': 'nuPortalRS_club'}, {'Authorization': basic}),
+    ('formular ohne scope', {'grant_type': 'client_credentials', 'client_id': CID, 'client_secret': SEC}, {}),
+]
+for vn, felder, extra in varianten:
+    st, body, hd = call('token', BASE + '/auth/token', urllib.parse.urlencode(felder).encode(), dict(H, **extra))
+    print(f'Anmeldeversuch {vn}: HTTP {st}', '' if st == 200 else kurzfehler(st, body, hd))
+    if st == 200: break
 tok = None
 try:
     j = json.loads(body); tok = j.get('access_token')

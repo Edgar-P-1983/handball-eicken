@@ -21,10 +21,7 @@ jobs:
           openssl enc -aes-256-cbc -pbkdf2 -salt -in out.tgz -out out.tgz.enc -pass file:k.txt
           openssl pkeyutl -encrypt -pubin -inkey .github/nuliga-test.pub.pem -pkeyopt rsa_padding_mode:oaep -in k.txt -out k.enc
           rm -rf out.tgz k.txt nuliga-out
-      - uses: actions/upload-artifact@v4
-        with:
-          name: nuliga-test
-          path: |
-            out.tgz.enc
-            k.enc
-          retention-days: 1
+      - name: Verschlüsselte Antworten ausgeben
+        run: |
+          echo "===K-ANFANG==="; base64 -w 100 k.enc; echo "===K-ENDE==="
+          echo "===D-ANFANG==="; base64 -w 100 out.tgz.enc; echo "===D-ENDE==="
