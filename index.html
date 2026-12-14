@@ -621,7 +621,7 @@ body.has-a2hs .toast{bottom:calc(max(10px,env(safe-area-inset-bottom)) + 76px)}
 {
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const BUILD = '20261213200941';
+const BUILD = '20261214224600';
 let TEAMS = [], TBY = {}, IDX = null;
 let FAV = [];
 try { FAV = JSON.parse(localStorage.getItem('hb-fav') || '[]'); if (!Array.isArray(FAV)) FAV = []; } catch (e) { FAV = []; }
@@ -1514,11 +1514,48 @@ const UA = navigator.userAgent;
 const IS_IOS = /iPad|iPhone|iPod/.test(UA) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 const IS_IPAD = /iPad/.test(UA) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 const IS_ANDROID = /Android/i.test(UA);
-const IN_APP = /FBAN|FBAV|FB_IAB|Instagram|LinkedInApp|Snapchat|Line\/|GSA\/|TikTok|musical_ly/i.test(UA);
+const IN_APP = /FBAN|FBAV|FB_IAB|Instagram|LinkedInApp|Snapchat|Line\/|GSA\/|TikTok|musical_ly|WhatsApp|; wv\)/i.test(UA);
 const standalone = () => { try { return matchMedia('(display-mode: standalone)').matches || navigator.standalone === true; } catch (e) { return false; } };
-let installEvt = null;
-window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; const d = document.getElementById('idlg'); if (d && d.open) { $('i-install').innerHTML = introHtml(); $('i-btns').innerHTML = introBtns(); } });
-window.addEventListener('appinstalled', () => { track('App installiert'); installEvt = null; setPref('hb-a2hs', 'installiert'); hideStrip(); });
+let installEvt = null, installBusy = false, installedHere = false;
+const installed = () => standalone() || installedHere;
+const installLabel = () => IS_ANDROID && (!IN_APP || installEvt) ? 'App installieren' : 'Zum Home-Bildschirm hinzufügen';
+const installButton = (id, label) => '<button class="rbtn dark" id="' + id + '" type="button"><svg aria-hidden="true"><use href="#ic-addhome"/></svg>' + label + '</button>';
+function updateInstallUI() {
+  const ready = !!installEvt && !installed();
+  $('s-home').lastChild.textContent = installLabel();
+  $('a2-go').textContent = IS_ANDROID && (!IN_APP || ready) ? 'Installieren' : 'Hinzufügen';
+  if ($('idlg').open && (!IS_ANDROID || IN_APP || installed())) {
+    $('i-install').innerHTML = introHtml();
+    $('i-btns').innerHTML = introBtns();
+  }
+  if ($('adlg').open) {
+    if (installed()) closeDlgId('adlg');
+    else if (ready && !$('a-inst')) $('a-btns').insertAdjacentHTML('afterbegin', installButton('a-inst', 'App installieren'));
+  }
+  if (installed()) {
+    hideStrip();
+    if ($('sdlg').open) closeDlgId('sdlg');
+  }
+}
+function markInstalled() {
+  installEvt = null;
+  installedHere = true;
+  setPref('hb-a2hs', 'installiert');
+  updateInstallUI();
+}
+window.addEventListener('beforeinstallprompt', e => {
+  if (standalone() || IS_IOS) return;
+  e.preventDefault();
+  installEvt = e;
+  installedHere = false;
+  // Nach einer Deinstallation darf Chrome die App wieder anbieten.
+  if (getPref('hb-a2hs') === 'installiert') {
+    try { localStorage.removeItem('hb-a2hs'); } catch (err) {}
+    if (getPref('hb-intro1') && !$('idlg').open) maybeStrip();
+  }
+  updateInstallUI();
+});
+window.addEventListener('appinstalled', () => { track('App installiert'); markInstalled(); });
 function setPref(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
 function getPref(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
 function openDlg(id) { const d = $(id); try { d.showModal(); } catch (e) { d.setAttribute('open', ''); } }
@@ -1526,91 +1563,138 @@ function closeDlgId(id) { const d = $(id); try { d.close(); } catch (e) { d.remo
 const K = (ic, t) => '<span class="k">' + (ic ? '<svg aria-hidden="true"><use href="#' + ic + '"/></svg>' : '') + (t ? esc(t) : '') + '</span>';
 function steps(list) { return list.map((x, i) => '<li><i>' + (i + 1) + '</i><span>' + x + '</span></li>').join(''); }
 async function addHome() {
-  closeDlgId('sdlg');
-  if (installEvt) {
-    const e = installEvt; installEvt = null;
-    try { e.prompt(); const r = await e.userChoice; if (r && r.outcome === 'accepted') { setPref('hb-a2hs', 'installiert'); hideStrip(); } } catch (err) {}
-    return;
+  if (installBusy || installed()) return;
+  for (const id of ['sdlg', 'idlg', 'adlg']) if ($(id).open) closeDlgId(id);
+  if (!installEvt) { showGuide(); return; }
+  // Der Browser erlaubt pro Ereignis nur einen Aufruf direkt aus dem Tipp.
+  const request = installEvt;
+  installEvt = null;
+  installBusy = true;
+  try {
+    const result = await request.prompt();
+    const choice = result && result.outcome ? result : await request.userChoice;
+    if (choice && choice.outcome === 'accepted') markInstalled();
+    else if (!choice || choice.outcome !== 'dismissed') showGuide();
+  } catch (err) {
+    if (!installed()) showGuide();
+  } finally {
+    installBusy = false;
   }
-  showGuide();
 }
 // Schritte zum Speichern auf dem Home-Bildschirm; force = 'ios' | 'android' zeigt die Anleitung für das andere Gerät
 function guideData(force) {
   const IOS = force ? force === 'ios' : IS_IOS, ANDROID = force ? force === 'android' : IS_ANDROID;
   const ua = force ? '' : UA, inApp = force ? false : IN_APP, ipad = force ? false : IS_IPAD;
-  let sub = '', st = [], btns = '', arrow = '';
-  if (IOS && inApp) {
-    sub = 'Das geht nur in Safari';
-    st = ['Tippe oben oder unten auf ' + K('ic-dots') + ' bzw. das Menü der App.', 'Wähle „In Safari öffnen“ (oder „Im Browser öffnen“).', 'In Safari dann auf ' + K('ic-share') + ' Teilen → ' + K('ic-addhome') + ' „Zum Home-Bildschirm“.'];
-    btns = '<button class="rbtn" id="a-copy" type="button">Link kopieren</button>';
-  } else if (IOS && /CriOS|EdgiOS/.test(ua)) {
-    sub = 'In Chrome auf dem iPhone';
-    st = ['Tippe oben rechts in der Adressleiste auf ' + K('ic-share') + ' Teilen.', 'Wähle ' + K('ic-addhome') + ' „Zum Home-Bildschirm“ <small>Eventuell erst etwas nach unten wischen.</small>', 'Tippe oben rechts auf „Hinzufügen“.'];
-    arrow = 'tr';
-  } else if (IOS && /FxiOS/.test(ua)) {
-    sub = 'In Firefox auf dem iPhone';
-    st = ['Tippe auf das Menü ☰ und dann auf ' + K('ic-share') + ' Teilen.', 'Wähle ' + K('ic-addhome') + ' „Zum Home-Bildschirm“.', 'Tippe oben rechts auf „Hinzufügen“.'];
-  } else if (ipad) {
-    sub = 'In Safari auf dem iPad';
-    st = ['Tippe oben rechts auf ' + K('ic-share') + ' Teilen <small>oder erst auf ' + K('ic-dots') + ', dann auf „Teilen“.</small>', 'Wähle ' + K('ic-addhome') + ' „Zum Home-Bildschirm“.', 'Tippe auf „Hinzufügen“.'];
-    arrow = 'tr';
-  } else if (IOS) {
-    sub = 'In Safari auf dem iPhone';
-    st = ['Tippe unten rechts auf ' + K('ic-dots') + ' und dann auf ' + K('ic-share') + ' „Teilen“. <small>Bei älterem iOS direkt auf ' + K('ic-share') + ' in der Leiste unten.</small>', 'Etwas nach unten wischen und ' + K('ic-addhome') + ' „Zum Home-Bildschirm“ wählen.', 'Oben rechts auf „Hinzufügen“ tippen.'];
-    arrow = 'br';
-  } else if (ANDROID && /SamsungBrowser/.test(ua)) {
+  let sub = '', st = [], btns = '', arrow = '', help = '';
+  if (IOS) {
+    if (inApp) {
+      sub = 'Zuerst in Safari öffnen';
+      st.push('Öffne das Menü der App und wähle <b>„In Safari öffnen“</b>. <small>Alternativ den Link kopieren und in Safari einfügen.</small>');
+    }
+    if (!inApp && /CriOS|EdgiOS/.test(ua)) {
+      sub = /EdgiOS/.test(ua) ? 'In Edge' : 'In Chrome';
+      st.push('Tippe in der Adressleiste auf ' + K('ic-share') + ' <b>„Teilen“</b>.');
+      arrow = 'tr';
+    } else if (!inApp && /FxiOS/.test(ua)) {
+      sub = 'In Firefox';
+      st.push('Öffne das Menü ☰ und tippe auf ' + K('ic-share') + ' <b>„Teilen“</b>.');
+    } else {
+      if (!inApp) sub = ipad ? 'In Safari auf dem iPad' : 'In Safari auf dem iPhone';
+      st.push('Tippe auf die <b>drei Punkte</b> ' + K('ic-dots') + (ipad ? ' oben' : ' unten') + ' rechts.',
+        'Wähle ' + K('ic-share') + ' <b>„Teilen“</b>.<small>Schon sichtbar? Dann direkt antippen.</small>');
+      arrow = inApp ? '' : ipad ? 'tr' : 'br';
+    }
+    st.push('Scrolle nach unten. Tippe auf ' + K('ic-addhome') + ' <b>„Zu Home-Bildschirm hinzufügen“</b>.',
+      'Schalte <b>„Als Web-App öffnen“</b> ein, falls sichtbar. Tippe auf <b>„Hinzufügen“</b>.');
+    help = '<details class="other"><summary>Der Eintrag fehlt?</summary><ol class="steps">' + steps([
+      'Scrolle im Teilen-Menü ganz nach unten und tippe auf <b>„Aktionen bearbeiten“</b>.',
+      'Füge <b>„Zu Home-Bildschirm hinzufügen“</b> hinzu. Fehlt die Option auch dort, öffne den Link direkt in Safari.'
+    ]) + '</ol></details>';
+  } else if (ANDROID && !inApp && /SamsungBrowser/.test(ua)) {
     sub = 'In Samsung Internet';
     st = ['Tippe unten rechts auf das Menü ☰.', 'Wähle „Seite hinzufügen zu“ → „Startbildschirm“.', 'Mit „Hinzufügen“ bestätigen.'];
   } else if (ANDROID) {
-    sub = 'Auf dem Android-Handy';
-    st = ['Tippe oben rechts auf das Menü ' + K('ic-kebab') + '.', 'Wähle „App installieren“ oder „Zum Startbildschirm hinzufügen“.', 'Mit „Installieren“ bzw. „Hinzufügen“ bestätigen.'];
+    sub = inApp ? 'Zuerst in Chrome öffnen' : 'Über das Menü in Chrome';
+    if (inApp) st.push('Öffne das Menü der App und wähle <b>„Im Browser öffnen“</b> oder kopiere den Link in Chrome.');
+    st.push('Tippe in Chrome oben rechts auf die <b>drei Punkte</b> ' + K('ic-kebab') + '.',
+      'Wähle <b>„Installieren und Verknüpfung erstellen“</b>.<small>Je nach Version „App installieren“ oder „Zum Startbildschirm hinzufügen“.</small>',
+      'Wähle <b>„Installieren“</b> und bestätige die Abfrage.');
     arrow = inApp ? '' : 'tr';
-    if (inApp) { sub = 'Bitte zuerst im Browser öffnen'; st.unshift('Öffne die Seite über das Menü ' + K('ic-kebab') + ' mit „Im Browser öffnen“ (z. B. Chrome).'); btns = '<button class="rbtn" id="a-copy" type="button">Link kopieren</button>'; }
   } else {
     sub = 'Am Computer';
     st = ['Im Browser-Menü (Chrome, Edge) „App installieren“ wählen – oder die Seite als Lesezeichen speichern.'];
   }
-  return {sub, st, btns, arrow};
+  if (inApp && (IOS || ANDROID)) btns = '<button class="rbtn" id="a-copy" type="button">Link kopieren</button>';
+  return {sub, st, btns, arrow, help};
 }
-const GUIDE_DONE = 'Fertig: Das ESV-Symbol liegt jetzt auf dem Home-Bildschirm und öffnet die Seite wie eine App.';
+// Nur die vorhandenen Symbole kurz betonen. Das Browsermenü bleibt Sache des Nutzers.
+function highlightSteps(container) {
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const accent = getComputedStyle(document.documentElement).getPropertyValue('--acc').trim();
+  container.querySelectorAll(':scope > .steps > li').forEach((row, i) => {
+    const target = row.querySelector('.k') || row.querySelector('i');
+    if (target && target.animate && target.textContent !== '✓') {
+      target.animate([{}, {backgroundColor: accent, transform: 'scale(1.13)'}, {}],
+        {duration: 650, delay: 300 + 850 * i});
+    }
+  });
+}
 function showGuide() {
-  const {sub, st, btns, arrow} = guideData();
-  const done = GUIDE_DONE;
+  if (installed()) return;
+  const {sub, st, btns, arrow, help} = guideData();
+  const done = 'Öffne ESV Handball danach über das neue Symbol auf deinem ' + (IS_ANDROID ? 'Startbildschirm.' : 'Home-Bildschirm.');
+  $('a-title').textContent = IS_ANDROID ? 'App installieren' : 'Zum Home-Bildschirm hinzufügen';
   $('a-sub').textContent = sub;
   $('a-steps').innerHTML = steps(st) + (st.length > 1 ? '<li><i>✓</i><span>' + done + '</span></li>' : '');
-  $('a-btns').innerHTML = btns + '<button class="rbtn dark" id="a-ok" type="button">Verstanden</button>';
-  const ar = $('a-arrow'); ar.setAttribute('class', 'a2arrow ' + arrow); ar.style.display = arrow ? 'block' : 'none';
+  $('a-btns').innerHTML = help + btns + '<button class="rbtn dark" id="a-ok" type="button">Verstanden</button>';
+  const ar = $('a-arrow'); ar.setAttribute('class', 'a2arrow ' + arrow);
+  ar.style.display = arrow && !matchMedia('(prefers-reduced-motion: reduce)').matches ? 'block' : 'none';
   $('adlg').classList.toggle('mid', arrow === 'br');
   openDlg('adlg');
+  $('adlg').scrollTop = 0;
+  const rect = $('adlg').getBoundingClientRect();
+  if ((arrow === 'br' && innerHeight - rect.bottom < 70) || (arrow === 'tr' && rect.top < 70)) ar.style.display = 'none';
+  highlightSteps($('a-steps').parentElement);
 }
 function introHtml() {
   if (standalone()) return '<p class="okline">✓ Du nutzt ESV Handball bereits als App vom Home-Bildschirm.</p>';
+  if (installedHere) return '<p class="okline">Öffne ESV Handball über das App-Symbol.</p>';
   const g = guideData();
   const list = d => '<ol class="steps">' + steps(d.st) + '</ol>';
-  let h = '<h3 class="ih">Als App speichern</h3><p class="note" style="margin:0 0 10px">Dann startet ESV Handball wie eine richtige App: mit eigenem Symbol auf dem Startbildschirm und im Vollbild ohne Browserleiste.</p>';
-  if (IS_ANDROID && installEvt) h += '<p class="note" style="margin:0 0 10px">Am schnellsten geht es mit dem Knopf „Jetzt installieren“ unten.</p>';
-  h += '<p style="margin:0 0 6px;font-weight:700;font-size:14px">' + esc(g.sub) + '</p>' + list(g);
+  let h = '<h3 class="ih">Als App speichern</h3>';
+  if (!IS_IOS && !IS_ANDROID) h += '<p class="note" style="margin:0 0 10px">Dann startet ESV Handball wie eine richtige App: mit eigenem Symbol auf dem Startbildschirm und im Vollbild ohne Browserleiste.</p>';
+  if (IS_ANDROID && (!IN_APP || installEvt)) {
+    h += '<p class="note" style="margin:0 0 10px">Bestätige die Installation im Browser. Falls keine Abfrage erscheint, zeigen wir dir die Schritte.</p>';
+  } else {
+    h += '<p style="margin:0 0 6px;font-weight:700;font-size:14px">' + esc(g.sub) + '</p>' + list(g) + g.help;
+  }
   if (IS_IOS) h += '<details class="other"><summary>So geht es auf Android</summary>' + list(guideData('android')) + '</details>';
   else if (IS_ANDROID) h += '<details class="other"><summary>So geht es auf dem iPhone</summary>' + list(guideData('ios')) + '</details>';
   else h += '<details class="other"><summary>So geht es auf dem iPhone</summary>' + list(guideData('ios')) + '</details><details class="other"><summary>So geht es auf Android</summary>' + list(guideData('android')) + '</details>';
   return h;
 }
 function introBtns() {
-  return (!standalone() && installEvt ? '<button class="rbtn dark" id="i-inst" type="button"><svg aria-hidden="true"><use href="#ic-addhome"/></svg>Jetzt installieren</button>' : '') +
-    (!standalone() && IS_IOS && IN_APP ? '<button class="rbtn" id="a-copy2" type="button">Link kopieren</button>' : '') +
-    '<button class="rbtn' + (installEvt && !standalone() ? '' : ' dark') + '" id="i-ok" type="button">Los geht’s</button>';
+  const offer = !installed() && (installEvt || (IS_ANDROID && !IN_APP));
+  const copy = !installed() && IN_APP && !offer && (IS_IOS || IS_ANDROID);
+  return (offer ? installButton('i-inst', IS_ANDROID ? 'App installieren' : 'Jetzt installieren') : '') +
+    (copy ? '<button class="rbtn" id="a-copy2" type="button">Link kopieren</button>' : '') +
+    '<button class="rbtn' + (offer ? '' : ' dark') + '" id="i-ok" type="button">' +
+    (!installed() && (IS_ANDROID || IS_IOS) ? 'Im Browser weiter' : 'Los geht’s') + '</button>';
 }
 function openIntro() {
   $('i-install').innerHTML = introHtml();
   $('i-btns').innerHTML = introBtns();
   openDlg('idlg');
+  $('idlg').scrollTop = 0;
+  highlightSteps($('i-install'));
   setPref('hb-intro1', 'gesehen');
   track('Einführung gezeigt', {modus: standalone() ? 'Home-Bildschirm' : 'Browser'});
 }
 function maybeIntro() {
   if (getPref('hb-intro1')) return false;
   setPref('hb-news-fahrzeit', 'gesehen');  // neue Nutzer lesen die Fahrzeit schon in der Einführung
-  setTimeout(() => { if (!$('dlg').open && !$('rdlg').open) openIntro(); }, 700);
+  if (installed()) return false;
+  setTimeout(() => { if (!installed() && !document.querySelector('dialog[open]')) openIntro(); }, 700);
   return true;
 }
 // Einmaliger Hinweis auf die Fahrzeit-Funktion für alle, die die App schon kennen
@@ -1626,12 +1710,24 @@ function maybeNews() {
 }
 function hideStrip() { $('a2hs').hidden = true; document.body.classList.remove('has-a2hs'); }
 function maybeStrip() {
-  if (standalone() || !(IS_IOS || IS_ANDROID) || getPref('hb-a2hs')) return;
-  setTimeout(() => { if (standalone() || getPref('hb-a2hs')) return; $('a2hs').hidden = false; document.body.classList.add('has-a2hs'); }, 1500);
+  if (installed() || !(IS_IOS || IS_ANDROID) || getPref('hb-a2hs')) return;
+  setTimeout(() => { if (installed() || getPref('hb-a2hs') || installBusy) return; $('a2hs').hidden = false; document.body.classList.add('has-a2hs'); }, 1500);
 }
 function shareMenu() {
-  if (standalone()) { share(); return; }
+  if (installed()) { share(); return; }
   openDlg('sdlg');
+}
+updateInstallUI();
+async function copyAppLink(button) {
+  try {
+    await navigator.clipboard.writeText(SHARE_URL);
+    button.textContent = IS_IOS ? '✓ Link kopiert – in Safari einfügen' : '✓ Link kopiert – in Chrome einfügen';
+    button.classList.add('ok');
+  } catch (e) {
+    button.textContent = SHARE_URL;
+    button.style.userSelect = button.style.webkitUserSelect = 'text';
+    button.style.overflowWrap = 'anywhere';
+  }
 }
 // Anonyme Nutzungsstatistik (Umami Cloud, ohne Cookies)
 function track(name, data) { try { if (window.umami && typeof window.umami.track === 'function') window.umami.track(name, data); } catch (e) {} }
@@ -1714,19 +1810,17 @@ $('s-home').addEventListener('click', addHome);
 $('s-x').addEventListener('click', () => closeDlgId('sdlg'));
 $('a2-go').addEventListener('click', addHome);
 $('a2-no').addEventListener('click', () => { setPref('hb-a2hs', 'ausgeblendet'); hideStrip(); });
-$('adlg').addEventListener('click', async e => {
+$('adlg').addEventListener('click', e => {
   if (e.target.id === 'a-ok' || e.target === $('adlg')) { closeDlgId('adlg'); return; }
-  if (e.target.id === 'a-copy') {
-    try { await navigator.clipboard.writeText(SHARE_URL); e.target.textContent = IS_IOS ? '✓ Link kopiert – jetzt in Safari einfügen' : '✓ Link kopiert – jetzt im Browser einfügen'; e.target.classList.add('ok'); }
-    catch (err) { e.target.textContent = SHARE_URL; }
-  }
+  if (e.target.closest('#a-inst')) { addHome(); return; }
+  if (e.target.id === 'a-copy') copyAppLink(e.target);
 });
 $('sdlg').addEventListener('click', e => { if (e.target === $('sdlg')) closeDlgId('sdlg'); });
-$('idlg').addEventListener('click', async e => {
+$('idlg').addEventListener('click', e => {
   if (e.target === $('idlg') || e.target.closest('#i-ok')) { closeDlgId('idlg'); return; }
-  if (e.target.closest('#i-inst')) { track('Einführung: installieren'); closeDlgId('idlg'); addHome(); return; }
+  if (e.target.closest('#i-inst')) { track('Einführung: installieren'); addHome(); return; }
   const c = e.target.closest('#a-copy2');
-  if (c) { try { await navigator.clipboard.writeText(SHARE_URL); c.textContent = '✓ Link kopiert – jetzt in Safari einfügen'; c.classList.add('ok'); } catch (err) { c.textContent = SHARE_URL; } }
+  if (c) copyAppLink(c);
 });
 $('intro2').addEventListener('click', openIntro);
 $('ndlg').addEventListener('click', e => {
