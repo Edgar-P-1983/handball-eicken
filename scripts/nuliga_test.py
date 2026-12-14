@@ -89,23 +89,49 @@ def first(obj, *keys):
     return None
 
 q = urllib.parse.quote
-for cid, kurz in (('32392', 'esv'), ('32655', 'jsg')):
-    st, body = get(f'10_club_{kurz}', f'/2014/clubs/{cid}')
-    nr = None
-    try: nr = first(json.loads(body), 'clubNr', 'clubNumber', 'number')
-    except Exception: pass
-    print(f'  {kurz}: clubNr gefunden: {"ja" if nr else "nein"}')
-    for s in ('26/27', '2026/27', 'HVNB 26/27'):
-        if not nr: break
-        st, _ = get(f'20_meet_{kurz}_{s.replace("/", "-").replace(" ", "_")}', f'/2014/federations/HVNB/seasons/{q(s, safe="")}/clubs/{q(str(nr), safe="")}/meetings')
-        if st == 200:
-            get(f'21_teams_{kurz}', f'/2014/federations/HVNB/seasons/{q(s, safe="")}/clubs/{q(str(nr), safe="")}/teams')
-            get(f'22_champ_{kurz}', f'/2014/federations/HVNB/seasons/{q(s, safe="")}/championships')
-            break
+def js(body):
+    try: return json.loads(body)
+    except Exception: return None
+def alle(obj, *keys):
+    """Alle Werte zu den Schlüsseln, rekursiv."""
+    out = []
+    if isinstance(obj, dict):
+        for k, v in obj.items():
+            if k in keys and isinstance(v, (str, int)): out.append(str(v))
+            out += alle(v, *keys)
+    elif isinstance(obj, list):
+        for v in obj: out += alle(v, *keys)
+    return out
 
-for mid in ('8280447', '8280405', '8267610', '8267640', '8261055'):
+st, body = get('10_accessrights', '/2014/persons/clubAccessRights')
+ar = js(body)
+paare = []
+if isinstance(ar, (dict, list)):
+    feds = alle(ar, 'fedNickname', 'federationNickname'); nrs = alle(ar, 'clubNr', 'clubNumber')
+    print('  Zugriffsrechte: Verbände', sorted(set(feds)), '| Vereinsnummern gefunden:', len(set(nrs)))
+    for f in sorted(set(feds)) or ['HVNB']:
+        for n in sorted(set(nrs)): paare.append((f, n))
+if not paare: print('  keine Vereinsnummer aus den Zugriffsrechten')
+
+meeting_ids = ['8280447', '8267610', '8261055']
+for i, (fed, nr) in enumerate(paare[:4]):
+    pre = f'/2014/federations/{q(fed, safe="")}/clubs/{q(nr, safe="")}'
+    get(f'20_club_{i}', pre)
+    st, body = get(f'21_teams_{i}', pre + '/teams')
+    teams = js(body)
+    tids = alle(teams, 'teamId', 'id')[:3]
+    get(f'22_meetings_{i}', pre + '/meetings?fromDate=2026-12-05&toDate=2026-12-20&maxResults=60')
+    st, body = get(f'23_live_{i}', f'/2018/federations/{q(fed, safe="")}/clubs/{q(nr, safe="")}/meetings?liveMeetings=true')
+    get(f'24_current_{i}', f'/2018/federations/{q(fed, safe="")}/clubs/{q(nr, safe="")}/meetings?currentMeetings=true')
+    for t in tids[:2]:
+        get(f'25_table_{i}_{t}', pre + f'/teams/{t}/table')
+        get(f'26_groupmeet_{i}_{t}', pre + f'/teams/{t}/groupmeetings')
+    st, body = get(f'27_meetings_saison_{i}', pre + '/meetings?fromDate=2026-12-12&toDate=2026-12-13&maxResults=40')
+    meeting_ids += alle(js(body), 'meetingId')[:4]
+
+for g in ('489364', '505361'):
+    get(f'40_group_{g}', f'/2014/groups/{g}')
+    get(f'41_gtable_{g}', f'/2014/groups/{g}/table')
+for mid in list(dict.fromkeys(meeting_ids))[:6]:
     get(f'30_meeting_{mid}', f'/2014/meetings/{mid}')
     get(f'31_events_{mid}', f'/2014/meetings/{mid}/meetingEvents')
-
-st, body, hd = call('wadl', BASE + '/documentation/application.wadl', headers={'Accept': 'application/xml'})
-save('90_wadl', BASE + '/documentation/application.wadl', st, body, hd)
