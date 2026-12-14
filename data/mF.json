@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-13T20:10:00+01:00",
+ "stand": "2026-12-14T06:08:00+01:00",
  "saison": "2026/27",
  "team": "JSG Eicken-Buer-Oldendorf",
  "kurz": "JSG",
@@ -290,30 +290,12 @@
    "ergebnis": ""
   },
   {
-   "nr": 22,
-   "datum": "2027-04-16",
-   "zeit": "01:00",
-   "halle": "808135",
-   "heim": "SG Teuto Handball",
-   "gast": "HSG Grönegau-Melle II",
-   "ergebnis": ""
-  },
-  {
    "nr": 26,
    "datum": "2027-04-16",
    "zeit": "01:01",
    "halle": "808104",
    "heim": "JSG Eicken-Buer-Oldendorf",
    "gast": "HSG Osnabrück",
-   "ergebnis": ""
-  },
-  {
-   "nr": 21,
-   "datum": "2027-04-16",
-   "zeit": "02:00",
-   "halle": "808135",
-   "heim": "SSC Dodesheide",
-   "gast": "HSG Grönegau-Melle",
    "ergebnis": ""
   },
   {
@@ -326,15 +308,6 @@
    "ergebnis": ""
   },
   {
-   "nr": 23,
-   "datum": "2027-04-16",
-   "zeit": "03:00",
-   "halle": "808135",
-   "heim": "HSG Grönegau-Melle II",
-   "gast": "SSC Dodesheide",
-   "ergebnis": ""
-  },
-  {
    "nr": 27,
    "datum": "2027-04-16",
    "zeit": "03:01",
@@ -344,21 +317,48 @@
    "ergebnis": ""
   },
   {
-   "nr": 24,
-   "datum": "2027-04-16",
-   "zeit": "04:00",
-   "halle": "808135",
-   "heim": "HSG Grönegau-Melle",
-   "gast": "SG Teuto Handball",
-   "ergebnis": ""
-  },
-  {
    "nr": 28,
    "datum": "2027-04-16",
    "zeit": "04:01",
    "halle": "808104",
    "heim": "HSG Osnabrück",
    "gast": "TV Bissendorf-Holte",
+   "ergebnis": ""
+  },
+  {
+   "nr": 22,
+   "datum": "2027-04-18",
+   "zeit": "11:00",
+   "halle": "808135",
+   "heim": "SG Teuto Handball",
+   "gast": "HSG Grönegau-Melle II",
+   "ergebnis": ""
+  },
+  {
+   "nr": 21,
+   "datum": "2027-04-18",
+   "zeit": "12:00",
+   "halle": "808135",
+   "heim": "SSC Dodesheide",
+   "gast": "HSG Grönegau-Melle",
+   "ergebnis": ""
+  },
+  {
+   "nr": 23,
+   "datum": "2027-04-18",
+   "zeit": "13:00",
+   "halle": "808135",
+   "heim": "HSG Grönegau-Melle II",
+   "gast": "SSC Dodesheide",
+   "ergebnis": ""
+  },
+  {
+   "nr": 24,
+   "datum": "2027-04-18",
+   "zeit": "14:00",
+   "halle": "808135",
+   "heim": "HSG Grönegau-Melle",
+   "gast": "SG Teuto Handball",
    "ergebnis": ""
   }
  ],
