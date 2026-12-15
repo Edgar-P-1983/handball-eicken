@@ -13,6 +13,8 @@ jobs:
         env:
           NULIGA_CLIENT_ID: ${{ secrets.NULIGA_CLIENT_ID }}
           NULIGA_CLIENT_SECRET: ${{ secrets.NULIGA_CLIENT_SECRET }}
+          NULIGA_JSG_CLIENT_ID: ${{ secrets.NULIGA_JSG_CLIENT_ID }}
+          NULIGA_JSG_CLIENT_SECRET: ${{ secrets.NULIGA_JSG_CLIENT_SECRET }}
         run: python3 scripts/nuliga_test.py
       - name: Antworten verschlüsseln
         run: |

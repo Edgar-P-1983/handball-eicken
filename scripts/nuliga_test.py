@@ -1,18 +1,21 @@
-"""Einmaliger Test der offiziellen nuLiga-Schnittstelle (nuPortalRS).
-Ins öffentliche Protokoll kommen nur Statuscodes und Größen. Die Antworten
-selbst werden verschlüsselt abgelegt (können Personendaten enthalten)."""
-import json, os, pathlib, sys, urllib.error, urllib.parse, urllib.request
+"""Vorübergehender Test der offiziellen nuLiga-Schnittstelle (nuPortalRS) für ESV und JSG.
+Ins öffentliche Protokoll kommen nur Statuscodes, Größen und Vereinsnummern. Die Antworten
+selbst werden verschlüsselt abgelegt (sie können Personendaten enthalten)."""
+import base64, json, os, pathlib, re, subprocess, sys, tempfile, urllib.parse
 
 BASE = 'https://hbde-portal.liga.nu/rs'
 OUT = pathlib.Path('nuliga-out'); OUT.mkdir(exist_ok=True)
-CID, SEC = os.environ.get('NULIGA_CLIENT_ID', '').strip(), os.environ.get('NULIGA_CLIENT_SECRET', '').strip()
-if not CID or not SEC:
-    print('::error::NULIGA_CLIENT_ID oder NULIGA_CLIENT_SECRET fehlt'); sys.exit(1)
-print('::add-mask::' + SEC)
+FED = 'HVNB'
+q = urllib.parse.quote
 
-def call(name, url, data=None, headers=None):
-    """Abruf per curl – Akamai vor der Schnittstelle weist Pythons eigenes Netzmodul ab."""
-    import subprocess, tempfile
+# Profil: Name, Secrets, Website-ID des Vereins (clubId), bekannte Vereinsnummer (falls schon bekannt)
+PROFILE = [
+    ('esv', 'NULIGA_CLIENT_ID', 'NULIGA_CLIENT_SECRET', '32392', '462'),
+    ('jsg', 'NULIGA_JSG_CLIENT_ID', 'NULIGA_JSG_CLIENT_SECRET', '32655', None),
+]
+
+def call(url, data=None, headers=None):
+    """Abruf per curl – der Schutzdienst vor der Schnittstelle weist Pythons eigenes Netzmodul ab."""
     h = {'Accept': 'application/json'}
     h.update(headers or {})
     with tempfile.NamedTemporaryFile() as body_f, tempfile.NamedTemporaryFile() as hd_f:
@@ -25,75 +28,18 @@ def call(name, url, data=None, headers=None):
         body = open(body_f.name, 'rb').read().decode('utf-8', 'replace')
         hd = {}
         for line in open(hd_f.name, 'rb').read().decode('latin-1').splitlines():
-            if ':' in line: k, v = line.split(':', 1); hd[k.strip()] = v.strip()
+            if ':' in line: k, v = line.split(':', 1); hd[k.strip().lower()] = v.strip()
     return st, body, hd
 
 def save(name, url, st, body, hd):
     (OUT / f'{name}.txt').write_text(f'URL {url}\nSTATUS {st}\nHEADERS {json.dumps(hd)}\n\n{body}', encoding='utf-8')
     print(f'{name:40s} HTTP {st}  {len(body):7d} Zeichen')
 
-import base64, re
-def kurzfehler(st, body, hd):
-    """Fehlermeldung ohne Zugangsdaten fürs öffentliche Protokoll."""
-    t = body.replace(CID, '<id>').replace(SEC, '<pw>')
-    try:
-        j = json.loads(t); return {k: j.get(k) for k in ('error', 'error_description', 'message', 'status') if k in j}
-    except Exception:
-        m = re.search(r'<title>(.*?)</title>', t, re.S | re.I)
-        return (m.group(1).strip() if m else re.sub(r'\s+', ' ', t)[:200]) + ' | Server: ' + str(hd.get('Server', '')) + ' ' + str(hd.get('Via', ''))
-
-# 1) Anmelden – drei übliche Varianten
-H = {'Content-Type': 'application/x-www-form-urlencoded'}
-basic = 'Basic ' + base64.b64encode(f'{CID}:{SEC}'.encode()).decode()
-print('::add-mask::' + basic.split(' ')[1])
-varianten = [
-    ('formular+scope', {'grant_type': 'client_credentials', 'client_id': CID, 'client_secret': SEC, 'scope': 'nuPortalRS_club'}, {}),
-    ('basic+scope', {'grant_type': 'client_credentials', 'scope': 'nuPortalRS_club'}, {'Authorization': basic}),
-    ('formular ohne scope', {'grant_type': 'client_credentials', 'client_id': CID, 'client_secret': SEC}, {}),
-]
-for vn, felder, extra in varianten:
-    st, body, hd = call('token', BASE + '/auth/token', urllib.parse.urlencode(felder).encode(), dict(H, **extra))
-    print(f'Anmeldeversuch {vn}: HTTP {st}', '' if st == 200 else kurzfehler(st, body, hd))
-    if st == 200: break
-tok = None
-try:
-    j = json.loads(body); tok = j.get('access_token')
-    for k in ('access_token', 'refresh_token'):
-        if j.get(k): print('::add-mask::' + j[k]); j[k] = '<entfernt>'
-    print('Anmeldung: HTTP', st, '| Felder:', sorted(j.keys()), '| expires_in:', j.get('expires_in'), '| scope:', j.get('scope'))
-    body = json.dumps(j, indent=1)
-except Exception:
-    print('Anmeldung: HTTP', st, '| keine JSON-Antwort')
-save('00_token', BASE + '/auth/token', st, body if st == 200 else body[:2000], hd)
-if not tok:
-    sys.exit(0)
-A = {'Authorization': 'Bearer ' + tok}
-
-def get(name, path):
-    url = BASE + path
-    st, body, hd = call(name, url, headers=A)
-    save(name, url, st, body, hd)
-    return st, body
-
-def first(obj, *keys):
-    if isinstance(obj, dict):
-        for k in keys:
-            if k in obj and obj[k] not in (None, ''): return obj[k]
-        for v in obj.values():
-            r = first(v, *keys)
-            if r is not None: return r
-    if isinstance(obj, list):
-        for v in obj:
-            r = first(v, *keys)
-            if r is not None: return r
-    return None
-
-q = urllib.parse.quote
 def js(body):
     try: return json.loads(body)
     except Exception: return None
+
 def alle(obj, *keys):
-    """Alle Werte zu den Schlüsseln, rekursiv."""
     out = []
     if isinstance(obj, dict):
         for k, v in obj.items():
@@ -103,31 +49,72 @@ def alle(obj, *keys):
         for v in obj: out += alle(v, *keys)
     return out
 
-paare = [('HVNB', '462')]
-import subprocess
-html = subprocess.run(['curl', '-s', 'https://hvnb-handball.liga.nu/cgi-bin/WebObjects/nuLigaHBDE.woa/wa/clubInfoDisplay?club=32655'], capture_output=True).stdout.decode('utf-8', 'replace')
-m = re.search(r'VNr\.?:?\s*(\d+)', html)
-if m: paare.append(('HVNB', m.group(1))); print('  JSG-Vereinsnummer gefunden')
-else: print('  JSG-Vereinsnummer nicht gefunden')
-meeting_ids = ['8280447', '8267610', '8261055']
-for i, (fed, nr) in enumerate(paare[:4]):
-    pre = f'/2014/federations/{q(fed, safe="")}/clubs/{q(nr, safe="")}'
-    get(f'20_club_{i}', pre)
-    st, body = get(f'21_teams_{i}', pre + '/teams')
-    teams = js(body)
-    tids = alle(teams, 'teamId', 'id')[:3]
-    get(f'22_meetings_{i}', pre + '/meetings?fromDate=2026-12-05&toDate=2026-12-20&maxResults=60')
-    st, body = get(f'23_live_{i}', f'/2018/federations/{q(fed, safe="")}/clubs/{q(nr, safe="")}/meetings?liveMeetings=true')
-    get(f'24_current_{i}', f'/2018/federations/{q(fed, safe="")}/clubs/{q(nr, safe="")}/meetings?currentMeetings=true')
-    for t in tids[:2]:
-        get(f'25_table_{i}_{t}', pre + f'/teams/{t}/table')
-        get(f'26_groupmeet_{i}_{t}', pre + f'/teams/{t}/groupmeetings')
-    st, body = get(f'27_meetings_saison_{i}', pre + '/meetings?fromDate=2026-12-12&toDate=2026-12-13&maxResults=40')
-    meeting_ids += alle(js(body), 'meetingId')[:4]
+def clubs_aus(obj):
+    """Alle Vereinseinträge (dict mit clubNr und clubId) in einer Antwort."""
+    out = []
+    if isinstance(obj, dict):
+        if 'clubNr' in obj and 'clubId' in obj: out.append(obj)
+        for v in obj.values(): out += clubs_aus(v)
+    elif isinstance(obj, list):
+        for v in obj: out += clubs_aus(v)
+    return out
 
-for g in ('489364', '505361'):
-    get(f'40_group_{g}', f'/2014/groups/{g}')
-    get(f'41_gtable_{g}', f'/2014/groups/{g}/table')
-for mid in list(dict.fromkeys(meeting_ids))[:6]:
-    get(f'30_meeting_{mid}', f'/2014/meetings/{mid}')
-    get(f'31_events_{mid}', f'/2014/meetings/{mid}/meetingEvents')
+def token(cid, sec):
+    felder = {'grant_type': 'client_credentials', 'client_id': cid, 'client_secret': sec, 'scope': 'nuPortalRS_club'}
+    st, body, hd = call(BASE + '/auth/token', urllib.parse.urlencode(felder).encode(),
+                        {'Content-Type': 'application/x-www-form-urlencoded'})
+    j = js(body) or {}
+    for k in ('access_token', 'refresh_token'):
+        if j.get(k): print('::add-mask::' + j[k])
+    print('Anmeldung: HTTP', st, '| expires_in:', j.get('expires_in'))
+    return j.get('access_token') if st == 200 else None
+
+gesamt = {}
+for prof, id_var, sec_var, club_id, club_nr in PROFILE:
+    cid, sec = os.environ.get(id_var, '').strip(), os.environ.get(sec_var, '').strip()
+    print(f'\n===== {prof.upper()} =====')
+    if not cid or not sec:
+        print(f'{id_var} oder {sec_var} fehlt – übersprungen'); continue
+    print('::add-mask::' + sec)
+    tok = token(cid, sec)
+    if not tok:
+        gesamt[prof] = 'Anmeldung fehlgeschlagen'; continue
+    A = {'Authorization': 'Bearer ' + tok}
+
+    def get(name, path):
+        url = BASE + path
+        st, body, hd = call(url, headers=A)
+        save(f'{prof}_{name}', url, st, body, hd)
+        return st, body
+
+    # Vereinsnummer über die dokumentierte Vereinsliste mit der Website-ID ermitteln
+    st, body = get('10_clubs_by_id', f'/2014/federations/{FED}/clubs?clubIds={club_id}')
+    treffer = [c for c in clubs_aus(js(body)) if str(c.get('clubId')) == club_id]
+    if not treffer:
+        st, body = get('11_clubs_search', f'/2014/federations/{FED}/clubs?searchString=' + q('Eicken') + '&maxResults=20')
+        treffer = [c for c in clubs_aus(js(body)) if str(c.get('clubId')) == club_id]
+    gefunden = str(treffer[0]['clubNr']) if treffer else None
+    print('Vereinsnummer laut Vereinsliste:', gefunden or 'nicht gefunden', '| bekannt:', club_nr or '–')
+    nr = gefunden or club_nr
+    if not nr:
+        gesamt[prof] = 'Vereinsnummer nicht gefunden'; continue
+
+    pre = f'/2014/federations/{FED}/clubs/{q(nr, safe="")}'
+    st_club, _ = get('20_club', pre)
+    st_teams, body = get('21_teams', pre + '/teams')
+    teams = js(body)
+    tids = list(dict.fromkeys(alle(teams, 'teamId')))
+    print('Mannschaften:', len(tids))
+    st_m, body = get('22_meetings', pre + '/meetings?fromDate=2026-12-01&toDate=2027-01-31&maxResults=100')
+    print('Spiele Dez/Jan:', len(alle(js(body), 'meetingId')))
+    get('23_live', f'/2018/federations/{FED}/clubs/{q(nr, safe="")}/meetings?liveMeetings=true')
+    get('24_current', f'/2018/federations/{FED}/clubs/{q(nr, safe="")}/meetings?currentMeetings=true')
+    tab_ok = 0
+    for t in tids[:3]:
+        s1, _ = get(f'25_table_{t}', pre + f'/teams/{t}/table')
+        s2, _ = get(f'26_groupmeet_{t}', pre + f'/teams/{t}/groupmeetings')
+        tab_ok += (s1 == 200) + (s2 == 200)
+    gesamt[prof] = {'vereinsnummer': nr, 'verein': st_club, 'mannschaften': len(tids), 'spiele': st_m,
+                    'tabellen/gruppenspiele ok': f'{tab_ok}/{2 * min(3, len(tids))}'}
+
+print('\nERGEBNIS', json.dumps(gesamt, ensure_ascii=False))
