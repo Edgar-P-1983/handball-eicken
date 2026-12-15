@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-15T06:22:00+01:00",
+ "stand": "2026-12-15T21:38:00+01:00",
  "saison": "2026/27",
  "team": "JSG Eicken-Buer-Oldendorf",
  "kurz": "JSG",
@@ -218,21 +218,21 @@
    "ergebnis": ""
   },
   {
-   "nr": 16,
-   "datum": "2027-02-27",
-   "zeit": "",
-   "halle": "",
-   "heim": "SG Teuto Handball II",
-   "gast": "THC Westerkappeln",
-   "ergebnis": ""
-  },
-  {
    "nr": 13,
    "datum": "2027-02-27",
    "zeit": "11:00",
    "halle": "808158",
    "heim": "HSG Osnabrück II",
    "gast": "VfL Bad Iburg",
+   "ergebnis": ""
+  },
+  {
+   "nr": 16,
+   "datum": "2027-02-27",
+   "zeit": "15:00",
+   "halle": "808135",
+   "heim": "SG Teuto Handball II",
+   "gast": "THC Westerkappeln",
    "ergebnis": ""
   },
   {

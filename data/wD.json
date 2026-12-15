@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-15T06:22:00+01:00",
+ "stand": "2026-12-15T21:38:00+01:00",
  "saison": "2026/27",
  "team": "JSG Eicken-Buer-Oldendorf",
  "kurz": "JSG",
@@ -268,7 +268,7 @@
    "nr": 11,
    "datum": "2027-02-07",
    "zeit": "15:00",
-   "halle": "808126",
+   "halle": "",
    "heim": "TuS Bramsche",
    "gast": "TV 01 Bohmte",
    "ergebnis": ""
@@ -526,21 +526,21 @@
    "ergebnis": ""
   },
   {
-   "nr": 42,
-   "datum": "2027-04-18",
-   "zeit": "13:00",
-   "halle": "809143",
-   "heim": "TuS Lemförde II",
-   "gast": "SG Teuto Handball",
-   "ergebnis": ""
-  },
-  {
    "nr": 43,
    "datum": "2027-04-18",
    "zeit": "13:00",
    "halle": "808146",
    "heim": "JSG Eicken-Buer-Oldendorf",
    "gast": "HSG Grönegau-Melle",
+   "ergebnis": ""
+  },
+  {
+   "nr": 42,
+   "datum": "2027-04-18",
+   "zeit": "14:30",
+   "halle": "809143",
+   "heim": "TuS Lemförde II",
+   "gast": "SG Teuto Handball",
    "ergebnis": ""
   },
   {
