@@ -621,7 +621,7 @@ body.has-a2hs .toast{bottom:calc(max(10px,env(safe-area-inset-bottom)) + 76px)}
 {
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const BUILD = '20261214224600';
+const BUILD = '20261215062133';
 let TEAMS = [], TBY = {}, IDX = null;
 let FAV = [];
 try { FAV = JSON.parse(localStorage.getItem('hb-fav') || '[]'); if (!Array.isArray(FAV)) FAV = []; } catch (e) { FAV = []; }
@@ -1513,16 +1513,24 @@ const SHARE_URL = 'https://edgar-p-1983.github.io/handball-eicken/';
 const UA = navigator.userAgent;
 const IS_IOS = /iPad|iPhone|iPod/.test(UA) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 const IS_IPAD = /iPad/.test(UA) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-const IS_ANDROID = /Android/i.test(UA);
+// Android-Tablets zeigen in Chrome oft die Desktop-Ansicht und melden sich dann als Linux-Computer.
+// Erkennbar sind sie trotzdem: Linux, Touchscreen als Hauptbedienung, kein Chromebook.
+const IS_ANDROID = /Android/i.test(UA) || (() => {
+  try {
+    if (navigator.userAgentData && /android/i.test(navigator.userAgentData.platform || '')) return true;
+    return /Linux/.test(UA) && !/CrOS/.test(UA) && navigator.maxTouchPoints > 0 && matchMedia('(pointer: coarse)').matches;
+  } catch (e) { return false; }
+})();
 const IN_APP = /FBAN|FBAV|FB_IAB|Instagram|LinkedInApp|Snapchat|Line\/|GSA\/|TikTok|musical_ly|WhatsApp|; wv\)/i.test(UA);
 const standalone = () => { try { return matchMedia('(display-mode: standalone)').matches || navigator.standalone === true; } catch (e) { return false; } };
 let installEvt = null, installBusy = false, installedHere = false;
 const installed = () => standalone() || installedHere;
-const installLabel = () => IS_ANDROID && (!IN_APP || installEvt) ? 'App installieren' : 'Zum Home-Bildschirm hinzufügen';
+const installLabel = () => installEvt || (!IS_IOS && !IN_APP) ? 'App installieren' : 'Zum Home-Bildschirm hinzufügen';
 const installButton = (id, label) => '<button class="rbtn dark" id="' + id + '" type="button"><svg aria-hidden="true"><use href="#ic-addhome"/></svg>' + label + '</button>';
 function updateInstallUI() {
   const ready = !!installEvt && !installed();
   $('s-home').lastChild.textContent = installLabel();
+  $('a2hs').querySelector('small').textContent = 'ESV-Symbol auf den ' + (IS_ANDROID ? 'Startbildschirm' : 'Home-Bildschirm');
   $('a2-go').textContent = IS_ANDROID && (!IN_APP || ready) ? 'Installieren' : 'Hinzufügen';
   if ($('idlg').open && (!IS_ANDROID || IN_APP || installed())) {
     $('i-install').innerHTML = introHtml();
@@ -1643,7 +1651,7 @@ function showGuide() {
   if (installed()) return;
   const {sub, st, btns, arrow, help} = guideData();
   const done = 'Öffne ESV Handball danach über das neue Symbol auf deinem ' + (IS_ANDROID ? 'Startbildschirm.' : 'Home-Bildschirm.');
-  $('a-title').textContent = IS_ANDROID ? 'App installieren' : 'Zum Home-Bildschirm hinzufügen';
+  $('a-title').textContent = IS_IOS ? 'Zum Home-Bildschirm hinzufügen' : 'App installieren';
   $('a-sub').textContent = sub;
   $('a-steps').innerHTML = steps(st) + (st.length > 1 ? '<li><i>✓</i><span>' + done + '</span></li>' : '');
   $('a-btns').innerHTML = help + btns + '<button class="rbtn dark" id="a-ok" type="button">Verstanden</button>';
@@ -1676,7 +1684,7 @@ function introHtml() {
 function introBtns() {
   const offer = !installed() && (installEvt || (IS_ANDROID && !IN_APP));
   const copy = !installed() && IN_APP && !offer && (IS_IOS || IS_ANDROID);
-  return (offer ? installButton('i-inst', IS_ANDROID ? 'App installieren' : 'Jetzt installieren') : '') +
+  return (offer ? installButton('i-inst', 'App installieren') : '') +
     (copy ? '<button class="rbtn" id="a-copy2" type="button">Link kopieren</button>' : '') +
     '<button class="rbtn' + (offer ? '' : ' dark') + '" id="i-ok" type="button">' +
     (!installed() && (IS_ANDROID || IS_IOS) ? 'Im Browser weiter' : 'Los geht’s') + '</button>';
