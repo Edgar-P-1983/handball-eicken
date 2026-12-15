@@ -11,7 +11,7 @@ q = urllib.parse.quote
 # Profil: Name, Secrets, Website-ID des Vereins (clubId), bekannte Vereinsnummer (falls schon bekannt)
 PROFILE = [
     ('esv', 'NULIGA_CLIENT_ID', 'NULIGA_CLIENT_SECRET', '32392', '462'),
-    ('jsg', 'NULIGA_JSG_CLIENT_ID', 'NULIGA_JSG_CLIENT_SECRET', '32655', None),
+    ('jsg', 'NULIGA_JSG_CLIENT_ID', 'NULIGA_JSG_CLIENT_SECRET', '32655', '680'),
 ]
 
 def call(url, data=None, headers=None):
