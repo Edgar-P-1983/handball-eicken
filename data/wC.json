@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-16T04:58:00+01:00",
+ "stand": "2026-12-16T23:05:00+01:00",
  "saison": "2026/27",
  "team": "JSG Eicken-Buer-Oldendorf",
  "altersklasse": "Weibliche C-Jugend",
@@ -2418,11 +2418,12 @@
   {
    "nr": 31,
    "datum": "2027-01-24",
-   "zeit": "15:00",
+   "zeit": "15:15",
    "halle": "808154",
    "heim": "SV Quitt Ankum",
    "gast": "TSG 07 Burg Gretesch II",
-   "ergebnis": ""
+   "ergebnis": "",
+   "verlegt": true
   },
   {
    "nr": 32,

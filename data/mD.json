@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-16T04:58:00+01:00",
+ "stand": "2026-12-16T23:05:00+01:00",
  "saison": "2026/27",
  "team": "JSG Eicken-Buer-Oldendorf",
  "kurz": "JSG",
@@ -290,7 +290,7 @@
   {
    "nr": 19,
    "datum": "2027-03-14",
-   "zeit": "12:00",
+   "zeit": "14:00",
    "halle": "809108",
    "heim": "TV Dinklage",
    "gast": "TuS Bramsche",

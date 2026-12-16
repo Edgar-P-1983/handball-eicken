@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-16T04:58:00+01:00",
+ "stand": "2026-12-16T23:05:00+01:00",
  "saison": "2026/27",
  "team": "JSG Eicken-Buer-Oldendorf",
  "kurz": "JSG",
@@ -127,8 +127,8 @@
  "spiele": [
   {
    "nr": 1,
-   "datum": "2027-01-22",
-   "zeit": "",
+   "datum": "2027-01-23",
+   "zeit": "16:30",
    "halle": "808105",
    "heim": "SV Eversburg",
    "gast": "TV 01 Bohmte",
@@ -189,15 +189,6 @@
    "ergebnis": ""
   },
   {
-   "nr": 9,
-   "datum": "2027-02-19",
-   "zeit": "",
-   "halle": "808105",
-   "heim": "SV Eversburg",
-   "gast": "TV Georgsmarienhütte II",
-   "ergebnis": ""
-  },
-  {
    "nr": 10,
    "datum": "2027-02-20",
    "zeit": "15:15",
@@ -213,6 +204,15 @@
    "halle": "808146",
    "heim": "JSG Eicken-Buer-Oldendorf",
    "gast": "VfL Bad Iburg",
+   "ergebnis": ""
+  },
+  {
+   "nr": 9,
+   "datum": "2027-02-20",
+   "zeit": "16:30",
+   "halle": "808105",
+   "heim": "SV Eversburg",
+   "gast": "TV Georgsmarienhütte II",
    "ergebnis": ""
   },
   {
@@ -270,15 +270,6 @@
    "ergebnis": ""
   },
   {
-   "nr": 17,
-   "datum": "2027-03-12",
-   "zeit": "",
-   "halle": "808105",
-   "heim": "SV Eversburg",
-   "gast": "THC Westerkappeln",
-   "ergebnis": ""
-  },
-  {
    "nr": 18,
    "datum": "2027-03-13",
    "zeit": "15:15",
@@ -297,9 +288,18 @@
    "ergebnis": ""
   },
   {
+   "nr": 17,
+   "datum": "2027-03-14",
+   "zeit": "10:15",
+   "halle": "808105",
+   "heim": "SV Eversburg",
+   "gast": "THC Westerkappeln",
+   "ergebnis": ""
+  },
+  {
    "nr": 19,
    "datum": "2027-03-14",
-   "zeit": "10:30",
+   "zeit": "11:00",
    "halle": "809143",
    "heim": "TuS Lemförde",
    "gast": "TV Georgsmarienhütte II",
@@ -342,15 +342,6 @@
    "ergebnis": ""
   },
   {
-   "nr": 25,
-   "datum": "2027-04-23",
-   "zeit": "",
-   "halle": "808105",
-   "heim": "SV Eversburg",
-   "gast": "SSC Dodesheide II",
-   "ergebnis": ""
-  },
-  {
    "nr": 27,
    "datum": "2027-04-24",
    "zeit": "15:30",
@@ -366,6 +357,15 @@
    "halle": "808125",
    "heim": "TV 01 Bohmte",
    "gast": "JSG Eicken-Buer-Oldendorf",
+   "ergebnis": ""
+  },
+  {
+   "nr": 25,
+   "datum": "2027-04-25",
+   "zeit": "11:30",
+   "halle": "808105",
+   "heim": "SV Eversburg",
+   "gast": "SSC Dodesheide II",
    "ergebnis": ""
   },
   {

@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-16T04:58:00+01:00",
+ "stand": "2026-12-16T23:05:00+01:00",
  "saison": "2026/27",
  "team": "JSG Eicken-Buer-Oldendorf",
  "kurz": "JSG",
@@ -110,15 +110,6 @@
  ],
  "spiele": [
   {
-   "nr": 1,
-   "datum": "2027-01-22",
-   "zeit": "01:00",
-   "halle": "808107",
-   "heim": "SSC Dodesheide",
-   "gast": "SG Teuto Handball",
-   "ergebnis": ""
-  },
-  {
    "nr": 3,
    "datum": "2027-01-22",
    "zeit": "01:00",
@@ -129,11 +120,20 @@
   },
   {
    "nr": 4,
-   "datum": "2027-01-22",
-   "zeit": "01:00",
+   "datum": "2027-01-23",
+   "zeit": "10:00",
    "halle": "808144",
    "heim": "HSG Grönegau-Melle",
    "gast": "HSG Grönegau-Melle II",
+   "ergebnis": ""
+  },
+  {
+   "nr": 1,
+   "datum": "2027-01-24",
+   "zeit": "10:30",
+   "halle": "808107",
+   "heim": "SSC Dodesheide",
+   "gast": "SG Teuto Handball",
    "ergebnis": ""
   },
   {
@@ -183,8 +183,8 @@
   },
   {
    "nr": 9,
-   "datum": "2027-02-12",
-   "zeit": "01:01",
+   "datum": "2027-02-14",
+   "zeit": "12:00",
    "halle": "808144",
    "heim": "HSG Grönegau-Melle",
    "gast": "HSG Osnabrück",
@@ -192,8 +192,8 @@
   },
   {
    "nr": 10,
-   "datum": "2027-02-12",
-   "zeit": "02:01",
+   "datum": "2027-02-14",
+   "zeit": "13:00",
    "halle": "808144",
    "heim": "HSG Grönegau-Melle II",
    "gast": "HSG Osnabrück II",
@@ -201,8 +201,8 @@
   },
   {
    "nr": 11,
-   "datum": "2027-02-12",
-   "zeit": "03:01",
+   "datum": "2027-02-14",
+   "zeit": "14:00",
    "halle": "808144",
    "heim": "HSG Osnabrück",
    "gast": "HSG Grönegau-Melle II",
@@ -210,47 +210,11 @@
   },
   {
    "nr": 12,
-   "datum": "2027-02-12",
-   "zeit": "04:01",
+   "datum": "2027-02-14",
+   "zeit": "15:00",
    "halle": "808144",
    "heim": "HSG Osnabrück II",
    "gast": "HSG Grönegau-Melle",
-   "ergebnis": ""
-  },
-  {
-   "nr": 13,
-   "datum": "2027-03-12",
-   "zeit": "01:00",
-   "halle": "808107",
-   "heim": "SSC Dodesheide",
-   "gast": "HSG Osnabrück",
-   "ergebnis": ""
-  },
-  {
-   "nr": 14,
-   "datum": "2027-03-12",
-   "zeit": "02:00",
-   "halle": "808107",
-   "heim": "SG Teuto Handball",
-   "gast": "HSG Osnabrück II",
-   "ergebnis": ""
-  },
-  {
-   "nr": 16,
-   "datum": "2027-03-12",
-   "zeit": "03:00",
-   "halle": "808107",
-   "heim": "HSG Osnabrück",
-   "gast": "SG Teuto Handball",
-   "ergebnis": ""
-  },
-  {
-   "nr": 15,
-   "datum": "2027-03-12",
-   "zeit": "04:00",
-   "halle": "808107",
-   "heim": "HSG Osnabrück II",
-   "gast": "SSC Dodesheide",
    "ergebnis": ""
   },
   {
@@ -287,6 +251,42 @@
    "halle": "808146",
    "heim": "JSG Eicken-Buer-Oldendorf",
    "gast": "HSG Grönegau-Melle II",
+   "ergebnis": ""
+  },
+  {
+   "nr": 13,
+   "datum": "2027-03-14",
+   "zeit": "09:00",
+   "halle": "808107",
+   "heim": "SSC Dodesheide",
+   "gast": "HSG Osnabrück",
+   "ergebnis": ""
+  },
+  {
+   "nr": 14,
+   "datum": "2027-03-14",
+   "zeit": "10:00",
+   "halle": "808107",
+   "heim": "SG Teuto Handball",
+   "gast": "HSG Osnabrück II",
+   "ergebnis": ""
+  },
+  {
+   "nr": 16,
+   "datum": "2027-03-14",
+   "zeit": "11:00",
+   "halle": "808107",
+   "heim": "HSG Osnabrück",
+   "gast": "SG Teuto Handball",
+   "ergebnis": ""
+  },
+  {
+   "nr": 15,
+   "datum": "2027-03-14",
+   "zeit": "12:00",
+   "halle": "808107",
+   "heim": "HSG Osnabrück II",
+   "gast": "SSC Dodesheide",
    "ergebnis": ""
   },
   {

@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-16T04:58:00+01:00",
+ "stand": "2026-12-16T23:05:00+01:00",
  "saison": "2026/27",
  "team": "JSG Eicken-Buer-Oldendorf",
  "kurz": "JSG",
@@ -355,7 +355,7 @@
   {
    "nr": 30,
    "datum": "2027-03-06",
-   "zeit": "14:00",
+   "zeit": "12:30",
    "halle": "808132",
    "heim": "TV Georgsmarienhütte",
    "gast": "SV Rot-Weiß Damme",
@@ -443,6 +443,15 @@
    "ergebnis": ""
   },
   {
+   "nr": 37,
+   "datum": "2027-04-10",
+   "zeit": "12:30",
+   "halle": "808132",
+   "heim": "TV Georgsmarienhütte",
+   "gast": "JSG Eicken-Buer-Oldendorf",
+   "ergebnis": ""
+  },
+  {
    "nr": 39,
    "datum": "2027-04-10",
    "zeit": "13:00",
@@ -467,15 +476,6 @@
    "halle": "809105",
    "heim": "SV Rot-Weiß Damme",
    "gast": "TSG 07 Burg Gretesch",
-   "ergebnis": ""
-  },
-  {
-   "nr": 37,
-   "datum": "2027-04-11",
-   "zeit": "12:00",
-   "halle": "808132",
-   "heim": "TV Georgsmarienhütte",
-   "gast": "JSG Eicken-Buer-Oldendorf",
    "ergebnis": ""
   },
   {
