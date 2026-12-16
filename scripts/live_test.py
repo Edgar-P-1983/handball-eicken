@@ -1,0 +1,158 @@
+"""Live-Test am 20.12.2026: Wie schnell liefert die offizielle nuLiga-Schnittstelle (nuPortalRS)
+einen geänderten Spielstand? Vergleich mit dem Live-Stand, den die App heute nutzt (Worker /live,
+öffentliche nuLiga-Spielplanseite).
+
+Datensparsam: Jede Antwort wird direkt nach dem Abruf auf Uhrzeit, Spielstand und Status reduziert.
+Vollständige Antworten werden nirgends gespeichert. Ins Protokoll kommen nur diese Werte sowie die
+Feldnamen (ohne Inhalte) der Spieldatensätze, damit wir sehen, ob es weitere Live-Felder gibt.
+
+Modi: LIVE_MODE=probe  – ein Durchlauf für einen vergangenen Spieltag (Funktionsprobe)
+      LIVE_MODE=live   – Abfrage in den Spielfenstern unten
+"""
+import datetime as dt, json, os, re, subprocess, sys, tempfile, time, urllib.parse
+
+BASE = 'https://hbde-portal.liga.nu/rs'
+DIENST = 'https://esv-handball.esv-eicken.workers.dev'
+FED = 'HVNB'
+TAKT = 20          # Sekunden zwischen zwei Abfragen der Schnittstelle
+TAKT_APP = 60      # Sekunden zwischen zwei Abfragen des App-Dienstes (der hat ohnehin einen Zwischenspeicher)
+CET = dt.timezone(dt.timedelta(hours=1))
+
+FENSTER = [
+    # Name, Verein (Vereinsnummer), Secrets, App-Mannschaft, Tag, von, bis (MEZ)
+    ('JSG mB', '680', 'NULIGA_JSG_CLIENT_ID', 'NULIGA_JSG_CLIENT_SECRET', 'mB', '2026-12-20', '14:45', '16:50'),
+    ('ESV 2. Herren', '462', 'NULIGA_CLIENT_ID', 'NULIGA_CLIENT_SECRET', 'herren2', '2026-12-20', '16:45', '19:00'),
+]
+PROBE_TAG = os.environ.get('PROBE_TAG', '2026-12-13')
+MODE = os.environ.get('LIVE_MODE', 'probe')
+
+FELDER = ('meetingId', 'meetingNumber', 'scheduled', 'meetingState', 'live', 'isCompleted',
+          'matchesHome', 'matchesGuest', 'teamHome', 'teamGuest')
+MUSTER = re.compile(r'(goal|score|period|minute|time|half|state|status|update|modif|result|live|clock|phase)', re.I)
+ZEIT = re.compile(r'[\d:\-T.+Z ]{1,40}')
+
+def jetzt(): return dt.datetime.now(CET)
+def ts(): return jetzt().strftime('%H:%M:%S')
+
+def call(url, data=None, headers=None):
+    """curl – der Schutzdienst vor der Schnittstelle weist Pythons Netzmodul ab."""
+    h = {'Accept': 'application/json'}
+    h.update(headers or {})
+    with tempfile.NamedTemporaryFile() as b, tempfile.NamedTemporaryFile() as hd_f:
+        args = ['curl', '-s', '--max-time', '25', '-D', hd_f.name, '-o', b.name, '-w', '%{http_code}']
+        for k, v in h.items(): args += ['-H', f'{k}: {v}']
+        if data is not None: args += ['--data-binary', '@-']
+        r = subprocess.run(args + [url], input=data or b'', capture_output=True)
+        try: st = int(r.stdout.decode().strip() or 0)
+        except ValueError: st = 0
+        body = open(b.name, 'rb').read().decode('utf-8', 'replace')
+        hd = {}
+        for line in open(hd_f.name, 'rb').read().decode('latin-1').splitlines():
+            if ':' in line: k, v = line.split(':', 1); hd[k.strip().lower()] = v.strip()
+    return st, body, hd
+
+class Zugang:
+    def __init__(self, id_var, sec_var):
+        self.cid = os.environ.get(id_var, '').strip(); self.sec = os.environ.get(sec_var, '').strip()
+        if self.sec: print('::add-mask::' + self.sec)
+        self.tok, self.bis = None, 0
+    def header(self):
+        if not self.tok or time.time() > self.bis:
+            f = {'grant_type': 'client_credentials', 'client_id': self.cid, 'client_secret': self.sec, 'scope': 'nuPortalRS_club'}
+            st, body, _ = call(BASE + '/auth/token', urllib.parse.urlencode(f).encode(),
+                               {'Content-Type': 'application/x-www-form-urlencoded'})
+            try: j = json.loads(body)
+            except Exception: j = {}
+            for k in ('access_token', 'refresh_token'):
+                if j.get(k): print('::add-mask::' + j[k])
+            if st != 200 or not j.get('access_token'):
+                print(ts(), 'Anmeldung fehlgeschlagen, HTTP', st); self.tok = None; return None
+            self.tok = j['access_token']; self.bis = time.time() + min(int(j.get('expires_in') or 300), 300) - 45
+        return {'Authorization': 'Bearer ' + self.tok}
+
+def spiele(obj):
+    out = []
+    if isinstance(obj, dict):
+        if 'meetingId' in obj: out.append(obj)
+        else:
+            for v in obj.values(): out += spiele(v)
+    elif isinstance(obj, list):
+        for v in obj: out += spiele(v)
+    return out
+
+def kurz(m):
+    """Nur Spielstand und Status. Weitere Felder nur, wenn ihr Name nach Zeit/Stand klingt und der Wert
+    eine Zahl, ein Wahrheitswert oder eine reine Zeitangabe ist (keine Namen)."""
+    r = {k: m.get(k) for k in FELDER if k in m}
+    for k, v in m.items():
+        if k in r or not MUSTER.search(k): continue
+        if isinstance(v, bool) or isinstance(v, (int, float)) or (isinstance(v, str) and ZEIT.fullmatch(v)):
+            r[k] = v
+    return r
+
+SCHLUESSEL = {}
+def schluessel(quelle, m):
+    k = tuple(sorted(m.keys())); mid = m.get('meetingId')
+    if SCHLUESSEL.get((quelle, mid)) != k:
+        SCHLUESSEL[(quelle, mid)] = k
+        print(json.dumps({'t': ts(), 'felder': quelle, 'meetingId': mid, 'namen': list(k)}, ensure_ascii=False))
+
+def log(quelle, st, hd, daten):
+    zeile = {'t': ts(), 'q': quelle, 'http': st, 'date': hd.get('date'), 'age': hd.get('age'),
+             'cc': hd.get('cache-control'), 'm': daten}
+    print(json.dumps(zeile, ensure_ascii=False), flush=True)
+
+def abfrage(name, nr, zug, tag):
+    A = zug.header()
+    if not A: return
+    nrq = urllib.parse.quote(nr, safe='')
+    for quelle, pfad in (('live', f'/2018/federations/{FED}/clubs/{nrq}/meetings?liveMeetings=true'),
+                         ('tag', f'/2014/federations/{FED}/clubs/{nrq}/meetings?fromDate={tag}&toDate={tag}&maxResults=50')):
+        st, body, hd = call(BASE + pfad, headers=A)
+        try: ms = spiele(json.loads(body)) if st == 200 else []
+        except Exception: ms = []
+        for m in ms: schluessel(quelle, m)
+        log(f'{name}|{quelle}', st, hd, [kurz(m) for m in ms])
+        del body  # vollständige Antwort wird verworfen
+
+def app(name, team):
+    st, body, hd = call(DIENST + '/live?team=' + team, headers={'Origin': 'https://edgar-p-1983.github.io'})
+    try:
+        j = json.loads(body)
+        d = {'stand': j.get('stand'), 'neu': j.get('neu'), 'spiele': {k: (v or {}).get('erg') for k, v in (j.get('spiele') or {}).items()}}
+    except Exception:
+        d = {'fehler': body[:80]}
+    log(f'{name}|app', st, hd, d)
+
+def zeitpunkt(tag, hm):
+    return dt.datetime.fromisoformat(f'{tag}T{hm}:00').replace(tzinfo=CET)
+
+if MODE == 'probe':
+    print('Funktionsprobe für', PROBE_TAG)
+    for name, nr, iv, sv, team, tag, von, bis in FENSTER:
+        z = Zugang(iv, sv)
+        abfrage(name, nr, z, PROBE_TAG)
+        app(name, team)
+    sys.exit(0)
+
+fenster = [(n, nr, Zugang(iv, sv), team, tag, zeitpunkt(tag, von), zeitpunkt(tag, bis))
+           for n, nr, iv, sv, team, tag, von, bis in FENSTER]
+ende = max(f[6] for f in fenster)
+if jetzt() > ende:
+    print('Testzeitraum vorbei – nichts zu tun'); sys.exit(0)
+start = min(f[5] for f in fenster)
+if jetzt() < start:
+    warte = (start - jetzt()).total_seconds()
+    print(ts(), f'warte {int(warte // 60)} Minuten bis {start:%H:%M}', flush=True)
+    if warte > 3 * 3600: print('zu früh gestartet – Abbruch'); sys.exit(0)
+    time.sleep(warte)
+naechste_app = 0
+while jetzt() < ende:
+    t0 = time.time()
+    for n, nr, z, team, tag, von, bis in fenster:
+        if von <= jetzt() <= bis:
+            abfrage(n, nr, z, tag)
+            if t0 >= naechste_app: app(n, team)
+    if t0 >= naechste_app: naechste_app = t0 + TAKT_APP
+    time.sleep(max(1, TAKT - (time.time() - t0)))
+print(ts(), 'Test beendet')
