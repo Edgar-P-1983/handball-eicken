@@ -19,9 +19,9 @@ TAKT_APP = 60      # Sekunden zwischen zwei Abfragen des App-Dienstes (der hat o
 CET = dt.timezone(dt.timedelta(hours=1))
 
 FENSTER = [
-    # Name, Verein (Vereinsnummer), Secrets, App-Mannschaft, Tag, von, bis (MEZ)
-    ('JSG mB', '680', 'NULIGA_JSG_CLIENT_ID', 'NULIGA_JSG_CLIENT_SECRET', 'mB', '2026-12-20', '14:45', '16:50'),
-    ('ESV 2. Herren', '462', 'NULIGA_CLIENT_ID', 'NULIGA_CLIENT_SECRET', 'herren2', '2026-12-20', '16:45', '19:00'),
+    # Name, Verein (Vereinsnummer), Secrets, App-Mannschaft, Spielnummer, Tag, von, bis (MEZ)
+    ('JSG mB', '680', 'NULIGA_JSG_CLIENT_ID', 'NULIGA_JSG_CLIENT_SECRET', 'mB', '39', '2026-12-20', '14:45', '16:50'),
+    ('ESV 2. Herren', '462', 'NULIGA_CLIENT_ID', 'NULIGA_CLIENT_SECRET', 'herren2', '45', '2026-12-20', '16:45', '19:00'),
 ]
 PROBE_TAG = os.environ.get('PROBE_TAG', '2026-12-13')
 MODE = os.environ.get('LIVE_MODE', 'probe')
@@ -115,11 +115,11 @@ def abfrage(name, nr, zug, tag):
         log(f'{name}|{quelle}', st, hd, [kurz(m) for m in ms])
         del body  # vollständige Antwort wird verworfen
 
-def app(name, team):
+def app(name, team, nr_spiel):
     st, body, hd = call(DIENST + '/live?team=' + team, headers={'Origin': 'https://edgar-p-1983.github.io'})
     try:
         j = json.loads(body)
-        d = {'stand': j.get('stand'), 'neu': j.get('neu'), 'spiele': {k: (v or {}).get('erg') for k, v in (j.get('spiele') or {}).items()}}
+        d = {'stand': j.get('stand'), 'neu': j.get('neu'), 'spiel': nr_spiel, 'erg': ((j.get('spiele') or {}).get(nr_spiel) or {}).get('erg')}
     except Exception:
         d = {'fehler': body[:80]}
     log(f'{name}|app', st, hd, d)
@@ -129,18 +129,18 @@ def zeitpunkt(tag, hm):
 
 if MODE == 'probe':
     print('Funktionsprobe für', PROBE_TAG)
-    for name, nr, iv, sv, team, tag, von, bis in FENSTER:
+    for name, nr, iv, sv, team, sp, tag, von, bis in FENSTER:
         z = Zugang(iv, sv)
         abfrage(name, nr, z, PROBE_TAG)
-        app(name, team)
+        app(name, team, os.environ.get('PROBE_SPIEL_' + team, sp))
     sys.exit(0)
 
-fenster = [(n, nr, Zugang(iv, sv), team, tag, zeitpunkt(tag, von), zeitpunkt(tag, bis))
-           for n, nr, iv, sv, team, tag, von, bis in FENSTER]
-ende = max(f[6] for f in fenster)
+fenster = [(n, nr, Zugang(iv, sv), team, sp, tag, zeitpunkt(tag, von), zeitpunkt(tag, bis))
+           for n, nr, iv, sv, team, sp, tag, von, bis in FENSTER]
+ende = max(f[7] for f in fenster)
 if jetzt() > ende:
     print('Testzeitraum vorbei – nichts zu tun'); sys.exit(0)
-start = min(f[5] for f in fenster)
+start = min(f[6] for f in fenster)
 if jetzt() < start:
     warte = (start - jetzt()).total_seconds()
     print(ts(), f'warte {int(warte // 60)} Minuten bis {start:%H:%M}', flush=True)
@@ -149,10 +149,10 @@ if jetzt() < start:
 naechste_app = 0
 while jetzt() < ende:
     t0 = time.time()
-    for n, nr, z, team, tag, von, bis in fenster:
+    for n, nr, z, team, sp, tag, von, bis in fenster:
         if von <= jetzt() <= bis:
             abfrage(n, nr, z, tag)
-            if t0 >= naechste_app: app(n, team)
+            if t0 >= naechste_app: app(n, team, sp)
     if t0 >= naechste_app: naechste_app = t0 + TAKT_APP
     time.sleep(max(1, TAKT - (time.time() - t0)))
 print(ts(), 'Test beendet')

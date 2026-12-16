@@ -8,6 +8,9 @@ on:
       mode:
         description: 'probe = Funktionsprobe, live = Test in den Spielfenstern'
         default: 'live'
+      tag:
+        description: 'Spieltag für die Funktionsprobe (JJJJ-MM-TT)'
+        default: '2026-11-15'
   schedule:
     - cron: '25 13 20 12 *'   # 14:25 MEZ am 20.12.
 
@@ -27,6 +30,9 @@ jobs:
       - name: Spielstand abfragen
         env:
           LIVE_MODE: ${{ github.event.inputs.mode || 'live' }}
+          PROBE_TAG: ${{ github.event.inputs.tag || '2026-11-15' }}
+          PROBE_SPIEL_mB: '5'
+          PROBE_SPIEL_herren2: '36'
           NULIGA_CLIENT_ID: ${{ secrets.NULIGA_CLIENT_ID }}
           NULIGA_CLIENT_SECRET: ${{ secrets.NULIGA_CLIENT_SECRET }}
           NULIGA_JSG_CLIENT_ID: ${{ secrets.NULIGA_JSG_CLIENT_ID }}
