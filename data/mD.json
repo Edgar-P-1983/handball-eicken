@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-17T06:33:00+01:00",
+ "stand": "2026-12-18T05:03:00+01:00",
  "saison": "2026/27",
  "team": "JSG Eicken-Buer-Oldendorf",
  "kurz": "JSG",
@@ -127,9 +127,9 @@
  "spiele": [
   {
    "nr": 4,
-   "datum": "2027-01-22",
-   "zeit": "",
-   "halle": "803137",
+   "datum": "2027-01-23",
+   "zeit": "11:45",
+   "halle": "803138",
    "heim": "HSG Nordhorn e.V. II",
    "gast": "HSG Osnabrück",
    "ergebnis": ""
@@ -162,6 +162,15 @@
    "ergebnis": ""
   },
   {
+   "nr": 7,
+   "datum": "2027-02-05",
+   "zeit": "",
+   "halle": "",
+   "heim": "TuS Bramsche",
+   "gast": "JSG Eicken-Buer-Oldendorf",
+   "ergebnis": ""
+  },
+  {
    "nr": 8,
    "datum": "2027-02-06",
    "zeit": "",
@@ -177,15 +186,6 @@
    "halle": "803109",
    "heim": "SC Union Emlichheim",
    "gast": "HSG Nordhorn e.V. II",
-   "ergebnis": ""
-  },
-  {
-   "nr": 7,
-   "datum": "2027-02-07",
-   "zeit": "13:00",
-   "halle": "",
-   "heim": "TuS Bramsche",
-   "gast": "JSG Eicken-Buer-Oldendorf",
    "ergebnis": ""
   },
   {
@@ -245,7 +245,7 @@
   {
    "nr": 14,
    "datum": "2027-02-28",
-   "zeit": "11:00",
+   "zeit": "09:15",
    "halle": "808128",
    "heim": "TuS Bramsche",
    "gast": "SC Union Emlichheim",
@@ -458,6 +458,10 @@
   "803126": {
    "name": "Lingen, G Johanneum",
    "adresse": "Kardinal-von-Galen-Straße 7, 49809 Lingen"
+  },
+  "803138": {
+   "name": "Euregium Sporthalle 1",
+   "adresse": "Wilhelm-Raabe-Straße 15, 48527 Nordhorn"
   }
  }
 }

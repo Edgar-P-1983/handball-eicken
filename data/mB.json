@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-17T06:33:00+01:00",
+ "stand": "2026-12-18T05:03:00+01:00",
  "saison": "2026/27",
  "team": "JSG Eicken-Buer-Oldendorf",
  "kurz": "JSG",
@@ -1041,16 +1041,6 @@
    "ergebnis": ""
   },
   {
-   "nr": 36,
-   "datum": "2026-12-31",
-   "zeit": "23:00",
-   "halle": "808134",
-   "heim": "JMSG Teuto Osnabrück",
-   "gast": "TuS Haren II",
-   "ergebnis": "",
-   "verlegt": true
-  },
-  {
    "nr": 42,
    "datum": "2027-01-10",
    "zeit": "15:00",
@@ -1166,6 +1156,16 @@
    "halle": "803119",
    "heim": "HSG Haselünne/Herzlake",
    "gast": "JSG Eicken-Buer-Oldendorf",
+   "ergebnis": "",
+   "verlegt": true
+  },
+  {
+   "nr": 36,
+   "datum": "2027-02-21",
+   "zeit": "14:30",
+   "halle": "808134",
+   "heim": "JMSG Teuto Osnabrück",
+   "gast": "TuS Haren II",
    "ergebnis": "",
    "verlegt": true
   },
