@@ -105,6 +105,43 @@ def schluessel(quelle, m):
         SCHLUESSEL[(quelle, mid)] = k
         print(json.dumps({'t': ts(), 'felder': quelle, 'meetingId': mid, 'namen': list(k)}, ensure_ascii=False))
 
+# Alle Felder beobachten: harmlose Werte (Zahl, Ja/Nein, Zeit, Kenn-Code) mit Inhalt, Listen und
+# verschachtelte Angaben nur als Anzahl und Feldnamen, alles andere nur als "geändert".
+# Felder mit Personen-/Freitextbezug bekommen nie einen Wert. Erst ein vollständiger Stand je Spiel,
+# danach nur Änderungen. Vergleich über Prüfsummen im Arbeitsspeicher (werden nicht ausgegeben).
+GESPERRT = re.compile(r'(referee|remark|person|contact|name|phone|mobile|fax|mail|address|street|zip|city|'
+                      r'coach|trainer|official|user|signat|comment|note|player|spieler|text|descr|info$)', re.I)
+CODE = re.compile(r'[A-Z][A-Z0-9_]{0,39}|[a-z][a-z0-9_]{0,39}')
+ZUSTAND = {}
+
+def wert(k, v):
+    """(sichtbar, Ausgabe): Ausgabe nur, wenn sichtbar."""
+    if GESPERRT.search(k): return False, None
+    if v is None or isinstance(v, (bool, int, float)): return True, v
+    if isinstance(v, str) and (ZEIT.fullmatch(v) or CODE.fullmatch(v)): return True, v
+    if isinstance(v, list):
+        namen = sorted({n for e in v if isinstance(e, dict) for n in e})
+        return True, {'anzahl': len(v), 'felder': namen}
+    if isinstance(v, dict): return True, {'felder': sorted(v)}
+    return False, None
+
+def beobachte(quelle, m):
+    import hashlib
+    mid = m.get('meetingId'); alt = ZUSTAND.get((quelle, mid)); neu = {}; aus = {}; still = []
+    for k, v in m.items():
+        neu[k] = hashlib.sha256(json.dumps(v, sort_keys=True, default=str).encode()).hexdigest()
+        if alt is not None and alt.get(k) == neu[k]: continue
+        sichtbar, a = wert(k, v)
+        if sichtbar: aus[k] = a
+        else: still.append(k)
+    weg = sorted(set(alt or {}) - set(neu))
+    ZUSTAND[(quelle, mid)] = neu
+    if alt is None:
+        print(json.dumps({'t': ts(), 'werte': quelle, 'meetingId': mid, 'w': aus, 'ohne_inhalt': sorted(still)}, ensure_ascii=False))
+    elif aus or still or weg:
+        print(json.dumps({'t': ts(), 'aenderung': quelle, 'meetingId': mid, 'w': aus, 'geaendert_ohne_inhalt': sorted(still),
+                          'entfallen': weg}, ensure_ascii=False))
+
 def log(quelle, st, hd, daten):
     zeile = {'t': ts(), 'q': quelle, 'http': st, 'date': hd.get('date'), 'age': hd.get('age'),
              'cc': hd.get('cache-control'), 'm': daten}
@@ -119,7 +156,7 @@ def abfrage(name, nr, zug, tag):
         st, body, hd = call(BASE + pfad, headers=A)
         try: ms = spiele(json.loads(body)) if st == 200 else []
         except Exception: ms = []
-        for m in ms: schluessel(quelle, m)
+        for m in ms: schluessel(quelle, m); beobachte(quelle, m)
         log(f'{name}|{quelle}', st, hd, [kurz(m) for m in ms])
         del body  # vollständige Antwort wird verworfen
 

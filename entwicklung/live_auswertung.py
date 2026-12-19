@@ -43,3 +43,16 @@ for key in sorted(verlauf):
     print(f'\n== {key[0]} – {key[1]} ({len(verlauf[key])} Änderungen)')
     for t, s, st in verlauf[key]:
         print(f'  {t}  {s:>7}  {st}')
+
+# Feldbeobachtung: Startwerte und jede Änderung je Spiel (nur Spiele mit Eicken)
+eigene = {m.get('meetingId') for z in daten if z['q'].split('|')[1] != 'app' for m in z['m']
+          if 'Eicken' in (m.get('teamHome', '') + m.get('teamGuest', ''))}
+for z in zeilen:
+    if ('werte' in z or 'aenderung' in z) and z.get('meetingId') in eigene:
+        if 'werte' in z:
+            print(f"\n## Spiel {z['meetingId']} ({z['werte']}) Startwerte um {z['t']}: {json.dumps(z['w'], ensure_ascii=False)}")
+            print('   ohne Inhalt:', ', '.join(z['ohne_inhalt']))
+        else:
+            print(f"  {z['t']} {z['aenderung']} {z['meetingId']}: {json.dumps(z['w'], ensure_ascii=False)}"
+                  + (f" | geändert ohne Inhalt: {', '.join(z['geaendert_ohne_inhalt'])}" if z['geaendert_ohne_inhalt'] else '')
+                  + (f" | entfallen: {', '.join(z['entfallen'])}" if z['entfallen'] else ''))
