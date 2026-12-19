@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-19T04:57:00+01:00",
+ "stand": "2026-12-19T18:21:00+01:00",
  "saison": "2026/27",
  "team": "Eickener SpVg III",
  "kurz": "ESV",
@@ -60,24 +60,24 @@
   {
    "platz": 3,
    "team": "SG Teuto Handball II",
-   "spiele": 7,
-   "s": 5,
+   "spiele": 8,
+   "s": 6,
    "u": 0,
    "n": 2,
-   "tore": "212:162",
-   "diff": 50,
-   "punkte": "10:4"
+   "tore": "249:188",
+   "diff": 61,
+   "punkte": "12:4"
   },
   {
    "platz": 4,
    "team": "SV Alemannia Salzbergen",
-   "spiele": 8,
+   "spiele": 9,
    "s": 5,
    "u": 0,
-   "n": 3,
-   "tore": "205:213",
-   "diff": -8,
-   "punkte": "10:6"
+   "n": 4,
+   "tore": "231:250",
+   "diff": -19,
+   "punkte": "10:8"
   },
   {
    "platz": 5,
@@ -1415,7 +1415,8 @@
    "halle": "803159",
    "heim": "SV Alemannia Salzbergen",
    "gast": "SG Teuto Handball II",
-   "ergebnis": ""
+   "ergebnis": "26:37",
+   "meeting": 8261099
   },
   {
    "nr": 43,
