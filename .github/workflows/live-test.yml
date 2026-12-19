@@ -37,4 +37,28 @@ jobs:
           NULIGA_CLIENT_SECRET: ${{ secrets.NULIGA_CLIENT_SECRET }}
           NULIGA_JSG_CLIENT_ID: ${{ secrets.NULIGA_JSG_CLIENT_ID }}
           NULIGA_JSG_CLIENT_SECRET: ${{ secrets.NULIGA_JSG_CLIENT_SECRET }}
+          # Komplettablage nur, wenn Edgars öffentlicher Schlüssel im Repo liegt
+          ROH_DATEI: ${{ hashFiles('.github/live-roh.pub.pem') != '' && format('{0}/roh.jsonl', runner.temp) || '' }}
         run: python3 -u scripts/live_test.py
+      # Vollständige Antworten verschlüsseln (nur Edgar kann sie öffnen) und als Download anhängen.
+      # Läuft auch bei Abbruch, damit bis dahin Gesammeltes erhalten bleibt.
+      - name: Komplettablage verschlüsseln
+        if: always() && hashFiles('.github/live-roh.pub.pem') != ''
+        run: |
+          cd "$RUNNER_TEMP"
+          if [ ! -s roh.jsonl ]; then echo "keine Rohdaten"; exit 0; fi
+          gzip -9 roh.jsonl
+          openssl rand -hex 32 > k.txt
+          mkdir -p ablage
+          openssl enc -aes-256-cbc -pbkdf2 -salt -in roh.jsonl.gz -out ablage/daten.enc -pass file:k.txt
+          openssl pkeyutl -encrypt -pubin -inkey "$GITHUB_WORKSPACE/.github/live-roh.pub.pem" -pkeyopt rsa_padding_mode:oaep -in k.txt -out ablage/schluessel.enc
+          rm -f k.txt roh.jsonl.gz
+          ls -l ablage
+      - name: Komplettablage anhängen
+        if: always() && hashFiles('.github/live-roh.pub.pem') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: komplettablage
+          path: ${{ runner.temp }}/ablage
+          retention-days: 7
+          if-no-files-found: ignore

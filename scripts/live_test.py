@@ -147,6 +147,23 @@ def log(quelle, st, hd, daten):
              'cc': hd.get('cache-control'), 'm': daten}
     print(json.dumps(zeile, ensure_ascii=False), flush=True)
 
+# Komplettablage (nur wenn ROH_DATEI gesetzt ist): vollständige Antworten in eine Datei auf dem
+# GitHub-Rechner, nie ins Protokoll. Der Workflow verschlüsselt sie danach mit Edgars öffentlichem
+# Schlüssel; öffnen kann sie nur Edgar. Unveränderte Antworten werden nur als "gleich" vermerkt.
+ROH = os.environ.get('ROH_DATEI')
+ROH_LETZTE = {}
+def roh(quelle, st, hd, body):
+    if not ROH: return
+    import hashlib
+    h = hashlib.sha256(body.encode()).hexdigest()
+    z = {'zeit': jetzt().isoformat(timespec='seconds'), 'q': quelle, 'http': st, 'kopf': hd}
+    if ROH_LETZTE.get(quelle) == h: z['gleich'] = True
+    else:
+        ROH_LETZTE[quelle] = h
+        try: z['antwort'] = json.loads(body)
+        except Exception: z['text'] = body[:20000]
+    with open(ROH, 'a', encoding='utf-8') as f: f.write(json.dumps(z, ensure_ascii=False) + '\n')
+
 def abfrage(name, nr, zug, tag):
     A = zug.header()
     if not A: return
@@ -154,6 +171,7 @@ def abfrage(name, nr, zug, tag):
     for quelle, pfad in (('live', f'/2018/federations/{FED}/clubs/{nrq}/meetings?liveMeetings=true'),
                          ('tag', f'/2014/federations/{FED}/clubs/{nrq}/meetings?fromDate={tag}&toDate={tag}&maxResults=50')):
         st, body, hd = call(BASE + pfad, headers=A)
+        roh(f'{name}|{quelle}', st, hd, body)
         try: ms = spiele(json.loads(body)) if st == 200 else []
         except Exception: ms = []
         for m in ms: schluessel(quelle, m); beobachte(quelle, m)
@@ -162,6 +180,7 @@ def abfrage(name, nr, zug, tag):
 
 def app(name, team, nr_spiel):
     st, body, hd = call(DIENST + '/live?team=' + team, headers={'Origin': 'https://edgar-p-1983.github.io'})
+    roh(f'{name}|app', st, hd, body)
     try:
         j = json.loads(body)
         d = {'stand': j.get('stand'), 'seite': j.get('seite'), 'neu': j.get('neu'), 'spiel': nr_spiel,
