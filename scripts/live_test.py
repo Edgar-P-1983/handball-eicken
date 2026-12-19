@@ -80,10 +80,18 @@ def spiele(obj):
         for v in obj: out += spiele(v)
     return out
 
+def teamname(v):
+    if isinstance(v, dict):
+        v = next((v[k] for k in ('teamName', 'name', 'shortName') if isinstance(v.get(k), str)), '')
+    return v[:80] if isinstance(v, str) else ''
+
 def kurz(m):
     """Nur Spielstand und Status. Weitere Felder nur, wenn ihr Name nach Zeit/Stand klingt und der Wert
     eine Zahl, ein Wahrheitswert oder eine reine Zeitangabe ist (keine Namen)."""
     r = {k: m.get(k) for k in FELDER if k in m}
+    # Mannschaften: nur der Teamname als Text, alles andere (z. B. Ansprechpartner) wird verworfen.
+    for k in ('teamHome', 'teamGuest'):
+        if k in r: r[k] = teamname(r[k])
     for k, v in m.items():
         if k in r or not MUSTER.search(k): continue
         if isinstance(v, bool) or isinstance(v, (int, float)) or (isinstance(v, str) and ZEIT.fullmatch(v)):
@@ -119,9 +127,10 @@ def app(name, team, nr_spiel):
     st, body, hd = call(DIENST + '/live?team=' + team, headers={'Origin': 'https://edgar-p-1983.github.io'})
     try:
         j = json.loads(body)
-        d = {'stand': j.get('stand'), 'neu': j.get('neu'), 'spiel': nr_spiel, 'erg': ((j.get('spiele') or {}).get(nr_spiel) or {}).get('erg')}
+        d = {'stand': j.get('stand'), 'seite': j.get('seite'), 'neu': j.get('neu'), 'spiel': nr_spiel,
+             'erg': ((j.get('spiele') or {}).get(nr_spiel) or {}).get('erg')}
     except Exception:
-        d = {'fehler': body[:80]}
+        d = {'fehler': 'antwort_unlesbar'}
     log(f'{name}|app', st, hd, d)
 
 def zeitpunkt(tag, hm):
