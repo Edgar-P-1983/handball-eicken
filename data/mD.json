@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-19T04:57:00+01:00",
+ "stand": "2026-12-19T20:57:00+01:00",
  "saison": "2026/27",
  "team": "JSG Eicken-Buer-Oldendorf",
  "kurz": "JSG",
@@ -173,8 +173,8 @@
   {
    "nr": 8,
    "datum": "2027-02-06",
-   "zeit": "",
-   "halle": "",
+   "zeit": "10:00",
+   "halle": "808108",
    "heim": "HSG Osnabrück",
    "gast": "SG Teuto Handball II",
    "ergebnis": ""
@@ -462,6 +462,10 @@
   "803138": {
    "name": "Euregium Sporthalle 1",
    "adresse": "Wilhelm-Raabe-Straße 15, 48527 Nordhorn"
+  },
+  "808108": {
+   "name": "Osnabrück, G Osnabrück-Wüste",
+   "adresse": "Kromschröder-Straße, 49080 Osnabrück (OT Wüste)"
   }
  }
 }
