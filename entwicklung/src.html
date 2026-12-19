@@ -642,7 +642,8 @@ const mapAt = h => 'https://maps.apple.com/?q=' + encodeURIComponent(h.name) + '
 const tpill = t => '<span class="tpill"><span class="dot" style="background:' + t.dot + '"></span>' + esc(t.label) + '</span>';
 const LOGOS = {'Eickener SpVg': 'esv-rund.png', 'JSG Eicken-Buer-Oldendorf': 'esv-rund.png'};
 function crest(n, size) {
-  if (LOGOS[n]) return '<span class="crest img ' + (size || '') + '"><img src="' + LOGOS[n] + '" alt="" loading="lazy"></span>';
+  const logo = LOGOS[n.replace(/ (II|III|IV|V)$/, '')];  // auch 2., 3. … Mannschaft
+  if (logo) return '<span class="crest img ' + (size || '') + '"><img src="' + logo + '" alt="" loading="lazy"></span>';
   if (n === D.team) return '<span class="crest me ' + (size || '') + '">' + esc(D.kurz || 'WIR') + '</span>';
   const w = n.split(/[\s-]+/).filter(x => !/^(II|III|IV|\d+|e\.V\.)$/.test(x));
   const rest = /^[A-ZÄÖÜ]{2,4}$/.test(w[0]) && w.length > 1 ? w.slice(1) : w;
