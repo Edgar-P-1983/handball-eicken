@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-19T04:57:00+01:00",
+ "stand": "2026-12-19T14:23:00+01:00",
  "saison": "2026/27",
  "team": "JSG Eicken-Buer-Oldendorf",
  "kurz": "JSG",
@@ -38,13 +38,13 @@
   {
    "platz": 1,
    "team": "TuS Haren II",
-   "spiele": 6,
-   "s": 5,
+   "spiele": 7,
+   "s": 6,
    "u": 1,
    "n": 0,
-   "tore": "236:170",
-   "diff": 66,
-   "punkte": "11:1"
+   "tore": "275:204",
+   "diff": 71,
+   "punkte": "13:1"
   },
   {
    "platz": 2,
@@ -59,17 +59,6 @@
   },
   {
    "platz": 3,
-   "team": "TV Bissendorf-Holte III",
-   "spiele": 7,
-   "s": 4,
-   "u": 0,
-   "n": 3,
-   "tore": "236:213",
-   "diff": 23,
-   "punkte": "8:6"
-  },
-  {
-   "platz": 4,
    "team": "THC Westerkappeln",
    "spiele": 7,
    "s": 4,
@@ -78,6 +67,17 @@
    "tore": "211:195",
    "diff": 16,
    "punkte": "8:6"
+  },
+  {
+   "platz": 4,
+   "team": "TV Bissendorf-Holte III",
+   "spiele": 8,
+   "s": 4,
+   "u": 0,
+   "n": 4,
+   "tore": "270:252",
+   "diff": 18,
+   "punkte": "8:8"
   },
   {
    "platz": 5,
@@ -1020,7 +1020,8 @@
    "halle": "803117",
    "heim": "TuS Haren II",
    "gast": "TV Bissendorf-Holte III",
-   "ergebnis": ""
+   "ergebnis": "39:34",
+   "meeting": 8283986
   },
   {
    "nr": 39,

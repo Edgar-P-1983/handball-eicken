@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-19T04:57:00+01:00",
+ "stand": "2026-12-19T14:23:00+01:00",
  "saison": "2026/27",
  "team": "JSG Eicken-Buer-Oldendorf",
  "altersklasse": "Weibliche C-Jugend",
@@ -55,13 +55,13 @@
   {
    "platz": 5,
    "team": "SG Teuto Handball II",
-   "spiele": 6,
-   "s": 2,
+   "spiele": 7,
+   "s": 3,
    "u": 0,
    "n": 4,
-   "tore": "143:153",
-   "diff": -10,
-   "punkte": "4:8"
+   "tore": "182:168",
+   "diff": 14,
+   "punkte": "6:8"
   },
   {
    "platz": 6,
@@ -77,13 +77,13 @@
   {
    "platz": 7,
    "team": "VfL Bad Iburg",
-   "spiele": 6,
+   "spiele": 7,
    "s": 1,
    "u": 0,
-   "n": 5,
-   "tore": "93:159",
-   "diff": -66,
-   "punkte": "2:10"
+   "n": 6,
+   "tore": "108:198",
+   "diff": -90,
+   "punkte": "2:12"
   },
   {
    "platz": 8,
@@ -2377,7 +2377,8 @@
    "halle": "808129",
    "heim": "VfL Bad Iburg",
    "gast": "SG Teuto Handball II",
-   "ergebnis": ""
+   "ergebnis": "15:39",
+   "meeting": 8267689
   },
   {
    "nr": 27,
