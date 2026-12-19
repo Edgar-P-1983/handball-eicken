@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-18T05:03:00+01:00",
+ "stand": "2026-12-19T04:57:00+01:00",
  "saison": "2026/27",
  "team": "JSG Eicken-Buer-Oldendorf",
  "kurz": "JSG",
@@ -198,15 +198,6 @@
    "ergebnis": ""
   },
   {
-   "nr": 12,
-   "datum": "2027-02-19",
-   "zeit": "",
-   "halle": "803137",
-   "heim": "HSG Nordhorn e.V. II",
-   "gast": "SG Teuto Handball II",
-   "ergebnis": ""
-  },
-  {
    "nr": 9,
    "datum": "2027-02-20",
    "zeit": "18:00",
@@ -231,6 +222,15 @@
    "halle": "808146",
    "heim": "JSG Eicken-Buer-Oldendorf",
    "gast": "HSG Osnabrück",
+   "ergebnis": ""
+  },
+  {
+   "nr": 12,
+   "datum": "2027-02-21",
+   "zeit": "17:00",
+   "halle": "803137",
+   "heim": "HSG Nordhorn e.V. II",
+   "gast": "SG Teuto Handball II",
    "ergebnis": ""
   },
   {
