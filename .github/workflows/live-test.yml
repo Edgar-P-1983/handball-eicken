@@ -53,6 +53,18 @@ jobs:
           openssl enc -aes-256-cbc -pbkdf2 -salt -in roh.jsonl.gz -out ablage/daten.enc -pass file:k.txt
           openssl pkeyutl -encrypt -pubin -inkey "$GITHUB_WORKSPACE/.github/live-roh.pub.pem" -pkeyopt rsa_padding_mode:oaep -in k.txt -out ablage/schluessel.enc
           rm -f k.txt roh.jsonl.gz
+          cat > ablage/LIESMICH.txt <<'TXT'
+          Komplettablage ESV-Live-Test (verschlüsselt). Öffnen nur mit geheim.pem (liegt bei Edgar).
+          Anleitung für Claude: geheim.pem liegt in diesem Ordner oder in ~/Desktop/Live-Test.
+          1) openssl pkeyutl -decrypt -inkey geheim.pem -pkeyopt rsa_padding_mode:oaep -in schluessel.enc -out k.txt
+          2) openssl enc -d -aes-256-cbc -pbkdf2 -in daten.enc -out roh.jsonl.gz -pass file:k.txt
+          3) gunzip roh.jsonl.gz ; danach k.txt löschen
+          roh.jsonl: eine Zeile je Abfrage (zeit, q = Spiel|Quelle, http, kopf, antwort oder gleich=true).
+          Quellen: live = laufende Spiele, tag = Spiele des Tages (nuPortalRS), app = App-Dienst.
+          Auswerten: Welche Felder ändern sich während des Spiels und wann (Spielstand, Halbzeit,
+          Status, Zeiten)? Was eignet sich für einen Liveticker? Keine Personennamen ausgeben,
+          geheim.pem nie weitergeben, Daten nach der Auswertung löschen.
+          TXT
           ls -l ablage
       - name: Komplettablage anhängen
         if: always() && hashFiles('.github/live-roh.pub.pem') != ''
