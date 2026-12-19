@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-19T20:57:00+01:00",
+ "stand": "2026-12-19T22:48:00+01:00",
  "saison": "2026/27",
  "team": "JSG Eicken-Buer-Oldendorf",
  "kurz": "JSG",
@@ -306,15 +306,6 @@
    "ergebnis": ""
   },
   {
-   "nr": 24,
-   "datum": "2027-04-09",
-   "zeit": "",
-   "halle": "803137",
-   "heim": "HSG Nordhorn e.V. II",
-   "gast": "TuS Bramsche",
-   "ergebnis": ""
-  },
-  {
    "nr": 21,
    "datum": "2027-04-10",
    "zeit": "13:45",
@@ -330,6 +321,15 @@
    "halle": "808135",
    "heim": "SG Teuto Handball II",
    "gast": "SC Union Emlichheim",
+   "ergebnis": ""
+  },
+  {
+   "nr": 24,
+   "datum": "2027-04-11",
+   "zeit": "10:00",
+   "halle": "803138",
+   "heim": "HSG Nordhorn e.V. II",
+   "gast": "TuS Bramsche",
    "ergebnis": ""
   },
   {

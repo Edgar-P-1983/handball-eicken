@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-19T20:57:00+01:00",
+ "stand": "2026-12-19T22:48:00+01:00",
  "saison": "2026/27",
  "team": "JSG Eicken-Buer-Oldendorf",
  "kurz": "JSG",
@@ -266,8 +266,8 @@
   },
   {
    "nr": 14,
-   "datum": "2027-02-06",
-   "zeit": "16:00",
+   "datum": "2027-02-07",
+   "zeit": "11:30",
    "halle": "808144",
    "heim": "HSG Grönegau-Melle",
    "gast": "SG Teuto Handball II",
@@ -481,21 +481,21 @@
    "ergebnis": ""
   },
   {
+   "nr": 37,
+   "datum": "2027-04-10",
+   "zeit": "14:00",
+   "halle": "808144",
+   "heim": "HSG Grönegau-Melle",
+   "gast": "TuS Lemförde II",
+   "ergebnis": ""
+  },
+  {
    "nr": 38,
    "datum": "2027-04-11",
    "zeit": "10:00",
    "halle": "808151",
    "heim": "TSV Wallenhorst",
    "gast": "JSG Eicken-Buer-Oldendorf",
-   "ergebnis": ""
-  },
-  {
-   "nr": 37,
-   "datum": "2027-04-11",
-   "zeit": "13:15",
-   "halle": "808144",
-   "heim": "HSG Grönegau-Melle",
-   "gast": "TuS Lemförde II",
    "ergebnis": ""
   },
   {
