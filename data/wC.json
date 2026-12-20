@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-20T04:57:00+01:00",
+ "stand": "2026-12-20T10:27:00+01:00",
  "saison": "2026/27",
  "team": "JSG Eicken-Buer-Oldendorf",
  "altersklasse": "Weibliche C-Jugend",
@@ -32,6 +32,17 @@
   },
   {
    "platz": 3,
+   "team": "HSG Osnabrück",
+   "spiele": 7,
+   "s": 5,
+   "u": 0,
+   "n": 2,
+   "tore": "196:173",
+   "diff": 23,
+   "punkte": "10:4"
+  },
+  {
+   "platz": 4,
    "team": "TSG 07 Burg Gretesch II",
    "spiele": 6,
    "s": 4,
@@ -39,17 +50,6 @@
    "n": 2,
    "tore": "144:129",
    "diff": 15,
-   "punkte": "8:4"
-  },
-  {
-   "platz": 4,
-   "team": "HSG Osnabrück",
-   "spiele": 6,
-   "s": 4,
-   "u": 0,
-   "n": 2,
-   "tore": "163:152",
-   "diff": 11,
    "punkte": "8:4"
   },
   {
@@ -88,13 +88,13 @@
   {
    "platz": 8,
    "team": "TSV Wallenhorst",
-   "spiele": 6,
+   "spiele": 7,
    "s": 0,
    "u": 0,
-   "n": 6,
-   "tore": "91:132",
-   "diff": -41,
-   "punkte": "0:12"
+   "n": 7,
+   "tore": "112:165",
+   "diff": -53,
+   "punkte": "0:14"
   }
  ],
  "spiele": [
