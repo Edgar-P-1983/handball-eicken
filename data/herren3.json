@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-20T15:40:00+01:00",
+ "stand": "2026-12-20T18:11:00+01:00",
  "saison": "2026/27",
  "team": "Eickener SpVg III",
  "kurz": "ESV",
@@ -49,13 +49,13 @@
   {
    "platz": 2,
    "team": "SV 1916 Osnabrück",
-   "spiele": 8,
-   "s": 6,
+   "spiele": 9,
+   "s": 7,
    "u": 1,
    "n": 1,
-   "tore": "268:211",
-   "diff": 57,
-   "punkte": "13:3"
+   "tore": "303:238",
+   "diff": 65,
+   "punkte": "15:3"
   },
   {
    "platz": 3,
@@ -82,13 +82,13 @@
   {
    "platz": 5,
    "team": "THC Westerkappeln II",
-   "spiele": 8,
+   "spiele": 9,
    "s": 4,
    "u": 1,
-   "n": 3,
-   "tore": "256:229",
-   "diff": 27,
-   "punkte": "9:7"
+   "n": 4,
+   "tore": "283:264",
+   "diff": 19,
+   "punkte": "9:9"
   },
   {
    "platz": 6,
@@ -1425,9 +1425,8 @@
    "halle": "808177",
    "heim": "THC Westerkappeln II",
    "gast": "SV 1916 Osnabrück",
-   "ergebnis": "16:20",
-   "meeting": 8261080,
-   "live": true
+   "ergebnis": "27:35",
+   "meeting": 8261080
   },
   {
    "nr": 45,
@@ -1436,7 +1435,9 @@
    "halle": "808103",
    "heim": "TSG 07 Burg Gretesch III",
    "gast": "Eickener SpVg II",
-   "ergebnis": ""
+   "ergebnis": "12:43",
+   "meeting": 8261043,
+   "live": true
   },
   {
    "nr": 35,
