@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-20T18:12:00+01:00",
+ "stand": "2026-12-20T18:24:00+01:00",
  "saison": "2026/27",
  "team": "Eickener SpVg II",
  "kurz": "ESV",
@@ -38,13 +38,13 @@
   {
    "platz": 1,
    "team": "Eickener SpVg II",
-   "spiele": 8,
-   "s": 7,
+   "spiele": 9,
+   "s": 8,
    "u": 1,
    "n": 0,
-   "tore": "268:168",
-   "diff": 100,
-   "punkte": "15:1"
+   "tore": "315:181",
+   "diff": 134,
+   "punkte": "17:1"
   },
   {
    "platz": 2,
@@ -137,13 +137,13 @@
   {
    "platz": 10,
    "team": "TSG 07 Burg Gretesch III",
-   "spiele": 8,
+   "spiele": 9,
    "s": 0,
    "u": 0,
-   "n": 8,
-   "tore": "162:266",
-   "diff": -104,
-   "punkte": "0:16"
+   "n": 9,
+   "tore": "175:313",
+   "diff": -138,
+   "punkte": "0:18"
   }
  ],
  "spiele": [
@@ -1600,9 +1600,146 @@
    "halle": "808103",
    "heim": "TSG 07 Burg Gretesch III",
    "gast": "Eickener SpVg II",
-   "ergebnis": "13:44",
+   "ergebnis": "13:47",
    "meeting": 8261043,
-   "live": true
+   "bericht": {
+    "tore": "13:47",
+    "halbzeit": "9:21",
+    "siebenm": [
+     [
+      1,
+      1
+     ],
+     [
+      9,
+      8
+     ]
+    ],
+    "kader": [
+     13,
+     13
+    ],
+    "verlauf": [
+     "00:31G",
+     "02:12G",
+     "02:58G",
+     "06:08H",
+     "07:08H",
+     "07:33G",
+     "07:52H",
+     "08:05G",
+     "08:41G",
+     "09:49G",
+     "11:13G",
+     "12:37G",
+     "13:25H",
+     "13:33G",
+     "14:40G",
+     "16:12H",
+     "16:23G",
+     "16:50G",
+     "17:44G",
+     "18:03H",
+     "18:11G",
+     "18:35H",
+     "19:38H",
+     "20:54G",
+     "22:56G",
+     "25:12G",
+     "25:36H",
+     "26:04G",
+     "27:07G",
+     "29:59G",
+     "30:28G",
+     "31:35H",
+     "31:46G",
+     "33:10G",
+     "33:53G",
+     "34:48G",
+     "35:13G",
+     "35:52G",
+     "38:47G",
+     "39:20G",
+     "42:14G",
+     "44:33G",
+     "45:48G",
+     "47:21H",
+     "48:18G",
+     "48:45H",
+     "49:13G",
+     "49:39G",
+     "50:28G",
+     "50:58G",
+     "52:10G",
+     "53:00G",
+     "53:35G",
+     "54:46G",
+     "55:14G",
+     "55:29H",
+     "56:13G",
+     "57:42G",
+     "58:16G",
+     "59:30G"
+    ],
+    "ereignisse": [
+     [
+      "09:11",
+      "Verwarnung",
+      "G"
+     ],
+     [
+      "17:44",
+      "2 Minuten",
+      "H"
+     ],
+     [
+      "20:19",
+      "2 Minuten",
+      "H"
+     ],
+     [
+      "20:23",
+      "7m verworfen",
+      "G"
+     ],
+     [
+      "23:01",
+      "Auszeit",
+      "H"
+     ],
+     [
+      "27:14",
+      "2 Minuten",
+      "G"
+     ],
+     [
+      "35:17",
+      "Auszeit",
+      "H"
+     ],
+     [
+      "48:17",
+      "2 Minuten",
+      "H"
+     ],
+     [
+      "50:28",
+      "2 Minuten",
+      "H"
+     ],
+     [
+      "55:27",
+      "2 Minuten",
+      "G"
+     ],
+     [
+      "58:56",
+      "2 Minuten",
+      "G"
+     ]
+    ],
+    "meeting": 8261043
+   }
   },
   {
    "nr": 35,
@@ -2108,9 +2245,9 @@
   }
  },
  "letzteMeldung": {
-  "title": "🏆 Sieg 47:17",
-  "body": "ESV 2. Herren vs\nSV Concordia Belm-Powe II",
-  "url": "https://edgar-p-1983.github.io/handball-eicken/?t=herren2&g=36",
-  "tag": "erg-herren2-36"
+  "title": "🏆 Sieg 47:13",
+  "body": "ESV 2. Herren vs\nTSG 07 Burg Gretesch III",
+  "url": "https://edgar-p-1983.github.io/handball-eicken/?t=herren2&g=45",
+  "tag": "erg-herren2-45"
  }
 }
