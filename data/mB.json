@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-20T16:11:00+01:00",
+ "stand": "2026-12-20T16:20:00+01:00",
  "saison": "2026/27",
  "team": "JSG Eicken-Buer-Oldendorf",
  "kurz": "JSG",
@@ -1030,8 +1030,122 @@
    "halle": "808134",
    "heim": "JMSG Teuto Osnabrück",
    "gast": "JSG Eicken-Buer-Oldendorf",
-   "ergebnis": "",
-   "meeting": 8283998
+   "ergebnis": "39:27",
+   "meeting": 8283998,
+   "bericht": {
+    "tore": "39:27",
+    "halbzeit": "16:11",
+    "siebenm": [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ]
+    ],
+    "kader": [
+     9,
+     10
+    ],
+    "verlauf": [
+     "02:27H",
+     "03:04H",
+     "04:24G",
+     "04:44H",
+     "06:18G",
+     "07:28G",
+     "08:09G",
+     "08:53H",
+     "10:13G",
+     "10:32G",
+     "10:58H",
+     "11:45G",
+     "12:19G",
+     "12:37H",
+     "13:46H",
+     "14:46H",
+     "15:47H",
+     "16:11H",
+     "17:02H",
+     "17:50G",
+     "18:14H",
+     "19:04H",
+     "20:58G",
+     "22:38G",
+     "23:00H",
+     "23:49H",
+     "24:43H",
+     "25:42G",
+     "25:53H",
+     "26:28G",
+     "26:43H",
+     "27:33G",
+     "27:52H",
+     "28:11G",
+     "28:32H",
+     "28:59G",
+     "30:27G",
+     "30:58H",
+     "31:33G",
+     "32:42H",
+     "33:25H",
+     "33:44G",
+     "35:28H",
+     "37:31H",
+     "38:14H",
+     "39:05G",
+     "39:32H",
+     "39:47G",
+     "40:07H",
+     "40:31H",
+     "42:08H",
+     "42:21G",
+     "42:47H",
+     "43:01G",
+     "43:35H",
+     "44:09H",
+     "44:30G",
+     "44:42H",
+     "45:09H",
+     "45:21G",
+     "45:45H",
+     "47:09H",
+     "47:30H",
+     "48:41G",
+     "49:38G",
+     "49:50H"
+    ],
+    "ereignisse": [
+     [
+      "19:09",
+      "Auszeit",
+      "G"
+     ],
+     [
+      "22:06",
+      "Auszeit",
+      "H"
+     ],
+     [
+      "24:26",
+      "2 Minuten",
+      "G"
+     ],
+     [
+      "39:36",
+      "Auszeit",
+      "G"
+     ],
+     [
+      "45:27",
+      "Auszeit",
+      "H"
+     ]
+    ],
+    "meeting": 8283998
+   }
   },
   {
    "nr": 40,
@@ -1040,7 +1154,7 @@
    "halle": "808107",
    "heim": "SSC Dodesheide",
    "gast": "SG Neuenhaus/Uelsen II",
-   "ergebnis": "7:9",
+   "ergebnis": "12:15",
    "meeting": 8283960,
    "live": true
   },
@@ -1336,9 +1450,9 @@
   }
  },
  "letzteMeldung": {
-  "title": "😔 Niederlage 18:49",
-  "body": "ESV m. B-Jugend vs\nTuS Haren II",
-  "url": "https://edgar-p-1983.github.io/handball-eicken/?t=mB&g=5",
-  "tag": "erg-mB-5"
+  "title": "😔 Niederlage 27:39",
+  "body": "ESV m. B-Jugend vs\nJMSG Teuto Osnabrück",
+  "url": "https://edgar-p-1983.github.io/handball-eicken/?t=mB&g=39",
+  "tag": "erg-mB-39"
  }
 }
