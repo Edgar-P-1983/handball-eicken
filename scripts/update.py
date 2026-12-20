@@ -181,6 +181,7 @@ def parse_meetings(html):
 API = 'https://hbde-portal.liga.nu/rs'
 API_ZUGANG = {'32392': ('462', 'NULIGA'), '32655': ('680', 'NULIGA_JSG')}   # Website-ID -> Vereinsnummer, Secrets
 _NUMMERN = {}
+API_AN = False   # nur beim Komplettabgleich: Die Schnittstelle lässt je Zugang wohl nur wenige Anmeldungen pro Stunde zu
 
 
 def _api(url, data=None, headers=()):
@@ -621,9 +622,9 @@ def update_team(c, D, now, pool):
         if g['ergebnis'] and g['ergebnis'] != o.get('ergebnis') and old:
             neu_erg.append(g)
         if not g.get('meeting') and not g['ergebnis'] and wants_report(N, g):
-            mid = api_nummern(c['club'], now).get((str(c['group']), str(g['nr']), g['heim']))
+            mid = api_nummern(c['club'], now).get((str(c['group']), str(g['nr']), g['heim'])) if API_AN else None
             if not mid and (o.get('heim'), o.get('gast')) == (g['heim'], g['gast']):
-                mid = o.get('meeting')   # Schnittstelle gerade nicht erreichbar: bekannte Nummer behalten
+                mid = o.get('meeting')   # Schnittstelle nicht gefragt oder nicht erreichbar: bekannte Nummer behalten
             if mid:
                 g['meeting'] = mid
         if not g['ergebnis']:
@@ -905,6 +906,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--mode', choices=['auto', 'daily', 'force'], default='auto')
     args = ap.parse_args()
+    global API_AN
+    API_AN = args.mode != 'auto'
     now = now_berlin()
     stamp = now.replace(second=0, microsecond=0).isoformat()
     os.makedirs(DATA, exist_ok=True)

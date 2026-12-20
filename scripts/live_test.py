@@ -51,23 +51,45 @@ def call(url, data=None, headers=None):
             if ':' in line: k, v = line.split(':', 1); hd[k.strip().lower()] = v.strip()
     return st, body, hd
 
+ABSTAND = 12 * 60   # Sekunden zwischen zwei Neuanmeldungen (vermutlich sind nur etwa 5 pro Stunde erlaubt)
+
 class Zugang:
+    """Meldet sich einmal an und verlängert danach mit dem refresh_token, statt sich alle 4 Minuten neu
+    anzumelden. Geht das nicht, höchstens alle ABSTAND Sekunden eine Neuanmeldung."""
     def __init__(self, id_var, sec_var):
+        self.name = id_var.replace('_CLIENT_ID', '')
         self.cid = os.environ.get(id_var, '').strip(); self.sec = os.environ.get(sec_var, '').strip()
         if self.sec: print('::add-mask::' + self.sec)
         self.tok, self.bis = None, 0
+        self.ref, self.ref_geht, self.naechste = None, None, 0
+    def _hole(self, art, felder):
+        f = {'client_id': self.cid, 'client_secret': self.sec}; f.update(felder)
+        st, body, _ = call(BASE + '/auth/token', urllib.parse.urlencode(f).encode(),
+                           {'Content-Type': 'application/x-www-form-urlencoded'})
+        try: j = json.loads(body)
+        except Exception: j = {}
+        if not isinstance(j, dict): j = {}
+        for k in ('access_token', 'refresh_token'):
+            if j.get(k): print('::add-mask::' + j[k])
+        ok = st == 200 and bool(j.get('access_token'))
+        print(ts(), self.name, art, 'ok' if ok else 'fehlgeschlagen', '| HTTP', st, '| expires_in', j.get('expires_in'),
+              '| refresh_token', bool(j.get('refresh_token')), '| refresh_expires_in', j.get('refresh_expires_in'), flush=True)
+        if ok:
+            self.tok = j['access_token']; self.bis = time.time() + min(int(j.get('expires_in') or 300), 300) - 45
+            self.ref = j.get('refresh_token') or self.ref
+        return ok
     def header(self):
         if not self.tok or time.time() > self.bis:
-            f = {'grant_type': 'client_credentials', 'client_id': self.cid, 'client_secret': self.sec, 'scope': 'nuPortalRS_club'}
-            st, body, _ = call(BASE + '/auth/token', urllib.parse.urlencode(f).encode(),
-                               {'Content-Type': 'application/x-www-form-urlencoded'})
-            try: j = json.loads(body)
-            except Exception: j = {}
-            for k in ('access_token', 'refresh_token'):
-                if j.get(k): print('::add-mask::' + j[k])
-            if st != 200 or not j.get('access_token'):
-                print(ts(), 'Anmeldung fehlgeschlagen, HTTP', st); self.tok = None; return None
-            self.tok = j['access_token']; self.bis = time.time() + min(int(j.get('expires_in') or 300), 300) - 45
+            self.tok = None
+            if self.ref and self.ref_geht is not False:
+                if self._hole('Verlängerung', {'grant_type': 'refresh_token', 'refresh_token': self.ref}): self.ref_geht = True
+                else:
+                    self.ref = None
+                    if self.ref_geht is None: self.ref_geht = False   # hat noch nie geklappt: nicht weiter versuchen
+            if not self.tok:
+                if time.time() < self.naechste: return None
+                self.naechste = time.time() + ABSTAND
+                if not self._hole('Anmeldung', {'grant_type': 'client_credentials', 'scope': 'nuPortalRS_club'}): return None
         return {'Authorization': 'Bearer ' + self.tok}
 
 def spiele(obj):
