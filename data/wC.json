@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-20T11:35:00+01:00",
+ "stand": "2026-12-20T14:58:00+01:00",
  "saison": "2026/27",
  "team": "JSG Eicken-Buer-Oldendorf",
  "altersklasse": "Weibliche C-Jugend",
@@ -22,13 +22,13 @@
   {
    "platz": 2,
    "team": "SSC Dodesheide",
-   "spiele": 6,
-   "s": 5,
+   "spiele": 7,
+   "s": 6,
    "u": 0,
    "n": 1,
-   "tore": "139:78",
-   "diff": 61,
-   "punkte": "10:2"
+   "tore": "160:97",
+   "diff": 63,
+   "punkte": "12:2"
   },
   {
    "platz": 3,
@@ -44,13 +44,13 @@
   {
    "platz": 4,
    "team": "TSG 07 Burg Gretesch II",
-   "spiele": 6,
+   "spiele": 7,
    "s": 4,
    "u": 0,
-   "n": 2,
-   "tore": "144:129",
-   "diff": 15,
-   "punkte": "8:4"
+   "n": 3,
+   "tore": "163:150",
+   "diff": 13,
+   "punkte": "8:6"
   },
   {
    "platz": 5,
@@ -2397,7 +2397,8 @@
    "halle": "808103",
    "heim": "TSG 07 Burg Gretesch II",
    "gast": "SSC Dodesheide",
-   "ergebnis": ""
+   "ergebnis": "19:21",
+   "meeting": 8267651
   },
   {
    "nr": 29,
