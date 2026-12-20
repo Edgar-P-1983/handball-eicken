@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-20T15:40:00+01:00",
+ "stand": "2026-12-20T18:12:00+01:00",
  "saison": "2026/27",
  "team": "JSG Eicken-Buer-Oldendorf",
  "kurz": "JSG",
@@ -134,7 +134,8 @@
    "halle": "808129",
    "heim": "VfL Bad Iburg",
    "gast": "JSG Eicken-Buer-Oldendorf",
-   "ergebnis": ""
+   "ergebnis": "",
+   "meeting": 8501342
   },
   {
    "nr": 2,
@@ -170,7 +171,8 @@
    "halle": "808146",
    "heim": "JSG Eicken-Buer-Oldendorf",
    "gast": "TSG 07 Burg Gretesch II",
-   "ergebnis": ""
+   "ergebnis": "",
+   "meeting": 8501344
   },
   {
    "nr": 5,
@@ -197,7 +199,8 @@
    "halle": "808146",
    "heim": "JSG Eicken-Buer-Oldendorf",
    "gast": "TSG 07 Burg Gretesch",
-   "ergebnis": ""
+   "ergebnis": "",
+   "meeting": 8501367
   },
   {
    "nr": 11,
@@ -242,7 +245,8 @@
    "halle": "808121",
    "heim": "TV Bissendorf-Holte II",
    "gast": "JSG Eicken-Buer-Oldendorf",
-   "ergebnis": ""
+   "ergebnis": "",
+   "meeting": 8501357
   },
   {
    "nr": 15,
@@ -265,7 +269,7 @@
   {
    "nr": 20,
    "datum": "2027-03-13",
-   "zeit": "15:00",
+   "zeit": "14:30",
    "halle": "808177",
    "heim": "THC Westerkappeln",
    "gast": "TSG 07 Burg Gretesch II",
@@ -278,7 +282,8 @@
    "halle": "808146",
    "heim": "JSG Eicken-Buer-Oldendorf",
    "gast": "HSG Osnabrück II",
-   "ergebnis": ""
+   "ergebnis": "",
+   "meeting": 8501349
   },
   {
    "nr": 19,
@@ -299,6 +304,15 @@
    "ergebnis": ""
   },
   {
+   "nr": 21,
+   "datum": "2027-04-11",
+   "zeit": "10:00",
+   "halle": "808177",
+   "heim": "THC Westerkappeln",
+   "gast": "VfL Bad Iburg",
+   "ergebnis": ""
+  },
+  {
    "nr": 23,
    "datum": "2027-04-11",
    "zeit": "10:00",
@@ -308,22 +322,14 @@
    "ergebnis": ""
   },
   {
-   "nr": 21,
-   "datum": "2027-04-11",
-   "zeit": "10:10",
-   "halle": "808177",
-   "heim": "THC Westerkappeln",
-   "gast": "VfL Bad Iburg",
-   "ergebnis": ""
-  },
-  {
    "nr": 22,
    "datum": "2027-04-11",
    "zeit": "11:00",
    "halle": "808134",
    "heim": "SG Teuto Handball II",
    "gast": "JSG Eicken-Buer-Oldendorf",
-   "ergebnis": ""
+   "ergebnis": "",
+   "meeting": 8501360
   },
   {
    "nr": 25,
@@ -341,7 +347,8 @@
    "halle": "808146",
    "heim": "JSG Eicken-Buer-Oldendorf",
    "gast": "THC Westerkappeln",
-   "ergebnis": ""
+   "ergebnis": "",
+   "meeting": 8501362
   },
   {
    "nr": 28,

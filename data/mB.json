@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-20T16:20:00+01:00",
+ "stand": "2026-12-20T18:12:00+01:00",
  "saison": "2026/27",
  "team": "JSG Eicken-Buer-Oldendorf",
  "kurz": "JSG",
@@ -49,13 +49,13 @@
   {
    "platz": 2,
    "team": "SSC Dodesheide",
-   "spiele": 5,
-   "s": 4,
+   "spiele": 6,
+   "s": 5,
    "u": 1,
    "n": 0,
-   "tore": "187:140",
-   "diff": 47,
-   "punkte": "9:1"
+   "tore": "226:176",
+   "diff": 50,
+   "punkte": "11:1"
   },
   {
    "platz": 3,
@@ -115,13 +115,13 @@
   {
    "platz": 8,
    "team": "SG Neuenhaus/Uelsen II",
-   "spiele": 6,
+   "spiele": 7,
    "s": 0,
    "u": 0,
-   "n": 6,
-   "tore": "174:259",
-   "diff": -85,
-   "punkte": "0:12"
+   "n": 7,
+   "tore": "210:298",
+   "diff": -88,
+   "punkte": "0:14"
   }
  ],
  "spiele": [
@@ -1154,9 +1154,8 @@
    "halle": "808107",
    "heim": "SSC Dodesheide",
    "gast": "SG Neuenhaus/Uelsen II",
-   "ergebnis": "12:15",
-   "meeting": 8283960,
-   "live": true
+   "ergebnis": "39:36",
+   "meeting": 8283960
   },
   {
    "nr": 42,
@@ -1174,7 +1173,8 @@
    "halle": "808146",
    "heim": "JSG Eicken-Buer-Oldendorf",
    "gast": "TuS Haren II",
-   "ergebnis": ""
+   "ergebnis": "",
+   "meeting": 8283964
   },
   {
    "nr": 44,
@@ -1220,7 +1220,8 @@
    "halle": "808146",
    "heim": "JSG Eicken-Buer-Oldendorf",
    "gast": "TV Bissendorf-Holte III",
-   "ergebnis": ""
+   "ergebnis": "",
+   "meeting": 8283931
   },
   {
    "nr": 49,
@@ -1265,7 +1266,8 @@
    "halle": "808146",
    "heim": "JSG Eicken-Buer-Oldendorf",
    "gast": "SG Neuenhaus/Uelsen II",
-   "ergebnis": ""
+   "ergebnis": "",
+   "meeting": 8283897
   },
   {
    "nr": 54,
@@ -1275,7 +1277,8 @@
    "heim": "HSG Haselünne/Herzlake",
    "gast": "JSG Eicken-Buer-Oldendorf",
    "ergebnis": "",
-   "verlegt": true
+   "verlegt": true,
+   "meeting": 8284009
   },
   {
    "nr": 36,
@@ -1313,7 +1316,8 @@
    "halle": "808177",
    "heim": "THC Westerkappeln",
    "gast": "JSG Eicken-Buer-Oldendorf",
-   "ergebnis": ""
+   "ergebnis": "",
+   "meeting": 8283950
   },
   {
    "nr": 58,
@@ -1395,7 +1399,8 @@
    "halle": "808107",
    "heim": "SSC Dodesheide",
    "gast": "JSG Eicken-Buer-Oldendorf",
-   "ergebnis": ""
+   "ergebnis": "",
+   "meeting": 8283905
   },
   {
    "nr": 72,

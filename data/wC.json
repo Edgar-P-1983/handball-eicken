@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-20T15:40:00+01:00",
+ "stand": "2026-12-20T18:12:00+01:00",
  "saison": "2026/27",
  "team": "JSG Eicken-Buer-Oldendorf",
  "altersklasse": "Weibliche C-Jugend",
@@ -2407,7 +2407,8 @@
    "halle": "808146",
    "heim": "JSG Eicken-Buer-Oldendorf",
    "gast": "HSG Osnabrück",
-   "ergebnis": ""
+   "ergebnis": "",
+   "meeting": 8267680
   },
   {
    "nr": 30,
@@ -2453,7 +2454,8 @@
    "halle": "808135",
    "heim": "SG Teuto Handball II",
    "gast": "JSG Eicken-Buer-Oldendorf",
-   "ergebnis": ""
+   "ergebnis": "",
+   "meeting": 8267685
   },
   {
    "nr": 35,
@@ -2498,7 +2500,8 @@
    "halle": "808183",
    "heim": "TSG 07 Burg Gretesch II",
    "gast": "JSG Eicken-Buer-Oldendorf",
-   "ergebnis": ""
+   "ergebnis": "",
+   "meeting": 8267624
   },
   {
    "nr": 40,
@@ -2525,7 +2528,8 @@
    "halle": "808146",
    "heim": "JSG Eicken-Buer-Oldendorf",
    "gast": "SV Quitt Ankum",
-   "ergebnis": ""
+   "ergebnis": "",
+   "meeting": 8267618
   },
   {
    "nr": 43,
@@ -2570,7 +2574,8 @@
    "halle": "808129",
    "heim": "VfL Bad Iburg",
    "gast": "JSG Eicken-Buer-Oldendorf",
-   "ergebnis": ""
+   "ergebnis": "",
+   "meeting": 8267649
   },
   {
    "nr": 48,
@@ -2597,7 +2602,8 @@
    "halle": "808146",
    "heim": "JSG Eicken-Buer-Oldendorf",
    "gast": "TSV Wallenhorst",
-   "ergebnis": ""
+   "ergebnis": "",
+   "meeting": 8267616
   },
   {
    "nr": 51,
@@ -2615,7 +2621,8 @@
    "halle": "808146",
    "heim": "JSG Eicken-Buer-Oldendorf",
    "gast": "SSC Dodesheide",
-   "ergebnis": ""
+   "ergebnis": "",
+   "meeting": 8267623
   },
   {
    "nr": 53,

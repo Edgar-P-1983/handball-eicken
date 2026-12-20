@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-20T15:40:00+01:00",
+ "stand": "2026-12-20T18:12:00+01:00",
  "saison": "2026/27",
  "team": "JSG Eicken-Buer-Oldendorf",
  "kurz": "JSG",
@@ -150,7 +150,8 @@
    "halle": "808146",
    "heim": "JSG Eicken-Buer-Oldendorf",
    "gast": "TV Dinklage",
-   "ergebnis": ""
+   "ergebnis": "",
+   "meeting": 8500363
   },
   {
    "nr": 3,
@@ -168,7 +169,8 @@
    "halle": "",
    "heim": "TuS Bramsche",
    "gast": "JSG Eicken-Buer-Oldendorf",
-   "ergebnis": ""
+   "ergebnis": "",
+   "meeting": 8500356
   },
   {
    "nr": 8,
@@ -222,7 +224,8 @@
    "halle": "808146",
    "heim": "JSG Eicken-Buer-Oldendorf",
    "gast": "HSG Osnabrück",
-   "ergebnis": ""
+   "ergebnis": "",
+   "meeting": 8500379
   },
   {
    "nr": 12,
@@ -240,7 +243,8 @@
    "halle": "808135",
    "heim": "SG Teuto Handball II",
    "gast": "JSG Eicken-Buer-Oldendorf",
-   "ergebnis": ""
+   "ergebnis": "",
+   "meeting": 8500371
   },
   {
    "nr": 14,
@@ -303,7 +307,8 @@
    "halle": "808146",
    "heim": "JSG Eicken-Buer-Oldendorf",
    "gast": "HSG Nordhorn e.V. II",
-   "ergebnis": ""
+   "ergebnis": "",
+   "meeting": 8500369
   },
   {
    "nr": 21,
@@ -312,7 +317,8 @@
    "halle": "808146",
    "heim": "JSG Eicken-Buer-Oldendorf",
    "gast": "SG Lingen-Lohne II",
-   "ergebnis": ""
+   "ergebnis": "",
+   "meeting": 8500360
   },
   {
    "nr": 22,
@@ -348,7 +354,8 @@
    "halle": "803109",
    "heim": "SC Union Emlichheim",
    "gast": "JSG Eicken-Buer-Oldendorf",
-   "ergebnis": ""
+   "ergebnis": "",
+   "meeting": 8500372
   },
   {
    "nr": 25,

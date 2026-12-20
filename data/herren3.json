@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-20T18:11:00+01:00",
+ "stand": "2026-12-20T18:12:00+01:00",
  "saison": "2026/27",
  "team": "Eickener SpVg III",
  "kurz": "ESV",
@@ -1435,7 +1435,7 @@
    "halle": "808103",
    "heim": "TSG 07 Burg Gretesch III",
    "gast": "Eickener SpVg II",
-   "ergebnis": "12:43",
+   "ergebnis": "13:44",
    "meeting": 8261043,
    "live": true
   },

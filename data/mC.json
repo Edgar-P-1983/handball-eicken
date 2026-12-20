@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-20T15:40:00+01:00",
+ "stand": "2026-12-20T18:12:00+01:00",
  "saison": "2026/27",
  "team": "JSG Eicken-Buer-Oldendorf",
  "kurz": "JSG",
@@ -177,7 +177,8 @@
    "halle": "808132",
    "heim": "TV Georgsmarienhütte II",
    "gast": "JSG Eicken-Buer-Oldendorf",
-   "ergebnis": ""
+   "ergebnis": "",
+   "meeting": 8500192
   },
   {
    "nr": 8,
@@ -204,7 +205,8 @@
    "halle": "808146",
    "heim": "JSG Eicken-Buer-Oldendorf",
    "gast": "VfL Bad Iburg",
-   "ergebnis": ""
+   "ergebnis": "",
+   "meeting": 8500201
   },
   {
    "nr": 9,
@@ -240,7 +242,8 @@
    "halle": "808177",
    "heim": "THC Westerkappeln",
    "gast": "JSG Eicken-Buer-Oldendorf",
-   "ergebnis": ""
+   "ergebnis": "",
+   "meeting": 8500205
   },
   {
    "nr": 13,
@@ -267,7 +270,8 @@
    "halle": "808146",
    "heim": "JSG Eicken-Buer-Oldendorf",
    "gast": "TuS Lemförde",
-   "ergebnis": ""
+   "ergebnis": "",
+   "meeting": 8500188
   },
   {
    "nr": 18,
@@ -285,7 +289,8 @@
    "halle": "808146",
    "heim": "JSG Eicken-Buer-Oldendorf",
    "gast": "SSC Dodesheide II",
-   "ergebnis": ""
+   "ergebnis": "",
+   "meeting": 8500198
   },
   {
    "nr": 17,
@@ -312,12 +317,13 @@
    "halle": "808146",
    "heim": "JSG Eicken-Buer-Oldendorf",
    "gast": "SV Eversburg",
-   "ergebnis": ""
+   "ergebnis": "",
+   "meeting": 8500197
   },
   {
    "nr": 22,
    "datum": "2027-04-11",
-   "zeit": "11:40",
+   "zeit": "11:30",
    "halle": "808177",
    "heim": "THC Westerkappeln",
    "gast": "TV 01 Bohmte",
@@ -366,7 +372,8 @@
    "halle": "808125",
    "heim": "TV 01 Bohmte",
    "gast": "JSG Eicken-Buer-Oldendorf",
-   "ergebnis": ""
+   "ergebnis": "",
+   "meeting": 8500208
   },
   {
    "nr": 28,

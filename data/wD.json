@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-20T15:40:00+01:00",
+ "stand": "2026-12-20T18:12:00+01:00",
  "saison": "2026/27",
  "team": "JSG Eicken-Buer-Oldendorf",
  "kurz": "JSG",
@@ -190,7 +190,8 @@
    "halle": "808134",
    "heim": "SG Teuto Handball",
    "gast": "JSG Eicken-Buer-Oldendorf",
-   "ergebnis": ""
+   "ergebnis": "",
+   "meeting": 8501084
   },
   {
    "nr": 9,
@@ -217,7 +218,8 @@
    "halle": "808146",
    "heim": "JSG Eicken-Buer-Oldendorf",
    "gast": "TuS Bramsche",
-   "ergebnis": ""
+   "ergebnis": "",
+   "meeting": 8501073
   },
   {
    "nr": 7,
@@ -244,7 +246,8 @@
    "halle": "809143",
    "heim": "TuS Lemförde II",
    "gast": "JSG Eicken-Buer-Oldendorf",
-   "ergebnis": ""
+   "ergebnis": "",
+   "meeting": 8501059
   },
   {
    "nr": 15,
@@ -307,7 +310,8 @@
    "halle": "808146",
    "heim": "JSG Eicken-Buer-Oldendorf",
    "gast": "HSG Osnabrück",
-   "ergebnis": ""
+   "ergebnis": "",
+   "meeting": 8501065
   },
   {
    "nr": 19,
@@ -361,7 +365,8 @@
    "halle": "808146",
    "heim": "JSG Eicken-Buer-Oldendorf",
    "gast": "TV 01 Bohmte",
-   "ergebnis": ""
+   "ergebnis": "",
+   "meeting": 8501072
   },
   {
    "nr": 8,
@@ -406,7 +411,8 @@
    "halle": "808121",
    "heim": "TV Bissendorf-Holte II",
    "gast": "JSG Eicken-Buer-Oldendorf",
-   "ergebnis": ""
+   "ergebnis": "",
+   "meeting": 8501074
   },
   {
    "nr": 26,
@@ -460,7 +466,8 @@
    "halle": "808146",
    "heim": "JSG Eicken-Buer-Oldendorf",
    "gast": "SG Teuto Handball II",
-   "ergebnis": ""
+   "ergebnis": "",
+   "meeting": 8501043
   },
   {
    "nr": 40,
@@ -496,7 +503,8 @@
    "halle": "808151",
    "heim": "TSV Wallenhorst",
    "gast": "JSG Eicken-Buer-Oldendorf",
-   "ergebnis": ""
+   "ergebnis": "",
+   "meeting": 8501079
   },
   {
    "nr": 36,
@@ -532,7 +540,8 @@
    "halle": "808146",
    "heim": "JSG Eicken-Buer-Oldendorf",
    "gast": "HSG Grönegau-Melle",
-   "ergebnis": ""
+   "ergebnis": "",
+   "meeting": 8501058
   },
   {
    "nr": 42,
