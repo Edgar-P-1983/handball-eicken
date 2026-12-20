@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-20T11:35:00+01:00",
+ "stand": "2026-12-20T15:40:00+01:00",
  "saison": "2026/27",
  "team": "JSG Eicken-Buer-Oldendorf",
  "kurz": "JSG",
@@ -134,15 +134,6 @@
    "halle": "808107",
    "heim": "SSC Dodesheide",
    "gast": "HSG Hunte-Aue Löwen",
-   "ergebnis": ""
-  },
-  {
-   "nr": 2,
-   "datum": "2027-01-10",
-   "zeit": "13:00",
-   "halle": "809105",
-   "heim": "SV Rot-Weiß Damme",
-   "gast": "GW Mühlen",
    "ergebnis": ""
   },
   {
@@ -323,6 +314,15 @@
    "halle": "809105",
    "heim": "SV Rot-Weiß Damme",
    "gast": "SSC Dodesheide",
+   "ergebnis": ""
+  },
+  {
+   "nr": 2,
+   "datum": "2027-02-27",
+   "zeit": "11:00",
+   "halle": "809105",
+   "heim": "SV Rot-Weiß Damme",
+   "gast": "GW Mühlen",
    "ergebnis": ""
   },
   {

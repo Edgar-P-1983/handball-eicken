@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-20T11:35:00+01:00",
+ "stand": "2026-12-20T15:40:00+01:00",
  "saison": "2026/27",
  "team": "Eickener SpVg",
  "kurz": "ESV",
@@ -2216,7 +2216,8 @@
    "halle": "808103",
    "heim": "TSG 07 Burg Gretesch",
    "gast": "Eickener SpVg",
-   "ergebnis": ""
+   "ergebnis": "",
+   "meeting": 8280443
   },
   {
    "nr": 105072,
@@ -2234,7 +2235,8 @@
    "halle": "808146",
    "heim": "Eickener SpVg",
    "gast": "SFN Vechta",
-   "ergebnis": ""
+   "ergebnis": "",
+   "meeting": 8280411
   },
   {
    "nr": 105075,
@@ -2279,7 +2281,8 @@
    "halle": "808134",
    "heim": "SG Teuto Handball",
    "gast": "Eickener SpVg",
-   "ergebnis": ""
+   "ergebnis": "",
+   "meeting": 8280389
   },
   {
    "nr": 105081,
@@ -2315,7 +2318,8 @@
    "halle": "808146",
    "heim": "Eickener SpVg",
    "gast": "HSG Hunte-Aue Löwen",
-   "ergebnis": ""
+   "ergebnis": "",
+   "meeting": 8280481
   },
   {
    "nr": 105085,
@@ -2432,7 +2436,8 @@
    "halle": "808146",
    "heim": "Eickener SpVg",
    "gast": "HSG Schaumburg II",
-   "ergebnis": ""
+   "ergebnis": "",
+   "meeting": 8280407
   },
   {
    "nr": 105101,
@@ -2486,7 +2491,8 @@
    "halle": "803150",
    "heim": "FC Schüttorf 09",
    "gast": "Eickener SpVg",
-   "ergebnis": ""
+   "ergebnis": "",
+   "meeting": 8280460
   },
   {
    "nr": 105108,
@@ -2513,7 +2519,8 @@
    "halle": "808146",
    "heim": "Eickener SpVg",
    "gast": "TV Georgsmarienhütte",
-   "ergebnis": ""
+   "ergebnis": "",
+   "meeting": 8280428
   },
   {
    "nr": 105112,
@@ -2567,7 +2574,8 @@
    "halle": "803137",
    "heim": "HSG Nordhorn e.V. II",
    "gast": "Eickener SpVg",
-   "ergebnis": ""
+   "ergebnis": "",
+   "meeting": 8280457
   },
   {
    "nr": 105119,
@@ -2621,7 +2629,8 @@
    "halle": "808146",
    "heim": "Eickener SpVg",
    "gast": "TuS Bramsche",
-   "ergebnis": ""
+   "ergebnis": "",
+   "meeting": 8280381
   },
   {
    "nr": 105126,
@@ -2648,7 +2657,8 @@
    "halle": "808125",
    "heim": "TV 01 Bohmte",
    "gast": "Eickener SpVg",
-   "ergebnis": ""
+   "ergebnis": "",
+   "meeting": 8280485
   },
   {
    "nr": 105129,

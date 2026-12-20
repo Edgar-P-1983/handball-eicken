@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-20T11:35:00+01:00",
+ "stand": "2026-12-20T15:40:00+01:00",
  "saison": "2026/27",
  "team": "JSG Eicken-Buer-Oldendorf",
  "kurz": "JSG",
@@ -351,21 +351,21 @@
    "ergebnis": ""
   },
   {
+   "nr": 25,
+   "datum": "2027-04-24",
+   "zeit": "16:30",
+   "halle": "808105",
+   "heim": "SV Eversburg",
+   "gast": "SSC Dodesheide II",
+   "ergebnis": ""
+  },
+  {
    "nr": 26,
    "datum": "2027-04-25",
    "zeit": "11:00",
    "halle": "808125",
    "heim": "TV 01 Bohmte",
    "gast": "JSG Eicken-Buer-Oldendorf",
-   "ergebnis": ""
-  },
-  {
-   "nr": 25,
-   "datum": "2027-04-25",
-   "zeit": "11:30",
-   "halle": "808105",
-   "heim": "SV Eversburg",
-   "gast": "SSC Dodesheide II",
    "ergebnis": ""
   },
   {

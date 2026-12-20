@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-20T11:35:00+01:00",
+ "stand": "2026-12-20T15:40:00+01:00",
  "saison": "2026/27",
  "team": "JSG Eicken-Buer-Oldendorf",
  "kurz": "JSG",
@@ -1030,7 +1030,9 @@
    "halle": "808134",
    "heim": "JMSG Teuto Osnabrück",
    "gast": "JSG Eicken-Buer-Oldendorf",
-   "ergebnis": ""
+   "ergebnis": "16:11",
+   "meeting": 8283998,
+   "live": true
   },
   {
    "nr": 40,
