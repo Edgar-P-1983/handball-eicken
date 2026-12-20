@@ -56,6 +56,10 @@ jobs:
           EVENT: ${{ github.event_name }}
           SCHEDULE: ${{ github.event.schedule }}
           INPUT_MODE: ${{ inputs.mode }}
+          NULIGA_CLIENT_ID: ${{ secrets.NULIGA_CLIENT_ID }}
+          NULIGA_CLIENT_SECRET: ${{ secrets.NULIGA_CLIENT_SECRET }}
+          NULIGA_JSG_CLIENT_ID: ${{ secrets.NULIGA_JSG_CLIENT_ID }}
+          NULIGA_JSG_CLIENT_SECRET: ${{ secrets.NULIGA_JSG_CLIENT_SECRET }}
         run: |
           if [ "$EVENT" = "workflow_dispatch" ] && echo "$INPUT_MODE" | grep -qx 'auto\|daily\|force'; then MODE=$INPUT_MODE
           elif [ "$EVENT" = "push" ]; then MODE=force

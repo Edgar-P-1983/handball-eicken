@@ -621,7 +621,7 @@ body.has-a2hs .toast{bottom:calc(max(10px,env(safe-area-inset-bottom)) + 76px)}
 {
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const BUILD = '20261220005320';
+const BUILD = '20261220153615';
 let TEAMS = [], TBY = {}, IDX = null;
 let FAV = [];
 try { FAV = JSON.parse(localStorage.getItem('hb-fav') || '[]'); if (!Array.isArray(FAV)) FAV = []; } catch (e) { FAV = []; }
@@ -1292,7 +1292,7 @@ function updDlgLive() {
   if (g.meeting && !DLG.tk) {
     const u = tickerUrl(DLG.team, g), tb = $('ticker-open'), tc = $('tick-card'), te = $('ticker-ext');
     if (tb) tb.dataset.url = u; if (tc) tc.dataset.url = u; if (te) te.href = u;
-  }
+  } else if (g.meeting) tickerZumSpiel(tickerUrl(DLG.team, g));
 }
 const laeuft = g => !!(g.datum && g.zeit && when(g).getTime() <= Date.now() && when(g).getTime() + DAUER() > Date.now());
 // Ist der Ticker offen und läuft das Spiel, steht oben nur "Live" – den Stand zeigt der Ticker (sonst zwei verschiedene Stände)
@@ -1321,9 +1321,15 @@ function renderTickSw() {
   const sw = $('tick-sw'); if (!sw) return;
   sw.setAttribute('aria-checked', String(tickAuto())); $('tick-st').textContent = tickAuto() ? 'An – der Ticker lädt bei laufenden Spielen sofort' : 'Aus';
 }
+// Zeigt der offene Ticker noch die Übersicht der Staffel, einmal zum eigenen Spiel wechseln (neues iframe, damit „Zurück“ nicht in der Übersicht landet)
+function tickerZumSpiel(url) {
+  const f = document.querySelector('#tick-card iframe.ticker'); if (!f || f.src.includes('/meetings/')) return;
+  const n = f.cloneNode(false); n.src = url; f.replaceWith(n);
+  const h = $('tick-hin'), te = $('ticker-ext'); if (h) h.remove(); if (te) te.href = url;
+}
 function loadTicker(url, wie) {
   const box = $('ticker-box'), card = $('tick-card'); if (!box || !card || !url) return;
-  box.outerHTML = '<iframe class="ticker" src="' + esc(url) + '" title="Live-Ticker von nuLiga" referrerpolicy="no-referrer"></iframe>' +
+  box.outerHTML = (url.includes('/meetings/') ? '' : '<p class="note" id="tick-hin" style="margin:0;padding:0 16px 12px">Übersicht der Staffel – dein Spiel erscheint gleich</p>') + '<iframe class="ticker" src="' + esc(url) + '" title="Live-Ticker von nuLiga" referrerpolicy="no-referrer"></iframe>' +
     '<div class="tkfoot"><span>Direkt und unverändert von nuLiga, Namen stammen von dort. Lädt nichts? Oben auf „nuLiga ↗“ tippen.</span>' +
     (tickAuto() ? '<button type="button" class="lnkb" data-tickoff>Nicht mehr automatisch laden</button>' : '') + '</div>';
   const te = $('ticker-ext'); if (te) te.href = url;

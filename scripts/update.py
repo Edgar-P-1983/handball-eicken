@@ -177,6 +177,59 @@ def parse_meetings(html):
     return games
 
 
+# ---------------------------------------------------------------- Spielnummern (offizielle Schnittstelle)
+API = 'https://hbde-portal.liga.nu/rs'
+API_ZUGANG = {'32392': ('462', 'NULIGA'), '32655': ('680', 'NULIGA_JSG')}   # Website-ID -> Vereinsnummer, Secrets
+_NUMMERN = {}
+
+
+def _api(url, data=None, headers=()):
+    """Abruf per curl: Der Schutzdienst vor der Schnittstelle weist Pythons Netzmodul ab."""
+    args = ['curl', '-s', '--max-time', '30', '-w', '\n%{http_code}', '-H', 'Accept: application/json']
+    for h in headers:
+        args += ['-H', h]
+    if data is not None:
+        args += ['--data-binary', '@-']
+    r = subprocess.run(args + [url], input=data or b'', capture_output=True, timeout=45)
+    body, _, st = r.stdout.decode('utf-8', 'replace').rpartition('\n')
+    if st != '200':
+        raise RuntimeError(f'HTTP {st}')
+    return json.loads(body)
+
+
+def _api_spiele(o):
+    if isinstance(o, dict):
+        return [o] if 'meetingId' in o else [x for v in o.values() for x in _api_spiele(v)]
+    return [x for v in o for x in _api_spiele(v)] if isinstance(o, list) else []
+
+
+def api_nummern(club, now):
+    """Nummern (meetingId) der kommenden Spiele eines Vereins: {(Staffel, Nr., Heim): Nummer}. Die
+    öffentliche Seite nennt sie erst mit dem ersten Spielstand, der Live-Ticker braucht sie ab Anpfiff.
+    Es werden nur diese Nummern übernommen. Ohne Zugang oder bei Fehlern leer – der Abgleich läuft weiter."""
+    if club in _NUMMERN:
+        return _NUMMERN[club]
+    out = _NUMMERN[club] = {}
+    nr, pre = API_ZUGANG.get(club, ('', ''))
+    cid, sec = os.environ.get(pre + '_CLIENT_ID', '').strip(), os.environ.get(pre + '_CLIENT_SECRET', '').strip()
+    if not nr or not cid or not sec:
+        return out
+    from urllib.parse import urlencode
+    try:
+        tok = _api(API + '/auth/token', urlencode({'grant_type': 'client_credentials', 'client_id': cid, 'client_secret': sec,
+                   'scope': 'nuPortalRS_club'}).encode(), ['Content-Type: application/x-www-form-urlencoded'])['access_token']
+        print('::add-mask::' + tok, flush=True)
+        von, bis = (now - dt.timedelta(days=1)).date(), (now + dt.timedelta(days=300)).date()
+        for m in _api_spiele(_api(f'{API}/2014/federations/HVNB/clubs/{nr}/meetings?fromDate={von}&toDate={bis}&maxResults=500',
+                                  headers=['Authorization: Bearer ' + tok])):
+            if str(m.get('meetingId') or '').isdigit():
+                out[(str(m.get('groupId')), str(m.get('meetingNumber')), m.get('teamHome'))] = int(m['meetingId'])
+        log(f'Spielnummern Verein {nr}: {len(out)}')
+    except Exception as e:  # noqa: BLE001
+        print(f'::warning::Spielnummern Verein {nr} nicht abrufbar: {type(e).__name__} {str(e)[:80]}', flush=True)
+    return out
+
+
 # ---------------------------------------------------------------- Tabelle
 def parse_table(html):
     s = soup_of(html)
@@ -567,6 +620,12 @@ def update_team(c, D, now, pool):
         o = old.get(str(g['nr']), {})
         if g['ergebnis'] and g['ergebnis'] != o.get('ergebnis') and old:
             neu_erg.append(g)
+        if not g.get('meeting') and not g['ergebnis'] and wants_report(N, g):
+            mid = api_nummern(c['club'], now).get((str(c['group']), str(g['nr']), g['heim']))
+            if not mid and (o.get('heim'), o.get('gast')) == (g['heim'], g['gast']):
+                mid = o.get('meeting')   # Schnittstelle gerade nicht erreichbar: bekannte Nummer behalten
+            if mid:
+                g['meeting'] = mid
         if not g['ergebnis']:
             continue
         ob = o.get('bericht')
