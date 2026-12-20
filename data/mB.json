@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-20T16:00:00+01:00",
+ "stand": "2026-12-20T16:11:00+01:00",
  "saison": "2026/27",
  "team": "JSG Eicken-Buer-Oldendorf",
  "kurz": "JSG",
@@ -70,6 +70,17 @@
   },
   {
    "platz": 4,
+   "team": "JMSG Teuto Osnabrück",
+   "spiele": 7,
+   "s": 4,
+   "u": 0,
+   "n": 3,
+   "tore": "243:231",
+   "diff": 12,
+   "punkte": "8:6"
+  },
+  {
+   "platz": 5,
    "team": "TV Bissendorf-Holte III",
    "spiele": 8,
    "s": 4,
@@ -78,17 +89,6 @@
    "tore": "270:252",
    "diff": 18,
    "punkte": "8:8"
-  },
-  {
-   "platz": 5,
-   "team": "JMSG Teuto Osnabrück",
-   "spiele": 6,
-   "s": 3,
-   "u": 0,
-   "n": 3,
-   "tore": "204:204",
-   "diff": 0,
-   "punkte": "6:6"
   },
   {
    "platz": 6,
@@ -104,13 +104,13 @@
   {
    "platz": 7,
    "team": "JSG Eicken-Buer-Oldendorf",
-   "spiele": 5,
+   "spiele": 6,
    "s": 0,
    "u": 0,
-   "n": 5,
-   "tore": "126:192",
-   "diff": -66,
-   "punkte": "0:10"
+   "n": 6,
+   "tore": "153:231",
+   "diff": -78,
+   "punkte": "0:12"
   },
   {
    "platz": 8,
@@ -1030,9 +1030,8 @@
    "halle": "808134",
    "heim": "JMSG Teuto Osnabrück",
    "gast": "JSG Eicken-Buer-Oldendorf",
-   "ergebnis": "35:25",
-   "meeting": 8283998,
-   "live": true
+   "ergebnis": "",
+   "meeting": 8283998
   },
   {
    "nr": 40,
@@ -1041,7 +1040,7 @@
    "halle": "808107",
    "heim": "SSC Dodesheide",
    "gast": "SG Neuenhaus/Uelsen II",
-   "ergebnis": "1:0",
+   "ergebnis": "7:9",
    "meeting": 8283960,
    "live": true
   },
