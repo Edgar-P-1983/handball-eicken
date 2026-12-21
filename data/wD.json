@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-20T18:12:00+01:00",
+ "stand": "2026-12-21T05:14:00+01:00",
  "saison": "2026/27",
  "team": "JSG Eicken-Buer-Oldendorf",
  "kurz": "JSG",
@@ -516,15 +516,6 @@
    "ergebnis": ""
   },
   {
-   "nr": 41,
-   "datum": "2027-04-16",
-   "zeit": "",
-   "halle": "808128",
-   "heim": "TuS Bramsche",
-   "gast": "HSG Osnabrück",
-   "ergebnis": ""
-  },
-  {
    "nr": 45,
    "datum": "2027-04-17",
    "zeit": "11:00",
@@ -559,6 +550,15 @@
    "halle": "808125",
    "heim": "TV 01 Bohmte",
    "gast": "TSV Wallenhorst",
+   "ergebnis": ""
+  },
+  {
+   "nr": 41,
+   "datum": "2027-04-25",
+   "zeit": "13:00",
+   "halle": "808126",
+   "heim": "TuS Bramsche",
+   "gast": "HSG Osnabrück",
    "ergebnis": ""
   }
  ],
