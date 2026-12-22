@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-21T05:14:00+01:00",
+ "stand": "2026-12-22T05:07:00+01:00",
  "saison": "2026/27",
  "team": "JSG Eicken-Buer-Oldendorf",
  "kurz": "JSG",
@@ -110,21 +110,21 @@
  ],
  "spiele": [
   {
-   "nr": 3,
-   "datum": "2027-01-22",
-   "zeit": "01:00",
-   "halle": "808104",
-   "heim": "HSG Osnabrück",
-   "gast": "HSG Osnabrück II",
-   "ergebnis": ""
-  },
-  {
    "nr": 4,
    "datum": "2027-01-23",
    "zeit": "10:00",
    "halle": "808144",
    "heim": "HSG Grönegau-Melle",
    "gast": "HSG Grönegau-Melle II",
+   "ergebnis": ""
+  },
+  {
+   "nr": 3,
+   "datum": "2027-01-23",
+   "zeit": "14:30",
+   "halle": "808158",
+   "heim": "HSG Osnabrück",
+   "gast": "HSG Osnabrück II",
    "ergebnis": ""
   },
   {
@@ -296,9 +296,9 @@
   },
   {
    "nr": 26,
-   "datum": "2027-04-16",
-   "zeit": "01:01",
-   "halle": "808104",
+   "datum": "2027-04-17",
+   "zeit": "10:00",
+   "halle": "808158",
    "heim": "JSG Eicken-Buer-Oldendorf",
    "gast": "HSG Osnabrück",
    "ergebnis": "",
@@ -306,18 +306,18 @@
   },
   {
    "nr": 25,
-   "datum": "2027-04-16",
-   "zeit": "02:01",
-   "halle": "808104",
+   "datum": "2027-04-17",
+   "zeit": "11:00",
+   "halle": "808158",
    "heim": "TV Bissendorf-Holte",
    "gast": "HSG Osnabrück II",
    "ergebnis": ""
   },
   {
    "nr": 27,
-   "datum": "2027-04-16",
-   "zeit": "03:01",
-   "halle": "808104",
+   "datum": "2027-04-17",
+   "zeit": "12:00",
+   "halle": "808158",
    "heim": "HSG Osnabrück II",
    "gast": "JSG Eicken-Buer-Oldendorf",
    "ergebnis": "",
@@ -325,9 +325,9 @@
   },
   {
    "nr": 28,
-   "datum": "2027-04-16",
-   "zeit": "04:01",
-   "halle": "808104",
+   "datum": "2027-04-17",
+   "zeit": "13:00",
+   "halle": "808158",
    "heim": "HSG Osnabrück",
    "gast": "TV Bissendorf-Holte",
    "ergebnis": ""
@@ -413,6 +413,10 @@
   "808104": {
    "name": "Vereinssporthalle OSC",
    "adresse": "Hiärm-Grupe-Straße 8, 49080 Osnabrück"
+  },
+  "808158": {
+   "name": "Ballsporthalle Große Schulstraße",
+   "adresse": "Große Schulstr. 83 A, 49078 Osnabrück"
   }
  }
 }

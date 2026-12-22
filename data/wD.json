@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-21T05:14:00+01:00",
+ "stand": "2026-12-22T05:07:00+01:00",
  "saison": "2026/27",
  "team": "JSG Eicken-Buer-Oldendorf",
  "kurz": "JSG",
@@ -148,15 +148,6 @@
  ],
  "spiele": [
   {
-   "nr": 5,
-   "datum": "2027-01-09",
-   "zeit": "10:00",
-   "halle": "808104",
-   "heim": "HSG Osnabrück",
-   "gast": "SG Teuto Handball II",
-   "ergebnis": ""
-  },
-  {
    "nr": 1,
    "datum": "2027-01-10",
    "zeit": "13:15",
@@ -181,6 +172,15 @@
    "halle": "808144",
    "heim": "HSG Grönegau-Melle",
    "gast": "TV 01 Bohmte",
+   "ergebnis": ""
+  },
+  {
+   "nr": 5,
+   "datum": "2027-01-14",
+   "zeit": "17:15",
+   "halle": "808108",
+   "heim": "HSG Osnabrück",
+   "gast": "SG Teuto Handball II",
    "ergebnis": ""
   },
   {
@@ -516,6 +516,15 @@
    "ergebnis": ""
   },
   {
+   "nr": 42,
+   "datum": "2027-04-17",
+   "zeit": "10:00",
+   "halle": "809143",
+   "heim": "TuS Lemförde II",
+   "gast": "SG Teuto Handball",
+   "ergebnis": ""
+  },
+  {
    "nr": 45,
    "datum": "2027-04-17",
    "zeit": "11:00",
@@ -533,15 +542,6 @@
    "gast": "HSG Grönegau-Melle",
    "ergebnis": "",
    "meeting": 8501058
-  },
-  {
-   "nr": 42,
-   "datum": "2027-04-18",
-   "zeit": "14:30",
-   "halle": "809143",
-   "heim": "TuS Lemförde II",
-   "gast": "SG Teuto Handball",
-   "ergebnis": ""
   },
   {
    "nr": 44,
@@ -630,6 +630,10 @@
   "808158": {
    "name": "Ballsporthalle Große Schulstraße",
    "adresse": "Große Schulstr. 83 A, 49078 Osnabrück"
+  },
+  "808108": {
+   "name": "Osnabrück, G Osnabrück-Wüste",
+   "adresse": "Kromschröder-Straße, 49080 Osnabrück (OT Wüste)"
   }
  }
 }
