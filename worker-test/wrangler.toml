@@ -1,0 +1,10 @@
+# Kurzlebiger Testdienst: Darf sich ein Cloudflare-Dienst an der nuLiga-Schnittstelle anmelden?
+# Wird von .github/workflows/anmeldetest.yml angelegt und direkt danach wieder gelöscht.
+name = "esv-anmeldetest"
+main = "index.js"
+compatibility_date = "2025-09-01"
+workers_dev = true
+preview_urls = false
+
+[observability]
+enabled = false
