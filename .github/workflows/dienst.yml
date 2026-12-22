@@ -33,6 +33,10 @@ jobs:
       CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
       ORS_API_KEY: ${{ secrets.ORS_API_KEY }}
       GH_DISPATCH_TOKEN: ${{ secrets.GH_DISPATCH_TOKEN }}
+      NULIGA_CLIENT_ID: ${{ secrets.NULIGA_CLIENT_ID }}
+      NULIGA_CLIENT_SECRET: ${{ secrets.NULIGA_CLIENT_SECRET }}
+      NULIGA_JSG_CLIENT_ID: ${{ secrets.NULIGA_JSG_CLIENT_ID }}
+      NULIGA_JSG_CLIENT_SECRET: ${{ secrets.NULIGA_JSG_CLIENT_SECRET }}
       WRANGLER_SEND_METRICS: 'false'
     steps:
       - uses: actions/checkout@v6
@@ -109,7 +113,8 @@ jobs:
             echo "VAPID-Schlüssel neu erzeugt"
           fi
           jq -n --arg ors "$ORS_API_KEY" --arg nk "$NOTIFY_KEY" --arg vp "$VAPID" --arg gh "$GH_DISPATCH_TOKEN" \
-            '{NOTIFY_KEY: $nk} + (if $ors != "" then {ORS_API_KEY: $ors} else {} end) + (if $vp != "" then {VAPID_JWK: $vp} else {} end) + (if $gh != "" then {GH_DISPATCH_TOKEN: $gh} else {} end)' > "$F"
+            '{NOTIFY_KEY: $nk} + (if $ors != "" then {ORS_API_KEY: $ors} else {} end) + (if $vp != "" then {VAPID_JWK: $vp} else {} end) + (if $gh != "" then {GH_DISPATCH_TOKEN: $gh} else {} end)
+              + (env | with_entries(select(.key | test("^NULIGA_(JSG_)?CLIENT_(ID|SECRET)$"))) | map_values(gsub("^\\s+|\\s+$"; "")) | with_entries(select(.value != "")))' > "$F"
           echo "setze: $(jq -r 'keys | join(", ")' "$F")"
           npx --yes wrangler@4 secret bulk "$F" 2>&1 | tail -3
           rm -f "$F"
@@ -130,7 +135,7 @@ jobs:
           echo "route:   $(curl -s -m 30 -H "$O" "$DIENST_URL/route?from=52.2165,8.3622&to=52.2726,8.0498")"
           echo "geocode: $(curl -s -m 30 -H "$O" "$DIENST_URL/geocode?q=Hauptstra%C3%9Fe%201%2C%20Melle" | jq -c '.results[0:2] // .')"
           echo "fremd:   $(curl -s -m 15 -o /dev/null -w '%{http_code}' -H 'Origin: https://example.com' "$DIENST_URL/route?from=52.2,8.3&to=52.3,8.1")"
-          echo "live:    $(curl -s -m 30 -H "$O" "$DIENST_URL/live?team=herren1" | jq -c '{team, stand, seite, neu, spiele: (.spiele // {} | length), error}')"
+          echo "live:    $(curl -s -m 30 -H "$O" "$DIENST_URL/live?team=herren1" | jq -c '{team, quelle, stand, seite, neu, spiele: (.spiele // {} | length), error}')"
           # Darf der öffentliche nuLiga-Ticker in die App eingebettet werden? (Kopfzeilen der Seite)
           echo "ticker-kopf: $(curl -sI -m 20 https://hbde-live.liga.nu/nuScoreLive/ | grep -iE '^(HTTP|x-frame-options|content-security-policy)' | tr -d '\r' | tr '\n' ' ')"
           echo "pushkey: $(curl -s -m 15 -H "$O" "$DIENST_URL/push/key" | jq -c '{laenge: (.key // "" | length), error}')"
@@ -138,6 +143,7 @@ jobs:
           echo "::add-mask::$NOTIFY_KEY"
           echo "notify:  $(curl -s -m 30 -X POST -H "Authorization: Bearer $NOTIFY_KEY" -H 'Content-Type: application/json' --data '{"events":[]}' "$DIENST_URL/notify")"
           echo "anstoss: $(curl -s -m 15 -H "Authorization: Bearer $NOTIFY_KEY" "$DIENST_URL/anstoss")"
+          echo "nuliga:  $(curl -s -m 60 -H "Authorization: Bearer $NOTIFY_KEY" "$DIENST_URL/nuliga")"
           # Schlüssel für den Anstoß prüfen: darf er die Automatik sehen?
           if [ -n "$GH_DISPATCH_TOKEN" ]; then
             echo "GitHub-Schlüssel: $(curl -s -o /dev/null -w '%{http_code}' -H "Authorization: Bearer $GH_DISPATCH_TOKEN" -H 'Accept: application/vnd.github+json' https://api.github.com/repos/Edgar-P-1983/handball-eicken/actions/workflows/update.yml)"

@@ -1,0 +1,141 @@
+// Live-Stände aus der offiziellen nuLiga-Schnittstelle (nuPortalRS).
+//
+// Je Verein gibt es genau eine zentrale Stelle (Durable Object). Sie hält die Anmeldung und den letzten
+// Stand, damit unabhängig von der Zahl der Zuschauer höchstens alle 20 Sekunden abgefragt und nur einmal
+// angemeldet wird: Neuanmeldungen sind begrenzt (gemessen: etwa 5 pro Stunde), Verlängern nicht.
+// Von den Antworten bleiben nur Spiel-ID und Tore übrig, keine Namen.
+
+const BASE = 'https://hbde-portal.liga.nu/rs';
+const VEREIN = {'32392': ['462', 'NULIGA'], '32655': ['680', 'NULIGA_JSG']};   // Website-ID → Vereinsnummer, Secrets
+export const TAKT = 20000;              // höchstens so oft bei nuLiga nachfragen
+const ABSTAND = 15 * 60000;             // Mindestabstand zwischen zwei Neuanmeldungen
+const FRIST = 8000;                     // so lange auf eine Antwort warten
+const FRISCH = 75000;                   // Endstand nur glauben, wenn das Spiel so kurz vor dem Ende noch gesehen wurde
+const BEHALTEN = 12 * 3600000;
+
+export function spieleAus(o, out = []) {
+  if (Array.isArray(o)) for (const x of o) spieleAus(x, out);
+  else if (o && typeof o === 'object') {
+    if ('meetingId' in o) {
+      const h = o.matchesHome, g = o.matchesGuest;
+      if (/^\d+$/.test(String(o.meetingId)) && Number.isInteger(h) && Number.isInteger(g) && o.isLive !== false) out.push({id: String(o.meetingId), erg: h + ':' + g});
+    } else for (const x of Object.values(o)) spieleAus(x, out);
+  }
+  return out;
+}
+
+// Neue Live-Liste einarbeiten. Fehlt ein Spiel in zwei Antworten nacheinander, ist es beendet.
+export function einarbeiten(alt, liste, t) {
+  const neu = {};
+  for (const [id, s] of Object.entries(alt || {})) if (t - s.t < BEHALTEN) neu[id] = {...s};
+  const da = new Set();
+  for (const x of liste) { da.add(x.id); neu[x.id] = {erg: x.erg, t}; }
+  for (const [id, s] of Object.entries(neu)) {
+    if (da.has(id) || s.ende || s.unklar) continue;
+    if (!s.weg) s.weg = t;
+    else if (s.weg - s.t <= FRISCH) s.ende = s.weg;
+    else s.unklar = true;               // lange niemand zugeschaut: letzter Stand muss nicht der Endstand sein
+  }
+  return neu;
+}
+
+export class NuligaStand {
+  constructor(state, env) { this.st = state.storage; this.env = env; this.lauf = null; this.d = null; }
+
+  async fetch(req) {
+    const club = new URL(req.url).searchParams.get('club');
+    if (!VEREIN[club]) return Response.json({ok: false, grund: 'verein'});
+    if (!this.d) this.d = (await this.st.get('d')) || {spiele: {}, t: 0, naechste: 0, versuch: 0};
+    if (Date.now() - this.d.versuch >= TAKT - 1000) {
+      if (!this.lauf) this.lauf = this.hole(club).finally(() => { this.lauf = null; });
+      await this.lauf;
+    }
+    const d = this.d;
+    return Response.json({ok: d.t > 0 && Date.now() - d.t < 60000, t: d.t, spiele: d.spiele, http: d.http || 0, grund: d.grund || ''});
+  }
+
+  async hole(club) {
+    const d = this.d; d.versuch = Date.now(); d.grund = '';
+    try {
+      if (await this.anmelden(club)) {
+        const r = await fetch(BASE + '/2018/federations/HVNB/clubs/' + VEREIN[club][0] + '/meetings?liveMeetings=true',
+          {headers: {'Authorization': 'Bearer ' + d.tok, 'Accept': 'application/json'}, signal: AbortSignal.timeout(FRIST)});
+        d.http = r.status;
+        if (r.status === 401 || r.status === 403) d.bis = 0;      // beim nächsten Mal verlängern
+        if (r.ok) { const j = await r.json(); d.t = Date.now(); d.spiele = einarbeiten(d.spiele, spieleAus(j), d.t); }
+        else { d.grund = 'liste'; try { await r.body.cancel(); } catch (e) {} }
+      }
+    } catch (e) { d.grund = 'netz'; }
+    try { await this.st.put('d', d); } catch (e) {}
+  }
+
+  async anmelden(club) {
+    const d = this.d;
+    if (d.tok && Date.now() < (d.bis || 0)) return true;
+    d.tok = '';
+    if (d.ref) {
+      const st = await this.token(club, {grant_type: 'refresh_token', refresh_token: d.ref});
+      if (st === 200) return true;
+      if (st >= 400 && st < 500 && st !== 429) d.ref = '';   // abgelaufen; bei Störungen behalten
+      else { d.grund = 'verlaengerung'; return false; }
+    }
+    if (Date.now() < d.naechste) { d.grund = 'anmeldepause'; return false; }
+    d.naechste = Date.now() + ABSTAND;
+    await this.st.put('d', d);                                // Pause gilt auch, wenn der Dienst jetzt neu startet
+    if (await this.token(club, {grant_type: 'client_credentials', scope: 'nuPortalRS_club'}) === 200) return true;
+    d.grund = 'anmeldung';
+    return false;
+  }
+
+  async token(club, felder) {
+    const d = this.d, n = VEREIN[club][1];
+    const id = this.env[n + '_CLIENT_ID'], sec = this.env[n + '_CLIENT_SECRET'];
+    if (!id || !sec) { d.http = 0; return 0; }
+    const r = await fetch(BASE + '/auth/token', {
+      method: 'POST', signal: AbortSignal.timeout(FRIST),
+      headers: {'Content-Type': 'application/x-www-form-urlencoded', 'Accept': 'application/json'},
+      body: new URLSearchParams({client_id: id, client_secret: sec, ...felder}).toString(),
+    });
+    d.http = r.status;
+    let j = null; try { j = await r.json(); } catch (e) {}
+    if (!r.ok || !j || !j.access_token) return r.ok ? 502 : r.status;
+    d.tok = j.access_token; d.ref = j.refresh_token || d.ref || '';
+    d.bis = Date.now() + Math.max(30, Math.min(+j.expires_in || 300, 300) - 45) * 1000;
+    return 200;
+  }
+}
+
+// Stand eines Vereins holen; null, wenn die Schnittstelle gerade nicht hilft
+export async function vereinsStand(env, club) {
+  if (!env.NULIGA_STAND || !VEREIN[club]) return null;
+  try {
+    const ns = env.NULIGA_STAND;
+    const r = await ns.get(ns.idFromName(club), {locationHint: 'weur'}).fetch('https://stand/?club=' + club, {signal: AbortSignal.timeout(7000)});
+    return await r.json();
+  } catch (e) { return null; }
+}
+
+// Datum und Uhrzeit in Deutschland als Zahl (nur zum Vergleichen)
+const uhrDE = t => { const p = Object.fromEntries(new Intl.DateTimeFormat('en-CA', {timeZone: 'Europe/Berlin', hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit'}).formatToParts(t).map(x => [x.type, x.value])); return Date.parse(p.year + '-' + p.month + '-' + p.day + 'T' + p.hour + ':' + p.minute + ':00Z'); };
+
+// Eigene Spiele, die gerade laufen können (gleiches Zeitfenster wie in der App)
+export function laufende(d, t) {
+  const jetzt = uhrDE(t), hz = d.halbzeitMin || 30;
+  return (d.spiele || []).filter(g => {
+    if ((g.heim !== d.team && g.gast !== d.team) || !g.datum || !g.zeit || g.bericht) return false;
+    const an = Date.parse(g.datum + 'T' + g.zeit + ':00Z');
+    return jetzt >= an - 6 * 60000 && jetzt <= an + (2 * hz + 71) * 60000;
+  }).map(g => ({nr: String(g.nr), datum: g.datum, meeting: +g.meeting || 0}));
+}
+
+// Einträge für die App; alle = true, wenn die Schnittstelle jedes laufende Spiel abdeckt
+export function eintraege(spiele, stand) {
+  const out = {}; let alle = spiele.length > 0, offen = false;
+  for (const g of spiele) {
+    const s = stand && stand.ok && g.meeting && stand.spiele[String(g.meeting)];
+    if (!s || s.unklar) { alle = false; continue; }
+    out[g.nr] = {erg: s.erg, datum: g.datum, meeting: g.meeting, zeit: new Date(s.ende || stand.t).toISOString(), direkt: true, ...(s.ende ? {ende: true} : {})};
+    if (!s.ende) offen = true;
+  }
+  return {out, alle, offen};
+}

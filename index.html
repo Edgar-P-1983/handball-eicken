@@ -511,7 +511,7 @@ body.has-a2hs .toast{bottom:calc(max(10px,env(safe-area-inset-bottom)) + 76px)}
    <p class="note" style="margin:0 0 6px">Die App zählt anonym, wie oft sie geöffnet wird, ob im Browser oder vom Home-Bildschirm, und welche Mannschaften als Favorit gewählt werden. Dafür wird der Dienst Umami genutzt: ohne Cookies, ohne Werbung und ohne Daten, die auf dich als Person schließen lassen. Wer im Browser „Nicht verfolgen“ eingestellt hat, wird nicht gezählt.</p>
    <p class="note" style="margin:0 0 6px">Deine Favoriten und Einstellungen bleiben nur auf deinem Gerät gespeichert.</p>
    <p class="note" style="margin:0">Fahrzeit zur Halle: Hast du unter Einstellungen einen Wohnort hinterlegt, schickt die App nur dessen auf etwa 100 m gerundete Koordinaten zusammen mit der Halle an einen kleinen Dienst der App bei Cloudflare. Der lässt die Strecke von openrouteservice (HeiGIT, Heidelberg) berechnen. Bei der Adresssuche geht der eingegebene Text an diesen Dienst und an OpenStreetMap. Gespeichert oder protokolliert wird dabei nichts.</p>
-   <p class="note" style="margin:6px 0 0">Live: Läuft gerade ein Spiel, fragt die App über denselben Dienst den Stand aus dem öffentlichen nuLiga-Spielplan ab – ohne Angaben über dich. Den offiziellen Live-Ticker lädt die App nur auf deinen Tipp oder, wenn du es unter Einstellungen eingeschaltet hast, automatisch bei laufenden Spielen. Dann kommt er direkt von nuLiga (als Ausschnitt), samt der dort angezeigten Spielernamen, und es gelten deren Datenschutzhinweise. Deine Wahl bleibt nur auf deinem Gerät gespeichert.</p>
+   <p class="note" style="margin:6px 0 0">Live: Läuft gerade ein Spiel, fragt die App über denselben Dienst den Stand bei nuLiga ab – ohne Angaben über dich. Den offiziellen Live-Ticker lädt die App nur auf deinen Tipp oder, wenn du es unter Einstellungen eingeschaltet hast, automatisch bei laufenden Spielen. Dann kommt er direkt von nuLiga (als Ausschnitt), samt der dort angezeigten Spielernamen, und es gelten deren Datenschutzhinweise. Deine Wahl bleibt nur auf deinem Gerät gespeichert.</p>
    <p class="note" style="margin:6px 0 0">Mitteilungen: Schaltest du sie ein, speichert derselbe Dienst die anonyme Empfangsadresse, die dein Gerät vom Push-Dienst seines Herstellers (Apple, Google oder Mozilla) bekommt, und die Mannschaften, für die du Mitteilungen willst – keinen Namen und keinen Wohnort. Schaltest du alle Mitteilungen aus, wird beides gelöscht.</p>
    <p class="note" style="margin:12px 0 0">Routen lassen sich in Apple Karten oder Google Maps öffnen; die Hallenadressen stammen von nuLiga, kurzfristige Änderungen sind möglich. Die App selbst zeigt und speichert bewusst keine Spielernamen. Der eingeblendete Live-Ticker ist ein Ausschnitt der nuLiga-Seite und kann Namen von Spielerinnen und Spielern enthalten. Verbindlich sind die Angaben auf nuLiga.</p>
   </div>
@@ -538,7 +538,7 @@ body.has-a2hs .toast{bottom:calc(max(10px,env(safe-area-inset-bottom)) + 76px)}
   </div>
   <div class="card setc" style="margin-top:14px">
    <h3><svg aria-hidden="true"><use href="#ic-list"/></svg>Live-Ticker <small>bei laufenden Spielen</small></h3>
-   <p class="note" style="margin:4px 0 0">Den Spielstand im nuLiga-Spielplan aktualisiert nuLiga nur etwa alle 15 Minuten. Viel aktueller ist der offizielle Live-Ticker. Schaltest du das hier ein, lädt er im Spiel-Fenster sofort, ohne extra Tipp.</p>
+   <p class="note" style="margin:4px 0 0">Der Spielstand in der App ist meist weniger als eine Minute alt. Den ganzen Spielverlauf zeigt der offizielle Live-Ticker. Schaltest du das hier ein, lädt er im Spiel-Fenster sofort, ohne extra Tipp.</p>
    <div class="prows"><button type="button" class="prow" role="switch" id="tick-sw" aria-checked="false" data-tickauto><span class="pl"><b>Ticker automatisch laden</b><small id="tick-st">Aus</small></span><span class="sw" aria-hidden="true"></span></button></div>
   </div>
  </section>
@@ -622,7 +622,7 @@ body.has-a2hs .toast{bottom:calc(max(10px,env(safe-area-inset-bottom)) + 76px)}
 {
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const BUILD = '20261220181231';
+const BUILD = '20261223004936';
 let TEAMS = [], TBY = {}, IDX = null;
 let FAV = [];
 try { FAV = JSON.parse(localStorage.getItem('hb-fav') || '[]'); if (!Array.isArray(FAV)) FAV = []; } catch (e) { FAV = []; }
@@ -857,7 +857,7 @@ function closeDlg() { const dl = $('dlg'); if (chartRO) { chartRO.disconnect(); 
 
 function matchRow(g, now, showTeam) {
   const d = when(g), mine = isMe(g), home = g.heim === D.team, h = hall(g.halle), lsc = liveSc(g), sc = tore(g) || lsc, done = has(g);
-  const live = !done && g.datum && g.zeit && d.getTime() <= now && d.getTime() + DAUER() > now;
+  const live = !done && !g.ende && g.datum && g.zeit && d.getTime() <= now && d.getTime() + DAUER() > now;
   const st = esc(g.zeit || '–') + (live ? '<small><span class="pill live" style="padding:1px 7px;margin-top:3px">Live</span></small>' : '<small>' + (done ? 'Ende' : lsc ? 'vorläufig' : g.datum && d.getTime() + DAUER() <= now ? 'Ergebnis folgt' : '') + '</small>');
   const tl = n => '<div class="tl' + (n === D.team ? ' me' : '') + '">' + crest(n, 's') + '<span>' + esc(n) + '</span></div>';
   const win = sc ? (sc[0] > sc[1] ? 0 : sc[1] > sc[0] ? 1 : -1) : -1;
@@ -873,11 +873,11 @@ function grouped(list, now) {
   return out;
 }
 function heroCard(g, now, showTeam) {
-  const d = when(g), h = hall(g.halle), home = g.heim === D.team, live = g.datum && d.getTime() <= now;
+  const d = when(g), h = hall(g.halle), home = g.heim === D.team, live = !g.ende && g.datum && d.getTime() <= now;
   const tk = isMe(g) && (liveSc(g) || imFenster(D, g)) && tickerUrl(T.id, g);
   const side = n => '<div class="t' + (n === D.team ? ' me' : '') + '">' + crest(n, 'l') + esc(n) + '</div>';
   return '<div class="card hero tap' + (home ? ' home' : '') + '" role="button" tabindex="0" data-team="' + T.id + '" data-nr="' + esc(g.nr) + '" aria-label="Details: ' + esc(g.heim + ' gegen ' + g.gast) + '"><div class="top">' + (showTeam ? tpill(T) : '') + '<span>' + esc(longDate(d)) + '</span>' + (live ? '<span class="pill live">Live</span>' : '') + '</div>' +
-    '<div class="vs">' + side(g.heim) + (liveSc(g) ? '<div class="c"><b>' + liveSc(g).join(':') + '</b><span>' + (g.liveStand ? 'Stand ' + uhr(g.liveStand) + ' Uhr' : 'Live-Stand') + '</span></div>' : '<div class="c"><b>' + esc(g.zeit || '–') + '</b><span>' + (g.zeit ? 'Anwurf' : 'Uhrzeit offen') + '</span></div>') + side(g.gast) + '</div>' +
+    '<div class="vs">' + side(g.heim) + (liveSc(g) ? '<div class="c"><b>' + liveSc(g).join(':') + '</b><span>' + (g.ende ? 'Ende, vorläufig' : g.liveStand ? 'Stand ' + uhr(g.liveStand) + ' Uhr' : 'Live-Stand') + '</span></div>' : '<div class="c"><b>' + esc(g.zeit || '–') + '</b><span>' + (g.zeit ? 'Anwurf' : 'Uhrzeit offen') + '</span></div>') + side(g.gast) + '</div>' +
     '<div class="foot">' + venue(home) + '<span style="flex:1 1 160px">' + esc(h.name) + ', ' + esc(ort(h)) + '</span><div class="acts"><button type="button" class="route" data-rteam="' + T.id + '" data-rhall="' + esc(g.halle) + '">' + icon('route') + 'Route</button>' +
     (tk ? '<button type="button" data-tteam="' + T.id + '" data-tnr="' + esc(g.nr) + '">' + icon('list') + 'Live-Ticker</button>' : '<button type="button" data-team="' + T.id + '" data-nr="' + esc(g.nr) + '">Details<span class="chev" aria-hidden="true">›</span></button>') + '</div></div></div>';
 }
@@ -1242,8 +1242,10 @@ const uhr = iso => { const x = new Date(iso); return isNaN(x) ? '' : x.toLocaleT
 const LBEST = {};
 const toreVon = s => { const m = /^(\d+):(\d+)$/.exec(s || ''); return m ? [+m[1], +m[2]] : null; };
 const aelter = (a, b) => { const x = toreVon(a), y = toreVon(b); return !!y && a !== b && (!x || (x[0] <= y[0] && x[1] <= y[1])); };
-function besterStand(id, d, g, erg, zeit) {
+// Stände aus der offiziellen Schnittstelle (direkt) sind immer aktuell und gelten sofort.
+function besterStand(id, d, g, erg, zeit, direkt) {
   const k = id + '|' + g.nr + '|' + g.datum, now = Date.now();
+  if (erg && direkt) return LBEST[k] = {erg, zeit, t: now};
   if (erg && !g.liveStand && g.ergebnis && (!LBEST[k] || aelter(LBEST[k].erg, g.ergebnis))) LBEST[k] = {erg: g.ergebnis, zeit: d.stand || zeit, t: now};
   const b = LBEST[k];
   if (b && aelter(erg, b.erg) && now - b.t < 20 * 60e3) return b;
@@ -1256,9 +1258,10 @@ function applyLive(id) {
   for (const g of d.spiele || []) {
     const e = L.spiele[String(g.nr)];
     if (!eigen(d, g) || g.bericht || !imFenster(d, {...g, live: true})) continue;
-    const b = besterStand(id, d, g, e && e.erg, L.seite || L.stand); if (!b) continue;
-    const zeit = b.zeit;
-    if (g.ergebnis !== b.erg || !g.live || g.liveStand !== zeit || g.liveNeu !== L.neu) { g.ergebnis = b.erg; g.live = true; g.liveStand = zeit; g.liveNeu = L.neu || ''; g.liveTakt = L.takt || 0; if (e && e.meeting) g.meeting = e.meeting; changed = true; }
+    const b = besterStand(id, d, g, e && e.erg, e && e.zeit || L.seite || L.stand, e && e.direkt); if (!b) continue;
+    const zeit = b.zeit, ende = !!(e ? e.ende : g.ende), direkt = !!(e && e.direkt);
+    if (g.ergebnis !== b.erg || !g.live || g.liveStand !== zeit || g.liveNeu !== L.neu || !!g.ende !== ende || !!g.direkt !== direkt) {
+      g.ende = ende; g.direkt = direkt; g.ergebnis = b.erg; g.live = true; g.liveStand = zeit; g.liveNeu = L.neu || ''; g.liveTakt = L.takt || 0; if (e && e.meeting) g.meeting = e.meeting; changed = true; }
   }
   return changed;
 }
@@ -1308,18 +1311,21 @@ function updDlgLive() {
     if (tb) tb.dataset.url = u; if (tc) tc.dataset.url = u; if (te) te.href = u;
   } else if (g.meeting) tickerZumSpiel(tickerUrl(DLG.team, g));
 }
-const laeuft = g => !!(g.datum && g.zeit && when(g).getTime() <= Date.now() && when(g).getTime() + DAUER() > Date.now());
+const laeuft = g => !!(!g.ende && g.datum && g.zeit && when(g).getTime() <= Date.now() && when(g).getTime() + DAUER() > Date.now());
 // Ist der Ticker offen und läuft das Spiel, steht oben nur "Live" – den Stand zeigt der Ticker (sonst zwei verschiedene Stände)
 function liveBig(g) {
   if (DLG && DLG.tk && laeuft(g)) return '<span class="lvb"><i aria-hidden="true"></i>LIVE</span><small>Spielstand im Ticker</small>';
   const sc = liveSc(g), lauf = when(g).getTime() + DAUER() > Date.now();
+  if (sc && g.ende) return sc.join(':') + '<small>Spiel beendet, Ergebnis vorläufig</small>';
   return sc ? sc.join(':') + '<small>' + (lauf ? (g.liveStand ? 'Stand ' + uhr(g.liveStand) + ' Uhr' : 'Live-Stand') : 'vorläufig – Spielbericht folgt') + '</small>'
     : esc(g.zeit || '–') + '<small>' + (when(g).getTime() <= Date.now() ? 'Spiel läuft' : 'Anwurf') + '</small>';
 }
 // Hinweis unter dem Stand: wie alt der Spielplan-Stand ist und wann der nächste kommt
 function nextTxt(g) {
+  if (g.ende) return 'Das Spiel ist beendet. Ergebnis und Spielbericht folgen.';
   const now = Date.now(), lauf = g.datum && g.zeit && when(g).getTime() <= now && when(g).getTime() + DAUER() > now;
   if (!lauf) return g.datum && g.zeit && when(g).getTime() > now ? 'Im offiziellen Ticker von nuLiga siehst du während des Spiels jedes Tor sofort.' : '';
+  if (g.direkt) return 'Der Stand oben kommt direkt von nuLiga und wird etwa alle 20 bis 30 Sekunden aktualisiert. Im Ticker siehst du den ganzen Spielverlauf.';
   const n = Date.parse(g.liveNeu || ''), t = Math.round((g.liveTakt || 0) / 60e3), min = t >= 2 && t <= 60 ? t : 15;
   return 'Der Stand oben kommt aus dem nuLiga-Spielplan und wird nur etwa alle ' + min + ' Minuten aktualisiert' + (isFinite(n) && n > now ? ' (nächster gegen ' + uhr(g.liveNeu) + ' Uhr)' : '') + '. Im Ticker siehst du jedes Tor sofort.';
 }

@@ -9,8 +9,10 @@
 //   POST /push/test {endpoint, title?, body?, url?} → Test-Mitteilung an genau dieses Gerät
 //                                          (die App schickt das letzte Ergebnis als Beispiel mit)
 //   POST /notify {events, after}         → nur für die GitHub-Automatik (Bearer NOTIFY_KEY)
-//   GET /live?team=wC                    → {stand, spiele:{nr:{erg, datum, meeting}}} Live-Stände aus dem
-//                                          öffentlichen nuLiga-Spielplan (höchstens ~1 Abruf/Minute)
+//   GET /live?team=wC                    → {stand, spiele:{nr:{erg, datum, meeting, direkt?, ende?}}} Live-Stände
+//                                          eigener Spiele aus der offiziellen Schnittstelle (nuliga.js), sonst
+//                                          aus dem öffentlichen nuLiga-Spielplan
+//   GET /nuliga                          → Prüfung der Schnittstelle (Bearer NOTIFY_KEY), nur Statuscodes
 //   Zeitplan alle 5 Minuten              → stößt die GitHub-Automatik an, wenn gerade ein Spiel der
 //                                          eigenen Mannschaften zu Ende ist (data/fenster.json)
 //
@@ -22,6 +24,8 @@
 
 import {vapid, sendPush} from './push.js';
 import {parseLive, seitenZeit} from './live.js';
+import {NuligaStand, vereinsStand, laufende, eintraege, TAKT} from './nuliga.js';
+export {NuligaStand};
 
 const ORIGINS = ['https://edgar-p-1983.github.io'];
 const ORS = 'https://api.heigit.org/openrouteservice/v2/directions/driving-car/json';
@@ -319,12 +323,56 @@ async function teamsIndex() {
   if (!r.ok) throw new Fehler(502, 'teams-' + r.status);
   const j = await r.json();
   const v = {};
-  for (const t of j.teams || []) if (t.id && t.group && t.ch) v[t.id] = {group: String(t.group), ch: String(t.ch)};
+  for (const t of j.teams || []) if (t.id && t.group && t.ch) v[t.id] = {group: String(t.group), ch: String(t.ch), club: String(t.club || '')};
   MEM.set('teams', {t: Date.now(), v});
   return v;
 }
 
-async function live(url) {
+async function mannschaft(id) {
+  const c = MEM.get('m:' + id);
+  if (c && Date.now() - c.t < 5 * 60000) return c.v;
+  const r = await fetch(APP + 'data/' + id + '.json?t=' + Math.floor(Date.now() / 300000));
+  if (!r.ok) throw new Fehler(502, 'daten-' + r.status);
+  const d = await r.json();
+  // nur eigene Spiele behalten
+  const v = {team: d.team, halbzeitMin: d.halbzeitMin, spiele: (d.spiele || []).filter(g => g.heim === d.team || g.gast === d.team)};
+  MEM.set('m:' + id, {t: Date.now(), v});
+  return v;
+}
+
+// Zuerst die offizielle Schnittstelle; der öffentliche Spielplan füllt Lücken und ist die Reserve
+async function live(url, env) {
+  const id = url.searchParams.get('team') || '';
+  if (!/^[A-Za-z0-9]{1,16}$/.test(id)) throw new Fehler(400, 'team');
+  const t = (await teamsIndex())[id];
+  if (!t) throw new Fehler(404, 'unbekannt');
+  let api = {out: {}, alle: false, offen: false};
+  try {
+    const sp = laufende(await mannschaft(id), Date.now());
+    if (sp.length) api = eintraege(sp, await vereinsStand(env, t.club));
+  } catch (e) {}
+  const jetzt = Date.now(), iso = ms => new Date(ms).toISOString();
+  const direkt = Object.keys(api.out).length > 0;
+  if (api.alle) {
+    const zeiten = Object.values(api.out).map(e => Date.parse(e.zeit));
+    return {team: id, stand: iso(jetzt), seite: iso(Math.max(...zeiten)), neu: iso(jetzt + (api.offen ? TAKT : 60000)), quelle: 'schnittstelle', spiele: api.out};
+  }
+  let v;
+  try { v = await liveSeite(url); } catch (e) {
+    if (!direkt) throw e;
+    v = {team: id, stand: iso(jetzt), seite: iso(jetzt), spiele: {}};
+  }
+  return {...v, ...(direkt ? {neu: iso(jetzt + TAKT)} : {}), quelle: direkt ? 'beide' : 'spielplan', spiele: {...v.spiele, ...api.out}};
+}
+
+async function nuligaPruefen(req, env) {
+  if (!env.NOTIFY_KEY || !gleich(req.headers.get('Authorization') || '', 'Bearer ' + env.NOTIFY_KEY)) throw new Fehler(401, 'zugang');
+  const out = {};
+  for (const [n, c] of [['esv', '32392'], ['jsg', '32655']]) { const s = await vereinsStand(env, c); out[n] = s ? {ok: s.ok, http: s.http, grund: s.grund, spiele: Object.keys(s.spiele).length} : {ok: false, grund: 'keine-antwort'}; }
+  return out;
+}
+
+async function liveSeite(url) {
   const id = url.searchParams.get('team') || '';
   if (!/^[A-Za-z0-9]{1,16}$/.test(id)) throw new Fehler(400, 'team');
   const t = (await teamsIndex())[id];
@@ -418,6 +466,9 @@ export default {
     if (req.method === 'GET' && url.pathname === '/anstoss') {
       try { return json(await anstossStatus(req, env), 200, {}); } catch (e) { return json({error: e.code || 'fehler'}, e.status || 500, {}); }
     }
+    if (req.method === 'GET' && url.pathname === '/nuliga') {
+      try { return json(await nuligaPruefen(req, env), 200, {}); } catch (e) { return json({error: e.code || 'fehler'}, e.status || 500, {}); }
+    }
     if (req.method === 'POST' && url.pathname === '/anstoss/jetzt') {
       try { return json(await anstossJetzt(req, env), 200, {}); } catch (e) { return json({error: e.code || 'fehler'}, e.status || 500, {}); }
     }
@@ -433,7 +484,7 @@ export default {
     if (url.pathname === '/' || url.pathname === '/health') return json({ok: true, ors: !!env.ORS_API_KEY, push: !!(env.VAPID_JWK && env.PUSH), notify: !!env.NOTIFY_KEY, anstoss: !!env.GH_DISPATCH_TOKEN}, 200, cors);
     if (url.pathname === '/live') {
       if (!allowed) return json({error: 'nur-fuer-die-app'}, 403, cors);
-      try { return json(await live(url), 200, {...cors, 'Cache-Control': 'no-store'}); } catch (e) { return json({error: e.code || 'fehler'}, e.status || 502, cors); }
+      try { return json(await live(url, env), 200, {...cors, 'Cache-Control': 'no-store'}); } catch (e) { return json({error: e.code || 'fehler'}, e.status || 502, cors); }
     }
     if (url.pathname !== '/route' && url.pathname !== '/geocode') return json({error: 'unbekannt'}, 404, cors);
     if (!allowed) return json({error: 'nur-fuer-die-app'}, 403, cors);
