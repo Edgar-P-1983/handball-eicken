@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-23T05:09:00+01:00",
+ "stand": "2026-12-24T11:37:00+01:00",
  "saison": "2026/27",
  "team": "JSG Eicken-Buer-Oldendorf",
  "kurz": "JSG",
@@ -313,15 +313,6 @@
    "ergebnis": ""
   },
   {
-   "nr": 23,
-   "datum": "2027-04-11",
-   "zeit": "10:00",
-   "halle": "808158",
-   "heim": "HSG Osnabrück II",
-   "gast": "TSG 07 Burg Gretesch",
-   "ergebnis": ""
-  },
-  {
    "nr": 24,
    "datum": "2027-04-11",
    "zeit": "11:00",
@@ -338,6 +329,15 @@
    "halle": "808130",
    "heim": "VfL Bad Iburg",
    "gast": "TSG 07 Burg Gretesch II",
+   "ergebnis": ""
+  },
+  {
+   "nr": 23,
+   "datum": "2027-04-18",
+   "zeit": "10:00",
+   "halle": "808158",
+   "heim": "HSG Osnabrück II",
+   "gast": "TSG 07 Burg Gretesch",
    "ergebnis": ""
   },
   {
