@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-26T23:14:00+01:00",
+ "stand": "2026-12-26T23:46:00+01:00",
  "saison": "2026/27",
  "team": "JSG Eicken-Buer-Oldendorf",
  "kurz": "JSG",
@@ -163,7 +163,8 @@
    "heim": "JSG Eicken-Buer-Oldendorf",
    "gast": "SSC Dodesheide",
    "ergebnis": "",
-   "meeting": 8503732
+   "meeting": 8503732,
+   "daheim": false
   },
   {
    "nr": 8,
@@ -228,7 +229,8 @@
    "heim": "HSG Grönegau-Melle",
    "gast": "JSG Eicken-Buer-Oldendorf",
    "ergebnis": "",
-   "meeting": 8503724
+   "meeting": 8503724,
+   "daheim": true
   },
   {
    "nr": 18,
@@ -302,7 +304,8 @@
    "heim": "JSG Eicken-Buer-Oldendorf",
    "gast": "HSG Osnabrück",
    "ergebnis": "",
-   "meeting": 8503731
+   "meeting": 8503731,
+   "daheim": false
   },
   {
    "nr": 25,
