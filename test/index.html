@@ -659,7 +659,7 @@ body.has-a2hs .toast{bottom:calc(var(--floor) + 76px)}
 {
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const BUILD = '20261226164146';
+const BUILD = '20261226170910';
 let TEAMS = [], TBY = {}, IDX = null;
 let FAV = [];
 try { FAV = JSON.parse(localStorage.getItem('hbt-fav') || '[]'); if (!Array.isArray(FAV)) FAV = []; } catch (e) { FAV = []; }
@@ -1540,21 +1540,21 @@ function setArt(k, on) {
 // Beispiele für die Test-Mitteilungen: das letzte Ergebnis und das nächste Spiel eines Favoriten
 async function beispiele() {
   const out = [], an = artenAn(), url = (id, g, l) => SHARE_URL + '?t=' + id + '&g=' + g.nr + (l ? '&l=1' : '');
-  const dazu = (k, title, body, url, a) => out.push({k, title, body: body + ' (Beispiel)', url: url + '&a=' + (a || k)});   // a = Icon, siehe sw.js
+  const dazu = (k, title, body, url, a) => out.push({k, title, body: 'gegen ' + body.replace(/\s+e\.\s?V\./g, ''), url: url + '&a=' + (a || k)});   // a = Icon, siehe sw.js
   for (const id of pushOn()) {
     if (!TD[id]) { ensure(id); if (PENDING[id]) await within(PENDING[id], 8000).catch(() => {}); }
     const d = TD[id], t = TBY[id]; if (!d || !t) continue;
     const da = k => an.includes(k) && !out.some(x => x.k === k), lm = d.letzteMeldung;
     const name = {männlich: 'Männl. ' + t.bar[0], weiblich: 'Weibl. ' + t.bar[0]}[t.barSub] || t.label;
     const erg = lm && /(Sieg|Niederlage|Unentschieden) (\d+:\d+)/.exec(lm.title || '');
-    if (da('erg') && erg && lm.url) dazu('erg', name + ' · ' + erg[1].replace('Unentschieden', 'Remis') + ' ' + erg[2], 'gegen ' + String(lm.body || '').split(/ vs\s/).pop(), lm.url, erg[1] === 'Sieg' ? 'erg' : 'ende');
+    if (da('erg') && erg && lm.url) dazu('erg', name + ' · ' + ({Unentschieden: 'Remis', Niederlage: 'Verloren'}[erg[1]] || erg[1]) + ' ' + erg[2], String(lm.body || '').split(/ vs\s/).pop(), lm.url, {Sieg: 'erg', Niederlage: 'ende', Unentschieden: 'remis'}[erg[1]]);
     const g = (d.spiele || []).filter(x => (x.heim === d.team || x.gast === d.team) && x.datum && x.zeit && !x.ergebnis && when(x) > new Date()).sort((a, b) => when(a) - when(b))[0];
     if (!g) continue;
-    const heim = g.heim === d.team, geg = 'gegen ' + (heim ? g.gast : g.heim), tag = new Date(when(g)).toLocaleDateString('de-DE', {weekday: 'short'}).replace('.', '') + '. ' + g.datum.slice(8) + '.' + g.datum.slice(5, 7) + '.';
+    const heim = g.heim === d.team, geg = heim ? g.gast : g.heim, tag = new Date(when(g)).toLocaleDateString('de-DE', {weekday: 'short'}).replace('.', '') + '. ' + g.datum.slice(8) + '.' + g.datum.slice(5, 7) + '.';
     if (da('hz')) dazu('hz', name + ' · Halbzeit 12:10', geg, url(id, g, true));
     if (da('an')) dazu('an', name + ' · Jetzt live', geg, url(id, g, true));
-    if (da('vor')) dazu('vor', name + ' · Morgen ' + g.zeit, (heim ? 'zu Hause ' : 'auswärts ') + geg, url(id, g));
-    if (da('neu')) dazu('neu', name + ' · Spiel verlegt', 'Neu: ' + tag + ', ' + g.zeit + ' Uhr\n' + geg, url(id, g));
+    if (da('vor')) dazu('vor', name + ' · Morgen ' + g.zeit, geg + (heim ? '\nHeimspiel' : '\nAuswärtsspiel'), url(id, g));
+    if (da('neu')) dazu('neu', name + ' · Spiel verlegt', geg + '\nNeu: ' + tag + ', ' + g.zeit + ' Uhr', url(id, g));
   }
   return out.map(({k, ...x}) => x);
 }
@@ -1570,7 +1570,7 @@ async function testPush() {
       sub = await syncPush(pushOn(), true);
       await postJ('/push/test', {endpoint: sub.endpoint, liste});
     }
-    pushNote = {cls: '', html: '✓ ' + (liste.length > 1 ? liste.length + ' Beispiele verschickt. Sie sollten' : 'Test-Mitteilung verschickt. Sie sollte') + ' in wenigen Sekunden erscheinen' + (standalone() ? '' : ' (eventuell erst, wenn du die App verlässt)') + '.'};
+    pushNote = {cls: '', html: '✓ ' + (liste.length > 1 ? liste.length + ' Beispiele verschickt. Sie sollten' : 'Test-Mitteilung verschickt. Sie sollte') + ' in wenigen Sekunden erscheinen' + (standalone() ? '' : ' (eventuell erst, wenn du die App verlässt)') + (liste.length ? '. Die Angaben darin sind nur Beispiele.' : '.')};
     track('Test-Mitteilung');
   } catch (e) {
     pushNote = {cls: 'err', html: e.code === 'zu-oft' ? 'Bitte einen Moment warten und dann noch einmal versuchen.' : pushErr(e)};

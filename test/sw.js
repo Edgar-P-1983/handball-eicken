@@ -33,7 +33,7 @@ async function ersatzWeg() {
   try { (await self.registration.getNotifications({tag: CHROME_ERSATZ})).forEach(n => n.close()); } catch (x) {}
 }
 // Eigenes Icon je Art (Ordner meldung). Apple zeigt statt dessen immer das App-Wappen, dort kommt ein Zeichen vor den Text
-const ZEICHEN = {an: '🔴', hz: '⏱️', erg: '🏆', ende: '🏁', vor: '🔔', neu: '📅'};
+const ZEICHEN = {an: '📣🤾', hz: '⏸️', erg: '🏆', ende: '😔', remis: '🤝', vor: '🔔', neu: '⚠️'};
 const APPLE = /AppleWebKit/.test(self.navigator.userAgent) && !/Chrome|Chromium|Android/.test(self.navigator.userAgent);
 function artVon(d) {
   let a = d.art; try { a = a || new URL(d.url).searchParams.get('a'); } catch (x) {}
