@@ -14,6 +14,7 @@
 //   GET /live?team=wC                    → {stand, spiele:{nr:{erg, datum, meeting, direkt?, ende?}}} Live-Stände
 //                                          eigener Spiele aus der offiziellen Schnittstelle (nuliga.js), sonst
 //                                          aus dem öffentlichen nuLiga-Spielplan
+//   GET  /kalender/…, POST /kalender     → persönlicher Kalender mit der Abfahrt vor jedem Spiel (kalender.js)
 //   GET /nuliga                          → Prüfung der Schnittstelle (Bearer NOTIFY_KEY), nur Statuscodes
 //   GET /versand                         → Prüfung der Warteschlange (Bearer NOTIFY_KEY), nur Zahlen
 //   Zeitplan alle 5 Minuten              → verlegte Spiele, Erinnerungen, laufende Spiele (versand.js); stößt die GitHub-Automatik an, wenn gerade ein Spiel der
@@ -24,13 +25,15 @@
 // Für die Fahrzeit wird nichts gespeichert und nichts protokolliert. Für Mitteilungen speichert der
 // Dienst je Gerät nur die anonyme Empfangsadresse des Push-Dienstes (Apple, Google, Mozilla …),
 // deren Schlüssel, die gewählten Mannschaften, Arten und einzelnen Spiele, für die Abfahrt dazu die Minuten
-// für Treffen und Fahrt (nie den Wohnort) – beim Abschalten wird alles gelöscht.
+// für Treffen und Fahrt (nie den Wohnort) – beim Abschalten wird alles gelöscht. Für die Abfahrt im Kalender gilt
+// dasselbe: nur Minuten unter einer zufälligen Kennung.
 
 import {vapid, sendPush} from './push.js';
 import {parseLive, seitenZeit} from './live.js';
 import {NuligaStand, vereinsStand, laufende, eintraege, TAKT} from './nuliga.js';
 import {Versand, versand, listSubs, passt, ARTEN, SUBJECT} from './versand.js';
 import {APP} from './texte.js';
+import {istKalender, kalender, kalenderSpeichern} from './kalender.js';
 export {NuligaStand, Versand};
 
 const ORIGINS = ['https://edgar-p-1983.github.io'];
@@ -459,6 +462,7 @@ const PUSH_ROUTES = {
   'POST /push/subscribe': subscribe,
   'POST /push/unsubscribe': unsubscribe,
   'POST /push/test': testPush,
+  'POST /kalender': async (req, env) => kalenderSpeichern(await readJson(req, 8000), env),
 };
 
 export default {
@@ -490,6 +494,10 @@ export default {
     }
     if (req.method === 'POST' && url.pathname === '/notify') {
       try { return json(await notify(req, env), 200, {}); } catch (e) { return json({error: e.code || 'fehler'}, e.status || 500, {}); }
+    }
+    // Kalender-Apps rufen ohne Origin ab, die zufällige Kennung in der Adresse ist der Zugang
+    if ((req.method === 'GET' || req.method === 'HEAD') && istKalender(url.pathname)) {
+      try { return await kalender(url, env); } catch (e) { return json({error: e.code || 'fehler'}, e.status || 502, {}); }
     }
     const pr = PUSH_ROUTES[req.method + ' ' + url.pathname];
     if (pr) {

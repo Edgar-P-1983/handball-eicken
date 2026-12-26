@@ -305,6 +305,14 @@ html.tipp :focus-visible:not(input){outline:none!important}  /* Rahmen um das au
 @media(min-width:700px){#rdlg,#kdlg{margin:auto}}
 #kdlg p{margin:0 0 14px;font-size:15px;line-height:1.45}
 #kdlg .other{margin:12px 0 0}
+.spc.kwahl{grid-template-columns:repeat(2,minmax(0,1fr));margin:0 0 14px}
+#kal-spiel{padding:9px 14px}
+.kab{display:grid;gap:8px;margin:0 0 14px}
+.kab .tfb{padding-top:6px}
+#kdlg .kab .spl{margin:8px 0 0}
+#kdlg .spl b{color:var(--ink)}
+#kdlg .prow[aria-checked=true] .sw{background:var(--acc)}
+#kdlg .pmsg{margin:0 0 14px}
 #kal{margin-top:10px}
 .rs{padding:18px 16px 14px}
 .rs h3{margin:0 0 10px;font-size:17px}
@@ -419,7 +427,6 @@ body.has-a2hs .toast{bottom:calc(var(--floor) + 76px)}
 .trip:empty{display:none}
 .trip button{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 12px;border-radius:10px;font-size:13px;font-weight:600;color:var(--ink);background:var(--soft);box-shadow:inset 0 0 0 1px var(--line)}
 .trip button svg{width:18px;height:18px}
-.trip.kalz{margin-top:10px}
 .trip a{display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:0 12px;border-radius:10px;font-size:14px;font-weight:600;color:var(--ink);text-decoration:none;background:var(--soft);box-shadow:inset 0 0 0 1px var(--line)}
 .trip button.route{flex:none;min-height:42px;padding:0 12px;font-size:14px;font-weight:700;background:var(--ink);color:#fff;box-shadow:none}
 /* Einstellungen */
@@ -573,7 +580,7 @@ body.has-a2hs .toast{bottom:calc(var(--floor) + 76px)}
    <div class="chips" role="group" aria-label="Spiele filtern"><button class="chip" id="f-me" type="button" aria-pressed="true">Nur unsere Spiele</button><button class="chip" id="f-all" type="button" aria-pressed="false">Alle Spiele der Liga</button></div>
    <div class="lists">
     <div><div class="sec">Kommende Spiele</div><div class="card" id="upcoming"></div>
-     <button class="card mz" id="kal" type="button"><svg aria-hidden="true"><use href="#ic-cal"/></svg><span class="pl"><b>Spiele in den Kalender</b><small>Verlegte Spiele ändern sich von selbst</small></span><span class="cv" aria-hidden="true">›</span></button></div>
+     <button class="card mz" id="kal" type="button"><svg aria-hidden="true"><use href="#ic-cal"/></svg><span class="pl"><b>Spiele in den Kalender</b><small>Auf Wunsch mit Abfahrtszeit</small></span><span class="cv" aria-hidden="true">›</span></button></div>
     <div><div class="sec">Ergebnisse <small>Tippen für den Spielbericht</small></div><div class="card" id="results"></div></div>
    </div>
    <a class="offi" id="off-spiele" target="_blank" rel="noopener" hidden></a>
@@ -626,7 +633,7 @@ body.has-a2hs .toast{bottom:calc(var(--floor) + 76px)}
    <p class="note" style="margin:0">Fahrzeit zur Halle: Hast du unter Mehr einen Wohnort hinterlegt, schickt die App nur dessen auf etwa 100 m gerundete Koordinaten zusammen mit der Halle an einen kleinen Dienst der App bei Cloudflare. Der lässt die Strecke von openrouteservice (HeiGIT, Heidelberg) berechnen. Bei der Adresssuche geht der eingegebene Text an diesen Dienst und an OpenStreetMap. Gespeichert oder protokolliert wird dabei nichts.</p>
    <p class="note" style="margin:6px 0 0">Live: Läuft gerade ein Spiel, fragt die App über denselben Dienst den Stand bei nuLiga ab – ohne Angaben über dich. Den offiziellen Live-Ticker lädt die App nur auf deinen Tipp – auch auf eine Mitteilung zu Anpfiff oder Halbzeit – oder, wenn du es unter Mehr eingeschaltet hast, automatisch bei laufenden Spielen. Dann kommt er direkt von nuLiga (als Ausschnitt), samt der dort angezeigten Spielernamen, und es gelten deren Datenschutzhinweise. Deine Wahl bleibt nur auf deinem Gerät gespeichert.</p>
    <p class="note" style="margin:6px 0 0">Mitteilungen: Schaltest du sie ein, speichert derselbe Dienst die anonyme Empfangsadresse, die dein Gerät vom Push-Dienst seines Herstellers (Apple, Google oder Mozilla) bekommt, und welche Mitteilungen du für welche Mannschaften und Spiele willst. Für die Meldung zur Abfahrt kommen nur die Minuten für Treffen und Fahrt zu den nächsten Spielen dazu – kein Name und kein Wohnort. Schaltest du alle Mitteilungen aus, wird alles gelöscht.</p>
-   <p class="note" style="margin:6px 0 0">Kalender: Abonnierst du die Spiele, holt dein Kalender die Datei mit dem Spielplan regelmäßig direkt von der Internetadresse der App bei GitHub. Mit „In den Kalender“ bei einem einzelnen Spiel gehen nur die Spieldaten an Google Kalender.</p>
+   <p class="note" style="margin:6px 0 0">Kalender: Abonnierst du die Spiele, holt dein Kalender den Spielplan regelmäßig beim Dienst der App bei Cloudflare, über eine zufällige Adresse nur für dich. Schaltest du die Abfahrtszeit dazu, speichert der Dienst unter dieser Adresse nur Mannschaft oder Spiel und die Minuten für Treffen und Fahrt – nie deinen Wohnort. Schaltest du sie aus, löscht er das wieder. Trägst du ein einzelnes Spiel bei Google Kalender ein, gehen die Angaben im Eintrag an Google.</p>
    <p class="note" style="margin:12px 0 0">Routen lassen sich in Apple Karten oder Google Maps öffnen; die Hallenadressen stammen von nuLiga, kurzfristige Änderungen sind möglich. Die App selbst zeigt und speichert bewusst keine Spielernamen. Der eingeblendete Live-Ticker ist ein Ausschnitt der nuLiga-Seite und kann Namen von Spielerinnen und Spielern enthalten. Verbindlich sind die Angaben auf nuLiga.</p>
    </div></details>
   </div>
@@ -707,7 +714,7 @@ body.has-a2hs .toast{bottom:calc(var(--floor) + 76px)}
 {
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const BUILD = '20261226214341';
+const BUILD = '20261226223714';
 let TEAMS = [], TBY = {}, IDX = null;
 let FAV = [];
 try { FAV = JSON.parse(localStorage.getItem('hbt-fav') || '[]'); if (!Array.isArray(FAV)) FAV = []; } catch (e) { FAV = []; }
@@ -930,7 +937,7 @@ function openGame(teamId, nr, opt) {
       '<a href="' + esc(tu) + '" target="_blank" rel="noopener" id="ticker-ext" aria-label="Live-Ticker bei nuLiga in neuem Fenster öffnen">nuLiga ↗</a></div>' +
       '<div class="tkb" id="ticker-box"><p class="note" id="dlg-next">' + nextTxt(g) + '</p>' + (tickLoad ? '' : '<button class="rbtn dark" type="button" id="ticker-open" data-url="' + esc(tu) + '">' + icon('list') + 'Live-Ticker anzeigen</button>' +
       '<label class="tauto"><input type="checkbox" id="ticker-auto"> Künftig bei laufenden Spielen direkt laden</label>') + '</div></div>' : '';
-    html = '<div class="card full"><div class="dsc">' + side(g.heim) + '<div class="big" id="dlg-live">' + (lv ? liveBig(g) : esc(g.zeit || '–') + '<small>' + (g.datum ? (g.zeit ? 'Anwurf' : 'Uhrzeit offen') : 'Termin offen') + '</small>') + '</div>' + side(g.gast) + '</div>' + where + '<div class="trip" id="trip" aria-live="polite">' + routeBtn(T.id, g.halle) + '</div>' + kalSpiel(g) + '</div>' + tick + spKarte(g, mine) +
+    html = '<div class="card full"><div class="dsc">' + side(g.heim) + '<div class="big" id="dlg-live">' + (lv ? liveBig(g) : esc(g.zeit || '–') + '<small>' + (g.datum ? (g.zeit ? 'Anwurf' : 'Uhrzeit offen') : 'Termin offen') + '</small>') + '</div>' + side(g.gast) + '</div>' + where + '<div class="trip" id="trip" aria-live="polite">' + routeBtn(T.id, g.halle) + '</div></div>' + tick + spKarte(g, mine) + kalKarte(g, mine) +
       '<div class="card full"><h3>Formcheck</h3><div class="cmp">' + hd +
       row('Tabellenplatz', pl(g.heim), pl(g.gast)) + row('Punkte', pk(g.heim), pk(g.gast)) + row('Siege–Unent.–Niederl.', sun(g.heim), sun(g.gast)) +
       row('Letzte 3 Spiele', last(L), last(R)) + '</div>' +
@@ -1308,6 +1315,8 @@ function setHome(h, art) {
   renderEinst();
   SPL = [];
   if (artenAn().includes('ab') || Object.values(SPIELE).some(x => x.ab)) spSync();
+  if (KAL.z) { const z = JSON.parse(KAL.z); z.f = {}; KAL.z = JSON.stringify(z); }   // Fahrzeiten vom alten Wohnort nie weiterverwenden
+  if (KAL.z || Object.keys(KAL.m).length || Object.keys(KAL.g).length) kalSpaeter();
   if (HOME) { track('Wohnort gespeichert', {art}); loadGeo(); toast('<p style="margin:0">Wohnort gespeichert. Tippe auf ein kommendes Spiel, dann siehst du Entfernung und Fahrzeit.</p>', 5000); }
   else toast('<p style="margin:0">Wohnort entfernt.</p>');
 }
@@ -1820,9 +1829,11 @@ function setTreffen(um) {
   const tr = minuten(s.tr + um);
   if (!spBasis(team).includes('ab')) merkeTreff(team, tr);            // Vorschlag fürs nächste Spiel
   spSetze(k, team, g, {...SPIELE[k], tr});
+  if (KAL.g[k]) delete KAL.g[k].tr;                                   // gleiche Zeit im Kalender
+  kalMerken(); if (KAL.z) kalSpaeter();
   spSpaeter(); renderSpiel();
 }
-function setTreffTeam(team, um) { merkeTreff(team, minuten(spTreff(team) + um)); spSpaeter(); renderPush(); }
+function setTreffTeam(team, um) { merkeTreff(team, minuten(spTreff(team) + um)); spSpaeter(); if (KAL.z) kalSpaeter(); renderPush(); }
 function spSpaeter() { spNote = {html: 'Speichert …'}; spSichern(); clearTimeout(spUhr); spUhr = setTimeout(spSync, 700); }
 document.addEventListener('visibilitychange', () => { if (document.hidden && spUhr) spSync(); });
 // Beim Start und wenn die App länger zu war: vergangene Spiele austragen, neue Termine und Fahrzeiten übernehmen
@@ -1854,6 +1865,9 @@ function pushFavChanged(id, on, before) {
 // Beim Start still abgleichen (abgelaufene Abos erneuern, einmal im Monat bestätigen)
 function pushStartup() {
   chromeHinweisWeg();
+  setTimeout(kalAbgleich, 4000);
+  let kalZuletzt = Date.now();
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && Date.now() - kalZuletzt > 6 * 3600000) { kalZuletzt = Date.now(); kalAbgleich(); } });
   document.addEventListener('visibilitychange', () => { if (!document.hidden) chromeHinweisWeg(); });
   if (!PUSH_OK) return;
   setTimeout(spAbgleich, 2500);
@@ -1866,42 +1880,156 @@ function chromeHinweisWeg() {
     .then(l => l.forEach(n => n.close())).catch(() => {});
 }
 // Spiel aus einer Mitteilung öffnen (?t=Mannschaft&g=Spielnummer, mit l=1 gleich den Live-Ticker)
-// ---------- Kalender: Abo je Mannschaft (Dateien aus scripts/kalender.mjs), auf Android und am Computer auch einzelne Spiele
-const kalUrl = id => SHARE_URL + 'kalender/' + id + '.ics';
-function openKal(id) {
-  const t = TBY[id]; if (!t) return;
+// ---------- Kalender: persönliches Abo über den Dienst (worker/src/kalender.js), auf Wunsch mit der Abfahrt als eigenem Eintrag
+// KAL = {id: zufällige Kennung, m: {Mannschaft: 1 = mit Abfahrt}, g: {'Mannschaft:Nr': {a: 1 = Abfahrt im Kalender für nur dieses Spiel, tr: eigenes Treffen}}, z: zuletzt gespeichert, am: wann}
+let KAL = {}, KD = null, kalUhr = 0, kalLauf = Promise.resolve();
+try { KAL = JSON.parse(getPref('hbt-kal') || '{}') || {}; } catch (e) {}
+if (!KAL.m || !KAL.g) KAL = {id: KAL.id, m: {}, g: {}, z: '', am: 0};
+const kalMerken = () => setPref('hbt-kal', JSON.stringify(KAL));
+function kalUrl(team, nr) {
+  if (!/^[0-9a-f]{32}$/.test(KAL.id || '')) { KAL.id = [...crypto.getRandomValues(new Uint8Array(16))].map(b => b.toString(16).padStart(2, '0')).join(''); kalMerken(); }
+  return API + '/kalender/' + KAL.id + '/' + team + (nr == null ? '' : '-' + nr) + '.ics';
+}
+const kalTreff = (team, nr) => { const k = team + ':' + nr; return (KAL.g[k] || {}).tr ?? (SPIELE[k] || {}).tr ?? spTreff(team); };
+const kalOffen = (d, g) => (g.heim === d.team || g.gast === d.team) && g.datum && !has(g) && +when(g) > Date.now() - (g.zeit ? 90 * 60000 : 864e5);
+// Was der Dienst wissen muss: Minuten für Treffen und Fahrt, sonst nichts
+async function kalListe() {
+  let alt = {}; try { alt = JSON.parse(KAL.z || '{}'); } catch (e) {}
+  const m = {}, g = {}, f = {}, hallen = new Set(), ids = HOME ? [...new Set([...Object.keys(KAL.m), ...Object.keys(KAL.g).map(k => k.split(':')[0])])] : [];
+  await Promise.all(ids.map(spTeam));
+  for (const id of ids) {
+    const d = TD[id], tr = spTreff(id);
+    if (!d) {                                                        // gerade nicht ladbar: wie zuletzt
+      if (KAL.m[id] && alt.m && alt.m[id] != null) m[id] = alt.m[id];
+      for (const [k, v] of Object.entries(alt.g || {})) if (k.startsWith(id + ':')) g[k] = v;
+      for (const [h, v] of Object.entries(alt.f || {})) f[h] = f[h] ?? v;
+      continue;
+    }
+    if (KAL.m[id]) m[id] = tr;
+    for (const s of d.spiele || []) {
+      if (!kalOffen(d, s)) continue;
+      const nur = (KAL.g[id + ':' + s.nr] || {}).a ? 1 : 0, eigen = kalTreff(id, s.nr);
+      if (nur || (KAL.m[id] && eigen !== tr)) g[id + ':' + s.nr] = [eigen, nur];
+      if ((nur || KAL.m[id]) && s.halle) hallen.add(String(s.halle));
+    }
+  }
+  const l = [...hallen];
+  for (let i = 0; i < l.length; i += 4) await Promise.all(l.slice(i, i + 4).map(async h => {
+    let v = null; try { v = await within(fahrtMin(h), 12000); } catch (e) {}
+    v = v ?? (alt.f || {})[h]; if (v != null) f[h] = v;
+  }));
+  return {m, g, f};
+}
+async function kalSenden() {
+  const neu = await kalListe(), leer = !Object.keys(neu.m).length && !Object.values(neu.g).some(v => v[1]), js = leer ? '' : JSON.stringify(neu);
+  if (js === (KAL.z || '') && (leer || Date.now() - KAL.am < 60 * 864e5)) return;
+  kalUrl('x');
+  const r = await fetchT2(API + '/kalender', {id: KAL.id, ...(leer ? {} : neu)});
+  if (!r.ok) throw new Error('HTTP ' + r.status);
+  KAL.z = js; KAL.am = Date.now(); kalMerken();
+}
+async function fetchT2(url, daten) {
+  return within(fetch(url, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(daten)}), 20000);
+}
+// Nacheinander speichern, damit nie ein älterer Stand den neueren überschreibt
+const kalSync = () => (kalLauf = kalLauf.catch(() => {}).then(kalSenden));
+function kalSpaeter() { clearTimeout(kalUhr); kalUhr = setTimeout(async () => { kalUhr = 0; let err = false; try { await kalSync(); } catch (e) { err = true; } if (KD && !kalUhr) { KD.lauf = false; KD.err = err; renderKal(); } }, 600); }
+// Im Hintergrund: neue Termine, Hallen, Treffzeiten und den Wohnort übernehmen
+function kalAbgleich() {
+  if (!KAL.z && !Object.keys(KAL.m).length && !Object.keys(KAL.g).length) return;
+  for (const [k] of Object.entries(KAL.g)) { const [t, nr] = k.split(':'), d = TD[t], s = d && (d.spiele || []).find(x => String(x.nr) === nr); if (d && (!s || (s.datum && +when(s) < Date.now() - 864e5))) delete KAL.g[k]; }
+  kalMerken(); kalSync().catch(() => {});
+}
+document.addEventListener('visibilitychange', () => { if (document.hidden && kalUhr) { clearTimeout(kalUhr); kalUhr = 0; kalSync().then(() => { if (KD) { KD.lauf = false; renderKal(); } }).catch(() => {}); } });
+
+function openKal(team, nr) {
+  if (!TBY[team]) return;
+  KD = {team, nr: nr ?? null, nur: nr != null, lauf: false, err: false};
+  renderKal(); zeigeDlg($('kdlg')); $('kdlg').scrollTop = 0;
+  track('Kalender geöffnet', {mannschaft: TBY[team].label}); kalFahrt();
+}
+// Das Spiel, für das die Zeiten im Fenster stehen: das gewählte oder das nächste
+function kalBeispiel() {
+  const d = TD[KD.team]; if (!d) return null;
+  if (KD.nur) return (d.spiele || []).find(s => String(s.nr) === String(KD.nr)) || null;
+  return (d.spiele || []).filter(s => kalOffen(d, s) && s.zeit).sort((a, b) => when(a) - when(b))[0] || null;
+}
+async function kalFahrt() {
+  const kd = KD, g = kalBeispiel(); if (!g || !HOME) return;
+  let f = null; try { f = await fahrtMin(g.halle); } catch (e) {}
+  if (KD === kd && kalBeispiel() === g) { kd.fahrt = f; renderKal(); }
+}
+const kalAn = () => !!HOME && !!(KD.nur ? (KAL.g[KD.team + ':' + KD.nr] || {}).a : KAL.m[KD.team]);
+function kalSchalter() {
+  const k = KD.team + ':' + KD.nr, an = !kalAn();
+  if (KD.nur) KAL.g[k] = {...KAL.g[k], a: an ? 1 : 0}; else if (an) KAL.m[KD.team] = 1; else delete KAL.m[KD.team];
+  if (KD.nur && !an && KAL.g[k].tr == null) delete KAL.g[k];
+  kalMerken(); KD.lauf = true; KD.err = false; renderKal(); kalSpaeter(); track('Kalender: Abfahrt', {an: an ? 'ja' : 'nein'});
+}
+function kalStufe(um) {
+  const {team, nr, nur} = KD, k = team + ':' + nr;
+  if (nur) {
+    const tr = minuten(kalTreff(team, nr) + um), g = kalBeispiel();
+    if (g && spStand(team, nr).ab) { if (KAL.g[k]) delete KAL.g[k].tr; spSetze(k, team, g, {...SPIELE[k], tr}); spSpaeter(); renderSpiel(); }   // gleiche Zeit wie in der Mitteilung
+    else KAL.g[k] = {...KAL.g[k], tr};
+  } else { merkeTreff(team, minuten(spTreff(team) + um)); if (pushOn().includes(team) && artenAn().includes('ab')) spSpaeter(); renderPush(); }
+  kalMerken(); if (kalAn()) { KD.lauf = true; kalSpaeter(); } renderKal();
+}
+function renderKal() {
+  if (!KD) return;
+  const {team, nr, nur} = KD, t = TBY[team], d = TD[team], g = kalBeispiel(), an = kalAn(), url = kalUrl(team, nur ? nr : null), einzelnGoogle = nur && !IS_IOS;
+  const auf = [...$('k-body').querySelectorAll('details')].map(x => x.open), fokus = document.activeElement && document.activeElement.dataset ? document.activeElement.dataset.k : '';
   const ende = x => '<details class="other"><summary>Abo beenden</summary><ol class="steps">' + steps(x) + '</ol></details>';
-  const kopie = art => '<button class="rbtn' + art + '" type="button" id="k-copy" data-url="' + esc(kalUrl(id)) + '">Link kopieren</button>';
-  const abo = '<a class="rbtn dark" id="k-abo" href="' + esc(kalUrl(id).replace('https:', 'webcal:')) + '">' + icon('cal') + 'Kalender abonnieren</a>';
+  const kopie = art => '<button class="rbtn' + art + '" type="button" id="k-copy" data-url="' + esc(url) + '"' + (KD.lauf ? ' disabled' : '') + '>Link kopieren</button>';
+  const abo = KD.lauf ? '<button class="rbtn dark" type="button" id="k-abo" disabled>Wird vorbereitet …</button>' : '<a class="rbtn dark" id="k-abo" href="' + esc(url.replace('https:', 'webcal:')) + '">' + icon('cal') + (nur ? 'Spiel eintragen' : 'Kalender abonnieren') + '</a>';
   const zu = '<button class="rbtn ghost" type="button" id="k-x">Schließen</button>';
   const google = ['Am Computer <b>calendar.google.com</b> öffnen.', 'Links neben „Weitere Kalender“ auf <b>+</b> und dann auf <b>„Per URL“</b> klicken.', 'Den Link einfügen und <b>„Kalender hinzufügen“</b> anklicken.'];
   const googleEnde = ['Am Computer <b>calendar.google.com</b> öffnen und oben rechts auf <b>„Einstellungen“</b> klicken.', 'Links den Kalender auswählen und auf <b>„Kalender entfernen“</b> klicken.'];
-  const was = '<p><b>' + esc(t.label) + ':</b> Alle Spiele stehen dann mit <b>Anwurfzeit</b> und Halle in deinem Kalender. ';
-  $('k-body').innerHTML = IS_IOS
-    ? was + 'Verlegte Spiele ändern sich von selbst.</p><div class="rbtns">' + abo + kopie('') + zu + '</div>' +
-      ende(['Öffne die App <b>Kalender</b> und tippe auf die <b>Kalender-Taste</b>.', 'Tippe neben dem ESV-Kalender auf das <b>ⓘ</b>.', 'Tippe auf <b>„Abo beenden“</b> oder <b>„Kalender löschen“</b> und bestätige.'])
+  const iosEnde = ['Öffne die App <b>Kalender</b> und tippe auf die <b>Kalender-Taste</b>.', 'Tippe neben dem ESV-Kalender auf das <b>ⓘ</b>.', 'Tippe auf <b>„Abo beenden“</b> oder <b>„Kalender löschen“</b> und bestätige.'];
+  const wahl = nr == null ? '' : '<div class="spc kwahl"><button type="button" data-k="nur" aria-pressed="' + nur + '">Nur dieses Spiel</button><button type="button" data-k="alle" aria-pressed="' + !nur + '">Alle Spiele</button></div>';
+  const was = nur && g && d ? '<p><b>' + esc(t.label) + '</b> gegen ' + esc(g.heim === d.team ? g.gast : g.heim) + '<br>' + esc(longDate(when(g))) + (g.zeit ? ', Anwurf ' + g.zeit + ' Uhr' : ', Uhrzeit offen') + '</p>'
+    : '<p><b>' + esc(t.label) + ':</b> Alle Spiele stehen dann mit <b>Anwurfzeit</b> und Halle in deinem Kalender.' + (IS_ANDROID ? '' : ' Verlegte Spiele ändern sich von selbst.') + '</p>';
+  // Abfahrt: Schalter (Abo) oder zweiter Knopf (einzelnes Spiel bei Google), dazu das Treffen
+  const tr = nur ? kalTreff(team, nr) : spTreff(team), z = g && g.zeit && KD.fahrt != null ? spZeiten(g, tr, KD.fahrt) : null;
+  const zeile = !g ? '' : !g.zeit ? 'Die Abfahrt kommt dazu, sobald die Uhrzeit feststeht.' : z ? (nur ? '' : 'Nächstes Spiel: ') + '<b>Abfahrt&nbsp;' + z.los + '</b> · Treffen&nbsp;' + z.da + ' · Fahrt&nbsp;' + KD.fahrt + '&nbsp;Min.' : KD.fahrt === undefined ? 'Fahrzeit wird berechnet …' : 'Die Fahrzeit ist gerade nicht abrufbar.';
+  const treffBox = '<div class="tfb"><div class="spt"><span>Treffen an der Halle<br><small>vor dem Anwurf</small></span>' + stepper(tr, 'data-spk') + '</div>' + (zeile ? '<p class="spl">' + zeile + '</p>' : '') + '</div>';
+  const ab = !HOME ? '<button type="button" class="prow" data-goset><span class="pl"><b>Mit Abfahrtszeit</b><small>Dafür zuerst den Wohnort eintragen</small></span><span aria-hidden="true">›</span></button>'
+    : einzelnGoogle ? treffBox
+    : '<button type="button" class="prow" role="switch" data-k="ab" aria-checked="' + an + '"><span class="pl"><b>Mit Abfahrtszeit</b><small>Eigener Eintrag vor ' + (nur ? 'dem Spiel' : 'jedem Spiel') + '</small></span><span class="sw" aria-hidden="true"></span></button>' + (an ? treffBox : '');
+  const fehler = KD.err ? '<div class="pmsg err" role="alert">Die Abfahrt konnte nicht gespeichert werden. <button class="lnkb" type="button" data-k="nochmal">Noch einmal versuchen</button></div>' : '';
+  const kopf = wahl + was + (einzelnGoogle && g && !g.zeit ? '' : '<div class="kab">' + ab + '</div>') + fehler;
+  $('k-title').textContent = nr == null ? 'Spiele in den Kalender' : 'In den Kalender';
+  $('k-body').innerHTML = einzelnGoogle && g && d
+    ? kopf + '<div class="rbtns"><a class="rbtn dark" target="_blank" rel="noopener" data-k="g-an" href="' + esc(kalGoogle(d, t, g)) + '">' + icon('cal') + (g.zeit ? 'Anwurf ' + g.zeit + ' eintragen' : 'Termin eintragen') + '</a>' +
+      (z ? '<a class="rbtn" target="_blank" rel="noopener" data-k="g-ab" href="' + esc(kalGoogle(d, t, g, tr, KD.fahrt)) + '">' + icon('car') + 'Abfahrt ' + z.los + ' eintragen</a>' : '') + zu + '</div><p class="note" style="margin:12px 0 0">Öffnet Google Kalender. Wird das Spiel verlegt, musst du den Eintrag selbst ändern.</p>'
+    : IS_IOS
+    ? kopf + '<div class="rbtns">' + abo + (nur ? '' : kopie('')) + zu + '</div>' + (nur ? '<p class="note" style="margin:12px 0 0">Das iPhone legt dafür einen kleinen eigenen Kalender an. Wird das Spiel verlegt, ändert es sich von selbst.</p>' : '') + ende(iosEnde)
     : IS_ANDROID
-    ? was + 'Bei Google Kalender richtest du das Abo einmal am Computer ein. Danach siehst du die Spiele auch auf dem Handy.</p><ol class="steps">' + steps(['Link kopieren und an deinen Computer schicken.', ...google]) + '</ol><div class="rbtns">' + kopie(' dark') + zu + '</div>' + ende(googleEnde) +
-      '<p class="note" style="margin:12px 0 0">Nur ein einzelnes Spiel? Öffne das Spiel und tippe auf „In den Kalender“.</p>'
-    : was + 'Verlegte Spiele ändern sich von selbst.</p><div class="rbtns">' + abo + kopie('') + zu + '</div><details class="other"><summary>So geht es mit Google Kalender</summary><ol class="steps">' + steps(['Hier auf „Link kopieren“ klicken.', ...google]) + '</ol></details>' + ende(googleEnde);
-  zeigeDlg($('kdlg'));
-  track('Kalender geöffnet', {mannschaft: t.label});
+    ? kopf + '<p>Bei Google Kalender richtest du das Abo einmal am Computer ein. Danach siehst du die Spiele auch auf dem Handy.</p><ol class="steps">' + steps(['Link kopieren und an deinen Computer schicken.', ...google]) + '</ol><div class="rbtns">' + kopie(' dark') + zu + '</div>' + ende(googleEnde) +
+      (nr == null ? '<p class="note" style="margin:12px 0 0">Nur ein einzelnes Spiel? Öffne das Spiel und tippe auf „In den Kalender“.</p>' : '')
+    : kopf + '<div class="rbtns">' + abo + kopie('') + zu + '</div><details class="other"><summary>So geht es mit Google Kalender</summary><ol class="steps">' + steps(['Hier auf „Link kopieren“ klicken.', ...google]) + '</ol></details>' + ende(googleEnde);
+  [...$('k-body').querySelectorAll('details')].forEach((x, i) => { x.open = !!auf[i]; });
+  if (fokus) { const x = $('k-body').querySelector('[data-k="' + fokus + '"]'); if (x) x.focus({preventScroll: true}); }
 }
 async function kalKopie(b) {
   try { await navigator.clipboard.writeText(b.dataset.url); b.textContent = '✓ Link kopiert'; b.classList.remove('dark'); b.classList.add('ok'); }
   catch (e) { b.textContent = b.dataset.url; b.style.userSelect = b.style.webkitUserSelect = 'text'; b.style.overflowWrap = 'anywhere'; }
 }
-// Ein Spiel als Termin bei Google Kalender vorausfüllen; auf dem iPhone übernimmt das Abo diese Aufgabe
-function kalSpiel(g) {
-  if (IS_IOS || !isMe(g) || !g.datum || has(g)) return '';
+// Ein Spiel oder seine Abfahrt als Termin bei Google Kalender vorausfüllen
+function kalGoogle(d, t, g, treff, fahrt) {
   // Eigene Mannschaften heißen im Kalender immer „ESV“ mit Mannschaft, z. B. „ESV 1. Herren“ oder „ESV m. B-Jugend“ (wie in scripts/kalender.mjs)
-  const esv = n => { const t = n === D.team ? T : Object.values(TBY).find(x => x.team === n && x.group === T.group); return t ? 'ESV ' + (/^(männlich|weiblich)/.test(t.barSub || '') ? t.barSub[0] + '. ' + t.bar + t.barSub.slice(8) : t.label) : n; };
-  const paar = esv(g.heim) + ' – ' + esv(g.gast);
-  const h = hall(g.halle), kurz = d => d.toISOString().replace(/[-:]|\.\d+/g, ''), tag = n => { const d = new Date(g.datum + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10).replace(/-/g, ''); };
-  const q = new URLSearchParams({action: 'TEMPLATE', text: (g.zeit ? 'Anwurf ' : '') + (g.heim === D.team ? 'Heimspiel: ' : 'Auswärtsspiel: ') + paar, dates: g.zeit ? kurz(when(g)) + '/' + kurz(new Date(+when(g) + (2 * HZM() + 30) * 6e4)) : tag(0) + '/' + tag(1),
-    location: h.adresse ? h.name + ', ' + h.adresse : '', details: paar + '\n' + T.label + ', ' + D.liga + '\n' + (g.zeit ? 'Anwurf: ' + g.zeit + ' Uhr' : 'Die Anwurfzeit steht noch nicht fest.') + '\n\nKurzfristige Änderungen sind möglich. Offizieller Termin und Spielort bei nuLiga:\n' + (D.teamSeite || (nuLinks(D).plan || {}).url || '')});
-  return '<div class="trip kalz"><a href="' + esc('https://calendar.google.com/calendar/render?' + q) + '" target="_blank" rel="noopener">' + icon('cal') + 'In den Kalender</a></div>';
+  const esv = n => { const x = n === d.team ? t : Object.values(TBY).find(y => y.team === n && y.group === t.group); return x ? 'ESV ' + (/^(männlich|weiblich)/.test(x.barSub || '') ? x.barSub[0] + '. ' + x.bar + x.barSub.slice(8) : x.label) : n; };
+  const paar = esv(g.heim) + ' – ' + esv(g.gast), an = +when(g), h = (d.hallen || {})[g.halle] || {}, u = x => new Date(x).toLocaleTimeString('de-DE', {hour: '2-digit', minute: '2-digit'});
+  const kurz = x => new Date(x).toISOString().replace(/[-:]|\.\d+/g, ''), tag = n => { const x = new Date(g.datum + 'T12:00:00Z'); x.setUTCDate(x.getUTCDate() + n); return x.toISOString().slice(0, 10).replace(/-/g, ''); };
+  const da = an - (treff || 0) * 60000, los = da - (fahrt || 0) * 60000, ab = treff != null;
+  return 'https://calendar.google.com/calendar/render?' + new URLSearchParams({action: 'TEMPLATE', location: h.adresse ? h.name + ', ' + h.adresse : '',
+    text: ab ? 'Abfahrt (Treffen ' + u(da) + '): ' + paar : (g.zeit ? 'Anwurf ' : '') + (g.heim === d.team ? 'Heimspiel: ' : 'Auswärtsspiel: ') + paar,
+    dates: ab ? kurz(los) + '/' + kurz(Math.max(da, los + 60000)) : g.zeit ? kurz(an) + '/' + kurz(an + (2 * (d.halbzeitMin || t.hz || 30) + 30) * 60000) : tag(0) + '/' + tag(1),
+    details: ab ? 'Abfahrt: ' + u(los) + ' Uhr\nTreffen an der Halle: ' + u(da) + ' Uhr\nAnwurf: ' + g.zeit + ' Uhr\n\nFahrt etwa ' + fahrt + ' Min. (Richtwert ohne aktuellen Verkehr).'
+      : paar + '\n' + t.label + ', ' + d.liga + '\n' + (g.zeit ? 'Anwurf: ' + g.zeit + ' Uhr' : 'Die Anwurfzeit steht noch nicht fest.') + '\n\nKurzfristige Änderungen sind möglich. Offizieller Termin und Spielort bei nuLiga:\n' + (d.teamSeite || (nuLinks(d).plan || {}).url || '')});
 }
+// Karte in der Detailansicht eines kommenden Spiels
+const kalKarte = (g, mine) => mine && kalOffen(D, g) ? '<button class="card full mz" type="button" id="kal-spiel">' + icon('cal') + '<span class="pl"><b>In den Kalender</b><small>Auf Wunsch mit Abfahrtszeit</small></span><span class="cv" aria-hidden="true">›</span></button>' : '';
 async function openLink(t, g, l) {
   if (!t || !/^[A-Za-z0-9]{1,16}$/.test(t)) return;
   const wait = async cond => { for (let i = 0; i < 60 && !cond(); i++) await new Promise(r => setTimeout(r, 250)); return cond(); };
@@ -2088,7 +2216,8 @@ const ANLEITUNG = [
   ['list', '<b>Teams:</b> Oben die Mannschaft wählen, darunter stehen Spiele und Tabelle.'],
   ['route', '<b>Spiel antippen:</b> Halle, Route und Formcheck, während des Spiels der Live-Ticker, danach Ergebnis und Spielbericht. Zum Schließen zur Seite wischen.'],
   ['bell', '<b>Mitteilungen:</b> Unter „Mehr“ für ganze Mannschaften, im Spielfenster nur für dieses eine Spiel.'],
-  ['car', '<b>Abfahrt:</b> Unter „Mehr“ den Wohnort eintragen, dann „Abfahrt“ einschalten und euer Treffen einstellen. 10 Minuten vor dem Losfahren kommt eine Meldung.']];
+  ['car', '<b>Abfahrt:</b> Unter „Mehr“ den Wohnort eintragen, dann „Abfahrt“ einschalten und euer Treffen einstellen. 10 Minuten vor dem Losfahren kommt eine Meldung.'],
+  ['cal', '<b>Kalender:</b> Im Spielfenster ein Spiel, unter „Teams“ alle Spiele übernehmen, auf Wunsch mit Abfahrtszeit.']];
 function introHtml() {
   if (hilfe && installed()) return '';
   if (standalone()) return '<p class="okline">✓ Du nutzt ESV Handball bereits als App vom Home-Bildschirm.</p>';
@@ -2188,7 +2317,7 @@ function setFilter(v) {
   render();
 }
 document.addEventListener('click', e => {
-  if (e.target.closest('[data-goset]')) { closeDlg(); goSet('set-home'); return; }
+  if (e.target.closest('[data-goset]')) { closeDlgId('kdlg'); closeDlg(); goSet('set-home'); return; }
   const pr = e.target.closest('[data-push],[data-pushall]');
   if (pr) {
     if (pr.getAttribute('aria-disabled') === 'true') return;
@@ -2203,7 +2332,7 @@ document.addEventListener('click', e => {
   const sz = e.target.closest('[data-sp]');
   if (sz) { if (sz.getAttribute('aria-disabled') !== 'true') setSpiel(sz.dataset.sp); return; }
   const sm = e.target.closest('[data-spm]');
-  if (sm) { if (sm.dataset.spmt) setTreffTeam(sm.dataset.spmt, +sm.dataset.spm); else setTreffen(+sm.dataset.spm); return; }
+  if (sm) { if (sm.hasAttribute('data-spk')) kalStufe(+sm.dataset.spm); else if (sm.dataset.spmt) setTreffTeam(sm.dataset.spmt, +sm.dataset.spm); else setTreffen(+sm.dataset.spm); return; }
   const sa = e.target.closest('[data-spauf]');
   if (sa) { const [t, n] = sa.dataset.spauf.split(':'); ensure(t); Promise.resolve(PENDING[t]).then(() => { if (TD[t]) openGame(t, n, {meld: true}); }); return; }
   const tk = e.target.closest('#ticker-open');
@@ -2244,7 +2373,11 @@ $('r-apple').addEventListener('click', () => setTimeout(closeRoute, 300));
 $('r-google').addEventListener('click', () => setTimeout(closeRoute, 300));
 $('rdlg').addEventListener('click', e => { if (e.target === $('rdlg')) closeRoute(); });
 $('kal').addEventListener('click', () => openKal(view));
-$('kdlg').addEventListener('click', e => { if (e.target === $('kdlg') || e.target.closest('#k-x')) closeDlgId('kdlg'); const b = e.target.closest('#k-copy'); if (b) kalKopie(b); });
+$('kdlg').addEventListener('click', e => { if (e.target === $('kdlg') || e.target.closest('#k-x')) closeDlgId('kdlg'); const b = e.target.closest('#k-copy'); if (b) kalKopie(b);
+  const k = (e.target.closest('[data-k]') || {dataset: {}}).dataset.k;
+  if (k === 'ab') kalSchalter(); else if (k === 'nochmal') { KD.lauf = true; KD.err = false; renderKal(); kalSpaeter(); }
+  else if ((k === 'nur' || k === 'alle') && KD.nur !== (k === 'nur')) { KD.nur = k === 'nur'; KD.fahrt = undefined; renderKal(); kalFahrt(); } });
+$('dlg').addEventListener('click', e => { if (e.target.closest('#kal-spiel') && DLG) openKal(DLG.team, DLG.nr); });
 $('dlg').addEventListener('click', e => { if (e.target === $('dlg')) closeDlg(); });
 // Spielfenster nach links oder rechts wegwischen: Es folgt dem Finger, ein deutlicher Wisch schließt es, ein kleiner springt zurück
 {

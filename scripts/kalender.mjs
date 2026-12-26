@@ -72,6 +72,7 @@ function kalender(c, D) {
     z.push('SUMMARY:' + text((zeit && !fertig ? 'Anwurf ' : '') + art + ': ' + paar + (fertig ? ' ' + g.ergebnis + ' (' + aus + ')' : zeit ? '' : ' (Uhrzeit offen)')));
     const wo = [h.name, h.adresse].filter(Boolean).join(', ');
     if (wo) z.push('LOCATION:' + text(wo));
+    if (g.halle) z.push('X-ESV-HALLE:' + g.halle);   // daraus rechnet der Cloudflare-Dienst die Abfahrt (worker/src/kalender.js)
     z.push('DESCRIPTION:' + text([art + ': ' + paar + (fertig ? ' ' + g.ergebnis : ''), D.liga, zeit ? 'Anwurf: ' + g.zeit + ' Uhr' : fertig ? '' : 'Die Anwurfzeit steht noch nicht fest.',
       '', 'Kurzfristige Änderungen sind möglich.' + (seite ? ' Offizieller Termin und Spielort bei nuLiga:' : ' Angaben von nuLiga.'), seite].filter((x, i) => x || i === 3).join('\n')),
       'END:VEVENT');   // die Adresse der App bewusst nicht nennen (Wunsch von Edgar)
