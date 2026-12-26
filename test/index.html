@@ -95,6 +95,8 @@ svg.i{width:16px;height:16px;flex:none}
 .mlist>*+*{border-top:1px solid var(--line)}
 .mz>svg{width:22px;height:22px;flex:none;color:#4a525a}
 .mz .pl{flex:1;min-width:0}
+.mz[hidden]{display:none}
+.mz.inst{margin-bottom:10px;box-shadow:inset 0 0 0 3px var(--acc)}
 .mz b{display:block;font-size:15px;line-height:1.3}
 .mz small{display:block;font-size:13px;line-height:1.35;color:var(--muted);overflow-wrap:anywhere}
 .mz .cv{flex:none;color:#a9b0b8;font-size:22px;line-height:1;transition:rotate .15s}
@@ -115,8 +117,15 @@ main{max-width:760px;margin:0 auto;padding:20px 12px 40px}
 .sec small{font-weight:500;color:var(--muted);font-size:13px}
 .tpill{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:800;color:var(--ink);background:var(--soft);border-radius:99px;padding:3px 10px 3px 8px;white-space:nowrap;box-shadow:inset 0 0 0 1px var(--line)}
 .banner{padding:12px 16px}
-.facts{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--muted)}
-.facts b{color:var(--ink);font-weight:700}
+.facts{display:grid;grid-auto-flow:column;grid-auto-columns:auto;margin:0 -6px;text-align:center}
+.facts>div{padding:0 6px}
+.facts>div+div{border-left:1px solid var(--line)}
+.facts small{display:block;font-size:clamp(11.5px,3vw,13px);color:var(--muted);white-space:nowrap}
+.facts b{display:block;margin-top:2px;font-size:clamp(15px,4.8vw,21px);font-weight:800;line-height:1.2;white-space:nowrap}
+.facts i{font-style:normal;font-size:clamp(11px,2.9vw,13px);font-weight:500;color:var(--muted)}
+.tabk{align-items:baseline}
+#tabstand{flex:none;white-space:nowrap}
+#tabstand{display:none}
 .subtabs{display:flex;background:var(--card);border-radius:12px;padding:3px;margin-top:16px;box-shadow:0 1px 2px rgba(0,0,0,.05)}
 .sub{all:unset;cursor:pointer;flex:1;text-align:center;min-height:40px;display:grid;place-items:center;border-radius:9px;font-weight:700;font-size:14px;color:var(--muted)}
 .sub[aria-selected=true]{background:var(--ink);color:#fff}
@@ -258,6 +267,7 @@ body.has-upd main{padding-bottom:84px}
 .toast .trow b{display:block;font-size:14px}
 dialog{border:0;border-radius:18px;padding:0;top:var(--st);bottom:var(--sb);width:min(680px,calc(100% - 16px));max-height:calc(100% - 16px - var(--st) - var(--sb));background:var(--bg);color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.3)}
 dialog::backdrop{background:rgba(20,24,28,.5)}
+dialog [tabindex="-1"]:focus{outline:none}
 .dhd{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 6px 8px 16px;background:#fff;border-bottom:1px solid var(--line)}
 .dhd .tt{display:flex;align-items:center;gap:8px;font-weight:800;font-size:15px}
 .dhd small{display:block;font-size:12px;color:var(--muted);font-weight:500;margin-top:2px}
@@ -307,19 +317,24 @@ dialog::backdrop{background:rgba(20,24,28,.5)}
 .rbtn svg{width:20px;height:20px;flex:none}
 .rbtn:disabled{opacity:.6;cursor:wait}
 /* Teilen-Menü und Anleitung zum Home-Bildschirm */
-#sdlg,#adlg{width:min(460px,calc(100% - 16px));margin:auto auto 8px;background:var(--card)}
+#adlg{width:min(460px,calc(100% - 16px));margin:auto auto 8px;background:var(--card)}
 #adlg.mid{margin:auto}
 #idlg,#ndlg{width:min(480px,calc(100% - 16px));max-height:calc(100% - 24px - var(--st) - var(--sb));overflow:auto;margin:auto;background:var(--card)}
 .feat{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:10px}
 .feat li{display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:start;font-size:14.5px;line-height:1.4}
 .feat svg{width:22px;height:22px;margin:1px 0 0 3px;color:#f5b800}
-.ih{margin:4px 0 4px;font-size:16px}
+.ibox{margin:4px 0 14px;padding:14px;border-radius:16px;background:var(--card);box-shadow:inset 0 0 0 3px var(--acc)}
+.ibh{display:flex;gap:12px;align-items:center;margin-bottom:12px}
+.ibh>svg{width:32px;height:32px;flex:none;color:#f5b800}
+.ibh h3{margin:0;font-size:18px;line-height:1.25}
+.ibh p{margin:2px 0 0;font-size:13.5px;line-height:1.35}
+.ibox>:last-child{margin-bottom:0}
 .okline{display:flex;gap:8px;align-items:center;margin:0 0 14px;padding:10px 12px;border-radius:12px;background:#e6f6ec;color:#155d33;font-weight:600;font-size:14px}
 .other{margin:0 0 14px;border-radius:12px;background:var(--soft);box-shadow:inset 0 0 0 1px var(--line)}
 .other summary{cursor:pointer;padding:11px 12px;font-weight:700;font-size:14px}
 .other summary:focus:not(:focus-visible){outline:none}
 .other .steps{margin:0;padding:0 12px 12px}
-@media(min-width:700px){#sdlg,#adlg{margin:auto}}
+@media(min-width:700px){#adlg{margin:auto}}
 .shd{display:flex;align-items:center;gap:12px;margin-bottom:14px}
 .shd img{width:44px;height:44px;border-radius:11px;flex:none}
 .shd b{display:block;font-size:16px}
@@ -373,13 +388,18 @@ body.has-a2hs .toast{bottom:calc(var(--floor) + 76px)}
 }
 @media(min-width:1000px){
  #v-team{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:0 28px;align-items:start}
- #v-team>.banner{grid-column:1/-1}
+ #v-team>.banner{grid-column:1/-1;grid-row:1}
+ #v-team>.banner.mt{display:none}  /* Platz, Punkte und Tore stehen hier schon in der Tabelle daneben */
+ #tabstand{display:block}
+ #p-spiele>.sec:first-child,#p-tabelle>.sec:first-child{margin-top:4px}
  #v-team>.subtabs{display:none}
  #p-spiele[hidden],#p-tabelle[hidden]{display:block!important}
- #p-spiele{grid-column:1}
+ #p-spiele{grid-column:1;grid-row:2}
  #p-tabelle{grid-column:2;grid-row:2;position:sticky;top:calc(150px + var(--st))}
  .lists{display:block}
 }
+@media(min-width:1000px) and (max-width:1279px){#v-team{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 20px}#p-tabelle :is(td,th){padding-inline:4px}#p-tabelle td.pl,#p-tabelle th:first-child{padding-left:10px}#p-tabelle td.pk,#p-tabelle th:last-child{padding-right:12px}#p-tabelle .nou .u{display:none}#p-tabelle td.tm div{gap:6px}}
+@media(min-width:1000px) and (max-width:1149px){#p-tabelle .wide .d{display:none}}
 @media(prefers-reduced-motion:no-preference){.m{transition:background .15s}}
 /* Fahrzeit im Spiel-Fenster */
 .trip{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:10px 12px;margin-top:12px;font-size:14px;line-height:1.35;text-align:center}
@@ -533,7 +553,7 @@ body.has-a2hs .toast{bottom:calc(var(--floor) + 76px)}
   <div class="ov-c"><div class="sec">Tabellenplätze</div><div class="ovt" id="ov-tab"></div><div class="sec">Offizielle Seiten</div><div class="offs" id="ov-off"></div></div>
  </section>
  <section id="v-alle" hidden>
-  <div class="hintbox">Tippe auf <svg aria-hidden="true"><use href="#ic-star-o"/></svg>, um eine Mannschaft zu deinen Favoriten hinzuzufügen. Favoriten stehen oben in der Leiste und bleiben auch nach Updates erhalten.</div>
+  <div class="hintbox">Tippe auf <svg aria-hidden="true"><use href="#ic-star-o"/></svg>, um eine Mannschaft zu deinen Favoriten hinzuzufügen. Favoriten stehen unter „Teams“ oben in der Leiste und bleiben auch nach Updates erhalten.</div>
   <div id="alle-list"></div>
  </section>
  <section id="v-team" hidden>
@@ -550,7 +570,7 @@ body.has-a2hs .toast{bottom:calc(var(--floor) + 76px)}
    <a class="offi" id="off-spiele" target="_blank" rel="noopener" hidden></a>
   </div>
   <div id="p-tabelle">
-   <div class="sec" id="tabtitle">Tabelle</div>
+   <div class="sec tabk"><span id="tabtitle">Tabelle</span><small id="tabstand"></small></div>
    <div class="card" style="overflow-x:auto"><table><thead id="thead"></thead><tbody id="tab"></tbody></table></div>
    <a class="offi" id="off-tab" target="_blank" rel="noopener" hidden></a>
    <p class="note" id="tabnote"></p>
@@ -558,9 +578,10 @@ body.has-a2hs .toast{bottom:calc(var(--floor) + 76px)}
  </section>
  <section id="v-einst" hidden>
   <div class="sec" style="margin-top:6px">App</div>
+  <button class="card mz inst" id="inst" type="button"><svg aria-hidden="true"><use href="#ic-addhome"/></svg><span class="pl"><b>Als App speichern</b><small>Mit eigenem Symbol und Mitteilungen, ohne App Store</small></span><span class="cv" aria-hidden="true">›</span></button>
   <div class="card mlist">
-   <button class="mz" id="share" type="button"><svg aria-hidden="true"><use href="#ic-share"/></svg><span class="pl"><b id="share-t">Teilen / als App speichern</b><small>Link weitergeben oder auf den Startbildschirm</small></span><span class="cv" aria-hidden="true">›</span></button>
-   <button class="mz" id="intro2" type="button"><svg aria-hidden="true"><use href="#ic-star-o"/></svg><span class="pl"><b>Kurzanleitung</b><small>Favoriten und Bedienung</small></span><span class="cv" aria-hidden="true">›</span></button>
+   <button class="mz" id="share" type="button"><svg aria-hidden="true"><use href="#ic-share"/></svg><span class="pl"><b>App teilen</b><small>Link an andere weitergeben</small></span><span class="cv" aria-hidden="true">›</span></button>
+   <button class="mz" id="intro2" type="button"><svg aria-hidden="true"><use href="#ic-star-o"/></svg><span class="pl"><b>Kurzanleitung</b><small>So bedienst du die App</small></span><span class="cv" aria-hidden="true">›</span></button>
   </div>
   <div class="sec">Einstellungen</div>
   <div class="card mlist">
@@ -620,13 +641,8 @@ body.has-a2hs .toast{bottom:calc(var(--floor) + 76px)}
 </div>
 <dialog id="idlg" aria-labelledby="i-title">
  <div class="rs" tabindex="-1" autofocus style="outline:none">
-  <div class="shd"><img src="apple-touch-icon.png" alt=""><div><b id="i-title">Willkommen bei ESV Handball</b><small>Die Handball-App der Eickener SpVg und der JSG</small></div></div>
-  <ul class="feat">
-   <li><svg aria-hidden="true"><use href="#ic-star"/></svg><span><b>Alle Mannschaften</b> von den Herren bis zur F-Jugend – Lieblingsteams per Stern als Favorit, sie stehen dann unter „Teams“ oben in der Leiste.</span></li>
-   <li><svg aria-hidden="true"><use href="#ic-route"/></svg><span><b>Nächste Spiele</b> mit Anwurf, Halle und Route zur Halle.</span></li>
-   <li><svg aria-hidden="true"><use href="#ic-list"/></svg><span><b>Ergebnisse, Spielberichte und Tabellen</b> – nach jedem Spiel automatisch aktuell.</span></li>
-   <li><svg aria-hidden="true"><use href="#ic-car"/></svg><span><b>Fahrzeit zur Halle</b> – unter <svg class="i" aria-hidden="true" style="width:16px;height:16px;margin:0 1px;vertical-align:-3px;color:inherit"><use href="#ic-gear"/></svg> Mehr den Wohnort festlegen, dann siehst du bei jedem Spiel Entfernung und Fahrzeit.</span></li>
-  </ul>
+  <div class="shd"><img src="apple-touch-icon.png" alt=""><div><b id="i-title"></b><small id="i-sub"></small></div></div>
+  <ul class="feat" id="i-feat"></ul>
   <div id="i-install"></div>
   <div class="rbtns" id="i-btns"></div>
  </div>
@@ -642,16 +658,6 @@ body.has-a2hs .toast{bottom:calc(var(--floor) + 76px)}
   <div class="rbtns">
    <button class="rbtn dark" id="n-set" type="button"><svg aria-hidden="true"><use href="#ic-gear"/></svg>Wohnort festlegen</button>
    <button class="rbtn ghost" id="n-ok" type="button">Später</button>
-  </div>
- </div>
-</dialog>
-<dialog id="sdlg" aria-labelledby="s-title">
- <div class="rs">
-  <div class="shd"><img src="apple-touch-icon.png" alt=""><div><b id="s-title">ESV Handball</b><small>Teilen oder als App speichern</small></div></div>
-  <div class="rbtns">
-   <button class="rbtn dark" id="s-share" type="button"><svg aria-hidden="true"><use href="#ic-share"/></svg>Link teilen</button>
-   <button class="rbtn dark" id="s-home" type="button"><svg aria-hidden="true"><use href="#ic-addhome"/></svg>Zum Home-Bildschirm hinzufügen</button>
-   <button class="rbtn ghost" id="s-x" type="button">Abbrechen</button>
   </div>
  </div>
 </dialog>
@@ -685,7 +691,7 @@ body.has-a2hs .toast{bottom:calc(var(--floor) + 76px)}
 {
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const BUILD = '20261226181558';
+const BUILD = '20261226193208';
 let TEAMS = [], TBY = {}, IDX = null;
 let FAV = [];
 try { FAV = JSON.parse(localStorage.getItem('hbt-fav') || '[]'); if (!Array.isArray(FAV)) FAV = []; } catch (e) { FAV = []; }
@@ -841,6 +847,11 @@ function dlgTitle(g) {
   $('dlg-title').innerHTML = '<div class="tt"><span class="dot" style="background:' + T.dot + '"></span>' + esc(T.label) + '</div><small>' + esc((D.liga || '') + ' · ' + longDate(d) + (g.zeit ? ' · ' + g.zeit + ' Uhr' : '')) + '</small>';
 }
 
+// Fenster öffnen. Der Browser würde den ersten Knopf auswählen und gelb umranden – stattdessen die Überschrift, ohne Rand
+function zeigeDlg(d) {
+  try { d.showModal(); } catch (e) { d.setAttribute('open', ''); }
+  const t = $(d.getAttribute('aria-labelledby')); if (t) { t.tabIndex = -1; t.focus({preventScroll: true}); }
+}
 function openGame(teamId, nr, opt) {
   use(teamId);
   const g = (D.spiele || []).find(s => String(s.nr) === String(nr));
@@ -914,7 +925,7 @@ function openGame(teamId, nr, opt) {
       '<p class="note" style="margin:10px 0 0">Ergebnis und Spielbericht erscheinen hier nach dem Spiel.</p></div>';
   }
   $('dlg-body').innerHTML = html;
-  const dl = $('dlg'); try { if (!dl.open) dl.showModal(); } catch (e) { dl.setAttribute('open', ''); }
+  const dl = $('dlg'); if (!dl.open) zeigeDlg(dl);
   dl.scrollTop = 0;
   if (tripHall) { fillTrip(tripHall, teamId); spStart(g, opt && opt.meld); }
   if (tickLoad) loadTicker($('tick-card').dataset.url, tickLoad);
@@ -950,6 +961,11 @@ function heroCard(g, now, showTeam) {
 }
 const standTxt = (d, kurz) => { const x = new Date(d.stand); return isNaN(x) ? '–' : kurz ? x.toLocaleString('de-DE', {day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit'}) + ' Uhr' : x.toLocaleString('de-DE', {dateStyle: 'medium', timeStyle: 'short'}) + ' Uhr'; };
 
+// Stand der Daten als [Tag, Uhrzeit]: „heute“ oder das Datum
+function standTag(d) {
+  const x = new Date(d.stand); if (isNaN(x)) return null;
+  return [rel(x) === 'Heute' ? 'heute' : x.toLocaleDateString('de-DE', {day: '2-digit', month: '2-digit'}), x.toLocaleTimeString('de-DE', {hour: '2-digit', minute: '2-digit'})];
+}
 const favTeams = () => FAV.filter(id => TBY[id]).map(id => TBY[id]);
 const starSvg = on => '<svg aria-hidden="true"><use href="#ic-star' + (on ? '' : '-o') + '"/></svg>';
 function teamList() {
@@ -1001,12 +1017,16 @@ function offi(id, l, label) {
 }
 function renderTeam(now) {
   const t = TBY[view]; use(view);
-  if (!D) { $('banner').innerHTML = '<div class="empty">Daten werden geladen …</div>'; $('p-spiele').hidden = true; $('p-tabelle').hidden = true; ensure(view); return; }
+  if (!D) { $('banner').classList.remove('mt'); $('banner').innerHTML = '<div class="empty">Daten werden geladen …</div>'; $('p-spiele').hidden = true; $('p-tabelle').hidden = true; ensure(view); return; }
   const nl = nuLinks(D);
   offi('off-spiele', nl.plan, 'Offizieller Spielplan'); offi('off-tab', nl.tab, 'Offizielle Tabelle');
   const tb = D.tabelle || [], me = tb.find(r => r.team === D.team), s = teamStats(D.team);
-  $('banner').innerHTML =
-    '<div class="facts">' + (me ? '<span>Platz <b>' + esc(me.platz) + '</b> von ' + tb.length + '</span><span><b>' + esc(me.punkte) + '</b> Punkte</span>' : '') + (s.n ? '<span><b>' + s.f + ':' + s.a + '</b> Tore</span>' : '') + '<span>Stand ' + esc(standTxt(D, true)) + '</span></div>';
+  const fact = (k, v) => '<div><small>' + k + '</small><b>' + v + '</b></div>';
+  const mitToren = s.n && (!tb.length || tb.some(r => r.tore));  // E- und F-Jugend: nur Punkte, dort stehen stattdessen die Spiele
+  const st = standTag(D);
+  const facts = (me ? fact('Platz', esc(me.platz) + '. <i>von ' + tb.length + '</i>') + fact('Punkte', esc(me.punkte)) + (mitToren ? '' : fact('Spiele', esc(me.spiele))) : '') + (mitToren ? fact('Tore', s.f + ':' + s.a) : '') + (st ? fact('Stand ' + st[0], st[1]) : '');
+  $('banner').classList.toggle('mt', !!me); $('tabstand').textContent = st ? 'Stand ' + st[0] + ', ' + st[1] + ' Uhr' : '';
+  $('banner').innerHTML = '<div class="facts">' + facts + '</div>';
   $('s-spiele').setAttribute('aria-selected', String(sub === 'spiele')); $('s-tabelle').setAttribute('aria-selected', String(sub === 'tabelle'));
   $('p-spiele').hidden = sub !== 'spiele'; $('p-tabelle').hidden = sub !== 'tabelle';
   const gs = sorted(), next = gs.find(g => isMe(g) && offen(g, now) && g.datum);
@@ -1166,7 +1186,7 @@ function openRoute(teamId, hallId) {
   $('r-google').href = groute(h);
   const c = $('r-copy'); c.textContent = 'Adresse kopieren'; c.classList.remove('ok');
   const dl = $('rdlg');
-  try { dl.showModal(); } catch (e) { dl.setAttribute('open', ''); }
+  zeigeDlg(dl);
 }
 function closeRoute() { const dl = $('rdlg'); try { dl.close(); } catch (e) { dl.removeAttribute('open'); } }
 async function copyAddr() {
@@ -1253,7 +1273,6 @@ async function fillTrip(hallId, teamId) {
 function goSet(id) { go('einst'); const d = $(id); d.open = true; d.scrollIntoView({block: 'start'}); }
 function renderEinst() {
   renderInfos();
-  $('share-t').textContent = installed() ? 'App teilen' : 'Teilen / als App speichern';
   $('home-st').textContent = HOME ? HOME.label : 'Für Entfernung und Fahrzeit';
   $('stand-st').textContent = IDX ? 'Zuletzt geprüft: ' + standTxt(IDX, true) : 'Woher die Daten kommen';
   renderPush();
@@ -1833,7 +1852,7 @@ async function openLink(t, g, l) {
   if (!(await wait(() => TBY[t]))) return;
   if (view !== t) go(t); else ensure(t);
   if (!g || !(await wait(() => TD[t]))) return;
-  ['idlg', 'ndlg', 'sdlg', 'adlg', 'rdlg'].forEach(id => { if ($(id).open) closeDlgId(id); });
+  ['idlg', 'ndlg', 'adlg', 'rdlg'].forEach(id => { if ($(id).open) closeDlgId(id); });
   if ($('dlg').open) closeDlg();
   openGame(t, g, l ? {ticker: true, link: true} : undefined);
   if (l && $('tick-card')) $('tick-card').scrollIntoView({block: 'start'});
@@ -1862,11 +1881,11 @@ const IN_APP = /FBAN|FBAV|FB_IAB|Instagram|LinkedInApp|Snapchat|Line\/|GSA\/|Tik
 const standalone = () => { try { return matchMedia('(display-mode: standalone)').matches || navigator.standalone === true; } catch (e) { return false; } };
 let installEvt = null, installBusy = false, installedHere = false;
 const installed = () => standalone() || installedHere;
-const installLabel = () => installEvt || (!IS_IOS && !IN_APP) ? 'App installieren' : 'Zum Home-Bildschirm hinzufügen';
+const installLabel = () => installEvt || (!IS_IOS && !IN_APP) ? 'App installieren' : 'Als App speichern';
 const installButton = (id, label) => '<button class="rbtn dark" id="' + id + '" type="button"><svg aria-hidden="true"><use href="#ic-addhome"/></svg>' + label + '</button>';
 function updateInstallUI() {
   const ready = !!installEvt && !installed();
-  $('s-home').lastChild.textContent = installLabel();
+  $('inst').querySelector('b').textContent = installLabel(); $('inst').hidden = installed();
   $('a2hs').querySelector('small').textContent = 'ESV-Symbol auf den ' + (IS_ANDROID ? 'Startbildschirm' : 'Home-Bildschirm');
   $('a2-go').textContent = IS_ANDROID && (!IN_APP || ready) ? 'Installieren' : 'Hinzufügen';
   if ($('idlg').open && (!IS_ANDROID || IN_APP || installed())) {
@@ -1879,7 +1898,6 @@ function updateInstallUI() {
   }
   if (installed()) {
     hideStrip();
-    if ($('sdlg').open) closeDlgId('sdlg');
   }
 }
 function markInstalled() {
@@ -1903,13 +1921,13 @@ window.addEventListener('beforeinstallprompt', e => {
 window.addEventListener('appinstalled', () => { track('App installiert'); markInstalled(); });
 function setPref(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
 function getPref(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
-function openDlg(id) { const d = $(id); try { d.showModal(); } catch (e) { d.setAttribute('open', ''); } }
+function openDlg(id) { zeigeDlg($(id)); }
 function closeDlgId(id) { const d = $(id); try { d.close(); } catch (e) { d.removeAttribute('open'); } }
 const K = (ic, t) => '<span class="k">' + (ic ? '<svg aria-hidden="true"><use href="#' + ic + '"/></svg>' : '') + (t ? esc(t) : '') + '</span>';
 function steps(list) { return list.map((x, i) => '<li><i>' + (i + 1) + '</i><span>' + x + '</span></li>').join(''); }
 async function addHome() {
   if (installBusy || installed()) return;
-  for (const id of ['sdlg', 'idlg', 'adlg']) if ($(id).open) closeDlgId(id);
+  for (const id of ['idlg', 'adlg']) if ($(id).open) closeDlgId(id);
   if (!installEvt) { showGuide(); return; }
   // Der Browser erlaubt pro Ereignis nur einen Aufruf direkt aus dem Tipp.
   const request = installEvt;
@@ -1951,7 +1969,7 @@ function guideData(force) {
     }
     st.push('Scrolle nach unten. Tippe auf ' + K('ic-addhome') + ' <b>„Zu Home-Bildschirm hinzufügen“</b>.',
       'Schalte <b>„Als Web-App öffnen“</b> ein, falls sichtbar. Tippe auf <b>„Hinzufügen“</b>.');
-    help = '<details class="other"><summary>Der Eintrag fehlt?</summary><ol class="steps">' + steps([
+    help = '<details class="other"><summary>„Zu Home-Bildschirm“ ist nicht da?</summary><ol class="steps">' + steps([
       'Scrolle im Teilen-Menü ganz nach unten und tippe auf <b>„Aktionen bearbeiten“</b>.',
       'Füge <b>„Zu Home-Bildschirm hinzufügen“</b> hinzu. Fehlt die Option auch dort, öffne den Link direkt in Safari.'
     ]) + '</ol></details>';
@@ -1976,7 +1994,7 @@ function guideData(force) {
 function highlightSteps(container) {
   if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const accent = getComputedStyle(document.documentElement).getPropertyValue('--acc').trim();
-  container.querySelectorAll(':scope > .steps > li').forEach((row, i) => {
+  container.querySelectorAll(':scope > .steps > li, .ibox > .steps > li').forEach((row, i) => {
     const target = row.querySelector('.k') || row.querySelector('i');
     if (target && target.animate && target.textContent !== '✓') {
       target.animate([{}, {backgroundColor: accent, transform: 'scale(1.13)'}, {}],
@@ -1991,7 +2009,7 @@ function showGuide() {
   $('a-title').textContent = IS_IOS ? 'Zum Home-Bildschirm hinzufügen' : 'App installieren';
   $('a-sub').textContent = sub;
   $('a-steps').innerHTML = steps(st) + (st.length > 1 ? '<li><i>✓</i><span>' + done + '</span></li>' : '');
-  $('a-btns').innerHTML = help + btns + '<button class="rbtn dark" id="a-ok" type="button">Verstanden</button>';
+  $('a-btns').innerHTML = help + btns + '<button class="rbtn dark" id="a-ok" type="button">Alles klar</button>';
   const ar = $('a-arrow'); ar.setAttribute('class', 'a2arrow ' + arrow);
   ar.style.display = arrow && !matchMedia('(prefers-reduced-motion: reduce)').matches ? 'block' : 'none';
   $('adlg').classList.toggle('mid', arrow === 'br');
@@ -2001,18 +2019,33 @@ function showGuide() {
   if ((arrow === 'br' && innerHeight - rect.bottom < 70) || (arrow === 'tr' && rect.top < 70)) ar.style.display = 'none';
   highlightSteps($('a-steps').parentElement);
 }
+// Dasselbe Fenster für das Willkommen beim ersten Besuch und für die Kurzanleitung unter „Mehr“
+let hilfe = false;
+const WILLKOMMEN = [
+  ['star', '<b>Alle Mannschaften</b> von den Herren bis zur <span style="white-space:nowrap">F-Jugend</span>'],
+  ['list', '<b>Spiele, Ergebnisse, Tabellen</b> und Live-Ticker'],
+  ['bell', '<b>Mitteilungen</b> bei Anpfiff, Endstand und Abfahrt'],
+  ['car', '<b>Fahrzeit und Route</b> zur Halle']];
+const ANLEITUNG = [
+  ['star', '<b>Favoriten:</b> Unter „Teams“ ganz rechts auf „Favoriten“ tippen, dann auf den Stern deiner Mannschaften.'],
+  ['home', '<b>Start:</b> Nächste Spiele, letzte Ergebnisse und Tabellenplätze deiner Favoriten.'],
+  ['list', '<b>Teams:</b> Oben die Mannschaft wählen, darunter stehen Spiele und Tabelle.'],
+  ['route', '<b>Spiel antippen:</b> Halle, Route und Formcheck, während des Spiels der Live-Ticker, danach Ergebnis und Spielbericht.'],
+  ['bell', '<b>Mitteilungen:</b> Unter „Mehr“ für ganze Mannschaften, im Spielfenster nur für dieses eine Spiel.'],
+  ['car', '<b>Abfahrt:</b> Unter „Mehr“ den Wohnort eintragen, dann „Abfahrt“ einschalten und euer Treffen einstellen. 10 Minuten vor dem Losfahren kommt eine Meldung.']];
 function introHtml() {
+  if (hilfe && installed()) return '';
   if (standalone()) return '<p class="okline">✓ Du nutzt ESV Handball bereits als App vom Home-Bildschirm.</p>';
   if (installedHere) return '<p class="okline">Öffne ESV Handball über das App-Symbol.</p>';
   const g = guideData();
   const list = d => '<ol class="steps">' + steps(d.st) + '</ol>';
-  let h = '<h3 class="ih">Als App speichern</h3>';
-  if (!IS_IOS && !IS_ANDROID) h += '<p class="note" style="margin:0 0 10px">Dann startet ESV Handball wie eine richtige App: mit eigenem Symbol auf dem Startbildschirm und im Vollbild ohne Browserleiste.</p>';
+  let h = '<div class="ibox"><div class="ibh">' + icon('addhome') + '<div><h3>Als App speichern</h3><p>' + (IS_IOS ? 'Mit eigenem Symbol, ohne App Store. Mitteilungen gehen auf dem iPhone und iPad nur so.' : 'Mit eigenem Symbol und im Vollbild, ohne App Store.') + '</p></div></div>';
   if (IS_ANDROID && (!IN_APP || installEvt)) {
-    h += '<p class="note" style="margin:0 0 10px">Bestätige die Installation im Browser. Falls keine Abfrage erscheint, zeigen wir dir die Schritte.</p>';
+    h += '<p style="margin:0;font-size:14px">Bestätige die Installation im Browser. Falls keine Abfrage erscheint, zeigen wir dir die Schritte.</p>';
   } else {
     h += '<p style="margin:0 0 6px;font-weight:700;font-size:14px">' + esc(g.sub) + '</p>' + list(g) + g.help;
   }
+  h += '</div>';
   if (IS_IOS) h += '<details class="other"><summary>So geht es auf Android</summary>' + list(guideData('android')) + '</details>';
   else if (IS_ANDROID) h += '<details class="other"><summary>So geht es auf dem iPhone</summary>' + list(guideData('ios')) + '</details>';
   else h += '<details class="other"><summary>So geht es auf dem iPhone</summary>' + list(guideData('ios')) + '</details><details class="other"><summary>So geht es auf Android</summary>' + list(guideData('android')) + '</details>';
@@ -2024,16 +2057,20 @@ function introBtns() {
   return (offer ? installButton('i-inst', 'App installieren') : '') +
     (copy ? '<button class="rbtn" id="a-copy2" type="button">Link kopieren</button>' : '') +
     '<button class="rbtn' + (offer ? '' : ' dark') + '" id="i-ok" type="button">' +
-    (!installed() && (IS_ANDROID || IS_IOS) ? 'Im Browser weiter' : 'Los geht’s') + '</button>';
+    (hilfe ? 'Alles klar' : !installed() && (IS_ANDROID || IS_IOS) ? 'Im Browser weiter' : 'Los geht’s') + '</button>';
 }
-function openIntro() {
+function openIntro(alsHilfe) {
+  hilfe = alsHilfe === true;
+  $('i-title').textContent = hilfe ? 'Kurzanleitung' : 'Willkommen bei ESV Handball';
+  $('i-sub').textContent = hilfe ? 'So bedienst du die App' : 'Die Handball-App der Eickener SpVg und der JSG';
+  $('i-feat').innerHTML = (hilfe ? ANLEITUNG : WILLKOMMEN).map(([i, x]) => '<li><svg aria-hidden="true"><use href="#ic-' + i + '"/></svg><span>' + x + '</span></li>').join('');
   $('i-install').innerHTML = introHtml();
   $('i-btns').innerHTML = introBtns();
   openDlg('idlg');
   $('idlg').scrollTop = 0;
   highlightSteps($('i-install'));
   setPref('hbt-intro1', 'gesehen');
-  track('Einführung gezeigt', {modus: standalone() ? 'Home-Bildschirm' : 'Browser'});
+  track(hilfe ? 'Kurzanleitung gezeigt' : 'Einführung gezeigt', {modus: standalone() ? 'Home-Bildschirm' : 'Browser'});
 }
 function maybeIntro() {
   if (getPref('hbt-intro1')) return false;
@@ -2047,7 +2084,7 @@ function maybeNews() {
   if (getPref('hbt-news-fahrzeit')) return;
   if (HOME) { setPref('hbt-news-fahrzeit', 'gesehen'); return; }  // Wohnort schon festgelegt: kennt die Funktion
   setTimeout(() => {
-    if (getPref('hbt-news-fahrzeit') || ['dlg', 'rdlg', 'idlg', 'sdlg', 'adlg'].some(id => $(id).open)) return;
+    if (getPref('hbt-news-fahrzeit') || ['dlg', 'rdlg', 'idlg', 'adlg'].some(id => $(id).open)) return;
     setPref('hbt-news-fahrzeit', 'gesehen');
     openDlg('ndlg');
     track('Neuigkeit Fahrzeit gezeigt');
@@ -2057,10 +2094,6 @@ function hideStrip() { $('a2hs').hidden = true; document.body.classList.remove('
 function maybeStrip() {
   if (installed() || !(IS_IOS || IS_ANDROID) || getPref('hbt-a2hs')) return;
   setTimeout(() => { if (installed() || getPref('hbt-a2hs') || installBusy) return; $('a2hs').hidden = false; document.body.classList.add('has-a2hs'); }, 1500);
-}
-function shareMenu() {
-  if (installed()) { share(); return; }
-  openDlg('sdlg');
 }
 updateInstallUI();
 async function copyAppLink(button) {
@@ -2158,10 +2191,8 @@ $('dlg').addEventListener('click', e => { if (e.target === $('dlg')) closeDlg();
 $('dlg').addEventListener('close', () => { if (chartRO) { chartRO.disconnect(); chartRO = null; } DLG = null; if (liveDirty) { liveDirty = false; render(); } });
 $('f-me').addEventListener('click', () => setFilter(true));
 $('f-all').addEventListener('click', () => setFilter(false));
-$('share').addEventListener('click', shareMenu);
-$('s-share').addEventListener('click', () => { closeDlgId('sdlg'); share(); });
-$('s-home').addEventListener('click', addHome);
-$('s-x').addEventListener('click', () => closeDlgId('sdlg'));
+$('share').addEventListener('click', share);
+$('inst').addEventListener('click', addHome);
 $('a2-go').addEventListener('click', addHome);
 $('a2-no').addEventListener('click', () => { setPref('hbt-a2hs', 'ausgeblendet'); hideStrip(); });
 $('adlg').addEventListener('click', e => {
@@ -2169,14 +2200,13 @@ $('adlg').addEventListener('click', e => {
   if (e.target.closest('#a-inst')) { addHome(); return; }
   if (e.target.id === 'a-copy') copyAppLink(e.target);
 });
-$('sdlg').addEventListener('click', e => { if (e.target === $('sdlg')) closeDlgId('sdlg'); });
 $('idlg').addEventListener('click', e => {
   if (e.target === $('idlg') || e.target.closest('#i-ok')) { closeDlgId('idlg'); return; }
   if (e.target.closest('#i-inst')) { track('Einführung: installieren'); addHome(); return; }
   const c = e.target.closest('#a-copy2');
   if (c) copyAppLink(c);
 });
-$('intro2').addEventListener('click', openIntro);
+$('intro2').addEventListener('click', () => openIntro(true));
 $('ndlg').addEventListener('click', e => {
   if (e.target.closest('#n-set')) { track('Neuigkeit Fahrzeit: Wohnort festlegen'); closeDlgId('ndlg'); goSet('set-home'); return; }
   if (e.target === $('ndlg') || e.target.closest('#n-ok')) closeDlgId('ndlg');
