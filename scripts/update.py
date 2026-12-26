@@ -258,6 +258,17 @@ def parse_table(html):
     return rows
 
 
+def team_page(html, team):
+    """Offizielle Seite der Mannschaft bei nuLiga: alle ihre Termine mit Uhrzeit und Halle. Der Link steht
+    in der Tabelle hinter dem Mannschaftsnamen. Leer, wenn er fehlt – dann nennt der Kalender den Spielplan der Staffel."""
+    from html import unescape
+    for m in re.finditer(r'<a\b[^>]*teamPortrait\?teamtable=(\d+)[^>]*>(.*?)</a>', html, re.S):
+        name = re.sub(r'\s+', ' ', unescape(re.sub(r'<[^>]+>', ' ', m.group(2)))).strip()
+        if name == team:
+            return f'{BASE}teamPortrait?teamtable={m.group(1)}'
+    return ''
+
+
 # ---------------------------------------------------------------- Halle
 def parse_court(html):
     s = soup_of(html)
@@ -603,6 +614,7 @@ def update_team(c, D, now, pool):
     points_only = not any('tore' in r for r in tabelle)
     N = dict(D)
     N['team'] = team
+    N['teamSeite'] = team_page(fetch(f'{BASE}groupPage?{url_q}'), team)   # schon geladen, kein weiterer Abruf
     hallen = dict(D.get('hallen', {}))
     fetched = 0
     neu_erg, neu_ber = [], []

@@ -46,6 +46,8 @@ function kalender(c, D) {
     'NAME:' + text('ESV ' + name), 'X-WR-CALNAME:' + text('ESV ' + name), 'X-WR-TIMEZONE:Europe/Berlin',
     'REFRESH-INTERVAL;VALUE=DURATION:PT4H', 'X-PUBLISHED-TTL:PT4H'];
   if (/^#[0-9a-f]{6}$/i.test(c.dot || '')) z.push('X-APPLE-CALENDAR-COLOR:' + c.dot);
+  // Offizielle Seite der Mannschaft bei nuLiga, ersatzweise der Spielplan der Staffel
+  const seite = [D.teamSeite, ...(D.links || []).map(l => l.url).filter(u => /displayDetail=meetings/.test(u))].find(u => /^https:\/\/hvnb-handball\.liga\.nu\/\S+$/.test(u || '')) || '';
   let n = 0;
   for (const g of D.spiele || []) {
     if (g.heim !== D.team && g.gast !== D.team) continue;
@@ -60,14 +62,16 @@ function kalender(c, D) {
       const tag = new Date(g.datum + 'T00:00:00Z'), kurz = d => d.getUTCFullYear() + zwei(d.getUTCMonth() + 1) + zwei(d.getUTCDate());
       z.push('DTSTART;VALUE=DATE:' + kurz(tag), 'DTEND;VALUE=DATE:' + kurz(new Date(+tag + 864e5)), 'TRANSP:TRANSPARENT');
     }
-    // Ergebnis steht immer als Heim:Gast, deshalb dazuschreiben, wie es für uns ausging
+    // „Anwurf Heimspiel m. B-Jugend: ESV – TuS Haren II“, nach dem Spiel „Heimspiel m. B-Jugend: ESV – TuS Haren II 28:25 (gewonnen)“
+    // Eigene Mannschaften heißen im Kalender immer „ESV“, auch die der JSG Eicken-Buer-Oldendorf (Wunsch von Edgar)
+    const art = heim ? 'Heimspiel' : 'Auswärtsspiel', wir = 'ESV', paar = heim ? wir + ' – ' + g.gast : g.heim + ' – ' + wir;
     const [a, b] = fertig ? g.ergebnis.split(':').map(Number) : [], aus = a === b ? 'unentschieden' : (a > b) === heim ? 'gewonnen' : 'verloren';
-    z.push('SUMMARY:' + text((fertig || !zeit ? '' : 'Anwurf ') + name + ': ' + (fertig ? g.ergebnis + ' ' + aus + (heim ? ' gegen ' : ' bei ') : heim ? 'Heim gegen ' : 'bei ') + (heim ? g.gast : g.heim) + (zeit || fertig ? '' : ' (Uhrzeit offen)')));
+    z.push('SUMMARY:' + text((zeit && !fertig ? 'Anwurf ' : '') + art + ' ' + name + ': ' + paar + (fertig ? ' ' + g.ergebnis + ' (' + aus + ')' : zeit ? '' : ' (Uhrzeit offen)')));
     const wo = [h.name, h.adresse].filter(Boolean).join(', ');
     if (wo) z.push('LOCATION:' + text(wo));
-    z.push('DESCRIPTION:' + text([g.heim + ' – ' + g.gast + (fertig ? ' ' + g.ergebnis : ''), D.liga, zeit ? 'Anwurf: ' + g.zeit + ' Uhr' : fertig ? '' : 'Die Anwurfzeit steht noch nicht fest.',
-      '', 'Angaben von nuLiga, kurzfristige Änderungen sind möglich.', APP + '?t=' + c.id + '&g=' + g.nr].filter((x, i) => x || i === 3).join('\n')),
-      'URL:' + APP + '?t=' + c.id + '&g=' + g.nr, 'END:VEVENT');
+    z.push('DESCRIPTION:' + text([art + ': ' + paar + (fertig ? ' ' + g.ergebnis : ''), D.liga, zeit ? 'Anwurf: ' + g.zeit + ' Uhr' : fertig ? '' : 'Die Anwurfzeit steht noch nicht fest.',
+      '', 'Kurzfristige Änderungen sind möglich.' + (seite ? ' Offizieller Termin und Spielort bei nuLiga:' : ' Angaben von nuLiga.'), seite].filter((x, i) => x || i === 3).join('\n')),
+      'END:VEVENT');   // die Adresse der App bewusst nicht nennen (Wunsch von Edgar)
     n++;
   }
   z.push('END:VCALENDAR');
