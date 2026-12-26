@@ -22,7 +22,7 @@ ok('nachts bis 8 Uhr warten', tagsueber(zeitpunkt('2027-01-09', '04:23')) === ze
 
 // ---------- Geräte: entschlüsseln wie ein Browser
 const u64 = b => Buffer.from(b).toString('base64url');
-const geraete = {}, post = [], neue = [], NEUE = new Set(['einz', 'fahr', 'beid', 'umgest', 'aus', 'spaet']);   // neue: Geräte mit einzelnen Spielen
+const geraete = {}, post = [], neue = [], NEUE = new Set(['einz', 'fahr', 'beid', 'umgest', 'aus', 'spaet', 'wahl', 'still']);   // neue: Geräte mit einzelnen Spielen
 function geraet(name) {
   const ecdh = crypto.createECDH('prime256v1'); ecdh.generateKeys();
   const auth = crypto.randomBytes(16), endpoint = 'https://web.push.apple.com/' + name;
@@ -123,6 +123,10 @@ const titel = n => neue.filter(x => x.an === n).map(x => uhr(x.t).slice(-8, -3) 
 await spiel(einz, [], ['erg'], [['mB', 39, 1, null, null], ['mB', '45', 1, null, null]]);
 await spiel(fahr, [], ['erg'], [['mB', '39', 0, 60, 36]]);
 await spiel(beid, ['mF'], ['vor'], [['herren3', '60', 1, 45, 25], ['mB', '45', 0, 60, 30]]);
+// Mannschaft ganz an, aber zu mB 39 nur Anpfiff und Abfahrt bzw. gar nichts; zu mB 45 nur „verlegt“
+const wahl = geraet('wahl'), still = geraet('still'), ALLE = ['erg', 'hz', 'an', 'vor', 'neu'];
+await spiel(wahl, ['mB'], ALLE, [['mB', '39', ['an', 'quatsch'], 45, 10], ['mB', '45', ['neu'], null, null]]);
+await spiel(still, ['mB', 'herren3'], ALLE, [['mB', '39', [], null, null], ['mB', '45', [], null, null], ['herren3', '60', 0, 30, 20]]);
 const murks = await spiel(aus, [], ['erg'], [['mB', '1', 0, null, 5], ['<x>', '1', 1], 'x', ['mB', '2', 0, 999, 5], [['a'], '3', 1]]);
 ok('unsinnige Spiele werden verworfen, leeres Abo nicht gespeichert', !murks.teams.length && !murks.spiele && ![...kvm.values()].some(x => x.v.includes('/aus"')), murks);
 
@@ -184,6 +188,8 @@ ok('nur dieses Spiel: verlegt, Erinnerung, Anpfiff, Halbzeit, Endstand', titel('
 const f1 = neue.filter(x => x.an === 'fahr');
 ok('Abfahrt: genau einmal, 10 Minuten vorher, mit Treffen und Anpfiff', f1.length === 1 && titel('fahr')[0] === '13:44 Männl. B · Abfahrt 13:54' && f1[0].body === 'gegen TuS Haren II\nTreffen 14:30, Anpfiff 15:30' && f1[0].art === 'ab' && f1[0].eilig === 'high' && /t=mB&g=39$/.test(f1[0].url), f1);
 ok('Spiel und Abfahrt zusammen, dazu die Mannschaft mF nur mit Erinnerung', titel('beid')[0] === '18:00 🤾 Morgen 2 Spiele' && titel('beid')[1] === '11:40 3. Herren · Abfahrt 11:50' && titel('beid').length === 5, titel('beid'));
+ok('eigene Auswahl für ein Spiel gilt statt der Mannschaft', titel('wahl').join('|').replace(/ (So\. )?24\.01\., 14:00/, '') === '08:00 📅 Verlegt:|14:25 Männl. B · Abfahrt 14:35|15:30 🔴 Jetzt live', titel('wahl'));
+ok('ein Spiel ganz aus, das andere wie die Mannschaft und mit Abfahrt', titel('still').length === 5 && titel('still').join('|').startsWith('18:00 🤾 Morgen 13:00 auswärts|12:00 3. Herren · Abfahrt 12:10|13:05 🔴 Jetzt live'), titel('still'));
 
 // ---------- Später kommt das amtliche Ergebnis über die GitHub-Automatik
 post.length = 0;

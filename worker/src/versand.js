@@ -24,12 +24,14 @@ export const VOR_ABFAHRT = 10;   // Minuten, die die Meldung vor der Abfahrt kom
 // Wer noch nichts ausgewählt hat (Anmeldung vor den neuen Arten), bekommt nur Ergebnisse
 export const will = (s, art) => Array.isArray(s.n) ? s.n.includes(art) : art === 'erg';
 
-// Einzelne Spiele eines Geräts: g = [[Mannschaft, Spielnummer, alle Meldungen 1/0, Treffen, Fahrt], …] (Minuten oder null)
+// Einzelne Spiele eines Geräts: g = [[Mannschaft, Spielnummer, Arten, Treffen, Fahrt], …] (Minuten oder null).
+// Arten: Liste = genau diese (statt der Auswahl für die Mannschaft), 1 = alle, 0 = wie die Mannschaft
 const einzeln = (s, team, nr) => (s.g || []).find(x => x[0] === team && x[1] === String(nr));
-// Will dieses Gerät diese Meldung – über die Mannschaft oder nur für dieses Spiel?
+// Will dieses Gerät diese Meldung?
 export function passt(s, art, e) {
-  if (s.t.includes(e.team) && will(s, art)) return true;
-  return [e.nr, ...(e.nrs || [])].some(nr => (einzeln(s, e.team, nr) || [])[2]);
+  const eigen = nr => { const x = einzeln(s, e.team, nr); return x && x[2] ? x[2] === 1 || x[2].includes(art) : null; };
+  const allgemein = s.t.includes(e.team) && will(s, art);
+  return e.nrs ? allgemein || e.nrs.some(eigen) : eigen(e.nr) ?? allgemein;
 }
 
 export async function listSubs(env) {

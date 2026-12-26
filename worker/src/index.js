@@ -6,7 +6,7 @@
 //   GET  /push/key                       → {key}            öffentlicher Schlüssel für Mitteilungen
 //   POST /push/subscribe {sub, teams, arten, spiele} → Mitteilungen für diese Mannschaften und einzelne Spiele
 //                                          (alles leer = abmelden), arten: erg, hz, an, vor, neu (siehe versand.js),
-//                                          spiele: [[Mannschaft, Spielnummer, 1/0, Treffen, Fahrt], …] in Minuten
+//                                          spiele: [[Mannschaft, Spielnummer, Arten, Treffen, Fahrt], …], Zeiten in Minuten
 //   POST /push/unsubscribe {endpoint}    → abmelden
 //   POST /push/test {endpoint, liste?}   → Test-Mitteilungen an genau dieses Gerät
 //                                          (die App schickt je eingeschalteter Art ein Beispiel mit)
@@ -170,16 +170,16 @@ function cleanTeams(t) {
   return [...new Set(t.filter(x => typeof x === 'string' && /^[A-Za-z0-9]{1,16}$/.test(x)))].slice(0, 30);
 }
 
-// Einzelne Spiele: [Mannschaft, Spielnummer, alle Meldungen 1/0, Treffen vor dem Anpfiff, Fahrt] – Minuten oder null
+// Einzelne Spiele: [Mannschaft, Spielnummer, eigene Arten oder 0 = wie die Mannschaft, Treffen vor dem Anpfiff, Fahrt] – Minuten oder null
 function cleanSpiele(l) {
   const min = x => Number.isInteger(x) && x >= 0 && x <= 240 ? x : null, da = new Set(), out = [];
-  for (const x of Array.isArray(l) ? l.slice(0, 40) : []) {
+  for (const x of Array.isArray(l) ? l.slice(0, 60) : []) {
     if (!Array.isArray(x) || typeof x[0] !== 'string' || !/^[A-Za-z0-9]{1,16}$/.test(x[0]) || !/^[A-Za-z0-9-]{1,24}$/.test(String(x[1])) || da.has(x[0] + ':' + x[1])) continue;
-    const treff = min(x[3]), fahrt = treff == null ? null : min(x[4]);
-    if (!x[2] && treff == null) continue;
-    da.add(x[0] + ':' + x[1]); out.push([x[0], String(x[1]), x[2] ? 1 : 0, treff, fahrt]);
+    const n = Array.isArray(x[2]) ? ARTEN.filter(a => x[2].includes(a)) : x[2] ? 1 : 0, treff = min(x[3]), fahrt = treff == null ? null : min(x[4]);
+    if (!n && treff == null) continue;
+    da.add(x[0] + ':' + x[1]); out.push([x[0], String(x[1]), n, treff, fahrt]);
   }
-  return out.slice(0, 20);
+  return out;
 }
 
 async function subKey(endpoint) {
@@ -197,7 +197,7 @@ async function pushKey(env) {
 
 async function subscribe(req, env) {
   needKv(env);
-  const b = await readJson(req, 4000);
+  const b = await readJson(req, 8000);
   const s = cleanSub(b.sub);
   if (!s) throw new Fehler(400, 'abo');
   const k = await subKey(s.e);
