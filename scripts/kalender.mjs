@@ -40,6 +40,9 @@ function falten(zeile) {
   return aus;
 }
 
+// Auch der Gegner kann eine eigene Mannschaft sein, z. B. 2. gegen 3. Herren in derselben Staffel
+const esv = (n, c) => { const t = c.team === n ? c : teams.find(x => x.team === n && x.group === c.group); return t ? 'ESV ' + kurzname(t) : n; };
+
 function kalender(c, D) {
   const name = kurzname(c), stand = utc(new Date(D.stand || Date.now())), hz = D.halbzeitMin || c.hz || 30;
   const z = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//ESV Handball//Spielplan//DE', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH',
@@ -62,11 +65,11 @@ function kalender(c, D) {
       const tag = new Date(g.datum + 'T00:00:00Z'), kurz = d => d.getUTCFullYear() + zwei(d.getUTCMonth() + 1) + zwei(d.getUTCDate());
       z.push('DTSTART;VALUE=DATE:' + kurz(tag), 'DTEND;VALUE=DATE:' + kurz(new Date(+tag + 864e5)), 'TRANSP:TRANSPARENT');
     }
-    // „Anwurf Heimspiel m. B-Jugend: ESV – TuS Haren II“, nach dem Spiel „Heimspiel m. B-Jugend: ESV – TuS Haren II 28:25 (gewonnen)“
-    // Eigene Mannschaften heißen im Kalender immer „ESV“, auch die der JSG Eicken-Buer-Oldendorf (Wunsch von Edgar)
-    const art = heim ? 'Heimspiel' : 'Auswärtsspiel', wir = 'ESV', paar = heim ? wir + ' – ' + g.gast : g.heim + ' – ' + wir;
+    // „Anwurf Heimspiel: ESV m. B-Jugend – TuS Haren II“, nach dem Spiel „Heimspiel: ESV m. B-Jugend – TuS Haren II 28:25 (gewonnen)“
+    // Eigene Mannschaften heißen im Kalender immer „ESV“ mit Mannschaft, auch die der JSG Eicken-Buer-Oldendorf (Wunsch von Edgar)
+    const art = heim ? 'Heimspiel' : 'Auswärtsspiel', paar = [g.heim, g.gast].map(n => esv(n, c)).join(' – ');
     const [a, b] = fertig ? g.ergebnis.split(':').map(Number) : [], aus = a === b ? 'unentschieden' : (a > b) === heim ? 'gewonnen' : 'verloren';
-    z.push('SUMMARY:' + text((zeit && !fertig ? 'Anwurf ' : '') + art + ' ' + name + ': ' + paar + (fertig ? ' ' + g.ergebnis + ' (' + aus + ')' : zeit ? '' : ' (Uhrzeit offen)')));
+    z.push('SUMMARY:' + text((zeit && !fertig ? 'Anwurf ' : '') + art + ': ' + paar + (fertig ? ' ' + g.ergebnis + ' (' + aus + ')' : zeit ? '' : ' (Uhrzeit offen)')));
     const wo = [h.name, h.adresse].filter(Boolean).join(', ');
     if (wo) z.push('LOCATION:' + text(wo));
     z.push('DESCRIPTION:' + text([art + ': ' + paar + (fertig ? ' ' + g.ergebnis : ''), D.liga, zeit ? 'Anwurf: ' + g.zeit + ' Uhr' : fertig ? '' : 'Die Anwurfzeit steht noch nicht fest.',

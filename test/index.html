@@ -707,7 +707,7 @@ body.has-a2hs .toast{bottom:calc(var(--floor) + 76px)}
 {
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const BUILD = '20261226212619';
+const BUILD = '20261226214341';
 let TEAMS = [], TBY = {}, IDX = null;
 let FAV = [];
 try { FAV = JSON.parse(localStorage.getItem('hbt-fav') || '[]'); if (!Array.isArray(FAV)) FAV = []; } catch (e) { FAV = []; }
@@ -1894,9 +1894,11 @@ async function kalKopie(b) {
 // Ein Spiel als Termin bei Google Kalender vorausfüllen; auf dem iPhone übernimmt das Abo diese Aufgabe
 function kalSpiel(g) {
   if (IS_IOS || !isMe(g) || !g.datum || has(g)) return '';
-  const paar = g.heim === D.team ? 'ESV – ' + g.gast : g.heim + ' – ESV';   // eigene Mannschaften heißen im Kalender immer „ESV“
+  // Eigene Mannschaften heißen im Kalender immer „ESV“ mit Mannschaft, z. B. „ESV 1. Herren“ oder „ESV m. B-Jugend“ (wie in scripts/kalender.mjs)
+  const esv = n => { const t = n === D.team ? T : Object.values(TBY).find(x => x.team === n && x.group === T.group); return t ? 'ESV ' + (/^(männlich|weiblich)/.test(t.barSub || '') ? t.barSub[0] + '. ' + t.bar + t.barSub.slice(8) : t.label) : n; };
+  const paar = esv(g.heim) + ' – ' + esv(g.gast);
   const h = hall(g.halle), kurz = d => d.toISOString().replace(/[-:]|\.\d+/g, ''), tag = n => { const d = new Date(g.datum + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10).replace(/-/g, ''); };
-  const q = new URLSearchParams({action: 'TEMPLATE', text: (g.zeit ? 'Anwurf ' : '') + (g.heim === D.team ? 'Heimspiel ' : 'Auswärtsspiel ') + T.label + ': ' + paar, dates: g.zeit ? kurz(when(g)) + '/' + kurz(new Date(+when(g) + (2 * HZM() + 30) * 6e4)) : tag(0) + '/' + tag(1),
+  const q = new URLSearchParams({action: 'TEMPLATE', text: (g.zeit ? 'Anwurf ' : '') + (g.heim === D.team ? 'Heimspiel: ' : 'Auswärtsspiel: ') + paar, dates: g.zeit ? kurz(when(g)) + '/' + kurz(new Date(+when(g) + (2 * HZM() + 30) * 6e4)) : tag(0) + '/' + tag(1),
     location: h.adresse ? h.name + ', ' + h.adresse : '', details: paar + '\n' + T.label + ', ' + D.liga + '\n' + (g.zeit ? 'Anwurf: ' + g.zeit + ' Uhr' : 'Die Anwurfzeit steht noch nicht fest.') + '\n\nKurzfristige Änderungen sind möglich. Offizieller Termin und Spielort bei nuLiga:\n' + (D.teamSeite || (nuLinks(D).plan || {}).url || '')});
   return '<div class="trip kalz"><a href="' + esc('https://calendar.google.com/calendar/render?' + q) + '" target="_blank" rel="noopener">' + icon('cal') + 'In den Kalender</a></div>';
 }
