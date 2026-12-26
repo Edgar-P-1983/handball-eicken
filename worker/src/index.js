@@ -265,6 +265,7 @@ function cleanEvent(e) {
     kurz: String(e.kurz || e.title || '').slice(0, 160),
     tag: String(e.tag || ('erg-' + team + '-' + nr)).slice(0, 64),
     url,
+    ...(['erg', 'ende', 'remis'].includes(e.art) ? {art: e.art} : {}),   // Bild, siehe sw.js
   };
 }
 
@@ -291,7 +292,8 @@ async function notify(req, env) {
     if (events.length) await env.PUSH.put('n:recent', JSON.stringify(recent.concat(events.map(e => e.id)).slice(-1000)));
     // Endstand kam schon direkt nach dem Abpfiff: nur noch melden, wenn das Ergebnis korrigiert wurde
     const live = events.length ? (await versand(env, '/gemeldet')) || {} : {};
-    events = events.filter(e => !live[e.id] || live[e.id].title !== e.title).map(e => live[e.id] ? {...e, title: e.title + ' (korrigiert)', kurz: e.kurz + ' (korrigiert)'} : e);
+    const stand = x => (/\d+:\d+/.exec(x) || [x])[0];
+    events = events.filter(e => !live[e.id] || stand(live[e.id].title) !== stand(e.title)).map(e => live[e.id] ? {...e, title: e.title + ' (korrigiert)', kurz: e.kurz + ' (korrigiert)'} : e);
   }
   if (!events.length) return {events: [], total: 0, sent: 0, failed: 0, removed: 0, next: null};
   const subs = (await listSubs(env)).filter(s => s.k > after && events.some(e => passt(s, 'erg', e)));
@@ -301,7 +303,7 @@ async function notify(req, env) {
     await Promise.all(page.slice(i, i + 6).map(async s => {
       const mine = events.filter(e => passt(s, 'erg', e));
       const payload = mine.length === 1
-        ? {title: mine[0].title, body: mine[0].body, tag: mine[0].tag, url: mine[0].url}
+        ? {title: mine[0].title, body: mine[0].body, tag: mine[0].tag, url: mine[0].url, ...(mine[0].art ? {art: mine[0].art} : {})}
         : {title: '🤾 ' + mine.length + ' neue Ergebnisse', body: mine.map(e => e.kurz).join('\n'), tag: 'erg-mehrere', url: APP};
       let st = 0;
       try { st = await sendPush(env, s, payload, SUBJECT); } catch (e) { st = 0; }

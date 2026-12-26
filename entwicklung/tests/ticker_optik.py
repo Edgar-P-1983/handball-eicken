@@ -43,7 +43,7 @@ async def main():
             await ctx.route('https://cloud.umami.is/**', lambda r: r.fulfill(body='', content_type='text/javascript'))
             await ctx.route(re.compile(r'https://esv-handball\..*'), worker)
             await ctx.route('https://hbde-live.liga.nu/**', lambda r: r.fulfill(body=MOCK, content_type='text/html'))
-            await pg.add_init_script("localStorage.setItem('hb-intro1','g');localStorage.setItem('hb-news-fahrzeit','g');localStorage.setItem('hb-a2hs','x');localStorage.setItem('hb-fav','[\"herren1\"]');localStorage.setItem('hb-home', JSON.stringify({lat:52.21,lon:8.37,label:'Test',art:'Adresse'}))")
+            await pg.add_init_script("localStorage.setItem('hb-intro1','g');localStorage.setItem('hb-news-2612','g');localStorage.setItem('hb-a2hs','x');localStorage.setItem('hb-fav','[\"herren1\"]');localStorage.setItem('hb-home', JSON.stringify({lat:52.21,lon:8.37,label:'Test',art:'Adresse'}))")
             await pg.goto(ORIGIN); await pg.wait_for_timeout(4500)
             await pg.click('#ov-next .hero .vs'); await pg.wait_for_timeout(800)
             await pg.screenshot(path=f'/tmp/to_vor_{w}.png')

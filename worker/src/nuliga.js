@@ -8,7 +8,7 @@
 // Während eigener Spiele fragt sie von selbst ab (wache, alarm) und meldet Anpfiff, Halbzeit und Endstand
 // an die Warteschlange für Mitteilungen (versand.js).
 
-import {ergTitel} from './texte.js';
+import {ergTitel, ergBild} from './texte.js';
 
 const BASE = 'https://hbde-portal.liga.nu/rs';
 const VEREIN = {'32392': ['462', 'NULIGA'], '32655': ['680', 'NULIGA_JSG']};   // Website-ID → Vereinsnummer, Secrets
@@ -74,10 +74,10 @@ export function neuigkeiten(g, s, t) {
 
 function meldung(art, g, s) {
   const dreh = x => { const [h, a] = x.split(':').map(Number); return g.heim ? [h, a] : [a, h]; };
-  const title = art === 'an' ? '🔴 Jetzt live' : art === 'hz' ? '⏸️ Halbzeit ' + dreh(s.hz).join(':') : ergTitel(...dreh(s.erg));
+  const was = art === 'an' ? 'Jetzt live' : art === 'hz' ? 'Halbzeit ' + dreh(s.hz).join(':') : ergTitel(...dreh(s.erg)), title = (g.name ? g.name + ' · ' : '') + was;
   // Eine Kennung je Spiel: Die neue Mitteilung ersetzt auf dem Handy die vorige
   return {art, id: art + ':' + g.k + (art === 'erg' ? ':' + s.erg : ''), events: [{team: g.team, nr: g.nr, title, body: g.body,
-    kurz: title + ' · ' + g.eine, tag: 'erg-' + g.team + '-' + g.nr, url: art === 'erg' ? g.url : g.live}]};
+    kurz: title + ' ' + g.body, ...(art === 'erg' ? {bild: ergBild(...dreh(s.erg))} : {}), tag: 'erg-' + g.team + '-' + g.nr, url: art === 'erg' ? g.url : g.live}]};
 }
 
 export class NuligaStand {

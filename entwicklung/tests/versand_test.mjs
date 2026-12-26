@@ -138,13 +138,13 @@ T.stand = 's2'; D.mB.spiele[1] = {...D.mB.spiele[1], datum: '2027-01-24', zeit: 
 now = Z('09', '04:30'); naechsterCron = now;
 await bis(Z('09', '07:59')); ok('nachts keine Meldung', post.length === 0, post);
 await bis(Z('09', '08:05')); zeig(post);
-ok('verlegt: um 8 Uhr, nur wer es will', post.length === 1 && post[0].an === 'alles' && uhr(post[0].t).includes('08:00') && /Verlegt: (So\. )?24\.01\., 14:00/.test(post[0].title) && post[0].body.includes('Grönenberghalle'), post);
+ok('verlegt: um 8 Uhr, nur wer es will', post.length === 1 && post[0].an === 'alles' && uhr(post[0].t).includes('08:00') && post[0].title === 'Männl. B · Spiel verlegt' && /^gegen .+\nNeu: So\. 24\.01\., 14:00 Uhr\nGrönenberghalle/.test(post[0].body) && post[0].art === 'neu', post);
 post.length = 0;
 // ---------- Samstag 18 Uhr: Erinnerung
 await bis(Z('09', '23:00')); zeig(post);
 ok('Erinnerung genau einmal je Gerät um 18 Uhr', post.length === 3 && post.every(x => uhr(x.t).includes('18:00')), post.length);
-ok('mehrere Spiele zusammengefasst', fuer('alles')[0].title === '🤾 Morgen 3 Spiele' && fuer('alles')[0].body.startsWith('13:00 ESV 3. Herren vs SG Teuto'), fuer('alles')[0]);
-ok('ein Spiel: auswärts', fuer('papa')[0].title === '🤾 Morgen 13:00 auswärts', fuer('papa')[0]);
+ok('mehrere Spiele zusammengefasst', fuer('alles')[0].title === 'Morgen 3 Spiele' && fuer('alles')[0].art === 'vor' && fuer('alles')[0].body.startsWith('13:00 3. Herren gegen SG Teuto'), fuer('alles')[0]);
+ok('ein Spiel: auswärts', fuer('papa')[0].title === '3. Herren · Morgen 13:00' && /^gegen SG Teuto.*\nAuswärtsspiel$/.test(fuer('papa')[0].body), fuer('papa')[0]);
 ok('abgelaufenes Gerät gelöscht', ![...kvm.values()].some(v => v.v.includes('/weg"')));
 post.length = 0;
 
@@ -158,7 +158,7 @@ await bis(Z('10', '15:00'), t => {
   apiAus = m > 60 && m < 62;                       // Schnittstelle zwei Minuten weg
 });
 zeig(fuer('alles'));
-ok('3. Herren: Anpfiff, Halbzeit, Endstand – je einmal', fuer('alles').map(x => x.title).join('|') === '🔴 Jetzt live|⏸️ Halbzeit 11:13|😔 Niederlage 25:31', fuer('alles').map(x => x.title));
+ok('3. Herren: Anpfiff, Halbzeit, Endstand – je einmal', fuer('alles').map(x => x.art + ' ' + x.title).join('|') === 'an 3. Herren · Jetzt live|hz 3. Herren · Halbzeit 11:13|ende 3. Herren · Verloren 25:31' && fuer('alles').every(x => /^gegen SG Teuto/.test(x.body)), fuer('alles').map(x => x.title));
 ok('Anpfiff erst, wenn das Spiel wirklich in der Liste steht', Math.abs(min(anH, fuer('alles')[0].t)) <= 1.5);
 ok('Endstand höchstens 90 Sekunden nach Ende', min(anH, fuer('alles')[2].t) - 78 <= 1.5 && min(anH, fuer('alles')[2].t) > 78, min(anH, fuer('alles')[2].t));
 ok('Anpfiff und Halbzeit öffnen den Ticker, Endstand das Spiel', /&l=1$/.test(fuer('alles')[0].url) && /&l=1$/.test(fuer('alles')[1].url) && /t=herren3&g=60$/.test(fuer('alles')[2].url), fuer('alles').map(x => x.url));
@@ -172,9 +172,9 @@ await bis(Z('10', '17:30'), t => {
   if (m >= -4 && m < 65) { live[777] = {h: Math.max(0, Math.floor(Math.min(m, 63) / 2.4)), a: Math.max(0, Math.floor(Math.min(m, 63) / 3)), ...(m >= 26 ? {hh: 10, hg: 8} : {})}; live[999] = {h: 0, a: 0}; } else { delete live[777]; delete live[999]; }
 });
 zeig(post.filter(x => !/^v\d/.test(x.an)));
-ok('mB: alle Arten', fuer('alles').filter(x => x.tag.includes('mB')).map(x => x.title).join('|') === '🔴 Jetzt live|⏸️ Halbzeit 10:8|🏆 Sieg 26:21', fuer('alles').map(x => x.title));
+ok('mB: alle Arten', fuer('alles').filter(x => x.tag.includes('mB')).map(x => x.art + ' ' + x.title).join('|') === 'an Männl. B · Jetzt live|hz Männl. B · Halbzeit 10:8|erg Männl. B · Sieg 26:21', fuer('alles').map(x => x.title));
 ok('Anpfiff nicht vor der Anwurfzeit', fuer('nurAn').length === 1 && min(an, fuer('nurAn')[0].t) >= 0 && min(an, fuer('nurAn')[0].t) < 0.7, fuer('nurAn'));
-ok('bisherige Anmeldung bekommt nur den Endstand', fuer('alt').map(x => x.title).join() === '🏆 Sieg 26:21', fuer('alt'));
+ok('bisherige Anmeldung bekommt nur den Endstand', fuer('alt').map(x => x.title).join() === 'Männl. B · Sieg 26:21', fuer('alt'));
 ok('F-Jugend (nur Punkte): Anpfiff, sonst nichts', fuer('alles').filter(x => x.tag.includes('mF')).length === 1);
 const v = post.filter(x => /^v\d/.test(x.an));
 ok('25 Geräte in Gruppen: jedes genau einmal, in Sekunden', v.length === 25 && new Set(v.map(x => x.an)).size === 25 && Math.max(...v.map(x => x.t)) - Math.min(...v.map(x => x.t)) < 5000, v.length);
@@ -184,21 +184,21 @@ const vorher = abfragen; await bis(Z('10', '21:00')); ok('nach den Spielen keine
 
 // ---------- Einzelne Spiele und Abfahrt
 neue.forEach(x => console.log('         ' + uhr(x.t) + '  ' + x.an.padEnd(6) + x.title + ' | ' + x.body.replace(/\n/g, ' / ')));
-ok('nur dieses Spiel: verlegt, Erinnerung, Anpfiff, Halbzeit, Endstand', titel('einz').join('|').replace(/ (So\. )?24\.01\., 14:00/, '') === '08:00 📅 Verlegt:|18:00 🤾 Morgen 15:30 Heimspiel|15:30 🔴 Jetzt live|' + titel('einz').slice(3).join('|') && titel('einz').length === 5 && /Halbzeit 10:8/.test(titel('einz')[3]) && /Sieg 26:21/.test(titel('einz')[4]), titel('einz'));
+ok('nur dieses Spiel: verlegt, Erinnerung, Anpfiff, Halbzeit, Endstand', titel('einz').join('|') === '08:00 Männl. B · Spiel verlegt|18:00 Männl. B · Morgen 15:30|15:30 Männl. B · Jetzt live|' + titel('einz').slice(3).join('|') && titel('einz').length === 5 && /Halbzeit 10:8/.test(titel('einz')[3]) && /Sieg 26:21/.test(titel('einz')[4]), titel('einz'));
 const f1 = neue.filter(x => x.an === 'fahr');
 ok('Abfahrt: genau einmal, 10 Minuten vorher, mit Treffen und Anpfiff', f1.length === 1 && titel('fahr')[0] === '13:44 Männl. B · Abfahrt 13:54' && f1[0].body === 'gegen TuS Haren II\nTreffen 14:30, Anpfiff 15:30' && f1[0].art === 'ab' && f1[0].eilig === 'high' && /t=mB&g=39$/.test(f1[0].url), f1);
-ok('Spiel und Abfahrt zusammen, dazu die Mannschaft mF nur mit Erinnerung', titel('beid')[0] === '18:00 🤾 Morgen 2 Spiele' && titel('beid')[1] === '11:40 3. Herren · Abfahrt 11:50' && titel('beid').length === 5, titel('beid'));
-ok('eigene Auswahl für ein Spiel gilt statt der Mannschaft', titel('wahl').join('|').replace(/ (So\. )?24\.01\., 14:00/, '') === '08:00 📅 Verlegt:|14:25 Männl. B · Abfahrt 14:35|15:30 🔴 Jetzt live', titel('wahl'));
-ok('ein Spiel ganz aus, das andere wie die Mannschaft und mit Abfahrt', titel('still').length === 5 && titel('still').join('|').startsWith('18:00 🤾 Morgen 13:00 auswärts|12:00 3. Herren · Abfahrt 12:10|13:05 🔴 Jetzt live'), titel('still'));
+ok('Spiel und Abfahrt zusammen, dazu die Mannschaft mF nur mit Erinnerung', titel('beid')[0] === '18:00 Morgen 2 Spiele' && titel('beid')[1] === '11:40 3. Herren · Abfahrt 11:50' && titel('beid').length === 5, titel('beid'));
+ok('eigene Auswahl für ein Spiel gilt statt der Mannschaft', titel('wahl').join('|') === '08:00 Männl. B · Spiel verlegt|14:25 Männl. B · Abfahrt 14:35|15:30 Männl. B · Jetzt live', titel('wahl'));
+ok('ein Spiel ganz aus, das andere wie die Mannschaft und mit Abfahrt', titel('still').length === 5 && titel('still').join('|').startsWith('18:00 3. Herren · Morgen 13:00|12:00 3. Herren · Abfahrt 12:10|13:05 3. Herren · Jetzt live'), titel('still'));
 
 // ---------- Später kommt das amtliche Ergebnis über die GitHub-Automatik
 post.length = 0;
 const notify = async e => (await dienst.fetch(new Request('https://d/notify', {method: 'POST', headers: {Authorization: 'Bearer K'}, body: JSON.stringify({events: e})}), env)).json();
-const basis = {team: 'mB', nr: '39', title: '🏆 Sieg 26:21', body: 'x', kurz: '🏆 Sieg 26:21 · x', url: 'https://edgar-p-1983.github.io/handball-eicken/?t=mB&g=39'};
+const basis = {team: 'mB', nr: '39', title: 'Männl. B · Sieg 26:21', body: 'x', kurz: 'Männl. B · Sieg 26:21 x', art: 'erg', url: 'https://edgar-p-1983.github.io/handball-eicken/?t=mB&g=39'};
 let j = await notify([basis]); ok('gleiches Ergebnis: nicht noch einmal', post.length === 0 && j.events.length === 0, j);
-j = await notify([{...basis, team: 'herren3', nr: '60', title: '😔 Niederlage 26:31'}]);
-ok('anderes Ergebnis: korrigiert', fuer('alles')[0]?.title === '😔 Niederlage 26:31 (korrigiert)' && !fuer('papa').length, post);
-post.length = 0; j = await notify([{...basis, nr: '99', title: '🏆 Sieg 5:4'}]);
+j = await notify([{...basis, team: 'herren3', nr: '60', title: '3. Herren · Verloren 26:31', art: 'ende'}]);
+ok('anderes Ergebnis: korrigiert', fuer('alles')[0]?.title === '3. Herren · Verloren 26:31 (korrigiert)' && fuer('alles')[0].art === 'ende' && !fuer('papa').length, post);
+post.length = 0; j = await notify([{...basis, nr: '99', title: 'Männl. B · Sieg 5:4'}]);
 ok('Spiel ohne Live-Ticker: wie bisher, nur an „Endstand“', post.map(x => x.an).sort().join() === 'alles,alt', post.map(x => x.an));
 
 // ---------- An- und Abmelden, Test

@@ -3,6 +3,7 @@ const code = fs.readFileSync(new URL('../../sw.js', import.meta.url), 'utf8');
 const L = {}, shown = [], posted = [], opened = [], fetched = [];
 let clientsList = [];
 const self = {
+  navigator: {userAgent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 26_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko)'},
   addEventListener: (t, f) => (L[t] = f),
   registration: {scope: 'https://edgar-p-1983.github.io/handball-eicken/', showNotification: (t, o) => { shown.push([t, o]); return Promise.resolve(); },
     pushManager: {subscribe: o => Promise.resolve({toJSON: () => ({endpoint: 'https://fcm.googleapis.com/neu', keys: {}})})}},

@@ -50,12 +50,12 @@ async def main():
         await ctx.route('https://edgar-p-1983.github.io/**', serve)
         await ctx.route(re.compile(r'https://esv-handball\..*workers\.dev/.*'), worker)
         await ctx.route('https://cloud.umami.is/**', lambda r: r.fulfill(body='window.umami={track:function(n,d){(window.__ev=window.__ev||[]).push([n,d])}}', content_type='text/javascript'))
-        await pg.add_init_script("localStorage.setItem('hb-intro1','1');localStorage.setItem('hb-news-fahrzeit','g');localStorage.setItem('hb-fav','[\"herren1\",\"mC\"]');localStorage.setItem('hb-a2hs','ausgeblendet')")
+        await pg.add_init_script("localStorage.setItem('hb-intro1','1');localStorage.setItem('hb-news-2612','g');localStorage.setItem('hb-fav','[\"herren1\",\"mC\"]');localStorage.setItem('hb-a2hs','ausgeblendet')")
         await pg.goto(ORIGIN)
         await pg.wait_for_timeout(1200)
         await pg.screenshot(path=f'/tmp/t_{w}_1_header.png', clip={'x': 0, 'y': 0, 'width': w, 'height': 200})
         # Spiel ohne Wohnort öffnen
-        await pg.click('.tbtn[data-view="herren1"]'); await pg.wait_for_timeout(500)
+        await pg.click('#nav-teams'); await pg.click('.tbtn[data-view="herren1"]'); await pg.wait_for_timeout(500)
         await pg.click('#next'); await pg.wait_for_timeout(600)
         print('ohne Wohnort:', await pg.inner_text('#trip'))
         await pg.screenshot(path=f'/tmp/t_{w}_2_dlg_nohome.png')
@@ -78,7 +78,7 @@ async def main():
         print('gespeichert:', await pg.evaluate("localStorage.getItem('hb-home')"))
         await pg.screenshot(path=f'/tmp/t_{w}_5_saved.png', full_page=True)
         # Spiel mit Wohnort
-        await pg.click('.tbtn[data-view="herren1"]'); await pg.wait_for_timeout(400)
+        await pg.click('#nav-teams'); await pg.click('.tbtn[data-view="herren1"]'); await pg.wait_for_timeout(400)
         await pg.click('#next'); await pg.wait_for_timeout(150)
         print('während:', (await pg.inner_text('#trip')).replace('\n', ' | '))
         await pg.screenshot(path=f'/tmp/t_{w}_6_wait.png')
@@ -92,15 +92,15 @@ async def main():
         await pg.keyboard.press('Escape')
         # Fehlerfall: anderes Spiel, Dienst kaputt
         # Standort verwenden
-        await pg.click('#setbtn'); await pg.wait_for_timeout(300)
+        await pg.click('#setbtn'); await pg.evaluate("document.querySelectorAll('.fold').forEach(d => d.open = true)"); await pg.wait_for_timeout(300)
         await pg.click('#home-gps'); await pg.wait_for_timeout(800)
         print('gps:', await pg.evaluate("localStorage.getItem('hb-home')"))
         MODE['route'] = 'fail'
-        await pg.click('.tbtn[data-view="herren1"]'); await pg.wait_for_timeout(300)
+        await pg.click('#nav-teams'); await pg.click('.tbtn[data-view="herren1"]'); await pg.wait_for_timeout(300)
         await pg.click('#next'); await pg.wait_for_timeout(1200)
         print('fehler-route:', (await pg.inner_text('#trip')).replace('\n', ' | '))
         await pg.screenshot(path=f'/tmp/t_{w}_8_fail.png', clip={'x':0,'y':0,'width':w,'height':420})
-        await pg.keyboard.press('Escape'); await pg.click('#setbtn'); await pg.wait_for_timeout(300)
+        await pg.keyboard.press('Escape'); await pg.click('#setbtn'); await pg.evaluate("document.querySelectorAll('.fold').forEach(d => d.open = true)"); await pg.wait_for_timeout(300)
         print('anfrage-url:', [c for c in CALLS if '/route' in c][:1])
         await pg.click('#home-del'); await pg.wait_for_timeout(300)
         print('entfernt:', await pg.evaluate("[localStorage.getItem('hb-home'), localStorage.getItem('hb-rt')]"))

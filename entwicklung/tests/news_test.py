@@ -18,31 +18,31 @@ async def run(b, name, init, w=390):
     await ctx.route(re.compile(r'https://esv-handball\..*'), lambda r: r.abort())
     if init: await pg.add_init_script(init)
     await pg.goto(ORIGIN); await pg.wait_for_timeout(2000)
-    st = await pg.evaluate("({n: document.getElementById('ndlg').open, i: document.getElementById('idlg').open, flag: localStorage.getItem('hb-news-fahrzeit')})")
+    st = await pg.evaluate("({n: document.getElementById('ndlg').open, i: document.getElementById('idlg').open, flag: localStorage.getItem('hb-news-2612')})")
     print(name, st, 'errors:', errs)
     return ctx, pg
 async def main():
     async with async_playwright() as p:
         b = await p.chromium.launch()
         FAV = "localStorage.setItem('hb-fav','[\"herren1\"]');localStorage.setItem('hb-a2hs','ausgeblendet');"
-        # a) bekannter Nutzer, noch kein Wohnort
+        # a) bekannter Nutzer
         ctx, pg = await run(b, 'bekannt     ', FAV + "if(!localStorage.getItem('hb-intro1'))localStorage.setItem('hb-intro1','gesehen');")
         await pg.screenshot(path='/tmp/n_popup.png')
         await pg.reload(); await pg.wait_for_timeout(1800)
         print('  nach Neuladen offen:', await pg.evaluate("document.getElementById('ndlg').open"))
         await ctx.close()
-        # b) Knopf Wohnort festlegen
+        # b) Kurzanleitung ansehen
         ctx, pg = await run(b, 'knopf       ', FAV + "localStorage.setItem('hb-intro1','gesehen');")
-        await pg.click('#n-set'); await pg.wait_for_timeout(400)
-        print('  Ansicht:', await pg.evaluate("localStorage.getItem('hb-view')"), '| Einstellungen sichtbar:', await pg.evaluate("!document.getElementById('v-einst').hidden"), '| Popup offen:', await pg.evaluate("document.getElementById('ndlg').open"))
+        await pg.click('#n-hilfe'); await pg.wait_for_timeout(400)
+        print('  Kurzanleitung offen:', await pg.evaluate("document.getElementById('idlg').open"), '| Neuigkeiten offen:', await pg.evaluate("document.getElementById('ndlg').open"))
         await ctx.close()
-        # c) Später + Klick daneben
-        ctx, pg = await run(b, 'später      ', FAV + "localStorage.setItem('hb-intro1','gesehen');")
+        # c) Los geht’s
+        ctx, pg = await run(b, 'los geht’s  ', FAV + "localStorage.setItem('hb-intro1','gesehen');")
         await pg.click('#n-ok'); await pg.wait_for_timeout(300)
-        print('  nach Später offen:', await pg.evaluate("document.getElementById('ndlg').open"))
+        print('  danach offen:', await pg.evaluate("document.getElementById('ndlg').open"))
         await ctx.close()
-        # d) Wohnort schon festgelegt
-        ctx, pg = await run(b, 'mit Wohnort ', FAV + "localStorage.setItem('hb-intro1','gesehen');localStorage.setItem('hb-home','{\"lat\":52.2,\"lon\":8.3,\"label\":\"x\"}');")
+        # d) installierte App ohne gesehene Einführung (iPhone): nur 'hb-news-fahrzeit' aus der alten Fassung
+        ctx, pg = await run(b, 'iPhone-App  ', FAV + "localStorage.setItem('hb-news-fahrzeit','gesehen');")
         await ctx.close()
         # e) neuer Nutzer
         ctx, pg = await run(b, 'neu         ', "")

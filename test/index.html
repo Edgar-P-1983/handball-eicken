@@ -676,15 +676,16 @@ body.has-a2hs .toast{bottom:calc(var(--floor) + 76px)}
 </dialog>
 <dialog id="ndlg" aria-labelledby="n-title">
  <div class="rs" tabindex="-1" autofocus style="outline:none">
-  <div class="shd"><img src="apple-touch-icon.png" alt=""><div><b id="n-title">Neu: Fahrzeit zur Halle</b><small>Wie weit ist es bis zum Spiel?</small></div></div>
+  <div class="shd"><img src="apple-touch-icon.png" alt=""><div><b id="n-title">Neu in ESV Handball</b><small>Neues Aussehen und neue Funktionen</small></div></div>
   <ul class="feat">
-   <li><svg aria-hidden="true"><use href="#ic-car"/></svg><span><b>Entfernung und Fahrzeit</b> von zu Hause bis zur Halle – direkt im Spiel-Fenster, zum Beispiel „23 km · ca. 25 Min.“</span></li>
-   <li><svg aria-hidden="true"><use href="#ic-pin"/></svg><span><b>Wohnort einmal festlegen:</b> unter <svg class="i" aria-hidden="true" style="width:16px;height:16px;margin:0 1px;vertical-align:-3px;color:inherit"><use href="#ic-gear"/></svg> Mehr eine Adresse suchen oder den aktuellen Standort nehmen.</span></li>
-   <li><svg aria-hidden="true"><use href="#ic-info"/></svg><span><b>Privat:</b> Dein Wohnort bleibt nur auf deinem Gerät gespeichert. Die Fahrzeit ist ein Richtwert ohne aktuellen Verkehr.</span></li>
+   <li><svg aria-hidden="true"><use href="#ic-star"/></svg><span><b>Neues Aussehen:</b> Alles liegt jetzt unter Start, Teams und Mehr. Deine Favoriten stehen unter „Teams“ als Trikots.</span></li>
+   <li><svg aria-hidden="true"><use href="#ic-cal"/></svg><span><b>Kalender:</b> Alle Spiele deiner Mannschaft auf Wunsch direkt in deinem Kalender.</span></li>
+   <li><svg aria-hidden="true"><use href="#ic-bell"/></svg><span><b>Mehr Mitteilungen:</b> Anpfiff, Halbzeit, Erinnerung am Vorabend und verlegte Spiele. Einschalten unter „Mehr“ oder nur für ein Spiel.</span></li>
+   <li><svg aria-hidden="true"><use href="#ic-car"/></svg><span><b>Abfahrt:</b> Auf Wunsch sagt dir die App, wann du losfahren musst.</span></li>
   </ul>
   <div class="rbtns">
-   <button class="rbtn dark" id="n-set" type="button"><svg aria-hidden="true"><use href="#ic-gear"/></svg>Wohnort festlegen</button>
-   <button class="rbtn ghost" id="n-ok" type="button">Später</button>
+   <button class="rbtn dark" id="n-ok" type="button">Los geht’s</button>
+   <button class="rbtn ghost" id="n-hilfe" type="button">Kurzanleitung ansehen</button>
   </div>
  </div>
 </dialog>
@@ -724,7 +725,7 @@ body.has-a2hs .toast{bottom:calc(var(--floor) + 76px)}
 {
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const BUILD = '20261226234338';
+const BUILD = '20261226235658';
 let TEAMS = [], TBY = {}, IDX = null;
 let FAV = [];
 try { FAV = JSON.parse(localStorage.getItem('hbt-fav') || '[]'); if (!Array.isArray(FAV)) FAV = []; } catch (e) { FAV = []; }
@@ -1649,8 +1650,7 @@ async function beispiele() {
     const eigen = SPL.find(s => s[0] === id && s[2] && s[2].length), los = SPL.find(s => s[0] === id && s[3] != null);
     const da = k => ((eigen && eigen[2].includes(k)) || (pushOn().includes(id) && an.includes(k))) && !out.some(x => x.k === k), lm = d.letzteMeldung;
     const name = {männlich: 'Männl. ' + t.bar[0], weiblich: 'Weibl. ' + t.bar[0]}[t.barSub] || t.label;
-    const erg = lm && /(Sieg|Niederlage|Unentschieden) (\d+:\d+)/.exec(lm.title || '');
-    if (da('erg') && erg && lm.url) dazu('erg', name + ' · ' + ({Unentschieden: 'Remis', Niederlage: 'Verloren'}[erg[1]] || erg[1]) + ' ' + erg[2], String(lm.body || '').split(/ vs\s/).pop(), lm.url, {Sieg: 'erg', Niederlage: 'ende', Unentschieden: 'remis'}[erg[1]]);
+    if (da('erg') && lm && lm.art) dazu('erg', lm.title, lm.body.replace(/^gegen /, ''), lm.url, lm.art);
     const offen = (d.spiele || []).filter(x => (x.heim === d.team || x.gast === d.team) && x.datum && x.zeit && !x.ergebnis && when(x) > new Date()).sort((a, b) => when(a) - when(b));
     const lg = los && offen.find(x => String(x.nr) === los[1]);
     if (lg && !out.some(x => x.k === 'ab')) { const z = spZeiten(lg, los[3], los[4]); dazu('ab', name + ' · Abfahrt ' + z.los, (lg.heim === d.team ? lg.gast : lg.heim) + '\nTreffen ' + z.da + ', Anpfiff ' + lg.zeit, url(id, lg)); }
@@ -2271,20 +2271,21 @@ function openIntro(alsHilfe) {
 }
 function maybeIntro() {
   if (getPref('hbt-intro1')) return false;
-  setPref('hbt-news-fahrzeit', 'gesehen');  // neue Nutzer lesen die Fahrzeit schon in der Einführung
   if (installed()) return false;
   setTimeout(() => { if (!installed() && !document.querySelector('dialog[open]')) openIntro(); }, 700);
   return true;
 }
-// Einmaliger Hinweis auf die Fahrzeit-Funktion für alle, die die App schon kennen
+// Einmaliges Fenster mit den Neuigkeiten für alle, die die App schon kennen. Frühere Fassungen haben beim ersten Start
+// immer 'hbt-intro1' oder 'hbt-news-fahrzeit' gesetzt; wer beides nicht hat, ist neu und braucht das Fenster nicht.
+const NEUES = 'hbt-news-2612';
+if (!getPref('hbt-intro1') && !getPref('hbt-news-fahrzeit')) setPref(NEUES, 'gesehen');
 function maybeNews() {
-  if (getPref('hbt-news-fahrzeit')) return;
-  if (HOME) { setPref('hbt-news-fahrzeit', 'gesehen'); return; }  // Wohnort schon festgelegt: kennt die Funktion
+  if (getPref(NEUES)) return;
   setTimeout(() => {
-    if (getPref('hbt-news-fahrzeit') || ['dlg', 'rdlg', 'idlg', 'adlg', 'kdlg'].some(id => $(id).open)) return;
-    setPref('hbt-news-fahrzeit', 'gesehen');
+    if (getPref(NEUES) || document.querySelector('dialog[open]')) return;   // gerade etwas offen: beim nächsten Start
+    setPref(NEUES, 'gesehen');
     openDlg('ndlg');
-    track('Neuigkeit Fahrzeit gezeigt');
+    track('Neuigkeiten gezeigt');
   }, 900);
 }
 function hideStrip() { $('a2hs').hidden = true; document.body.classList.remove('has-a2hs'); }
@@ -2447,7 +2448,7 @@ $('idlg').addEventListener('click', e => {
 });
 $('intro2').addEventListener('click', () => openIntro(true));
 $('ndlg').addEventListener('click', e => {
-  if (e.target.closest('#n-set')) { track('Neuigkeit Fahrzeit: Wohnort festlegen'); closeDlgId('ndlg'); goSet('set-home'); return; }
+  if (e.target.closest('#n-hilfe')) { track('Neuigkeiten: Kurzanleitung'); closeDlgId('ndlg'); openIntro(true); return; }
   if (e.target === $('ndlg') || e.target.closest('#n-ok')) closeDlgId('ndlg');
 });
 $('home-form').addEventListener('submit', searchHome);
@@ -2463,7 +2464,7 @@ if ('serviceWorker' in navigator && location.protocol === 'https:' && /github\.i
 const LINK = (() => { try { const q = new URLSearchParams(location.search); return q.get('t') ? {t: q.get('t'), g: q.get('g'), l: q.get('l')} : null; } catch (e) { return null; } })();
 if (LINK) { try { history.replaceState(null, '', location.pathname); } catch (e) {} track('Mitteilung geöffnet'); }
 pushStartup();
-if (LINK) { setPref('hbt-intro1', getPref('hbt-intro1') || 'gesehen'); setPref('hbt-news-fahrzeit', 'gesehen'); openLink(LINK.t, LINK.g, LINK.l); }
+if (LINK) { setPref('hbt-intro1', getPref('hbt-intro1') || 'gesehen'); openLink(LINK.t, LINK.g, LINK.l); }
 else if (!maybeIntro()) { maybeStrip(); maybeNews(); }
 trackOpen();
 $('toast').addEventListener('click', e => { if (e.target.closest('.trow')) $('toast').hidden = true; });

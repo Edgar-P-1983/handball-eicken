@@ -33,7 +33,7 @@ async def page(b, ua, pre='', standalone=False, w=390):
     await ctx.route('https://edgar-p-1983.github.io/**', serve)
     await ctx.route('https://cloud.umami.is/**', lambda r: r.fulfill(body='', content_type='text/javascript'))
     await ctx.route(re.compile(r'https://esv-handball\..*'), lambda r: r.fulfill(status=404, body=''))
-    init = FAKE + ("localStorage.setItem('hb-news-fahrzeit','g');" if True else '') + pre
+    init = FAKE + ("localStorage.setItem('hb-news-2612','g');" if True else '') + pre
     if standalone: init += "Object.defineProperty(navigator,'standalone',{get:()=>true});"
     await pg.add_init_script(init)
     await pg.goto('https://edgar-p-1983.github.io/handball-eicken/')
@@ -53,7 +53,7 @@ async def main():
         chk('iOS Schritt 2 = Teilen', 'Teilen' in li[1] and 'drei Punkte' not in li[1])
         chk('iOS Schritt 3 = Hinzufügen', 'Home-Bildschirm hinzufügen' in li[2])
         chk('iOS Schritt 4 = Bestätigung', 'Hinzufügen' in li[3] and 'Web-App' in li[3])
-        chk('iOS Hilfe "Eintrag fehlt"', 'Eintrag fehlt' in t)
+        chk('iOS Hilfe, falls der Eintrag fehlt', 'ist nicht da?' in t)
         chk('iOS Knopf "Im Browser weiter"', 'Im Browser weiter' in await txt(pg, '#i-btns'))
         chk('iOS kein Installieren-Knopf', await pg.locator('#i-inst').count() == 0)
         chk('iOS Android-Hinweis eingeklappt', 'So geht es auf Android' in t)
@@ -82,7 +82,7 @@ async def main():
         await pg.evaluate('window.__fire()'); await pg.wait_for_timeout(2200)
         chk('Android Leiste sichtbar', await pg.locator('#a2hs').is_visible())
         chk('Android Knopf "Installieren"', (await txt(pg, '#a2-go')).strip() == 'Installieren', await txt(pg, '#a2-go'))
-        chk('Android Einstellungen-Text', 'App installieren' in await pg.locator('#s-home').inner_text())
+        chk('Android Einstellungen-Text', 'App installieren' in await pg.locator('#inst b').inner_text())
         await pg.click('#a2-go'); await pg.wait_for_timeout(500)
         chk('Android natives prompt() direkt beim Tippen', await pg.evaluate('window.__calls') == 1)
         chk('Android keine Anleitung nach Annahme', await pg.locator('#adlg[open]').count() == 0)
@@ -146,7 +146,7 @@ async def main():
         chk('Tablet: als Android erkannt (Leiste)', await pg.locator('#a2hs').is_visible())
         chk('Tablet Leiste: Startbildschirm', 'Startbildschirm' in await txt(pg, '#a2hs'), await txt(pg, '#a2hs small'))
         chk('Tablet Leiste: "Installieren"', (await txt(pg, '#a2-go')).strip() == 'Installieren', await txt(pg, '#a2-go'))
-        chk('Tablet Teilen-Menü: "App installieren"', (await pg.locator('#s-home').inner_text()).strip() == 'App installieren', await pg.locator('#s-home').inner_text())
+        chk('Tablet Teilen-Menü: "App installieren"', (await pg.locator('#inst b').inner_text()).strip() == 'App installieren', await pg.locator('#inst b').inner_text())
         await pg.evaluate('window.__fire()'); await pg.wait_for_timeout(200)
         await pg.click('#a2-go'); await pg.wait_for_timeout(400)
         chk('Tablet: nativer Dialog beim Tippen', await pg.evaluate('window.__calls') == 1)
@@ -162,7 +162,7 @@ async def main():
         # 14 Android-Tablet in normaler Ansicht
         TABM = 'Mozilla/5.0 (Linux; Android 14; SM-X710) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36'
         ctx, pg, errs = await page(b, TABM, pre="localStorage.setItem('hb-intro1','g');", w=1280)
-        chk('Tablet normal: "App installieren"', (await pg.locator('#s-home').inner_text()).strip() == 'App installieren'); await ctx.close()
+        chk('Tablet normal: "App installieren"', (await pg.locator('#inst b').inner_text()).strip() == 'App installieren'); await ctx.close()
         # 15 echter Linux-Computer ohne Touch bleibt Computer
         ctx = await b.new_context(user_agent=TAB, viewport={'width': 1280, 'height': 800}, locale='de-DE'); pg = await ctx.new_page()
         await ctx.route('https://edgar-p-1983.github.io/**', serve)
@@ -172,10 +172,10 @@ async def main():
         await pg.goto('https://edgar-p-1983.github.io/handball-eicken/'); await pg.wait_for_timeout(2200)
         chk('Linux-PC: keine Handy-Leiste', not await pg.locator('#a2hs').is_visible())
         await pg.evaluate('window.__fire()'); await pg.wait_for_timeout(200)
-        chk('PC mit Chrome-Angebot: "App installieren"', (await pg.locator('#s-home').inner_text()).strip() == 'App installieren'); await ctx.close()
+        chk('PC mit Chrome-Angebot: "App installieren"', (await pg.locator('#inst b').inner_text()).strip() == 'App installieren'); await ctx.close()
         # 16 iPhone bleibt "Zum Home-Bildschirm hinzufügen"
         ctx, pg, errs = await page(b, IOS, pre="localStorage.setItem('hb-intro1','g');")
-        chk('iPhone Teilen-Menü unverändert', (await pg.locator('#s-home').inner_text()).strip() == 'Zum Home-Bildschirm hinzufügen'); await ctx.close()
+        chk('iPhone: „Als App speichern“', (await pg.locator('#inst b').inner_text()).strip() == 'Als App speichern'); await ctx.close()
         await b.close()
     print('\nGESAMT:', 'ALLES OK' if ok else 'FEHLER')
 asyncio.run(main())

@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ESV Handball</title>
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
@@ -26,64 +26,113 @@
 <link rel="preload" href="fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 /* VOICE: Vereins-App – kompakt, ruhig, Ergebnisse auf einen Blick.
-   IDEA: eine Sport-App für drei Mannschaften aus Eicken; die gewählte Mannschaft steht immer sichtbar oben.
+   IDEA: eine Sport-App für drei Mannschaften aus Eicken; die Favoriten stehen immer sichtbar oben, das Hauptmenü unten am Daumen.
    PICTURE: Mannschaftsleiste mit Farbpunkt, Karte "Nächstes Spiel" mit Wappen-Kreisen, Spielzeilen mit Ergebnis rechts.
    COLOUR and TYPE: immer hell; Weiß, Hellgrau, Gelb für Heimspiele und eigene Mannschaft; je Mannschaft ein Farbpunkt; Inter.
-   LAYOUT: Kopf, klebende Mannschaftsleiste, Übersicht oder Mannschaft mit Spiele/Tabelle, eine Spalte bis 760px. */
-:root{color-scheme:light;--bg:#f2f3f5;--card:#fff;--ink:#1c2024;--muted:#687079;--line:#e7e9ec;--soft:#f6f7f8;--win:#1f9d55;--loss:#e5484d;--draw:#8a9199;
+   LAYOUT: Kopf mit Seitentitel, klebende Favoritenleiste, Hauptmenü (Start, Teams, Mehr) unten bzw. im Querformat links, Übersicht oder Mannschaft mit Spiele/Tabelle, eine Spalte bis 760px. */
+/* --st/--sb: Platz für Uhrzeit oben und Bedienstrich unten (iPhone) */
+/* --nb/--nl: Platz für das Hauptmenü (unten, quer am linken Rand); --floor: Abstand schwebender Hinweise vom unteren Rand */
+:root{--st:env(safe-area-inset-top);--sb:calc(env(safe-area-inset-bottom)*.5);--nb:calc(58px + var(--sb));--nl:0px;--floor:calc(var(--nb) + 10px);color-scheme:light;--bg:#f2f3f5;--card:#fff;--ink:#1c2024;--muted:#687079;--line:#e7e9ec;--soft:#f6f7f8;--win:#1f9d55;--loss:#e5484d;--draw:#8a9199;
  --acc:#ffcc00;--accInk:#1c2024;--accSoft:#fff2b8;--accLine:#f5d24a}
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 /* Schrift Inter liegt in der App selbst (SIL Open Font License, fonts/OFL.txt) – keine Verbindung zu Google */
 @font-face{font-family:Inter;font-style:normal;font-display:swap;font-weight:100 900;src:url(fonts/inter-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:Inter;font-style:normal;font-display:swap;font-weight:100 900;src:url(fonts/inter-latin-ext-wght-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums;overflow-x:clip;padding:0 env(safe-area-inset-right) var(--nb) var(--nl)}
+/* Kopf (Titel und Teamleiste) steht überall fest. iOS 26 färbt damit auch den Bereich hinter der Uhrzeit weiß, meldet dort aber keinen Rand. */
+#kopf{position:sticky;top:0;z-index:4;padding-top:var(--st);background:#fff;box-shadow:env(safe-area-inset-right) 0 #fff}
+/* Handy quer: wenig Höhe, dort bleibt nur die Teamleiste stehen */
+@media(max-height:480px){#kopf.mit{top:-60px}}
 a{color:inherit}
 button{font:inherit;color:inherit}
 svg.i{width:16px;height:16px;flex:none}
 [hidden]{display:none!important}
 .bar{background:#fff}
-.barin{max-width:760px;margin:0 auto;padding:14px 16px 6px}
-.brand{display:flex;align-items:center;gap:12px}
-.brand h1{font-size:19px;line-height:1.2;margin:0;font-weight:800}
-.brand p{margin:2px 0 0;font-size:13px;color:var(--muted)}
+.barin{max-width:760px;margin:0 auto;padding:10px 16px 0}
+.bar.solo{border-bottom:1px solid var(--line);padding-bottom:10px}
+.brand{display:flex;align-items:center;gap:11px;min-height:46px}
+.brand .ht{display:flex;align-items:center;gap:2px}
+.brand h1{font-size:20px;line-height:1.2;letter-spacing:-.3px;margin:0;font-weight:800}
+.brand p{margin:1px 0 0;font-size:12.5px;line-height:1.4;color:var(--muted)}
+.brand .crest.l{width:40px;height:40px}
+.hstar{all:unset;cursor:pointer;flex:none;width:44px;height:44px;margin:-10px 0;display:grid;place-items:center;color:#b9c0c8}
+.hstar svg{width:23px;height:23px}
+.hstar.on{color:#f5b800}
+@media(max-width:355px){.brand h1{font-size:19px}}
+/* Datenstand oben rechts: grün bis 24 Stunden, danach orange mit Datum; schmale Handys zeigen nur den Punkt, damit der Name in einer Zeile bleibt */
+.akt{all:unset;box-sizing:border-box;position:relative;cursor:pointer;flex:none;display:inline-flex;align-items:center;gap:8px;height:30px;padding:0 12px 0 11px;border-radius:999px;background:#eef1f4;font-size:13px;font-weight:600;white-space:nowrap;-webkit-tap-highlight-color:transparent}
+.akt::after{content:"";position:absolute;inset:-8px -6px}
+.akt i{flex:none;width:9px;height:9px;border-radius:50%;background:#2f9e44;box-shadow:0 0 0 3px rgba(47,158,68,.16)}
+.akt.alt i{background:#e8590c;box-shadow:0 0 0 3px rgba(232,89,12,.16)}
+.akt:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+@media(max-width:429px){.akt{width:9px;height:9px;padding:0;margin-right:3px;background:none}.akt span{display:none}.akt::after{inset:-18px -14px}}
+@media(max-width:359px){.barin{position:relative}.akt{position:absolute;top:14px;right:8px;margin:0}.akt::after{inset:-12px -8px -18px -7px}}
+.ov-a>.sec{margin-top:6px}
 .grow{flex:1}
 .icon-btn{all:unset;cursor:pointer;width:44px;height:44px;display:grid;place-items:center;border-radius:12px}
 .icon-btn svg{width:22px;height:22px}
 .icon-btn:disabled{opacity:.5;cursor:wait}
-.teams{position:sticky;top:0;z-index:4;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 4px 10px rgba(0,0,0,.04)}
-.teamsin{max-width:760px;margin:0 auto;display:flex;gap:5px;padding:8px 10px 10px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.teams{background:#fff;border-bottom:1px solid var(--line)}
+.teamsin{max-width:760px;margin:0 auto;display:flex;padding:8px 8px 9px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .teamsin::-webkit-scrollbar{display:none}
-.tbtn{all:unset;box-sizing:border-box;cursor:pointer;flex:0 0 calc((100% - 84px - 20px) / 3);min-width:0;display:grid;justify-items:center;align-content:center;gap:1px;min-height:52px;padding:6px 3px;border-radius:12px;box-shadow:inset 0 0 0 1px var(--line);background:#fff;text-align:center}
-.tbtn b{display:flex;align-items:center;gap:4px;max-width:100%;font-size:13px;letter-spacing:-.1px;font-weight:800;line-height:1.15;white-space:nowrap;overflow:hidden}
-.tbtn small{max-width:100%;font-size:11px;color:var(--muted);line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.tbtn .cb{display:block;width:22px;height:3px;border-radius:3px;margin-top:3px}
-.tbtn[aria-selected=true] .cb{box-shadow:0 0 0 1px rgba(255,255,255,.5)}
-.tbtn.ic{flex:0 0 42px;padding:0}
-@media(max-width:380px){.tbtn b{font-size:12.5px}.tbtn small{font-size:10.5px}}
-.tbtn.ic svg{width:23px;height:23px}
-.tbtn.ic.fav svg{color:#f5b800}
-.tbtn.ic.fav[aria-selected=true] svg{color:var(--acc)}
-.tbtn[aria-selected=true]{background:var(--ink);color:#fff;box-shadow:none}
-.tbtn[aria-selected=true] small{color:#c9ced4}
-@media(max-width:360px){.tbtn b{font-size:13px}.tbtn small{font-size:10px}}
+/* Teamleiste (nur unter „Teams“): Favoriten als kleine Trikots, die gewählte Mannschaft im gelben ESV-Trikot; letzter Punkt führt zur Favoritenliste */
+.tbtn{all:unset;box-sizing:border-box;cursor:pointer;flex:1 0 68px;max-width:104px;display:grid;justify-items:center;gap:4px;font-size:11.5px;line-height:1.3;font-weight:500;color:var(--muted);white-space:nowrap}
+.tbtn i{font-style:normal;display:grid;place-items:center;height:29px;color:#4a525a}
+.tbtn svg{width:29px;height:29px}
+.tbtn .trk{width:34px;height:29px;--tf:#fff;--tr:#aeb6be;--tk:#aeb6be;--ta:#dfe3e7}
+.trk text{font:800 21px Inter,system-ui,sans-serif;text-anchor:middle;fill:currentColor}
+.tbtn[aria-selected=true]{color:var(--ink);font-weight:700}
+.tbtn[aria-selected=true] i{color:#f5b800}
+.tbtn[aria-selected=true] .trk{color:#14171a;--tf:#ffd21a;--tr:#d9ab00;--tk:#c99e00;--ta:#1f5fc4}
+.tbtn:focus-visible{outline:3px solid var(--acc);outline-offset:-1px;border-radius:12px}
+/* Hauptmenü: Start, Teams, Mehr */
+.mnav{position:fixed;left:0;right:0;bottom:0;z-index:4;box-sizing:border-box;height:var(--nb);display:flex;justify-content:center;padding:4px 8px var(--sb);background:#fff;border-top:1px solid var(--line)}
+.mnav button{all:unset;box-sizing:border-box;cursor:pointer;flex:1;max-width:190px;height:50px;display:grid;justify-items:center;align-content:center;gap:2px;font-size:12px;font-weight:600;color:var(--muted)}
+.mnav span{display:grid;place-items:center;width:60px;height:30px;border-radius:99px}
+.mnav svg{width:23px;height:23px}
+.mnav [aria-current]{color:var(--ink);font-weight:800}
+.mnav [aria-current] span{background:var(--acc);color:var(--accInk)}
+.mnav button:focus-visible{outline:3px solid var(--ink);outline-offset:-3px;border-radius:12px}
+@media(min-width:600px) and (orientation:landscape){
+ :root{--nb:0px;--nl:calc(92px + env(safe-area-inset-left));--floor:max(10px,env(safe-area-inset-bottom))}
+ .mnav{top:0;right:auto;width:var(--nl);height:auto;flex-direction:column;justify-content:flex-start;gap:8px;padding:calc(16px + var(--st)) 6px 16px calc(6px + env(safe-area-inset-left));border-top:0;border-right:1px solid var(--line)}
+ .mnav button{flex:none;width:100%;height:64px}
+}
+/* Seite „Mehr“: Zeilen, lange Texte klappen auf */
+.mz{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:12px;width:100%;min-height:62px;padding:9px 14px}
+.mlist>*+*{border-top:1px solid var(--line)}
+.mz>svg{width:22px;height:22px;flex:none;color:#4a525a}
+.mz .pl{flex:1;min-width:0}
+.mz[hidden]{display:none}
+.mz.inst{margin-bottom:10px;box-shadow:inset 0 0 0 3px var(--acc)}
+.mz b{display:block;font-size:15px;line-height:1.3}
+.mz small{display:block;font-size:13px;line-height:1.35;color:var(--muted);overflow-wrap:anywhere}
+.mz .cv{flex:none;color:#a9b0b8;font-size:22px;line-height:1;transition:rotate .15s}
+.mz::-webkit-details-marker{display:none}
+.fold{scroll-margin-top:calc(80px + var(--st))}
+.fold[open]>.mz .cv{rotate:90deg}
+.fold .fb{padding:2px 14px 18px}
+.fold .fb .sec{font-size:15px;margin:18px 0 8px}
+.fold .fb .sec:first-child,.fold #links>.sec:first-child{margin-top:6px}
+.fold .fb .card{box-shadow:inset 0 0 0 1px var(--line)}
+.mz:focus-visible{outline:3px solid var(--acc);outline-offset:-3px;border-radius:14px}
 .dot{width:10px;height:10px;border-radius:50%;flex:none;box-shadow:0 0 0 2px #fff}
 .tbtn[aria-selected=true] .dot{box-shadow:0 0 0 2px #fff}
-.tbtn:focus-visible,.icon-btn:focus-visible,.m:focus-visible,.chip:focus-visible,.sub:focus-visible,.ovc:focus-visible{outline:3px solid var(--acc);outline-offset:-3px;border-radius:10px}
+.icon-btn:focus-visible,.m:focus-visible,.chip:focus-visible,.sub:focus-visible,.ovc:focus-visible{outline:3px solid var(--acc);outline-offset:-3px;border-radius:10px}
 main{max-width:760px;margin:0 auto;padding:20px 12px 40px}
 .card{background:var(--card);border-radius:14px;box-shadow:0 1px 2px rgba(0,0,0,.05);overflow:hidden}
 .sec{font-size:18px;font-weight:800;line-height:1.25;margin:30px 4px 10px;display:flex;justify-content:space-between;align-items:center;gap:8px}
 .sec small{font-weight:500;color:var(--muted);font-size:13px}
 .tpill{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:800;color:var(--ink);background:var(--soft);border-radius:99px;padding:3px 10px 3px 8px;white-space:nowrap;box-shadow:inset 0 0 0 1px var(--line)}
-.banner{padding:14px 16px}
-.banner h2{font-size:22px;line-height:1.15;margin:0;font-weight:800;display:flex;align-items:center;gap:10px}
-.banner h2 .dot{width:14px;height:14px}
-.banner h2 .hstar{all:unset;cursor:pointer;flex:none;width:40px;height:40px;margin:-8px -6px -8px -4px;display:grid;place-items:center;color:#b9c0c8}
-.banner h2 .hstar svg{width:26px;height:26px}
-.banner h2 .hstar.on{color:#f5b800}
-.banner .sub2{color:var(--muted);font-size:13px;margin:4px 0 0}
-.facts{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--muted);margin-top:10px}
-.facts b{color:var(--ink);font-weight:700}
+.banner{padding:12px 16px}
+.facts{display:grid;grid-auto-flow:column;grid-auto-columns:auto;margin:0 -6px;text-align:center}
+.facts>div{padding:0 6px}
+.facts>div+div{border-left:1px solid var(--line)}
+.facts small{display:block;font-size:clamp(11.5px,3vw,13px);color:var(--muted);white-space:nowrap}
+.facts b{display:block;margin-top:2px;font-size:clamp(15px,4.8vw,21px);font-weight:800;line-height:1.2;white-space:nowrap}
+.facts i{font-style:normal;font-size:clamp(11px,2.9vw,13px);font-weight:500;color:var(--muted)}
+.tabk{align-items:baseline}
 .subtabs{display:flex;background:var(--card);border-radius:12px;padding:3px;margin-top:16px;box-shadow:0 1px 2px rgba(0,0,0,.05)}
 .sub{all:unset;cursor:pointer;flex:1;text-align:center;min-height:40px;display:grid;place-items:center;border-radius:9px;font-weight:700;font-size:14px;color:var(--muted)}
 .sub[aria-selected=true]{background:var(--ink);color:#fff}
@@ -103,6 +152,7 @@ main{max-width:760px;margin:0 auto;padding:20px 12px 40px}
 .vs{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:10px;margin:14px 0 12px;text-align:center}
 .vs .t{display:grid;justify-items:center;gap:6px;font-weight:600;font-size:14px;line-height:1.25}
 .vs .t.me{font-weight:800}
+.vs .t,.dsc .t,.cmp .hd{overflow-wrap:anywhere}
 .vs .c b{display:block;font-size:30px;font-weight:800;line-height:1}
 .vs .c span{font-size:12px;color:var(--muted)}
 .hero .foot{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;border-top:1px solid var(--line);padding-top:10px;font-size:13px;color:var(--muted)}
@@ -113,7 +163,8 @@ main{max-width:760px;margin:0 auto;padding:20px 12px 40px}
 .hero .foot .acts button .chev{font-size:17px;line-height:1;margin-left:1px}
 .hero .foot .acts button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 @media (min-width:600px){.hero .foot .acts button{flex:0 0 auto;min-width:136px}}
-.hero.home{box-shadow:inset 0 0 0 2px var(--accLine)}
+/* Gelber Rand: Heimspiele, unter „Teams“ das nächste Spiel immer */
+.hero.home,#next.tap{box-shadow:inset 0 0 0 2px var(--accLine)}
 .hero+.hero{margin-top:10px}
 .hero.tap{cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .08s ease,box-shadow .15s ease}
 .hero.tap:active{transform:scale(.985)}
@@ -144,7 +195,7 @@ main{max-width:760px;margin:0 auto;padding:20px 12px 40px}
 .h2h{list-style:none;margin:0;padding:0}
 .h2h li{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid var(--line);font-size:14px}
 .h2h li:first-child{border-top:0}
-.h2h li b{white-space:nowrap}
+.h2h li b{white-space:nowrap;flex:none}
 .chev{color:#b3b9bf;font-size:20px;text-align:center}
 .more-btn{all:unset;box-sizing:border-box;cursor:pointer;width:100%;display:flex;justify-content:center;align-items:center;gap:6px;min-height:46px;border-top:1px solid var(--line);font-weight:700;font-size:14px;background:var(--soft)}
 .more-btn:focus-visible{outline:3px solid var(--acc);outline-offset:-3px}
@@ -167,6 +218,8 @@ th.c{text-align:center}
 td.pl{width:2.2em;text-align:center;font-weight:700}
 td.tm{text-align:left;white-space:normal}
 td.tm div{display:flex;align-items:center;gap:8px}
+/* Lange Vereinsnamen umbrechen, sonst schieben sie die Punkte aus dem Bild */
+td.tm div>span:last-child{overflow-wrap:anywhere;-webkit-hyphens:auto;hyphens:auto;line-height:1.3}
 td.pk{font-weight:800}
 tr.me td{background:var(--accSoft)}
 tr.me td.tm{font-weight:700}
@@ -178,16 +231,16 @@ tr.me td.tm{font-weight:700}
 .trow2{display:flex;align-items:center;border-top:1px solid var(--line)}
 .trow2:first-child{border-top:0}
 .tsel{all:unset;box-sizing:border-box;cursor:pointer;flex:1;min-width:0;display:flex;align-items:center;gap:10px;padding:12px 6px 12px 14px}
-.tsel .nm{min-width:0}.tsel .nm b{display:block;font-size:15px}.tsel .nm small{display:block;color:var(--muted);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tsel .nm{min-width:0}.tsel .nm b{display:block;font-size:15px}.tsel .nm small{display:block;color:var(--muted);font-size:12.5px;line-height:1.35}
 .star{all:unset;cursor:pointer;flex:none;width:52px;height:52px;display:grid;place-items:center;color:#b9c0c8}
 .star svg{width:26px;height:26px}
 .star.on{color:#f5b800}
-body.has-a2hs .btn.done{bottom:calc(max(10px,env(safe-area-inset-bottom)) + 76px)}
-.btn.done{display:flex;width:100%;justify-content:center;margin:16px 0 8px;min-height:50px;font-size:16px;position:sticky;bottom:max(10px,env(safe-area-inset-bottom));box-shadow:0 8px 20px rgba(0,0,0,.2)}
+body.has-a2hs .btn.done{bottom:calc(var(--floor) + 76px)}
+.btn.done{display:flex;width:100%;justify-content:center;margin:16px 0 8px;min-height:50px;font-size:16px;position:sticky;bottom:var(--floor);box-shadow:0 8px 20px rgba(0,0,0,.2)}
 .hintbox{margin:4px 0 4px;padding:12px 14px;border-radius:14px;background:#fff6d6;color:#5c4800;font-size:14px;line-height:1.45}
 .hintbox h3{margin:0 0 4px;font-size:16px;color:var(--ink)}
 .hintbox svg{width:17px;height:17px;vertical-align:-3px;color:#f5b800}
-.upd{position:fixed;left:50%;bottom:max(10px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:5;width:min(520px,calc(100% - 16px));display:flex;align-items:center;gap:10px;padding:10px 10px 10px 12px;border-radius:16px;background:#fff;box-shadow:0 10px 30px rgba(0,0,0,.18),inset 0 0 0 1.5px var(--accLine)}
+.upd{position:fixed;left:calc(50% + var(--nl)/2);bottom:var(--floor);transform:translateX(-50%);z-index:5;width:min(520px,calc(100% - var(--nl) - 16px));display:flex;align-items:center;gap:10px;padding:10px 10px 10px 12px;border-radius:16px;background:#fff;box-shadow:0 10px 30px rgba(0,0,0,.18),inset 0 0 0 1.5px var(--accLine)}
 .upd[hidden]{display:none}
 .upd .ui{flex:none;width:38px;height:38px;border-radius:50%;background:var(--acc);color:var(--accInk);display:grid;place-items:center}
 .upd .ui svg{width:22px;height:22px}
@@ -195,7 +248,7 @@ body.has-a2hs .btn.done{bottom:calc(max(10px,env(safe-area-inset-bottom)) + 76px
 .upd .tx b{display:block;font-size:14.5px}
 .upd .tx small{display:block;font-size:12.5px;color:var(--muted)}
 .upd .go{all:unset;cursor:pointer;flex:none;min-height:40px;padding:0 14px;border-radius:10px;background:var(--ink);color:#fff;font-weight:800;font-size:14px;display:inline-flex;align-items:center}
-body.has-a2hs .upd{bottom:calc(max(10px,env(safe-area-inset-bottom)) + 76px)}
+body.has-a2hs .upd{bottom:calc(var(--floor) + 76px)}
 body.has-upd main{padding-bottom:84px}
 .offi{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;margin-top:12px;padding:0 16px;border-radius:14px;background:var(--card);box-shadow:0 1px 2px rgba(0,0,0,.05),inset 0 0 0 1px var(--line);font-weight:700;font-size:15px;color:var(--ink);text-decoration:none;text-align:center}
 .offi small{font-size:13px;font-weight:600;color:var(--muted)}
@@ -209,7 +262,7 @@ body.has-upd main{padding-bottom:84px}
 .lrow small{color:var(--muted)}
 .btn{all:unset;cursor:pointer;display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:12px;background:var(--ink);color:#fff;font-weight:700}
 .cmd{font-weight:700;background:var(--soft);border-radius:8px;padding:2px 8px;user-select:all}
-.toast{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);width:min(460px,calc(100% - 24px));background:var(--ink);color:#fff;border-radius:14px;padding:14px 16px;box-shadow:0 12px 30px rgba(0,0,0,.25);z-index:5;font-size:14px}
+.toast{position:fixed;left:calc(50% + var(--nl)/2);bottom:calc(var(--floor) + 6px);transform:translateX(-50%);width:min(460px,calc(100% - var(--nl) - 24px));background:var(--ink);color:#fff;border-radius:14px;padding:14px 16px;box-shadow:0 12px 30px rgba(0,0,0,.25);z-index:5;font-size:14px}
 .toast p{margin:0 0 10px}
 .toast{text-align:center}
 .toast .row{display:flex;flex-wrap:wrap;gap:8px}
@@ -219,8 +272,11 @@ body.has-upd main{padding-bottom:84px}
 .toast .trow{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:8px 10px;margin-top:6px;border-radius:10px;background:rgba(255,255,255,.1)}
 .toast .trow small{display:block;opacity:.75;font-size:12px}
 .toast .trow b{display:block;font-size:14px}
-dialog{border:0;border-radius:18px;padding:0;width:min(680px,calc(100% - 16px));max-height:calc(100dvh - 16px);background:var(--bg);color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.3)}
+dialog{border:0;border-radius:18px;padding:0;top:var(--st);bottom:var(--sb);width:min(680px,calc(100% - 16px));max-height:calc(100% - 16px - var(--st) - var(--sb));background:var(--bg);color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.3)}
 dialog::backdrop{background:rgba(20,24,28,.5)}
+dialog [tabindex="-1"]:focus{outline:none}
+html.tipp :focus-visible:not(input){outline:none!important}  /* Rahmen um das ausgewählte Feld nur bei Bedienung mit der Tastatur */
+#dlg{touch-action:pan-y pinch-zoom}  /* seitliches Wischen gehört der App, siehe unten */
 .dhd{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 6px 8px 16px;background:#fff;border-bottom:1px solid var(--line)}
 .dhd .tt{display:flex;align-items:center;gap:8px;font-weight:800;font-size:15px}
 .dhd small{display:block;font-size:12px;color:var(--muted);font-weight:500;margin-top:2px}
@@ -237,7 +293,7 @@ dialog::backdrop{background:rgba(20,24,28,.5)}
 .fazit{margin:0;font-size:15px;line-height:1.55}
 .fig{position:relative;height:200px}
 .fig>svg{position:absolute;inset:0;width:100%;height:100%}
-.cmp{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}
+.cmp{display:grid;grid-template-columns:minmax(80px,1fr) minmax(0,auto) minmax(80px,1fr)}
 .cmp>*{padding:8px 2px;border-top:1px solid var(--line)}
 .cmp .v{font-weight:700;font-size:15px}
 .cmp .v.r{text-align:right}
@@ -252,8 +308,24 @@ dialog::backdrop{background:rgba(20,24,28,.5)}
 .dl a.route{background:var(--ink);color:#fff;box-shadow:none}
 .dl button.route{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:10px;background:var(--ink);color:#fff;font-weight:600;font-size:14px}
 .dl button.route svg,.hero .foot button svg{width:18px;height:18px}
-#rdlg{width:min(460px,calc(100% - 16px));margin:auto auto max(8px,env(safe-area-inset-bottom));background:var(--card)}
-@media(min-width:700px){#rdlg{margin:auto}}
+#rdlg,#kdlg{width:min(460px,calc(100% - 16px));margin:auto auto 8px;background:var(--card)}
+@media(min-width:700px){#rdlg,#kdlg{margin:auto}}
+#kdlg p{margin:0 0 14px;font-size:15px;line-height:1.45}
+#kdlg .other{margin:12px 0 0}
+.spc.kwahl{grid-template-columns:repeat(2,minmax(0,1fr));margin:0 0 14px}
+#kal-spiel{padding:9px 14px}
+.kab{display:grid;gap:8px;margin:0 0 14px}
+.kab .tfb{padding-top:6px}
+#kdlg .kab .spl{margin:8px 0 0}
+#kdlg .spl b{color:var(--ink)}
+#kdlg .prow[aria-checked=true] .sw{background:var(--acc)}
+#kdlg .pmsg{margin:0 0 14px}
+#kal{all:unset;box-sizing:border-box;cursor:pointer;flex:none;display:inline-flex;align-items:center;gap:7px;min-height:40px;margin:-2px 0;padding:0 15px 0 12px;border-radius:999px;font-size:14px;font-weight:700;white-space:nowrap;background:var(--acc);color:var(--accInk);-webkit-tap-highlight-color:transparent;transition:transform .08s ease}
+#kal[hidden]{display:none}
+#kal:active{transform:scale(.96)}
+#kal:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+#kal svg{width:18px;height:18px;flex:none}
+@media(max-width:369px){#kal span{display:none}}
 .rs{padding:18px 16px 14px}
 .rs h3{margin:0 0 10px;font-size:17px}
 .raddr{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:12px;background:var(--soft);box-shadow:inset 0 0 0 1px var(--line)}
@@ -270,19 +342,24 @@ dialog::backdrop{background:rgba(20,24,28,.5)}
 .rbtn svg{width:20px;height:20px;flex:none}
 .rbtn:disabled{opacity:.6;cursor:wait}
 /* Teilen-Menü und Anleitung zum Home-Bildschirm */
-#sdlg,#adlg{width:min(460px,calc(100% - 16px));margin:auto auto max(8px,env(safe-area-inset-bottom));background:var(--card)}
+#adlg{width:min(460px,calc(100% - 16px));margin:auto auto 8px;background:var(--card)}
 #adlg.mid{margin:auto}
-#idlg,#ndlg{width:min(480px,calc(100% - 16px));max-height:calc(100dvh - 24px);overflow:auto;margin:auto;background:var(--card)}
+#idlg,#ndlg{width:min(480px,calc(100% - 16px));max-height:calc(100% - 24px - var(--st) - var(--sb));overflow:auto;margin:auto;background:var(--card)}
 .feat{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:10px}
 .feat li{display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:start;font-size:14.5px;line-height:1.4}
 .feat svg{width:22px;height:22px;margin:1px 0 0 3px;color:#f5b800}
-.ih{margin:4px 0 4px;font-size:16px}
+.ibox{margin:4px 0 14px;padding:14px;border-radius:16px;background:var(--card);box-shadow:inset 0 0 0 3px var(--acc)}
+.ibh{display:flex;gap:12px;align-items:center;margin-bottom:12px}
+.ibh>svg{width:32px;height:32px;flex:none;color:#f5b800}
+.ibh h3{margin:0;font-size:18px;line-height:1.25}
+.ibh p{margin:2px 0 0;font-size:13.5px;line-height:1.35}
+.ibox>:last-child{margin-bottom:0}
 .okline{display:flex;gap:8px;align-items:center;margin:0 0 14px;padding:10px 12px;border-radius:12px;background:#e6f6ec;color:#155d33;font-weight:600;font-size:14px}
 .other{margin:0 0 14px;border-radius:12px;background:var(--soft);box-shadow:inset 0 0 0 1px var(--line)}
 .other summary{cursor:pointer;padding:11px 12px;font-weight:700;font-size:14px}
 .other summary:focus:not(:focus-visible){outline:none}
 .other .steps{margin:0;padding:0 12px 12px}
-@media(min-width:700px){#sdlg,#adlg{margin:auto}}
+@media(min-width:700px){#adlg{margin:auto}}
 .shd{display:flex;align-items:center;gap:12px;margin-bottom:14px}
 .shd img{width:44px;height:44px;border-radius:11px;flex:none}
 .shd b{display:block;font-size:16px}
@@ -299,7 +376,7 @@ dialog::backdrop{background:rgba(20,24,28,.5)}
 @keyframes a2b{from{translate:0 -8px}to{translate:0 4px}}
 @keyframes a2t{from{translate:0 8px}to{translate:0 -4px}}
 /* Hinweis-Streifen */
-.a2hs{position:fixed;left:50%;bottom:max(10px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:4;width:min(520px,calc(100% - 16px));display:flex;align-items:center;gap:10px;padding:10px 8px 10px 10px;border-radius:16px;background:var(--card);box-shadow:0 10px 30px rgba(0,0,0,.18),inset 0 0 0 1px var(--line)}
+.a2hs{position:fixed;left:calc(50% + var(--nl)/2);bottom:var(--floor);transform:translateX(-50%);z-index:4;width:min(520px,calc(100% - var(--nl) - 16px));display:flex;align-items:center;gap:10px;padding:10px 8px 10px 10px;border-radius:16px;background:var(--card);box-shadow:0 10px 30px rgba(0,0,0,.18),inset 0 0 0 1px var(--line)}
 .a2hs[hidden]{display:none}
 .a2hs img{width:40px;height:40px;border-radius:10px;flex:none}
 .a2hs .tx{flex:1;min-width:0;line-height:1.3}
@@ -308,14 +385,16 @@ dialog::backdrop{background:rgba(20,24,28,.5)}
 .a2hs .go{all:unset;cursor:pointer;flex:none;min-height:40px;padding:0 14px;border-radius:10px;background:var(--acc);color:var(--accInk);font-weight:800;font-size:14px;display:inline-flex;align-items:center}
 .a2hs .no{all:unset;cursor:pointer;flex:none;width:36px;height:40px;display:grid;place-items:center;color:var(--muted);font-size:22px}
 body.has-a2hs main{padding-bottom:84px}
-body.has-a2hs .toast{bottom:calc(max(10px,env(safe-area-inset-bottom)) + 76px)}
-@media(max-width:420px){.nou th.u,.nou td.u,.wide th.d,.wide td.d{display:none}td,th{padding-inline:4px}.m{grid-template-columns:44px minmax(0,1fr) auto 24px;gap:2px 8px;padding-inline:10px}.vs .c b{font-size:26px}.dsc .big{font-size:34px}}
+body.has-a2hs .toast{bottom:calc(var(--floor) + 76px)}
+@media(max-width:480px){td,th{padding-inline:4px}td{font-size:13.5px}th{font-size:11.5px}td.tm div{gap:6px}td.pl{padding-left:6px}td.pk,th:last-child{padding-right:10px}}
+@media(max-width:420px){.nou th.u,.nou td.u,.wide th.d,.wide td.d{display:none}.m{grid-template-columns:44px minmax(0,1fr) auto 24px;gap:2px 8px;padding-inline:10px}.vs .c b{font-size:26px}.dsc .big{font-size:34px}}
+@media(max-width:380px){td{font-size:13px}td,th{padding-inline:3px}}
+@media(max-width:345px){.cmp{grid-template-columns:minmax(70px,1fr) minmax(0,auto) minmax(70px,1fr)}.cmp .k{font-size:12px;padding-inline:3px}.wl{width:20px;height:20px}.vs{gap:6px}.wide th:nth-child(7),.wide td:nth-child(7){display:none}}
 @media(min-width:700px){
  .barin,.teamsin,main{max-width:1180px}
- .barin{padding:16px 24px 6px}
- .teamsin{padding:8px 24px 10px;gap:10px}
- .tbtn{flex:0 0 150px}
- .tbtn.ic{flex:0 0 56px}
+ .barin{padding:14px 24px 0}
+ .teamsin{padding:10px 0 11px}
+ .tbtn{flex:0 0 88px}
  main{padding:24px 24px 48px}
  .lists{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 20px;align-items:start}
  #v-uebersicht{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 24px;align-items:start}
@@ -334,18 +413,18 @@ body.has-a2hs .toast{bottom:calc(max(10px,env(safe-area-inset-bottom)) + 76px)}
 }
 @media(min-width:1000px){
  #v-team{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:0 28px;align-items:start}
- #v-team>.banner{grid-column:1/-1}
+ #v-team>.banner{grid-column:1/-1;grid-row:1}
+ #v-team>.banner.mt{display:none}  /* Platz, Punkte und Tore stehen hier schon in der Tabelle daneben */
+ #p-spiele>.sec:first-child,#p-tabelle>.sec:first-child{margin-top:4px}
  #v-team>.subtabs{display:none}
  #p-spiele[hidden],#p-tabelle[hidden]{display:block!important}
- #p-spiele{grid-column:1}
- #p-tabelle{grid-column:2;grid-row:2;position:sticky;top:86px}
+ #p-spiele{grid-column:1;grid-row:2}
+ #p-tabelle{grid-column:2;grid-row:2;position:sticky;top:calc(150px + var(--st))}
  .lists{display:block}
 }
+@media(min-width:1000px) and (max-width:1279px){#v-team{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 20px}#p-tabelle :is(td,th){padding-inline:4px}#p-tabelle td.pl,#p-tabelle th:first-child{padding-left:10px}#p-tabelle td.pk,#p-tabelle th:last-child{padding-right:12px}#p-tabelle .nou .u{display:none}#p-tabelle td.tm div{gap:6px}}
+@media(min-width:1000px) and (max-width:1149px){#p-tabelle .wide .d{display:none}}
 @media(prefers-reduced-motion:no-preference){.m{transition:background .15s}}
-/* Kopfzeile: drei Knöpfe dicht beieinander */
-.hbtns{display:flex;gap:2px;margin-right:-6px;flex:none}
-.hbtns .icon-btn{width:40px}
-@media(max-width:360px){.brand{gap:10px}.brand .crest.l{width:44px;height:44px}.hbtns .icon-btn{width:38px}}
 /* Fahrzeit im Spiel-Fenster */
 .trip{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:10px 12px;margin-top:12px;font-size:14px;line-height:1.35;text-align:center}
 .trip .ti{flex:1 1 140px;min-width:0;display:flex;align-items:flex-start;gap:8px;text-align:left}
@@ -359,12 +438,9 @@ body.has-a2hs .toast{bottom:calc(max(10px,env(safe-area-inset-bottom)) + 76px)}
 .trip:empty{display:none}
 .trip button{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 12px;border-radius:10px;font-size:13px;font-weight:600;color:var(--ink);background:var(--soft);box-shadow:inset 0 0 0 1px var(--line)}
 .trip button svg{width:18px;height:18px}
+.trip a{display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:0 12px;border-radius:10px;font-size:14px;font-weight:600;color:var(--ink);text-decoration:none;background:var(--soft);box-shadow:inset 0 0 0 1px var(--line)}
 .trip button.route{flex:none;min-height:42px;padding:0 12px;font-size:14px;font-weight:700;background:var(--ink);color:#fff;box-shadow:none}
 /* Einstellungen */
-.setc{padding:16px}
-.setc h3{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;margin:0;font-size:17px}
-.setc h3 svg{width:22px;height:22px}
-.setc h3 small{font-weight:500;color:var(--muted);font-size:13px}
 .lbl{display:block;font-size:13px;font-weight:700;color:var(--muted);margin:16px 0 6px}
 .srow{display:flex;gap:8px}
 .srow input{flex:1;min-height:48px;border:0;border-radius:12px;padding:0 14px;font:inherit;font-size:16px;color:var(--ink);background:var(--soft);box-shadow:inset 0 0 0 1px var(--line);-webkit-appearance:none;appearance:none}
@@ -407,10 +483,13 @@ body.has-a2hs .toast{bottom:calc(max(10px,env(safe-area-inset-bottom)) + 76px)}
 .lvb i{width:8px;height:8px;border-radius:50%;background:#fff;animation:lvb 1.4s ease-in-out infinite}
 @keyframes lvb{50%{opacity:.25}}
 @media (prefers-reduced-motion:reduce){.ldot.an,.lvb i{animation:none}}
+.tkc{scroll-margin-top:84px}
 .tauto{display:flex;align-items:center;gap:8px;font-size:13.5px;color:var(--muted);cursor:pointer}
 .tauto input{width:18px;height:18px;margin:0;accent-color:#1f9d55}
 .lnkb{all:unset;cursor:pointer;color:inherit;font-weight:600;text-decoration:underline}
 .lnkb:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.ph{margin:20px 2px 0;font-size:14px;line-height:1.3;font-weight:700}
+.ph+.prows{margin-top:8px}
 .prows{display:grid;gap:8px;margin-top:14px}
 .prow{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:12px;min-height:56px;padding:8px 12px 8px 14px;border-radius:12px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line)}
 .prow.all{background:var(--soft)}
@@ -421,8 +500,8 @@ body.has-a2hs .toast{bottom:calc(max(10px,env(safe-area-inset-bottom)) + 76px)}
 .prow[aria-disabled=true]{opacity:.55;cursor:wait}
 .sw{position:relative;flex:none;width:50px;height:30px;border-radius:15px;background:#c9ced6;transition:background .15s}
 .sw::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:transform .15s}
-.prow[aria-checked=true] .sw{background:#1f9d55}
-.prow[aria-checked=true] .sw::after{transform:translateX(20px)}
+.prow[aria-checked=true] .sw,.mz[aria-checked=true] .sw{background:#1f9d55}
+.prow[aria-checked=true] .sw::after,.mz[aria-checked=true] .sw::after{transform:translateX(20px)}
 .prow.part .sw{background:#8fcfaa}
 .prow.part .sw::after{transform:translateX(10px)}
 .pdiv{height:1px;background:var(--line);margin:4px 2px}
@@ -431,6 +510,32 @@ body.has-a2hs .toast{bottom:calc(max(10px,env(safe-area-inset-bottom)) + 76px)}
 .pmsg.err{background:#fdecec;box-shadow:inset 0 0 0 1px #f1b7b9;color:#7a1d21}
 .pmsg .btn{margin-top:10px}
 .ptest{margin-top:12px}
+#sp-box{padding:0}
+#sp-box .spb{padding:0 16px 14px}
+#sp-box .mz[aria-expanded=true] .cv{rotate:90deg}
+.sph{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:2px 10px;min-height:28px;margin-top:8px}
+.sph small{font-size:12.5px;color:var(--muted)}
+.sph button{all:unset;cursor:pointer;font-size:13px;font-weight:700;padding:5px 0;text-decoration:underline;text-underline-offset:3px}
+.spc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:4px}
+.spc button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:5px;min-height:42px;padding:0 4px;border-radius:14px;font-size:14px;font-weight:650;color:var(--muted);background:var(--soft);box-shadow:inset 0 0 0 1px var(--line);-webkit-user-select:none;user-select:none;touch-action:manipulation}
+.spc button[aria-pressed=true]{color:var(--ink);background:var(--accSoft);box-shadow:inset 0 0 0 2px var(--accLine)}
+.spc button[aria-pressed=true]::before{content:"✓";font-weight:800}
+.spc button:focus-visible,.sph button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.spt{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px}
+.spt>span{min-width:0;font-size:14.5px;font-weight:650;line-height:1.25}
+.spt>span small{font-size:12.5px;font-weight:500;color:var(--muted)}
+.spt .dot{display:inline-block;width:10px;height:10px;margin-right:8px;box-shadow:none}
+.stp{display:flex;align-items:center;flex:none;border-radius:14px;background:var(--soft);box-shadow:inset 0 0 0 1px var(--line)}
+.stp button{all:unset;box-sizing:border-box;cursor:pointer;width:44px;height:42px;text-align:center;font-size:22px;font-weight:600;line-height:40px;border-radius:14px;-webkit-user-select:none;user-select:none;touch-action:manipulation}
+.stp button:disabled{opacity:.3;cursor:default}
+.stp button:focus-visible{outline:3px solid var(--acc);outline-offset:-2px}
+.stp b{min-width:58px;text-align:center;font-size:15px;font-variant-numeric:tabular-nums}
+.spl{margin:10px 0 0;font-size:13.5px;line-height:1.45;color:var(--muted);font-variant-numeric:tabular-nums}
+.spl b{color:var(--ink);font-size:15px}
+.spl span{white-space:nowrap}
+.tfb{padding:2px 14px 12px;border-radius:12px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line)}
+#sp-box .note{margin:10px 0 0}
+@media (max-width:345px){.spc{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .tbtn:focus-visible,.hres .opt:focus-visible,.prow:focus-visible,.hcur button:focus-visible,.trip button:focus-visible,.rbtn:focus-visible,.btn:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 </style>
 </head>
@@ -439,6 +544,7 @@ body.has-a2hs .toast{bottom:calc(max(10px,env(safe-area-inset-bottom)) + 76px)}
  <symbol id="ic-home" viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5V20h-6.5v-5.5h-5V20H3z" fill="currentColor"/></symbol>
  <symbol id="ic-away" viewBox="0 0 24 24"><path d="M4 12h14M12.5 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
  <symbol id="ic-share" viewBox="0 0 24 24"><path d="M12 3.5v11M7.5 8 12 3.5 16.5 8M8 11H6.5A1.5 1.5 0 0 0 5 12.5v6A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5v-6a1.5 1.5 0 0 0-1.5-1.5H16" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+ <symbol id="ic-trikot" viewBox="0 0 54 46"><path d="M19 3 6.5 8.5a3 3 0 0 0-1.7 1.9L2.6 19a1.8 1.8 0 0 0 1.5 2.2l7.4 1V40a3 3 0 0 0 3 3h25a3 3 0 0 0 3-3V22.2l7.4-1a1.8 1.8 0 0 0 1.5-2.2l-2.2-8.6a3 3 0 0 0-1.7-1.9L35 3c-1.3 3.3-4.4 5-8 5s-6.7-1.7-8-5z" style="fill:var(--tf);stroke:var(--tr);stroke-width:1.5"/><path d="M3.5 15.2 2.6 19a1.8 1.8 0 0 0 1.5 2.200l7.4 1v-4.900zM50.5 15.200l.9 3.800a1.8 1.8 0 0 1-1.5 2.200l-7.4 1v-4.900z" style="fill:var(--ta)"/><path d="M19 3c1.3 3.3 4.4 5 8 5s6.7-1.7 8-5" style="fill:none;stroke:var(--tk);stroke-width:2.6"/></symbol>
  <symbol id="ic-star" viewBox="0 0 24 24"><path d="m12 3.2 2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1-4.5-4.2 6.1-.8z" fill="currentColor" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></symbol>
  <symbol id="ic-star-o" viewBox="0 0 24 24"><path d="m12 3.2 2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1-4.5-4.2 6.1-.8z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
  <symbol id="ic-list" viewBox="0 0 24 24"><path d="M4 6.5h16M4 12h16M4 17.5h16" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
@@ -451,22 +557,21 @@ body.has-a2hs .toast{bottom:calc(max(10px,env(safe-area-inset-bottom)) + 76px)}
  <symbol id="ic-gear" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></g></symbol>
  <symbol id="ic-car" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17H4a1 1 0 0 1-1-1v-3.2a1.5 1.5 0 0 1 .9-1.4L6 10.5l1.6-3.4A2 2 0 0 1 9.4 6h5.2a2 2 0 0 1 1.8 1.1l1.6 3.4 2.1.9a1.5 1.5 0 0 1 .9 1.4V16a1 1 0 0 1-1 1h-1M9 17h6M6.5 10.5h11"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></g></symbol>
  <symbol id="ic-pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.2" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></g></symbol>
+ <symbol id="ic-cal" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 2.8v4M16 2.8v4M12 12.5v5M9.5 15h5"/></g></symbol>
  <symbol id="ic-route" viewBox="0 0 24 24"><path d="M12 21s-7-6.1-7-11.5A7 7 0 0 1 19 9.5C19 14.9 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="12" cy="9.5" r="2.5" fill="currentColor"/></symbol>
 </svg>
-<header class="bar">
+<div id="kopf">
+<header class="bar" id="bar">
  <div class="barin">
   <div class="brand">
    <span class="crest l img"><img src="esv-rund.png" alt="Wappen der Eickener SpVg"></span>
-   <div class="grow"><h1>ESV Handball</h1><p>Eickener SpVg · JSG Eicken-Buer-Oldendorf · Saison 2026/27</p></div>
-   <div class="hbtns">
-    <button class="icon-btn" id="infobtn" type="button" data-view="infos" aria-label="Infos und Links"><svg aria-hidden="true"><use href="#ic-info"/></svg></button>
-    <button class="icon-btn" id="setbtn" type="button" data-view="einst" aria-label="Einstellungen"><svg aria-hidden="true"><use href="#ic-gear"/></svg></button>
-    <button class="icon-btn" id="share" type="button" aria-label="Teilen oder als App speichern"><svg aria-hidden="true"><use href="#ic-share"/></svg></button>
-   </div>
+   <div class="grow"><div class="ht"><h1 id="h-title">ESV Handball</h1><button class="hstar" id="h-star" type="button" hidden></button></div><p id="h-sub">Eickener SpVg · JSG Eicken-Buer-Oldendorf</p></div>
+   <button class="akt" id="h-akt" type="button" hidden><i aria-hidden="true"></i><span></span></button>
   </div>
  </div>
 </header>
-<nav class="teams" aria-label="Mannschaft wählen"><div class="teamsin" role="tablist" id="teambar"></div></nav>
+<nav class="teams" id="teams" aria-label="Favoriten" hidden><div class="teamsin" role="tablist" id="teambar"></div></nav>
+</div>
 <main>
  <section id="v-uebersicht" hidden>
   <div class="ov-e" id="ov-empty" hidden></div>
@@ -475,8 +580,7 @@ body.has-a2hs .toast{bottom:calc(max(10px,env(safe-area-inset-bottom)) + 76px)}
   <div class="ov-c"><div class="sec">Tabellenplätze</div><div class="ovt" id="ov-tab"></div><div class="sec">Offizielle Seiten</div><div class="offs" id="ov-off"></div></div>
  </section>
  <section id="v-alle" hidden>
-  <div class="sec">Alle Mannschaften</div>
-  <div class="hintbox">Tippe auf <svg aria-hidden="true"><use href="#ic-star-o"/></svg>, um eine Mannschaft zu deinen Favoriten hinzuzufügen. Favoriten stehen oben in der Leiste und bleiben auch nach Updates erhalten.</div>
+  <div class="hintbox">Tippe auf <svg aria-hidden="true"><use href="#ic-star-o"/></svg>, um eine Mannschaft zu deinen Favoriten hinzuzufügen. Favoriten stehen unter „Teams“ oben in der Leiste und bleiben auch nach Updates erhalten.</div>
   <div id="alle-list"></div>
  </section>
  <section id="v-team" hidden>
@@ -487,39 +591,28 @@ body.has-a2hs .toast{bottom:calc(max(10px,env(safe-area-inset-bottom)) + 76px)}
    <div class="card hero" id="next"></div>
    <div class="chips" role="group" aria-label="Spiele filtern"><button class="chip" id="f-me" type="button" aria-pressed="true">Nur unsere Spiele</button><button class="chip" id="f-all" type="button" aria-pressed="false">Alle Spiele der Liga</button></div>
    <div class="lists">
-    <div><div class="sec">Kommende Spiele</div><div class="card" id="upcoming"></div></div>
+    <div><div class="sec">Kommende Spiele<button id="kal" type="button" aria-label="Alle Spiele in den Kalender"><svg aria-hidden="true"><use href="#ic-cal"/></svg><b><span>In den </span>Kalender</b></button></div><div class="card" id="upcoming"></div></div>
     <div><div class="sec">Ergebnisse <small>Tippen für den Spielbericht</small></div><div class="card" id="results"></div></div>
    </div>
    <a class="offi" id="off-spiele" target="_blank" rel="noopener" hidden></a>
   </div>
   <div id="p-tabelle">
-   <div class="sec" id="tabtitle">Tabelle</div>
+   <div class="sec tabk"><span id="tabtitle">Tabelle</span></div>
    <div class="card" style="overflow-x:auto"><table><thead id="thead"></thead><tbody id="tab"></tbody></table></div>
    <a class="offi" id="off-tab" target="_blank" rel="noopener" hidden></a>
    <p class="note" id="tabnote"></p>
   </div>
  </section>
- <section id="v-infos" hidden>
-  <div id="links"></div>
-  <div class="sec">Aktualisierung</div>
-  <div class="card" style="padding:14px 16px">
-   <div id="stand"></div>
-   <p class="note" style="margin:8px 0 12px">Die Daten kommen automatisch von nuLiga: nach jedem Spiel alle 15 Minuten, bis Ergebnis und Spielbericht da sind, sonst einmal täglich am frühen Morgen. Die Seite holt neue Daten von selbst, sobald du sie öffnest, und alle 5 Minuten, solange sie offen ist.</p>
-   <button class="btn" id="share2" type="button">Teilen / als App speichern</button>
-   <button class="btn" id="intro2" type="button" style="margin-top:8px">Kurzanleitung anzeigen</button>
-   <div class="sec">Datenschutz</div>
-   <p class="note" style="margin:0 0 6px">Die App zählt anonym, wie oft sie geöffnet wird, ob im Browser oder vom Home-Bildschirm, und welche Mannschaften als Favorit gewählt werden. Dafür wird der Dienst Umami genutzt: ohne Cookies, ohne Werbung und ohne Daten, die auf dich als Person schließen lassen. Wer im Browser „Nicht verfolgen“ eingestellt hat, wird nicht gezählt.</p>
-   <p class="note" style="margin:0 0 6px">Deine Favoriten und Einstellungen bleiben nur auf deinem Gerät gespeichert.</p>
-   <p class="note" style="margin:0">Fahrzeit zur Halle: Hast du unter Einstellungen einen Wohnort hinterlegt, schickt die App nur dessen auf etwa 100 m gerundete Koordinaten zusammen mit der Halle an einen kleinen Dienst der App bei Cloudflare. Der lässt die Strecke von openrouteservice (HeiGIT, Heidelberg) berechnen. Bei der Adresssuche geht der eingegebene Text an diesen Dienst und an OpenStreetMap. Gespeichert oder protokolliert wird dabei nichts.</p>
-   <p class="note" style="margin:6px 0 0">Live: Läuft gerade ein Spiel, fragt die App über denselben Dienst den Stand bei nuLiga ab – ohne Angaben über dich. Den offiziellen Live-Ticker lädt die App nur auf deinen Tipp oder, wenn du es unter Einstellungen eingeschaltet hast, automatisch bei laufenden Spielen. Dann kommt er direkt von nuLiga (als Ausschnitt), samt der dort angezeigten Spielernamen, und es gelten deren Datenschutzhinweise. Deine Wahl bleibt nur auf deinem Gerät gespeichert.</p>
-   <p class="note" style="margin:6px 0 0">Mitteilungen: Schaltest du sie ein, speichert derselbe Dienst die anonyme Empfangsadresse, die dein Gerät vom Push-Dienst seines Herstellers (Apple, Google oder Mozilla) bekommt, und die Mannschaften, für die du Mitteilungen willst – keinen Namen und keinen Wohnort. Schaltest du alle Mitteilungen aus, wird beides gelöscht.</p>
-   <p class="note" style="margin:12px 0 0">Routen lassen sich in Apple Karten oder Google Maps öffnen; die Hallenadressen stammen von nuLiga, kurzfristige Änderungen sind möglich. Die App selbst zeigt und speichert bewusst keine Spielernamen. Der eingeblendete Live-Ticker ist ein Ausschnitt der nuLiga-Seite und kann Namen von Spielerinnen und Spielern enthalten. Verbindlich sind die Angaben auf nuLiga.</p>
-  </div>
- </section>
  <section id="v-einst" hidden>
+  <div class="sec" style="margin-top:6px">App</div>
+  <button class="card mz inst" id="inst" type="button"><svg aria-hidden="true"><use href="#ic-addhome"/></svg><span class="pl"><b>Als App speichern</b><small>Mit eigenem Symbol und Mitteilungen, ohne App Store</small></span><span class="cv" aria-hidden="true">›</span></button>
+  <div class="card mlist">
+   <button class="mz" id="share" type="button"><svg aria-hidden="true"><use href="#ic-share"/></svg><span class="pl"><b>App teilen</b><small>Link an andere weitergeben</small></span><span class="cv" aria-hidden="true">›</span></button>
+   <button class="mz" id="intro2" type="button"><svg aria-hidden="true"><use href="#ic-star-o"/></svg><span class="pl"><b>Kurzanleitung</b><small>So bedienst du die App</small></span><span class="cv" aria-hidden="true">›</span></button>
+  </div>
   <div class="sec">Einstellungen</div>
-  <div class="card setc">
-   <h3><svg aria-hidden="true"><use href="#ic-car"/></svg>Wohnort <small>für Entfernung und Fahrzeit</small></h3>
+  <div class="card mlist">
+   <details class="fold" id="set-home"><summary class="mz"><svg aria-hidden="true"><use href="#ic-car"/></svg><span class="pl"><b>Wohnort</b><small id="home-st">Für Entfernung und Fahrzeit</small></span><span class="cv" aria-hidden="true">›</span></summary><div class="fb">
    <p class="note" style="margin:4px 0 0">Im Spiel-Fenster siehst du dann, wie weit es von zu Hause bis zur Halle ist und wie lange du ungefähr fährst.</p>
    <div id="home-cur"></div>
    <form id="home-form" autocomplete="off">
@@ -530,19 +623,38 @@ body.has-a2hs .toast{bottom:calc(max(10px,env(safe-area-inset-bottom)) + 76px)}
    <div class="or"><span>oder</span></div>
    <button class="rbtn" id="home-gps" type="button"><svg aria-hidden="true"><use href="#ic-pin"/></svg>Aktuellen Standort verwenden</button>
    <p class="note" style="margin:14px 0 0">Der Wohnort bleibt nur auf diesem Gerät gespeichert. Für die Fahrzeit werden nur gerundete Koordinaten (auf etwa 100 m) verschickt, ohne Namen. Die Fahrzeit ist ein Richtwert ohne aktuellen Verkehr.</p>
-  </div>
-  <div class="card setc" id="push-card" style="margin-top:14px">
-   <h3><svg aria-hidden="true"><use href="#ic-bell"/></svg>Mitteilungen <small>bei neuen Ergebnissen</small></h3>
-   <p class="note" style="margin:4px 0 0">Sobald ein Ergebnis deiner Favoriten feststeht, meldet sich dein Handy – meist 10 bis 20 Minuten nach Spielende, kurz mit Sieg oder Niederlage und Ergebnis. Ein Tipp auf die Mitteilung öffnet das Spiel. Die Test-Mitteilung zeigt dir das letzte Ergebnis als Beispiel.</p>
+   </div></details>
+   <details class="fold" id="set-push"><summary class="mz"><svg aria-hidden="true"><use href="#ic-bell"/></svg><span class="pl"><b>Mitteilungen</b><small id="push-st">Endstand, Anpfiff, Erinnerung und mehr</small></span><span class="cv" aria-hidden="true">›</span></summary><div class="fb">
+   <p class="note" style="margin:4px 0 0">Wähle, worüber dein Handy dir Bescheid gibt und für welche deiner Favoriten. Anpfiff, Halbzeit und der schnelle Endstand kommen bei Spielen mit Live-Ticker, sonst kommt das Ergebnis meist 10 bis 20 Minuten nach Spielende.</p>
    <div id="push-box" aria-live="polite"></div>
+   </div></details>
+   <button type="button" class="mz" role="switch" id="tick-sw" aria-checked="false" data-tickauto><svg aria-hidden="true"><use href="#ic-list"/></svg><span class="pl"><b>Ticker automatisch laden</b><small id="tick-st">Aus</small></span><span class="sw" aria-hidden="true"></span></button>
   </div>
-  <div class="card setc" style="margin-top:14px">
-   <h3><svg aria-hidden="true"><use href="#ic-list"/></svg>Live-Ticker <small>bei laufenden Spielen</small></h3>
-   <p class="note" style="margin:4px 0 0">Der Spielstand in der App ist meist weniger als eine Minute alt. Den ganzen Spielverlauf zeigt der offizielle Live-Ticker. Schaltest du das hier ein, lädt er im Spiel-Fenster sofort, ohne extra Tipp.</p>
-   <div class="prows"><button type="button" class="prow" role="switch" id="tick-sw" aria-checked="false" data-tickauto><span class="pl"><b>Ticker automatisch laden</b><small id="tick-st">Aus</small></span><span class="sw" aria-hidden="true"></span></button></div>
+  <div class="sec">Infos</div>
+  <div class="card mlist">
+   <details class="fold" id="set-links"><summary class="mz"><svg aria-hidden="true"><use href="#ic-route"/></svg><span class="pl"><b>Vereine und Links</b><small>nuLiga und eickener-sv.de</small></span><span class="cv" aria-hidden="true">›</span></summary><div class="fb">
+    <div id="links"></div>
+   </div></details>
+   <details class="fold" id="set-info"><summary class="mz"><svg aria-hidden="true"><use href="#ic-info"/></svg><span class="pl"><b>Datenstand und Datenschutz</b><small id="stand-st">Woher die Daten kommen</small></span><span class="cv" aria-hidden="true">›</span></summary><div class="fb">
+   <div id="stand"></div>
+   <p class="note" style="margin:8px 0 0">Die Daten kommen automatisch von nuLiga: nach jedem Spiel alle 15 Minuten, bis Ergebnis und Spielbericht da sind, sonst einmal täglich am frühen Morgen. Die Seite holt neue Daten von selbst, sobald du sie öffnest, und alle 5 Minuten, solange sie offen ist.</p>
+   <div class="sec">Datenschutz</div>
+   <p class="note" style="margin:0 0 6px">Die App zählt anonym, wie oft sie geöffnet wird, ob im Browser oder vom Home-Bildschirm, und welche Mannschaften als Favorit gewählt werden. Dafür wird der Dienst Umami genutzt: ohne Cookies, ohne Werbung und ohne Daten, die auf dich als Person schließen lassen. Wer im Browser „Nicht verfolgen“ eingestellt hat, wird nicht gezählt.</p>
+   <p class="note" style="margin:0 0 6px">Deine Favoriten und Einstellungen bleiben nur auf deinem Gerät gespeichert.</p>
+   <p class="note" style="margin:0">Fahrzeit zur Halle: Hast du unter Mehr einen Wohnort hinterlegt, schickt die App nur dessen auf etwa 100 m gerundete Koordinaten zusammen mit der Halle an einen kleinen Dienst der App bei Cloudflare. Der lässt die Strecke von openrouteservice (HeiGIT, Heidelberg) berechnen. Bei der Adresssuche geht der eingegebene Text an diesen Dienst und an OpenStreetMap. Gespeichert oder protokolliert wird dabei nichts.</p>
+   <p class="note" style="margin:6px 0 0">Live: Läuft gerade ein Spiel, fragt die App über denselben Dienst den Stand bei nuLiga ab – ohne Angaben über dich. Den offiziellen Live-Ticker lädt die App nur auf deinen Tipp – auch auf eine Mitteilung zu Anpfiff oder Halbzeit – oder, wenn du es unter Mehr eingeschaltet hast, automatisch bei laufenden Spielen. Dann kommt er direkt von nuLiga (als Ausschnitt), samt der dort angezeigten Spielernamen, und es gelten deren Datenschutzhinweise. Deine Wahl bleibt nur auf deinem Gerät gespeichert.</p>
+   <p class="note" style="margin:6px 0 0">Mitteilungen: Schaltest du sie ein, speichert derselbe Dienst die anonyme Empfangsadresse, die dein Gerät vom Push-Dienst seines Herstellers (Apple, Google oder Mozilla) bekommt, und welche Mitteilungen du für welche Mannschaften und Spiele willst. Für die Meldung zur Abfahrt kommen nur die Minuten für Treffen und Fahrt zu den nächsten Spielen dazu – kein Name und kein Wohnort. Schaltest du alle Mitteilungen aus, wird alles gelöscht.</p>
+   <p class="note" style="margin:6px 0 0">Kalender: Abonnierst du die Spiele, holt dein Kalender den Spielplan regelmäßig beim Dienst der App bei Cloudflare, über eine zufällige Adresse nur für dich. Schaltest du die Abfahrtszeit dazu, speichert der Dienst unter dieser Adresse nur Mannschaft oder Spiel und die Minuten für Treffen und Fahrt – nie deinen Wohnort. Schaltest du sie aus, löscht er das wieder. Trägst du ein einzelnes Spiel bei Google Kalender ein, gehen die Angaben im Eintrag an Google.</p>
+   <p class="note" style="margin:12px 0 0">Routen lassen sich in Apple Karten oder Google Maps öffnen; die Hallenadressen stammen von nuLiga, kurzfristige Änderungen sind möglich. Die App selbst zeigt und speichert bewusst keine Spielernamen. Der eingeblendete Live-Ticker ist ein Ausschnitt der nuLiga-Seite und kann Namen von Spielerinnen und Spielern enthalten. Verbindlich sind die Angaben auf nuLiga.</p>
+   </div></details>
   </div>
  </section>
 </main>
+<nav class="mnav" id="mnav" aria-label="Hauptmenü">
+ <button type="button" data-view="uebersicht"><span><svg aria-hidden="true"><use href="#ic-home"/></svg></span>Start</button>
+ <button type="button" data-view="alle" id="nav-teams"><span><svg aria-hidden="true"><use href="#ic-list"/></svg></span>Teams</button>
+ <button type="button" data-view="einst" id="setbtn"><span><svg aria-hidden="true"><use href="#ic-gear"/></svg></span>Mehr</button>
+</nav>
 <div class="toast" id="toast" role="status" hidden></div>
 <div class="upd" id="upd" hidden role="status">
  <div class="ui"><svg aria-hidden="true"><use href="#ic-up"/></svg></div>
@@ -557,38 +669,24 @@ body.has-a2hs .toast{bottom:calc(max(10px,env(safe-area-inset-bottom)) + 76px)}
 </div>
 <dialog id="idlg" aria-labelledby="i-title">
  <div class="rs" tabindex="-1" autofocus style="outline:none">
-  <div class="shd"><img src="apple-touch-icon.png" alt=""><div><b id="i-title">Willkommen bei ESV Handball</b><small>Die Handball-App der Eickener SpVg und der JSG</small></div></div>
-  <ul class="feat">
-   <li><svg aria-hidden="true"><use href="#ic-star"/></svg><span><b>Alle Mannschaften</b> von den Herren bis zur F-Jugend – Lieblingsteams per Stern als Favorit, sie stehen dann oben in der Leiste.</span></li>
-   <li><svg aria-hidden="true"><use href="#ic-route"/></svg><span><b>Nächste Spiele</b> mit Anwurf, Halle und Route zur Halle.</span></li>
-   <li><svg aria-hidden="true"><use href="#ic-list"/></svg><span><b>Ergebnisse, Spielberichte und Tabellen</b> – nach jedem Spiel automatisch aktuell.</span></li>
-   <li><svg aria-hidden="true"><use href="#ic-car"/></svg><span><b>Fahrzeit zur Halle</b> – unter <svg class="i" aria-hidden="true" style="width:16px;height:16px;margin:0 1px;vertical-align:-3px;color:inherit"><use href="#ic-gear"/></svg> Einstellungen den Wohnort festlegen, dann siehst du bei jedem Spiel Entfernung und Fahrzeit.</span></li>
-  </ul>
+  <div class="shd"><img src="apple-touch-icon.png" alt=""><div><b id="i-title"></b><small id="i-sub"></small></div></div>
+  <ul class="feat" id="i-feat"></ul>
   <div id="i-install"></div>
   <div class="rbtns" id="i-btns"></div>
  </div>
 </dialog>
 <dialog id="ndlg" aria-labelledby="n-title">
  <div class="rs" tabindex="-1" autofocus style="outline:none">
-  <div class="shd"><img src="apple-touch-icon.png" alt=""><div><b id="n-title">Neu: Fahrzeit zur Halle</b><small>Wie weit ist es bis zum Spiel?</small></div></div>
+  <div class="shd"><img src="apple-touch-icon.png" alt=""><div><b id="n-title">Neu in ESV Handball</b><small>Neues Aussehen und neue Funktionen</small></div></div>
   <ul class="feat">
-   <li><svg aria-hidden="true"><use href="#ic-car"/></svg><span><b>Entfernung und Fahrzeit</b> von zu Hause bis zur Halle – direkt im Spiel-Fenster, zum Beispiel „23 km · ca. 25 Min.“</span></li>
-   <li><svg aria-hidden="true"><use href="#ic-pin"/></svg><span><b>Wohnort einmal festlegen:</b> unter <svg class="i" aria-hidden="true" style="width:16px;height:16px;margin:0 1px;vertical-align:-3px;color:inherit"><use href="#ic-gear"/></svg> Einstellungen eine Adresse suchen oder den aktuellen Standort nehmen.</span></li>
-   <li><svg aria-hidden="true"><use href="#ic-info"/></svg><span><b>Privat:</b> Dein Wohnort bleibt nur auf deinem Gerät gespeichert. Die Fahrzeit ist ein Richtwert ohne aktuellen Verkehr.</span></li>
+   <li><svg aria-hidden="true"><use href="#ic-star"/></svg><span><b>Neues Aussehen:</b> Alles liegt jetzt unter Start, Teams und Mehr. Deine Favoriten stehen unter „Teams“ als Trikots.</span></li>
+   <li><svg aria-hidden="true"><use href="#ic-cal"/></svg><span><b>Kalender:</b> Alle Spiele deiner Mannschaft auf Wunsch direkt in deinem Kalender.</span></li>
+   <li><svg aria-hidden="true"><use href="#ic-bell"/></svg><span><b>Mehr Mitteilungen:</b> Anpfiff, Halbzeit, Erinnerung am Vorabend und verlegte Spiele. Einschalten unter „Mehr“ oder nur für ein Spiel.</span></li>
+   <li><svg aria-hidden="true"><use href="#ic-car"/></svg><span><b>Abfahrt:</b> Auf Wunsch sagt dir die App, wann du losfahren musst.</span></li>
   </ul>
   <div class="rbtns">
-   <button class="rbtn dark" id="n-set" type="button"><svg aria-hidden="true"><use href="#ic-gear"/></svg>Wohnort festlegen</button>
-   <button class="rbtn ghost" id="n-ok" type="button">Später</button>
-  </div>
- </div>
-</dialog>
-<dialog id="sdlg" aria-labelledby="s-title">
- <div class="rs">
-  <div class="shd"><img src="apple-touch-icon.png" alt=""><div><b id="s-title">ESV Handball</b><small>Teilen oder als App speichern</small></div></div>
-  <div class="rbtns">
-   <button class="rbtn dark" id="s-share" type="button"><svg aria-hidden="true"><use href="#ic-share"/></svg>Link teilen</button>
-   <button class="rbtn dark" id="s-home" type="button"><svg aria-hidden="true"><use href="#ic-addhome"/></svg>Zum Home-Bildschirm hinzufügen</button>
-   <button class="rbtn ghost" id="s-x" type="button">Abbrechen</button>
+   <button class="rbtn dark" id="n-ok" type="button">Los geht’s</button>
+   <button class="rbtn ghost" id="n-hilfe" type="button">Kurzanleitung ansehen</button>
   </div>
  </div>
 </dialog>
@@ -599,6 +697,12 @@ body.has-a2hs .toast{bottom:calc(max(10px,env(safe-area-inset-bottom)) + 76px)}
   <div class="rbtns" id="a-btns"></div>
  </div>
  <svg class="a2arrow" id="a-arrow" viewBox="0 0 24 24" aria-hidden="true" style="display:none"><path d="M12 3v15M5.5 12 12 19l6.5-7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</dialog>
+<dialog id="kdlg" aria-labelledby="k-title">
+ <div class="rs">
+  <h3 id="k-title">Spiele in den Kalender</h3>
+  <div id="k-body"></div>
+ </div>
 </dialog>
 <dialog id="rdlg" aria-labelledby="r-title">
  <div class="rs">
@@ -622,7 +726,7 @@ body.has-a2hs .toast{bottom:calc(max(10px,env(safe-area-inset-bottom)) + 76px)}
 {
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const BUILD = '20261223004936';
+const BUILD = '20261226235658';
 let TEAMS = [], TBY = {}, IDX = null;
 let FAV = [];
 try { FAV = JSON.parse(localStorage.getItem('hb-fav') || '[]'); if (!Array.isArray(FAV)) FAV = []; } catch (e) { FAV = []; }
@@ -636,6 +740,8 @@ const DAUER = () => (2 * HZM() + 40) * 60e3;
 const TONES = ['#8b95a1','#a08c6e','#7f9a8e','#9b8297','#8790b0','#a3977a','#8aa0a6','#a1868a'];
 const icon = n => '<svg class="i" aria-hidden="true"><use href="#ic-' + n + '"/></svg>';
 const TD = {}, SRC = {}, EXP = {}, LIM = 4;
+let lastTeam = '';
+try { lastTeam = localStorage.getItem('hb-team') || ''; } catch (e) {}
 let D = null, T = null, view = 'uebersicht', sub = 'spiele', only = true, chartRO = null;
 try { view = localStorage.getItem('hb-view') || 'uebersicht'; sub = localStorage.getItem('hb-sub') || 'spiele'; only = localStorage.getItem('hb-filter') !== 'all'; } catch (e) {}
 function use(id) { T = TBY[id]; D = TD[id]; }
@@ -649,6 +755,7 @@ const has = g => !g.live && /^\d+:\d+$/.test(g.ergebnis || '');
 // Zwischenstand aus nuScoreLive (Spiel läuft oder Spielbericht noch nicht da)
 const liveSc = g => g.live && /^\d+:\d+$/.test(g.ergebnis || '') ? g.ergebnis.split(':').map(Number) : null;
 const isMe = g => g.heim === D.team || g.gast === D.team;
+const daheim = (d, g) => g.daheim ?? g.heim === d.team;   // bei Spielfesten (F-Jugend) zählt die Halle, siehe update.py
 const short = n => n === D.team ? (D.kurz || 'Wir') : n;
 function outcome(g, team) { const [a, b] = g.ergebnis.split(':').map(Number); if (a === b) return 'U'; return (a > b) === (g.heim === team) ? 'S' : 'N'; }
 const hall = id => (D.hallen && D.hallen[id]) || {name: 'Halle ' + id, adresse: ''};
@@ -656,6 +763,8 @@ const ort = h => { const m = /\d{5}\s+(.+)$/.exec(h.adresse || ''); return m ? m
 const route = h => 'https://maps.apple.com/?daddr=' + encodeURIComponent(h.adresse || h.name) + '&dirflg=d';
 const groute = h => 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(h.adresse || h.name) + '&travelmode=driving';
 const mapAt = h => 'https://maps.apple.com/?q=' + encodeURIComponent(h.name) + '&address=' + encodeURIComponent(h.adresse || '');
+// Vereinsname mit Trennstellen, damit lange Ortsnamen sauber umbrechen
+const weich = n => esc(n).replace('Georgsmarienhütte', 'Georgs&shy;marien&shy;hütte').replace('Westerkappeln', 'Wester&shy;kappeln');
 const tpill = t => '<span class="tpill"><span class="dot" style="background:' + t.dot + '"></span>' + esc(t.label) + '</span>';
 const LOGOS = {'Eickener SpVg': 'esv-rund.png', 'JSG Eicken-Buer-Oldendorf': 'esv-rund.png'};
 function crest(n, size) {
@@ -774,17 +883,25 @@ function dlgTitle(g) {
   $('dlg-title').innerHTML = '<div class="tt"><span class="dot" style="background:' + T.dot + '"></span>' + esc(T.label) + '</div><small>' + esc((D.liga || '') + ' · ' + longDate(d) + (g.zeit ? ' · ' + g.zeit + ' Uhr' : '')) + '</small>';
 }
 
+// Fenster öffnen. Der Browser würde den ersten Knopf auswählen und gelb umranden – stattdessen die Überschrift, ohne Rand
+// Safari umrandet nach dem Schließen eines Fensters das zuvor angetippte Feld; beim Tippen mit dem Finger soll das nicht sein
+document.addEventListener('pointerdown', () => document.documentElement.classList.add('tipp'), true);
+document.addEventListener('keydown', e => { if (!e.metaKey && !e.ctrlKey && !e.altKey) document.documentElement.classList.remove('tipp'); }, true);
+function zeigeDlg(d) {
+  try { d.showModal(); } catch (e) { d.setAttribute('open', ''); }
+  const t = $(d.getAttribute('aria-labelledby')); if (t) { t.tabIndex = -1; t.focus({preventScroll: true}); }
+}
 function openGame(teamId, nr, opt) {
   use(teamId);
   const g = (D.spiele || []).find(s => String(s.nr) === String(nr));
   if (!g) return;
   DLG = {team: teamId, nr};
-  const h = hall(g.halle), mine = isMe(g), home = g.heim === D.team, b = g.bericht, A = b ? analyse(b) : null;
+  const h = hall(g.halle), mine = isMe(g), home = daheim(D, g), b = g.bericht, A = b ? analyse(b) : null;
   const sc = tore(g);
   const P = mine ? (g.gast === D.team ? 'G' : 'H') : (sc && sc[1] > sc[0] ? 'G' : 'H');
   const pn = P === 'H' ? g.heim : g.gast, on = P === 'H' ? g.gast : g.heim;
   dlgTitle(g);
-  const side = n => '<div class="t' + (n === D.team ? ' me' : '') + '">' + crest(n, 'l') + esc(n) + '</div>';
+  const side = n => '<div class="t' + (n === D.team ? ' me' : '') + '">' + crest(n, 'l') + weich(n) + '</div>';
   const where = '<div class="where">' + (mine ? venue(home) : '') + '<span>' + esc(h.name) + ', ' + esc(ort(h)) + '</span></div>';
   const links = '<div class="dl">' + (b || sc ? '<button class="route" type="button" data-rteam="' + T.id + '" data-rhall="' + esc(g.halle) + '">' + icon('route') + 'Route planen</button>' : '') +
     (g.meeting && D.berichtUrl && has(g) ? '<a href="' + esc(D.berichtUrl + g.meeting) + '" target="_blank" rel="noopener">Offizieller Spielbericht ↗</a>' : '') +
@@ -800,7 +917,7 @@ function openGame(teamId, nr, opt) {
     const row = (k, l, r) => '<div class="v">' + l + '</div><div class="k">' + k + '</div><div class="v r">' + r + '</div>';
     const lead = s => A.st[s].max > 0 ? '+' + A.st[s].max + ' <small style="font-weight:500;color:var(--muted)">' + minute(A.st[s].maxT) + ' Min.</small>' : '–';
     const sm = b.siebenm || [[0, 0], [0, 0]];
-    html += '<div class="card"><h3>Statistik</h3><div class="cmp"><div class="v hd">' + esc(short(g.heim)) + '</div><div class="k hd"></div><div class="v r hd">' + esc(short(g.gast)) + '</div>' +
+    html += '<div class="card"><h3>Statistik</h3><div class="cmp"><div class="v hd">' + weich(short(g.heim)) + '</div><div class="k hd"></div><div class="v r hd">' + weich(short(g.gast)) + '</div>' +
       row('1. Halbzeit', A.hz[0], A.hz[1]) + row('2. Halbzeit', A.h2[0], A.h2[1]) + row('Höchste Führung', lead('H'), lead('G')) + row('Längste Torserie', A.st.H.run, A.st.G.run) +
       '<div class="k" style="grid-column:1/-1">Führungswechsel im Spiel: <b style="color:var(--ink)">' + A.changes + '</b></div>' +
       row('7-Meter (Tore/Würfe)', sm[0][1] + '/' + sm[0][0], sm[1][1] + '/' + sm[1][0]) + row('Auszeiten', A.ev('Auszeit', 'H'), A.ev('Auszeit', 'G')) +
@@ -825,15 +942,15 @@ function openGame(teamId, nr, opt) {
     const per = (f, k) => f.N ? dez(f[k] / f.N) : '–';
     const diff = f => f.N ? (f.F - f.A > 0 ? '+' : '') + (f.F - f.A) : '–';
     const top = r => r ? (r.f - r.a > 0 ? '+' : '') + (r.f - r.a) + ' <small>' + (r.home ? r.f + ':' + r.a : r.a + ':' + r.f) + '</small>' : '–';
-    const hd = '<div class="v hd">' + esc(short(g.heim)) + '</div><div class="k hd"></div><div class="v r hd">' + esc(short(g.gast)) + '</div>';
+    const hd = '<div class="v hd">' + weich(short(g.heim)) + '</div><div class="k hd"></div><div class="v r hd">' + weich(short(g.gast)) + '</div>';
     tripHall = g.halle;
-    const lsc = liveSc(g), lv = mine && (lsc || imFenster(D, g)), tu = lv ? tickerUrl(teamId, g) : '';
+    const lsc = liveSc(g), lv = mine && (lsc || imFenster(D, g)), tu = lv || (opt && opt.link && mine) ? tickerUrl(teamId, g) : '';
     tickLoad = tu && (tickAuto() || (opt && opt.ticker)) ? (opt && opt.ticker ? 'knopf' : 'auto') : '';
     const tick = tu ? '<div class="card full tkc" id="tick-card" data-url="' + esc(tu) + '"><div class="tkh"><b><span class="ldot' + (laeuft(g) ? ' an' : '') + '" aria-hidden="true"></span>Live-Ticker</b>' +
       '<a href="' + esc(tu) + '" target="_blank" rel="noopener" id="ticker-ext" aria-label="Live-Ticker bei nuLiga in neuem Fenster öffnen">nuLiga ↗</a></div>' +
       '<div class="tkb" id="ticker-box"><p class="note" id="dlg-next">' + nextTxt(g) + '</p>' + (tickLoad ? '' : '<button class="rbtn dark" type="button" id="ticker-open" data-url="' + esc(tu) + '">' + icon('list') + 'Live-Ticker anzeigen</button>' +
       '<label class="tauto"><input type="checkbox" id="ticker-auto"> Künftig bei laufenden Spielen direkt laden</label>') + '</div></div>' : '';
-    html = '<div class="card full"><div class="dsc">' + side(g.heim) + '<div class="big" id="dlg-live">' + (lv ? liveBig(g) : esc(g.zeit || '–') + '<small>' + (g.datum ? (g.zeit ? 'Anwurf' : 'Uhrzeit offen') : 'Termin offen') + '</small>') + '</div>' + side(g.gast) + '</div>' + where + '<div class="trip" id="trip" aria-live="polite">' + routeBtn(T.id, g.halle) + '</div></div>' + tick +
+    html = '<div class="card full"><div class="dsc">' + side(g.heim) + '<div class="big" id="dlg-live">' + (lv ? liveBig(g) : esc(g.zeit || '–') + '<small>' + (g.datum ? (g.zeit ? 'Anwurf' : 'Uhrzeit offen') : 'Termin offen') + '</small>') + '</div>' + side(g.gast) + '</div>' + where + '<div class="trip" id="trip" aria-live="polite">' + routeBtn(T.id, g.halle) + '</div></div>' + tick + spKarte(g, mine) + kalKarte(g, mine) +
       '<div class="card full"><h3>Formcheck</h3><div class="cmp">' + hd +
       row('Tabellenplatz', pl(g.heim), pl(g.gast)) + row('Punkte', pk(g.heim), pk(g.gast)) + row('Siege–Unent.–Niederl.', sun(g.heim), sun(g.gast)) +
       row('Letzte 3 Spiele', last(L), last(R)) + '</div>' +
@@ -847,16 +964,16 @@ function openGame(teamId, nr, opt) {
       '<p class="note" style="margin:10px 0 0">Ergebnis und Spielbericht erscheinen hier nach dem Spiel.</p></div>';
   }
   $('dlg-body').innerHTML = html;
-  const dl = $('dlg'); try { if (!dl.open) dl.showModal(); } catch (e) { dl.setAttribute('open', ''); }
+  const dl = $('dlg'); if (!dl.open) zeigeDlg(dl);
   dl.scrollTop = 0;
-  if (tripHall) fillTrip(tripHall, teamId);
+  if (tripHall) { fillTrip(tripHall, teamId); spStart(g, opt && opt.meld); }
   if (tickLoad) loadTicker($('tick-card').dataset.url, tickLoad);
   if (A) { const svg = $('chart'), hzm = HZM(), draw = () => drawChart(svg, A, P, short(pn), short(on), hzm); if (chartRO) chartRO.disconnect(); chartRO = new ResizeObserver(draw); chartRO.observe(svg); draw(); }
 }
 function closeDlg() { const dl = $('dlg'); if (chartRO) { chartRO.disconnect(); chartRO = null; } try { dl.close(); } catch (e) { dl.removeAttribute('open'); } DLG = null; if (liveDirty) { liveDirty = false; render(); } }
 
 function matchRow(g, now, showTeam) {
-  const d = when(g), mine = isMe(g), home = g.heim === D.team, h = hall(g.halle), lsc = liveSc(g), sc = tore(g) || lsc, done = has(g);
+  const d = when(g), mine = isMe(g), home = daheim(D, g), h = hall(g.halle), lsc = liveSc(g), sc = tore(g) || lsc, done = has(g);
   const live = !done && !g.ende && g.datum && g.zeit && d.getTime() <= now && d.getTime() + DAUER() > now;
   const st = esc(g.zeit || '–') + (live ? '<small><span class="pill live" style="padding:1px 7px;margin-top:3px">Live</span></small>' : '<small>' + (done ? 'Ende' : lsc ? 'vorläufig' : g.datum && d.getTime() + DAUER() <= now ? 'Ergebnis folgt' : '') + '</small>');
   const tl = n => '<div class="tl' + (n === D.team ? ' me' : '') + '">' + crest(n, 's') + '<span>' + esc(n) + '</span></div>';
@@ -873,9 +990,9 @@ function grouped(list, now) {
   return out;
 }
 function heroCard(g, now, showTeam) {
-  const d = when(g), h = hall(g.halle), home = g.heim === D.team, live = !g.ende && g.datum && d.getTime() <= now;
+  const d = when(g), h = hall(g.halle), home = daheim(D, g), live = !g.ende && g.datum && d.getTime() <= now;
   const tk = isMe(g) && (liveSc(g) || imFenster(D, g)) && tickerUrl(T.id, g);
-  const side = n => '<div class="t' + (n === D.team ? ' me' : '') + '">' + crest(n, 'l') + esc(n) + '</div>';
+  const side = n => '<div class="t' + (n === D.team ? ' me' : '') + '">' + crest(n, 'l') + weich(n) + '</div>';
   return '<div class="card hero tap' + (home ? ' home' : '') + '" role="button" tabindex="0" data-team="' + T.id + '" data-nr="' + esc(g.nr) + '" aria-label="Details: ' + esc(g.heim + ' gegen ' + g.gast) + '"><div class="top">' + (showTeam ? tpill(T) : '') + '<span>' + esc(longDate(d)) + '</span>' + (live ? '<span class="pill live">Live</span>' : '') + '</div>' +
     '<div class="vs">' + side(g.heim) + (liveSc(g) ? '<div class="c"><b>' + liveSc(g).join(':') + '</b><span>' + (g.ende ? 'Ende, vorläufig' : g.liveStand ? 'Stand ' + uhr(g.liveStand) + ' Uhr' : 'Live-Stand') + '</span></div>' : '<div class="c"><b>' + esc(g.zeit || '–') + '</b><span>' + (g.zeit ? 'Anwurf' : 'Uhrzeit offen') + '</span></div>') + side(g.gast) + '</div>' +
     '<div class="foot">' + venue(home) + '<span style="flex:1 1 160px">' + esc(h.name) + ', ' + esc(ort(h)) + '</span><div class="acts"><button type="button" class="route" data-rteam="' + T.id + '" data-rhall="' + esc(g.halle) + '">' + icon('route') + 'Route</button>' +
@@ -883,13 +1000,18 @@ function heroCard(g, now, showTeam) {
 }
 const standTxt = (d, kurz) => { const x = new Date(d.stand); return isNaN(x) ? '–' : kurz ? x.toLocaleString('de-DE', {day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit'}) + ' Uhr' : x.toLocaleString('de-DE', {dateStyle: 'medium', timeStyle: 'short'}) + ' Uhr'; };
 
+// Stand der Daten als [Tag, Uhrzeit, älter als 24 Stunden]: „heute“ oder das Datum
+function standTag(d) {
+  const x = new Date(d.stand); if (isNaN(x)) return null;
+  return [rel(x) === 'Heute' ? 'heute' : x.toLocaleDateString('de-DE', {day: '2-digit', month: '2-digit'}), x.toLocaleTimeString('de-DE', {hour: '2-digit', minute: '2-digit'}), Date.now() - x > 864e5];
+}
 const favTeams = () => FAV.filter(id => TBY[id]).map(id => TBY[id]);
 const starSvg = on => '<svg aria-hidden="true"><use href="#ic-star' + (on ? '' : '-o') + '"/></svg>';
 function teamList() {
   const groups = [];
   for (const t of TEAMS) { let g = groups.find(x => x[0] === t.gruppe); if (!g) groups.push(g = [t.gruppe, []]); g[1].push(t); }
   return groups.map(([name, ts]) => '<div class="grp">' + esc(name) + '</div><div class="card">' + ts.map(t => {
-    const f = isFav(t.id), info = t.liga + (t.platz ? ' · Platz ' + t.platz + ' von ' + t.von : '');
+    const f = isFav(t.id), info = t.liga + (t.platz ? ' · Platz\u00a0' + t.platz + '\u00a0von\u00a0' + t.von : '');
     return '<div class="trow2"><button type="button" class="tsel" data-view="' + t.id + '"><span class="dot" style="background:' + t.dot + '"></span><span class="nm"><b>' + esc(t.label) + '</b><small>' + esc(info) + '</small></span></button>' +
       '<button type="button" class="star' + (f ? ' on' : '') + '" data-fav="' + t.id + '" aria-pressed="' + f + '" aria-label="' + esc(t.label) + (f ? ' aus den Favoriten entfernen' : ' zu den Favoriten hinzufügen') + '">' + starSvg(f) + '</button></div>';
   }).join('') + '</div>').join('') || '<div class="card empty">Mannschaften werden geladen …</div>';
@@ -901,7 +1023,7 @@ function renderOverview(now) {
   $('ov-empty').hidden = !empty;
   for (const c of ['.ov-a', '.ov-b', '.ov-c']) document.querySelector(c).hidden = empty;
   if (empty) {
-    $('ov-empty').innerHTML = '<div class="hintbox"><h3>Willkommen bei ESV Handball!</h3>Wähle deine Mannschaften mit <svg aria-hidden="true"><use href="#ic-star-o"/></svg> aus. Sie stehen dann oben in der Leiste, und hier siehst du ihre nächsten Spiele und Ergebnisse auf einen Blick.</div>' + teamList() +
+    $('ov-empty').innerHTML = '<div class="hintbox"><h3>Willkommen bei ESV Handball!</h3>Wähle deine Mannschaften mit <svg aria-hidden="true"><use href="#ic-star-o"/></svg> aus. Sie stehen dann unter „Teams“ oben in der Leiste, und hier siehst du ihre nächsten Spiele und Ergebnisse auf einen Blick.</div>' + teamList() +
       (fav.length ? '<button class="btn done" type="button" id="pick-done">Fertig – ' + (fav.length === 1 ? '1 Favorit' : fav.length + ' Favoriten') + ' anzeigen</button>' : '');
     return;
   }
@@ -934,13 +1056,15 @@ function offi(id, l, label) {
 }
 function renderTeam(now) {
   const t = TBY[view]; use(view);
-  if (!D) { $('banner').innerHTML = '<div class="empty">Daten werden geladen …</div>'; $('p-spiele').hidden = true; $('p-tabelle').hidden = true; ensure(view); return; }
+  if (!D) { $('banner').classList.remove('mt'); $('banner').hidden = false; $('banner').innerHTML = '<div class="empty">Daten werden geladen …</div>'; $('p-spiele').hidden = true; $('p-tabelle').hidden = true; ensure(view); return; }
   const nl = nuLinks(D);
   offi('off-spiele', nl.plan, 'Offizieller Spielplan'); offi('off-tab', nl.tab, 'Offizielle Tabelle');
   const tb = D.tabelle || [], me = tb.find(r => r.team === D.team), s = teamStats(D.team);
-  const fv = isFav(t.id);
-  $('banner').innerHTML = '<h2><span class="dot" style="background:' + t.dot + '"></span>' + esc(t.label) + '<button type="button" class="hstar' + (fv ? ' on' : '') + '" data-fav="' + t.id + '" aria-pressed="' + fv + '" aria-label="' + (fv ? 'Aus den Favoriten entfernen' : 'Zu den Favoriten hinzufügen') + '">' + starSvg(fv) + '</button></h2><p class="sub2">' + esc(D.verein + ' · ' + D.liga + ' · Saison ' + D.saison) + '</p>' +
-    '<div class="facts">' + (me ? '<span>Platz <b>' + esc(me.platz) + '</b> von ' + tb.length + '</span><span><b>' + esc(me.punkte) + '</b> Punkte</span>' : '') + (s.n ? '<span><b>' + s.f + ':' + s.a + '</b> Tore</span>' : '') + '<span>Stand ' + esc(standTxt(D, true)) + '</span></div>';
+  const fact = (k, v) => '<div><small>' + k + '</small><b>' + v + '</b></div>';
+  const mitToren = s.n && (!tb.length || tb.some(r => r.tore));  // E- und F-Jugend: nur Punkte, dort stehen stattdessen die Spiele
+  const facts = (me ? fact('Platz', esc(me.platz) + '. <i>von ' + tb.length + '</i>') + fact('Punkte', esc(me.punkte)) + (mitToren ? '' : fact('Spiele', esc(me.spiele))) : '') + (mitToren ? fact('Tore', s.f + ':' + s.a) : '');
+  $('banner').classList.toggle('mt', !!me); $('banner').hidden = !facts;
+  $('banner').innerHTML = '<div class="facts">' + facts + '</div>';
   $('s-spiele').setAttribute('aria-selected', String(sub === 'spiele')); $('s-tabelle').setAttribute('aria-selected', String(sub === 'tabelle'));
   $('p-spiele').hidden = sub !== 'spiele'; $('p-tabelle').hidden = sub !== 'tabelle';
   const gs = sorted(), next = gs.find(g => isMe(g) && offen(g, now) && g.datum);
@@ -954,11 +1078,12 @@ function renderTeam(now) {
   const played = gs.filter(has).reverse();
   const form = tm => played.filter(g => g.heim === tm || g.gast === tm).slice(0, 5).reverse().map(g => { const o = outcome(g, tm); return '<i class="' + o + '" title="' + LANG[o] + ' gegen ' + esc(g.heim === tm ? g.gast : g.heim) + '"></i>'; }).join('');
   const goals = tb.some(r => r.tore), sgn = d => d > 0 ? '+' + d : String(d);
-  $('tabtitle').innerHTML = '<span>' + esc(D.liga) + '</span>' + tpill(t);
+  $('kal').hidden = !gs.some(g => isMe(g) && g.datum);
+  $('tabtitle').textContent = D.liga;
   $('thead').closest('table').classList.toggle('wide', goals);
   $('thead').closest('table').classList.toggle('nou', !tb.some(r => +r.u > 0));
   $('thead').innerHTML = '<tr><th class="c">#</th><th class="l">Mannschaft</th><th>Sp</th><th>S</th><th class="u">U</th><th>N</th>' + (goals ? '<th>Tore</th><th class="d">+/-</th>' : '') + '<th>Pkt</th></tr>';
-  $('tab').innerHTML = tb.map(r => '<tr class="' + (r.team === D.team ? 'me' : '') + '"><td class="pl">' + esc(r.platz) + '</td><td class="tm"><div>' + crest(r.team, 's') + '<span>' + esc(r.team) + '</span></div></td><td>' + esc(r.spiele) + '</td><td>' + esc(r.s) + '</td><td class="u">' + esc(r.u) + '</td><td>' + esc(r.n) + '</td>' +
+  $('tab').innerHTML = tb.map(r => '<tr class="' + (r.team === D.team ? 'me' : '') + '"><td class="pl">' + esc(r.platz) + '</td><td class="tm"><div>' + crest(r.team, 's') + '<span>' + weich(r.team) + '</span></div></td><td>' + esc(r.spiele) + '</td><td>' + esc(r.s) + '</td><td class="u">' + esc(r.u) + '</td><td>' + esc(r.n) + '</td>' +
     (goals ? '<td>' + esc(r.tore || '') + '</td><td class="d">' + (r.diff != null ? esc(sgn(r.diff)) : '') + '</td>' : '') + '<td class="pk">' + esc(r.punkte) + '</td></tr>').join('') || '<tr><td class="l" colspan="10">Noch keine Tabelle veröffentlicht.</td></tr>';
   $('tabnote').textContent = D.hinweis || '';
 }
@@ -971,27 +1096,38 @@ function renderInfos() {
 }
 
 function renderBar() {
-  const fav = FAV.filter(id => TBY[id]);
-  const ids = fav;
-  const inList = view === 'alle' || (TBY[view] && !fav.includes(view));  // Mannschaft ohne Stern: über „Alle“ geöffnet
-  const chip = id => { const t = TBY[id]; return '<button class="tbtn" role="tab" type="button" data-view="' + id + '" aria-selected="' + (id === view) + '" aria-label="' + esc(t.label) + '"><b>' + esc(t.bar) + '</b><small>' + esc(t.barSub) + '</small><i class="cb" style="background:' + t.dot + '"></i></button>'; };
-  $('teambar').innerHTML = '<button class="tbtn ic fav" role="tab" type="button" data-view="uebersicht" aria-selected="' + (view === 'uebersicht') + '" aria-label="Übersicht deiner Favoriten"><svg aria-hidden="true"><use href="#ic-star"/></svg></button>' +
-    ids.map(chip).join('') +
-    '<button class="tbtn ic" role="tab" type="button" data-view="alle" aria-selected="' + !!inList + '" aria-label="Alle Mannschaften"><svg aria-hidden="true"><use href="#ic-list"/></svg></button>';
-  const sel = $('teambar').querySelector('.tbtn[aria-selected=true]:not(.ic)');
+  const fav = FAV.filter(id => TBY[id]), t = TBY[view];
+  // Kopf: Titel der Seite, bei einer Mannschaft mit Stern
+  const neu = view === 'uebersicht' && (!fav.length || picking), sai = (t || TEAMS[0] || {}).saison;
+  $('h-title').textContent = t ? t.label : neu ? 'ESV Handball' : {alle: 'Alle Mannschaften', einst: 'Mehr'}[view] || 'Übersicht';
+  $('h-sub').textContent = t ? t.liga || t.verein : neu ? 'Eickener SpVg · JSG Eicken-Buer-Oldendorf' : 'ESV Handball' + (sai ? ' · Saison ' + sai : '');
+  const st = $('h-star'); st.hidden = !t;
+  if (t) { const fv = isFav(t.id); st.dataset.fav = t.id; st.classList.toggle('on', fv); st.setAttribute('aria-pressed', String(fv)); st.setAttribute('aria-label', fv ? 'Aus den Favoriten entfernen' : 'Zu den Favoriten hinzufügen'); st.innerHTML = starSvg(fv); }
+  const sd = t && TD[t.id] && standTag(TD[t.id]), ak = $('h-akt'); ak.hidden = !sd;
+  if (sd) { ak.classList.toggle('alt', sd[2]); ak.lastChild.textContent = sd[2] ? sd[0] : 'Aktuell'; ak.setAttribute('aria-label', (sd[2] ? 'Daten älter als 24 Stunden' : 'Daten aktuell') + ', Stand ' + sd[0] + ', ' + sd[1] + ' Uhr'); }
+  // Teamleiste nur unter „Teams“: auf dem Trikot Buchstabe oder Nummer, darunter „Männl. B“ oder „2. Herren“
+  const leiste = fav.length > 0 && !!(t || view === 'alle');
+  const trikot = z => '<svg class="trk" viewBox="0 0 54 46" aria-hidden="true"><use href="#ic-trikot"/><text x="27" y="33">' + esc(z) + '</text></svg>';
+  const kachel = (v, an, label, zeichen, text) => '<button class="tbtn" role="tab" type="button" data-view="' + v + '" aria-selected="' + an + '" aria-label="' + esc(label) + '"><i>' + zeichen + '</i>' + esc(text) + '</button>';
+  $('teams').hidden = !leiste; $('bar').classList.toggle('solo', !leiste); $('kopf').classList.toggle('mit', leiste);
+  $('teambar').innerHTML = fav.map(id => { const x = TBY[id], a = x.bar[0], h = {männlich: 'Männl. ', weiblich: 'Weibl. '}[x.barSub]; return kachel(id, id === view, x.label, trikot(h ? a : x.label[0]), h ? h + a : x.label); }).join('') +
+    kachel('alle', view === 'alle', 'Favoriten wählen', starSvg(view === 'alle'), 'Favoriten');
+  const sel = $('teambar').querySelector('.tbtn[aria-selected=true]');
   if (sel) { const bar = $('teambar'); const l = sel.offsetLeft - bar.offsetLeft, r = l + sel.offsetWidth; if (l < bar.scrollLeft || r > bar.scrollLeft + bar.clientWidth) bar.scrollLeft = l - 56; }
-  $('infobtn').style.background = view === 'infos' ? 'var(--soft)' : '';
-  $('setbtn').style.background = view === 'einst' ? 'var(--soft)' : '';
+  // „Teams“ führt zum zuletzt gesehenen Team, die Liste liegt auf dem Stern; ohne Favoriten öffnet „Teams“ die Liste
+  if (t && t.id !== lastTeam) { lastTeam = t.id; try { localStorage.setItem('hb-team', lastTeam); } catch (e) {} }
+  const nt = $('nav-teams'); nt.dataset.view = fav.length ? (TBY[lastTeam] ? lastTeam : fav[0]) : 'alle';
+  for (const b of $('mnav').children) { if (b === nt ? t || view === 'alle' : b.dataset.view === view) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); }
 }
 
 function render() {
   const now = Date.now();
-  if (IDX && !['uebersicht', 'alle', 'infos', 'einst'].includes(view) && !TBY[view]) view = 'uebersicht';
+  if (view === 'infos') view = 'einst';  // frühere Seite „Infos“ steht jetzt unter „Mehr“
+  if (IDX && !['uebersicht', 'alle', 'einst'].includes(view) && !TBY[view]) view = 'uebersicht';
   renderBar();
-  $('v-uebersicht').hidden = view !== 'uebersicht'; $('v-alle').hidden = view !== 'alle'; $('v-team').hidden = !TBY[view]; $('v-infos').hidden = view !== 'infos'; $('v-einst').hidden = view !== 'einst';
+  $('v-uebersicht').hidden = view !== 'uebersicht'; $('v-alle').hidden = view !== 'alle'; $('v-team').hidden = !TBY[view]; $('v-einst').hidden = view !== 'einst';
   if (view === 'uebersicht') renderOverview(now);
   else if (view === 'alle') renderAlle();
-  else if (view === 'infos') renderInfos();
   else if (view === 'einst') renderEinst();
   else if (TBY[view]) renderTeam(now);
 }
@@ -1091,7 +1227,7 @@ function openRoute(teamId, hallId) {
   $('r-google').href = groute(h);
   const c = $('r-copy'); c.textContent = 'Adresse kopieren'; c.classList.remove('ok');
   const dl = $('rdlg');
-  try { dl.showModal(); } catch (e) { dl.setAttribute('open', ''); }
+  zeigeDlg(dl);
 }
 function closeRoute() { const dl = $('rdlg'); try { dl.close(); } catch (e) { dl.removeAttribute('open'); } }
 async function copyAddr() {
@@ -1174,7 +1310,12 @@ async function fillTrip(hallId, teamId) {
     show('<b>ca. ' + kmTxt(lf) + ' Luftlinie</b>', '<small>ab Wohnort</small><small>Die Fahrzeit ist gerade nicht abrufbar.</small>' + grob);
   }
 }
+// „Mehr“ öffnen und einen Bereich aufklappen
+function goSet(id) { go('einst'); const d = $(id); d.open = true; d.scrollIntoView({block: 'start'}); }
 function renderEinst() {
+  renderInfos();
+  $('home-st').textContent = HOME ? HOME.label : 'Für Entfernung und Fahrzeit';
+  $('stand-st').textContent = IDX ? 'Zuletzt geprüft: ' + standTxt(IDX, true) : 'Woher die Daten kommen';
   renderPush();
   renderTickSw();
   $('home-cur').innerHTML = HOME ? '<div class="hcur"><svg aria-hidden="true"><use href="#ic-route"/></svg><div><b>Gespeicherter Wohnort</b><span>' + esc(HOME.label) + '</span></div><button type="button" id="home-del">Entfernen</button></div>' : '';
@@ -1186,6 +1327,10 @@ function setHome(h, art) {
   try { if (HOME) localStorage.setItem('hb-home', JSON.stringify(HOME)); else localStorage.removeItem('hb-home'); localStorage.removeItem('hb-rt'); } catch (e) {}
   HRES = []; $('home-res').innerHTML = ''; $('home-q').value = '';
   renderEinst();
+  SPL = [];
+  if (artenAn().includes('ab') || Object.values(SPIELE).some(x => x.ab)) spSync();
+  if (KAL.z) { const z = JSON.parse(KAL.z); z.f = {}; KAL.z = JSON.stringify(z); }   // Fahrzeiten vom alten Wohnort nie weiterverwenden
+  if (KAL.z || Object.keys(KAL.m).length || Object.keys(KAL.g).length) kalSpaeter();
   if (HOME) { track('Wohnort gespeichert', {art}); loadGeo(); toast('<p style="margin:0">Wohnort gespeichert. Tippe auf ein kommendes Spiel, dann siehst du Entfernung und Fahrzeit.</p>', 5000); }
   else toast('<p style="margin:0">Wohnort entfernt.</p>');
 }
@@ -1339,7 +1484,7 @@ function setTickAuto(on) {
 }
 function renderTickSw() {
   const sw = $('tick-sw'); if (!sw) return;
-  sw.setAttribute('aria-checked', String(tickAuto())); $('tick-st').textContent = tickAuto() ? 'An – der Ticker lädt bei laufenden Spielen sofort' : 'Aus';
+  sw.setAttribute('aria-checked', String(tickAuto())); $('tick-st').textContent = tickAuto() ? 'An – lädt bei laufenden Spielen sofort' : 'Aus – lädt erst, wenn du ihn antippst';
 }
 // Zeigt der offene Ticker noch die Übersicht der Staffel, einmal zum eigenen Spiel wechseln (neues iframe, damit „Zurück“ nicht in der Übersicht landet)
 function tickerZumSpiel(url) {
@@ -1381,13 +1526,29 @@ function loadTicker(url, wie) {
   track(wie === 'auto' ? 'Live-Ticker automatisch' : 'Live-Ticker geöffnet');
 }
 
-// ---------- Mitteilungen (Push) bei neuen Ergebnissen
+// ---------- Mitteilungen (Push)
 const PUSH_OK = 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window && location.protocol === 'https:';
 let PUSHT = [];
 try { PUSHT = JSON.parse(localStorage.getItem('hb-push') || '[]') || []; if (!Array.isArray(PUSHT)) PUSHT = []; } catch (e) { PUSHT = []; }
+// Arten: Kürzel wie im Dienst (worker/src/versand.js)
+const ARTEN = [['erg', 'Endstand', 'Direkt nach dem Abpfiff'], ['hz', 'Halbzeitstand', 'Zu Beginn der Pause'], ['an', 'Anpfiff', 'Ein Tipp öffnet den Live-Ticker'],
+  ['vor', 'Erinnerung', 'Am Vorabend um 18 Uhr'], ['neu', 'Spiel verlegt', 'Neuer Tag, neue Uhrzeit oder andere Halle'], ['ab', 'Abfahrt', '10 Minuten, bevor du losfahren musst']];
+// Wer schon vorher Mitteilungen hatte, bekommt weiter nur Ergebnisse
+let PUSHA = (() => { let a = null; try { a = JSON.parse(localStorage.getItem('hb-push-art') || 'null'); } catch (e) {} return Array.isArray(a) ? ARTEN.map(x => x[0]).filter(k => a.includes(k)) : PUSHT.length ? ['erg'] : []; })();
 let pushBusy = false, pushNote = null;
+// Spiele mit eigener Auswahl: 'Mannschaft:Nummer' → {n: Arten, ab: Abfahrt 1/0, tr: Treffen vor Anpfiff (Minuten), d, z, geg}.
+// Was fehlt, gilt wie unter „Mehr“ eingestellt. SPL ist die Liste, die der Dienst zuletzt bekommen hat.
+const SP_VOR = 10, SP_NAH = 5, SP_MAX = 30;    // Minuten vor dem Losfahren (wie VOR_ABFAHRT im Dienst); Spiele je Mannschaft im Voraus; Spiele mit eigener Auswahl
+let SPIELE = {}, SPL = [], spAlt = '{}', spNoch = false, spNote = null, spFahrt, spOffen = false, spUhr = 0, spZuletzt = 0;
+try {
+  SPIELE = JSON.parse(localStorage.getItem('hb-spiele') || '{}') || {}; if (typeof SPIELE !== 'object' || Array.isArray(SPIELE)) SPIELE = {};
+  for (const x of Object.values(SPIELE)) if ('a' in x) { if (x.a) x.n = ['erg', 'hz', 'an', 'vor', 'neu']; if (!x.ab) delete x.ab; delete x.a; delete x.f; }   // erste Fassung
+  spAlt = JSON.stringify(SPIELE); SPL = JSON.parse(localStorage.getItem('hb-spl') || '[]') || [];
+} catch (e) { SPIELE = {}; SPL = []; }
 const perm = () => (PUSH_OK ? Notification.permission : 'unsupported');
 const pushOn = () => perm() === 'granted' ? FAV.filter(id => PUSHT.includes(id)) : [];
+const artenAn = () => pushOn().length ? (PUSHA.length ? PUSHA : ['erg']) : [];
+function savePushA(a) { PUSHA = a; setPref('hb-push-art', JSON.stringify(a)); }
 function savePushT(t) { PUSHT = t; try { localStorage.setItem('hb-push', JSON.stringify(t)); } catch (e) {} }
 const b64uToBytes = s => { s = s.replace(/-/g, '+').replace(/_/g, '/'); while (s.length % 4) s += '='; const b = atob(s); return Uint8Array.from(b, c => c.charCodeAt(0)); };
 const bytesToB64u = buf => btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
@@ -1406,11 +1567,16 @@ async function vapidKey() {
   setPref('hb-vapid', j.key); return j.key;
 }
 // Abo beim Dienst auf den gewünschten Stand bringen (leere Liste = abmelden)
-async function syncPush(teams, force) {
+// immer nacheinander, damit der letzte Stand gewinnt
+let syncKette = Promise.resolve();
+function syncPush(...a) { const r = syncKette.then(() => abgleich(...a)); syncKette = r.catch(() => {}); return r; }
+async function abgleich(teams, force, arten) {
+  arten = arten || (PUSHA.length ? PUSHA : ['erg']);
   const reg = await within(navigator.serviceWorker.ready, 15000);
   let sub = await reg.pushManager.getSubscription();
   const prev = getPref('hb-push-ep') || '';
-  if (!teams.length) {
+  const spiele = await spListe(teams, arten);
+  if (!teams.length && !spiele.length) {
     const ep = sub ? sub.endpoint : prev;
     if (ep) await postJ('/push/unsubscribe', {endpoint: ep}).catch(() => {});
     if (sub) await sub.unsubscribe().catch(() => {});
@@ -1421,9 +1587,9 @@ async function syncPush(teams, force) {
   const has = sub && sub.options && sub.options.applicationServerKey;
   if (sub && has && bytesToB64u(sub.options.applicationServerKey) !== key) { await sub.unsubscribe().catch(() => {}); sub = null; }
   if (!sub) sub = await reg.pushManager.subscribe({userVisibleOnly: true, applicationServerKey: b64uToBytes(key)});
-  const sig = sub.endpoint + '|' + teams.slice().sort().join(',') + '|' + new Date().toISOString().slice(0, 7);
+  const sig = sub.endpoint + '|' + teams.slice().sort().join(',') + '|' + arten.join(',') + '|' + JSON.stringify(spiele) + '|' + new Date().toISOString().slice(0, 7);
   if (!force && getPref('hb-push-sync') === sig) return sub;
-  await postJ('/push/subscribe', {sub: sub.toJSON(), teams, old: prev && prev !== sub.endpoint ? prev : undefined});
+  await postJ('/push/subscribe', {sub: sub.toJSON(), teams, arten, spiele, old: prev && prev !== sub.endpoint ? prev : undefined});
   setPref('hb-push-sync', sig); setPref('hb-push-ep', sub.endpoint);
   return sub;
 }
@@ -1433,59 +1599,96 @@ function pushErr(e) {
   if (/NotAllowed|denied/i.test(e && e.name || c)) return 'Mitteilungen wurden nicht erlaubt.';
   return 'Das hat gerade nicht geklappt (' + esc(String(c).slice(0, 40)) + '). Bitte später noch einmal versuchen.';
 }
-async function setPush(ids, on) {
+async function pushStand(teams, arten, text) {
   if (pushBusy || !PUSH_OK) return;
   // Erlaubnis zuerst und direkt im Tipp abfragen (iPhone verlangt das)
-  if (on && Notification.permission !== 'granted') {
+  if (teams.length && Notification.permission !== 'granted') {
     let p = 'default';
     try { p = await Notification.requestPermission(); } catch (e) { p = Notification.permission; }
     if (p !== 'granted') { pushNote = null; track('Mitteilungen abgelehnt'); renderPush(); return; }
   }
-  const want = new Set(pushOn());
-  ids.forEach(id => (on ? want.add(id) : want.delete(id)));
-  const teams = FAV.filter(id => want.has(id));
+  const vorher = pushOn();
   pushBusy = true; pushNote = {cls: '', html: 'Wird gespeichert …'}; renderPush();
   try {
-    await syncPush(teams, true);
-    savePushT(teams);
+    await syncPush(teams, true, arten);
+    if (!teams.length && vorher.length) setPref('hb-push-alt', JSON.stringify(vorher));   // fürs Wiedereinschalten
+    savePushT(teams); savePushA(arten);
     pushNote = null;
-    track(on ? 'Mitteilungen eingeschaltet' : 'Mitteilungen ausgeschaltet', {mannschaften: teams.length});
-    if (on) toast('<p style="margin:0">🔔 Mitteilungen ' + (ids.length === 1 && TBY[ids[0]] ? 'für ' + esc(TBY[ids[0]].label) + ' ' : '') + 'eingeschaltet.</p>', 2600);
+    track(text ? 'Mitteilungen eingeschaltet' : 'Mitteilungen ausgeschaltet', {mannschaften: teams.length, arten: teams.length ? arten.join(' ') : ''});
+    if (text) toast('<p style="margin:0">🔔 ' + esc(text) + ' eingeschaltet.</p>', 2600);
   } catch (e) {
     pushNote = {cls: 'err', html: pushErr(e)};
   }
   pushBusy = false; renderPush();
+  if (spNoch) spSync();
 }
-// Beispiel für die Test-Mitteilung: das letzte Ergebnis eines Favoriten mit Mitteilungen
-async function beispiel() {
-  for (const id of pushOn()) {
-    if (!TD[id]) { ensure(id); if (PENDING[id]) await within(PENDING[id], 8000).catch(() => {}); }
-    const lm = TD[id] && TD[id].letzteMeldung;
-    if (lm && lm.title) return {title: lm.title, body: lm.body, url: lm.url};
+// Mannschaften an oder aus
+function setPush(ids, on) {
+  const want = new Set(pushOn());
+  ids.forEach(id => (on ? want.add(id) : want.delete(id)));
+  return pushStand(FAV.filter(id => want.has(id)), PUSHA.length ? PUSHA : ['erg', 'neu'], on ? 'Mitteilungen' + (ids.length === 1 && TBY[ids[0]] ? ' für ' + TBY[ids[0]].label : '') : '');
+}
+// Eine Art an oder aus. War alles aus, gilt sie für die zuletzt gewählten Mannschaften, sonst für alle Favoriten.
+function setArt(k, on) {
+  const an = artenAn(), arten = ARTEN.map(x => x[0]).filter(x => (x === k ? on : an.includes(x)));
+  if (!arten.length) return pushStand([], PUSHA, '');
+  let teams = pushOn();
+  if (!teams.length) {
+    let alt = []; try { alt = JSON.parse(getPref('hb-push-alt') || '[]') || []; } catch (e) {}
+    const favs = FAV.filter(id => TBY[id]);
+    teams = favs.filter(id => alt.includes(id));
+    if (!teams.length) teams = favs;
   }
-  return {};
+  return pushStand(teams, arten, on ? ARTEN.find(x => x[0] === k)[1] : '');
+}
+// Beispiele für die Test-Mitteilungen: das letzte Ergebnis und das nächste Spiel eines Favoriten
+async function beispiele() {
+  const out = [], an = artenAn(), url = (id, g, l) => SHARE_URL + '?t=' + id + '&g=' + g.nr + (l ? '&l=1' : '');
+  const dazu = (k, title, body, url, a) => out.push({k, title, body: 'gegen ' + body.replace(/\s+e\.\s?V\./g, ''), url: url + '&a=' + (a || k)});   // a = Icon, siehe sw.js
+  for (const id of new Set([...pushOn(), ...SPL.map(s => s[0])])) {
+    if (!TD[id]) { ensure(id); if (PENDING[id]) await within(PENDING[id], 8000).catch(() => {}); }
+    const d = TD[id], t = TBY[id]; if (!d || !t) continue;
+    const eigen = SPL.find(s => s[0] === id && s[2] && s[2].length), los = SPL.find(s => s[0] === id && s[3] != null);
+    const da = k => ((eigen && eigen[2].includes(k)) || (pushOn().includes(id) && an.includes(k))) && !out.some(x => x.k === k), lm = d.letzteMeldung;
+    const name = {männlich: 'Männl. ' + t.bar[0], weiblich: 'Weibl. ' + t.bar[0]}[t.barSub] || t.label;
+    if (da('erg') && lm && lm.art) dazu('erg', lm.title, lm.body.replace(/^gegen /, ''), lm.url, lm.art);
+    const offen = (d.spiele || []).filter(x => (x.heim === d.team || x.gast === d.team) && x.datum && x.zeit && !x.ergebnis && when(x) > new Date()).sort((a, b) => when(a) - when(b));
+    const lg = los && offen.find(x => String(x.nr) === los[1]);
+    if (lg && !out.some(x => x.k === 'ab')) { const z = spZeiten(lg, los[3], los[4]); dazu('ab', name + ' · Abfahrt ' + z.los, (lg.heim === d.team ? lg.gast : lg.heim) + '\nTreffen ' + z.da + ', Anpfiff ' + lg.zeit, url(id, lg)); }
+    const g = (eigen && !pushOn().includes(id) && offen.find(x => String(x.nr) === eigen[1])) || offen[0];
+    if (!g) continue;
+    const heim = g.heim === d.team, geg = heim ? g.gast : g.heim, tag = new Date(when(g)).toLocaleDateString('de-DE', {weekday: 'short'}).replace('.', '') + '. ' + g.datum.slice(8) + '.' + g.datum.slice(5, 7) + '.';
+    if (da('hz') && (d.tabelle || []).some(r => 'tore' in r)) dazu('hz', name + ' · Halbzeit 12:10', geg, url(id, g, true));
+    if (da('an')) dazu('an', name + ' · Jetzt live', geg, url(id, g, true));
+    if (da('vor')) dazu('vor', name + ' · Morgen ' + g.zeit, geg + (daheim(d, g) ? '\nHeimspiel' : '\nAuswärtsspiel'), url(id, g));
+    if (da('neu')) dazu('neu', name + ' · Spiel verlegt', geg + '\nNeu: ' + tag + ', ' + g.zeit + ' Uhr', url(id, g));
+  }
+  return out.map(({k, ...x}) => x);
 }
 async function testPush() {
   if (pushBusy) return;
   pushBusy = true; pushNote = {cls: '', html: 'Test-Mitteilung wird verschickt …'}; renderPush();
   try {
     let sub = await syncPush(pushOn(), false);
-    const bsp = await beispiel();
-    try { await postJ('/push/test', {endpoint: sub.endpoint, ...bsp}); }
+    const liste = await beispiele();
+    try { await postJ('/push/test', {endpoint: sub.endpoint, liste}); }
     catch (e) {
       if (e.code !== 'abgelaufen' && e.code !== 'nicht-angemeldet') throw e;
       sub = await syncPush(pushOn(), true);
-      await postJ('/push/test', {endpoint: sub.endpoint, ...bsp});
+      await postJ('/push/test', {endpoint: sub.endpoint, liste});
     }
-    pushNote = {cls: '', html: '✓ Test-Mitteilung verschickt. Sie sollte in wenigen Sekunden erscheinen' + (standalone() ? '' : ' (eventuell erst, wenn du die App verlässt)') + '.'};
+    pushNote = {cls: '', html: '✓ ' + (liste.length > 1 ? liste.length + ' Beispiele verschickt. Sie sollten' : 'Test-Mitteilung verschickt. Sie sollte') + ' in wenigen Sekunden erscheinen' + (standalone() ? '' : ' (eventuell erst, wenn du die App verlässt)') + (liste.length ? '. Die Angaben darin sind nur Beispiele.' : '.')};
     track('Test-Mitteilung');
   } catch (e) {
     pushNote = {cls: 'err', html: e.code === 'zu-oft' ? 'Bitte einen Moment warten und dann noch einmal versuchen.' : pushErr(e)};
   }
   pushBusy = false; renderPush();
 }
+const blockiert = () => '<b>Mitteilungen sind blockiert.</b> Du kannst sie in den Einstellungen deines Geräts wieder erlauben' + (IS_IOS ? ' (Einstellungen → Mitteilungen → ESV Handball)' : IS_ANDROID ? ' (lange auf das App-Symbol tippen → App-Info → Benachrichtigungen)' : ' (Schloss-Symbol neben der Adresse → Benachrichtigungen)') + '. Danach diese Seite neu öffnen.';
 function renderPush() {
   const box = $('push-box'); if (!box) return;
+  const an = PUSH_OK && perm() === 'granted' ? pushOn().filter(id => TBY[id] && isFav(id)).length : 0;
+  $('push-st').textContent = an ? 'An für ' + (an === 1 ? '1 Mannschaft' : an + ' Mannschaften') : Object.keys(SPIELE).length ? 'An für ' + (Object.keys(SPIELE).length === 1 ? '1 Spiel' : Object.keys(SPIELE).length + ' Spiele') : 'Endstand, Anpfiff, Erinnerung und mehr';
   const msg = (cls, html) => '<div class="pmsg ' + cls + '">' + html + '</div>';
   if (!PUSH_OK) {
     box.innerHTML = IS_IOS && !standalone()
@@ -1494,22 +1697,171 @@ function renderPush() {
     return;
   }
   if (perm() === 'denied') {
-    box.innerHTML = msg('warn', '<b>Mitteilungen sind blockiert.</b> Du kannst sie in den Einstellungen deines Geräts wieder erlauben' + (IS_IOS ? ' (Einstellungen → Mitteilungen → ESV Handball)' : IS_ANDROID ? ' (lange auf das App-Symbol tippen → App-Info → Benachrichtigungen)' : ' (Schloss-Symbol neben der Adresse → Benachrichtigungen)') + '. Danach diese Seite neu öffnen.');
+    box.innerHTML = msg('warn', blockiert());
     return;
   }
-  const favs = FAV.filter(id => TBY[id]);
+  const favs = FAV.filter(id => TBY[id]), sp = Object.entries(SPIELE).filter(([k]) => TBY[k.split(':')[0]]).sort((a, b) => ((a[1].d || '9') + a[1].z).localeCompare((b[1].d || '9') + b[1].z));
+  const einz = sp.length ? '<h3 class="ph">Spiele mit eigener Auswahl</h3><div class="prows">' + sp.map(([k, x]) => { const T = TBY[k.split(':')[0]]; return '<button type="button" class="prow" data-spauf="' + esc(k) + '"><span class="dot" style="background:' + T.dot + '"></span><span class="pl"><b>' + esc(T.label) + '</b><small>' + (x.d ? esc(new Date(x.d + 'T12:00').toLocaleDateString('de-DE', {weekday: 'short', day: '2-digit', month: '2-digit'})) : 'Termin offen') + ' · ' + esc(x.geg || '') + '</small><small>' + (() => { const id = k.split(':')[0], s = spStand(...k.split(':')); return SP_NAMEN.filter(([a]) => a === 'ab' ? s.ab : s.n.includes(a) && !(a === 'hz' && nurPunkte(id))).map(a => spName(...a, id)).join(' · ') || 'Keine Meldungen'; })() + '</small></span><span aria-hidden="true">›</span></button>'; }).join('') + '</div>' : '';
+  const test = '<button class="rbtn ptest" type="button" data-pushtest' + (pushBusy ? ' disabled' : '') + '><svg aria-hidden="true"><use href="#ic-bell"/></svg>' + (artenAn().length > 1 || sp.length ? 'Beispiele an mich senden' : 'Test-Mitteilung senden') + '</button>';
   if (!favs.length) {
-    box.innerHTML = msg('', 'Lege zuerst deine <b>Favoriten</b> fest: Tippe bei einer Mannschaft auf den Stern ★. Danach kannst du hier die Mitteilungen einschalten.<br><button class="btn" type="button" data-goalle>Mannschaften anzeigen</button>');
+    box.innerHTML = (einz && einz + (pushNote ? msg(pushNote.cls, pushNote.html) : '') + test) + msg('', 'Lege zuerst deine <b>Favoriten</b> fest: Tippe bei einer Mannschaft auf den Stern ★. Danach kannst du hier die Mitteilungen einschalten.<br><button class="btn" type="button" data-goalle>Mannschaften anzeigen</button>');
     return;
   }
   const on = pushOn(), n = favs.filter(id => on.includes(id)).length;
   const dis = pushBusy ? ' aria-disabled="true"' : '';
   const all = '<button type="button" class="prow all' + (n && n < favs.length ? ' part' : '') + '" role="switch" aria-checked="' + (n === favs.length) + '" data-pushall' + dis + '><span class="pl"><b>Alle Favoriten</b><small>' + (n === 0 ? 'Aus' : n === favs.length ? 'Für alle ' + favs.length + ' Favoriten an' : n + ' von ' + favs.length + ' an') + '</small></span><span class="sw" aria-hidden="true"></span></button>';
+  const arten = ARTEN.map(([k, name, info]) => k === 'ab' && !HOME ? '<button type="button" class="prow" data-goset><span class="pl"><b>Abfahrt</b><small>Dafür zuerst den Wohnort eintragen</small></span><span aria-hidden="true">›</span></button>' : '<button type="button" class="prow" role="switch" aria-checked="' + artenAn().includes(k) + '" data-art="' + k + '"' + dis + '><span class="pl"><b>' + name + '</b><small>' + info + '</small></span><span class="sw" aria-hidden="true"></span></button>').join('');
   const rows = favs.map(id => { const t = TBY[id]; return '<button type="button" class="prow" role="switch" aria-checked="' + on.includes(id) + '" data-push="' + id + '"' + dis + '><span class="dot" style="background:' + t.dot + '"></span><span class="pl"><b>' + esc(t.label) + '</b><small>' + esc(t.liga || '') + '</small></span><span class="sw" aria-hidden="true"></span></button>'; }).join('');
-  box.innerHTML = '<div class="prows">' + all + '<div class="pdiv"></div>' + rows + '</div>' +
+  box.innerHTML = '<h3 class="ph">Worüber?</h3><div class="prows">' + arten + (artenAn().includes('ab') && HOME ? '<div class="tfb"><div class="spt"><span>Treffen an der Halle<br><small>Minuten vor dem Anpfiff</small></span>' + (spNote ? '<small class="note">' + (spNote.err ? 'Nicht gespeichert' : spNote.html) + '</small>' : '') + '</div>' + on.filter(id => TBY[id]).map(id => '<div class="spt"><span><i class="dot" style="background:' + TBY[id].dot + '"></i>' + esc(TBY[id].label) + '</span>' + stepper(spTreff(id), 'data-spmt="' + id + '"') + '</div>').join('') + '</div>' : '') + '</div><h3 class="ph">Für welche Mannschaften?</h3><div class="prows">' + all + '<div class="pdiv"></div>' + rows + '</div>' + einz +
     (pushNote ? msg(pushNote.cls, pushNote.html) : '') +
-    (n ? '<button class="rbtn ptest" type="button" data-pushtest' + (pushBusy ? ' disabled' : '') + '><svg aria-hidden="true"><use href="#ic-bell"/></svg>Test-Mitteilung senden</button>' : '') +
+    (n || sp.length ? test : '') +
     (IS_IOS && n ? '<p class="note" style="margin:10px 0 0">Tipp: Erscheint nichts, unter Einstellungen → Mitteilungen → ESV Handball prüfen, ob „Mitteilungen erlauben“ an ist und der Fokus-Modus sie nicht ausblendet.</p>' : '');
+}
+// ---------- Mitteilungen nur für ein Spiel, dazu die Abfahrt (Karte im Spielfenster)
+const spKey = () => DLG ? DLG.team + ':' + DLG.nr : '';
+function spZeiten(g, tr, f) {
+  const u = m => new Date(+when(g) - m * 60000).toLocaleTimeString('de-DE', {hour: '2-digit', minute: '2-digit'});
+  return {da: u(tr), los: u(tr + f), meld: u(tr + f + SP_VOR), vorbei: +when(g) - (tr + f) * 60000 < Date.now()};
+}
+async function fahrtMin(hallId) {
+  if (!HOME) return null;
+  const pos = (await loadGeo())[hallId];
+  if (!pos || !isFinite(pos.lat) || !isFinite(pos.lon)) return null;
+  return Math.min(240, Math.round((await travel(pos)).min));
+}
+const spKarte = (g, mine) => mine && !has(g) && (!g.datum || +when(g) > Date.now() - 90 * 60000) && (PUSH_OK || (IS_IOS && !standalone())) ? '<div class="card full" id="sp-box"></div>' : '';
+const SP_NAMEN = [['vor', 'Erinnerung'], ['an', 'Anpfiff'], ['hz', 'Halbzeit'], ['erg', 'Endstand'], ['neu', 'Verlegt'], ['ab', 'Abfahrt']];
+const spBasis = team => (pushOn().includes(team) ? artenAn() : []);
+const spName = (a, name, team) => a === 'erg' && nurPunkte(team) ? 'Ergebnis' : name;
+const nurPunkte = team => !!TD[team] && !(TD[team].tabelle || []).some(r => 'tore' in r);
+// Was für ein Spiel gilt: eigene Auswahl, sonst die Einstellung unter „Mehr“
+function spStand(team, nr) {
+  const b = spBasis(team), x = SPIELE[team + ':' + nr] || {}, da = perm() === 'granted';
+  return {eigen: da && !!SPIELE[team + ':' + nr], n: da ? x.n || b.filter(k => k !== 'ab') : [], ab: da && !!HOME && !!(x.ab ?? b.includes('ab')), tr: x.tr ?? spTreff(team)};
+}
+const stepper = (min, dazu) => '<div class="stp"><button type="button" data-spm="-5" ' + dazu + ' aria-label="5 Minuten weniger"' + (min <= 0 ? ' disabled' : '') + '>−</button><b aria-live="polite">' + min + ' Min.</b><button type="button" data-spm="5" ' + dazu + ' aria-label="5 Minuten mehr"' + (min >= 180 ? ' disabled' : '') + '>+</button></div>';
+function renderSpiel() {
+  const box = $('sp-box'), k = spKey(); if (!box || !k) return;
+  const g = (D.spiele || []).find(s => String(s.nr) === String(DLG.nr)); if (!g) return;
+  const msg = (cls, html) => '<div class="pmsg ' + cls + '">' + html + '</div>', zeig = (info, innen) => { box.innerHTML = '<button type="button" class="mz" data-spklapp aria-expanded="' + spOffen + '">' + icon('bell') + '<span class="pl"><b>Mitteilungen für dieses Spiel</b><small>' + info + '</small></span><span class="cv" aria-hidden="true">›</span></button>' + (spOffen ? '<div class="spb">' + innen + '</div>' : ''); };
+  if (!PUSH_OK) { zeig('Nur als App auf dem Home-Bildschirm', msg('warn', 'Auf dem iPhone und iPad geht das nur, wenn ESV Handball als App auf dem Home-Bildschirm liegt.<br><button class="btn" type="button" data-guide>So geht das</button>')); return; }
+  if (perm() === 'denied') { zeig('Blockiert', msg('warn', blockiert())); return; }
+  const s = spStand(DLG.team, DLG.nr), punkte = nurPunkte(DLG.team), gestartet = g.datum && g.zeit && +when(g) < Date.now();
+  const wahl = SP_NAMEN.filter(([a]) => !(a === 'hz' && punkte) && !(a === 'ab' && gestartet)), an = wahl.filter(([a]) => a === 'ab' ? s.ab : s.n.includes(a)).length;
+  const z = s.ab && !gestartet && spFahrt != null && g.datum && g.zeit ? spZeiten(g, s.tr, spFahrt) : null;
+  let html = '<div class="spc">' + wahl.map(([a, name]) => '<button type="button" data-sp="' + a + '" aria-pressed="' + (a === 'ab' ? s.ab : s.n.includes(a)) + '">' + spName(a, name, DLG.team) + '</button>').join('') + '</div>';
+  if (s.ab && !gestartet) {
+    html += '<div class="spt"><span>Treffen an der Halle<br><small>vor dem Anpfiff</small></span>' + stepper(s.tr, '') + '</div>';
+    html += '<p class="spl">' + (z ? (z.vorbei ? 'Die Zeit zum Losfahren (' + z.los + ') ist schon vorbei.' : '<span><b>Losfahren ' + z.los + '</b></span> · <span>Meldung ' + z.meld + '</span> · <span>Fahrt ' + spFahrt + ' Min.</span>') :
+      !g.datum || !g.zeit ? 'Die Meldung kommt, sobald die Uhrzeit feststeht.' : spFahrt === undefined ? 'Fahrzeit wird berechnet …' : 'Die Fahrzeit ist gerade nicht abrufbar.') + '</p>';
+  }
+  if (spNote && (spNote.err || spNote.bleibt)) html += '<p class="note"' + (spNote.err ? ' style="color:#7a1d21"' : '') + ' role="status">' + spNote.html + '</p>';
+  html += '<div class="sph"><small role="status">' + (spNote && !spNote.err && !spNote.bleibt ? spNote.html : s.eigen ? 'Nur für dieses Spiel geändert' : 'Eingestellt wie unter „Mehr“') + '</small>' + (s.eigen ? '<button type="button" data-sp="std">Zurücksetzen</button>' : !an ? '<button type="button" data-sp="alle">Alle an</button>' : '') + '</div>';
+  zeig((!an ? 'Aus' : an === wahl.length ? 'Alle an' : an + ' von ' + wahl.length + ' an') + (z && !z.vorbei ? ' · Losfahren ' + z.los : ''), html);
+}
+async function spStart(g, offen) {
+  const box = $('sp-box'); if (!box) return;
+  spFahrt = undefined; spNote = null; spOffen = !!offen; renderSpiel();
+  let f = null; try { f = await fahrtMin(g.halle); } catch (e) {}
+  if ($('sp-box') !== box) return;
+  spFahrt = f; renderSpiel();
+}
+async function spTeam(id) { if (!TD[id]) { ensure(id); if (PENDING[id]) await within(PENDING[id], 8000).catch(() => {}); } return TD[id]; }
+// Liste für den Dienst: Spiele mit eigener Auswahl, dazu die nächsten Spiele, wenn die Abfahrt grundsätzlich an ist
+async function spListe(teams, arten) {
+  if (perm() !== 'granted') return [];
+  const auto = arten.includes('ab') && HOME ? teams : [], alt = SPL, out = [], fahrt = {};
+  const ids = [...new Set([...auto, ...Object.keys(SPIELE).map(k => k.split(':')[0])])];
+  await Promise.all(ids.map(spTeam));
+  for (const id of ids) {
+    const d = TD[id]; if (!d) { alt.filter(e => e[0] === id).forEach(e => out.push({e, w: 0})); continue; }     // gerade nicht ladbar: wie zuletzt
+    const offen = (d.spiele || []).filter(g => (g.heim === d.team || g.gast === d.team) && (!g.datum || +when(g) > Date.now() - 864e5)).sort((a, b) => when(a) - when(b));
+    const nah = auto.includes(id) ? offen.filter(g => g.datum && !has(g) && +when(g) > Date.now() - 12 * 3600000).slice(0, SP_NAH) : [];
+    for (const g of offen) {
+      const x = SPIELE[id + ':' + g.nr] || {}, ab = !!HOME && !!(x.ab ?? nah.includes(g));
+      if (x.n || ab) out.push({e: [id, String(g.nr), x.n || 0, ab ? x.tr ?? spTreff(id) : null, null], h: ab ? g.halle : '', w: +when(g)});
+    }
+  }
+  const hallen = [...new Set(out.map(o => o.h).filter(Boolean))];
+  for (let i = 0; i < hallen.length; i += 4) await Promise.all(hallen.slice(i, i + 4).map(async h => { try { fahrt[h] = await within(fahrtMin(h), 12000); } catch (e) {} }));
+  for (const {e, h} of out) if (h) {
+    e[4] = fahrt[h] ?? (alt.find(y => y[0] === e[0] && y[1] === e[1]) || [])[4] ?? null;
+    if (e[4] == null) e[3] = null;                                    // ohne Fahrzeit keine Abfahrt
+  }
+  SPL = out.filter(o => o.e[2] || o.e[3] != null).sort((a, b) => a.w - b.w).map(o => o.e).slice(0, 60);
+  setPref('hb-spl', JSON.stringify(SPL));
+  return SPL;
+}
+const spSichern = () => setPref('hb-spiele', JSON.stringify(SPIELE));
+// Zum Dienst schicken; Änderungen während des Schickens gehen gleich hinterher
+async function spSync() {
+  clearTimeout(spUhr); spUhr = 0; spSichern();
+  if (pushBusy) { spNoch = true; return false; }
+  pushBusy = true; let ok = true;
+  try {
+    do { spNoch = false; const stand = JSON.stringify(SPIELE); await syncPush(pushOn(), true); spAlt = stand; } while (spNoch);
+    const ok2 = spNote = {html: '✓ Gespeichert'}; setTimeout(() => { if (spNote === ok2) { spNote = null; renderSpiel(); renderPush(); } }, 2500);
+  } catch (e) { ok = false; spNoch = false; SPIELE = JSON.parse(spAlt); spSichern(); spNote = {err: true, html: pushErr(e)}; }
+  pushBusy = false; renderPush(); renderSpiel();
+  return ok;
+}
+async function setSpiel(art) {
+  const {team, nr} = DLG, k = spKey(), g = (D.spiele || []).find(s => String(s.nr) === String(nr)); if (!g) return;
+  // Erlaubnis zuerst und direkt im Tipp abfragen (iPhone verlangt das)
+  if (Notification.permission !== 'granted') {
+    let p = 'default';
+    try { p = await Notification.requestPermission(); } catch (e) { p = Notification.permission; }
+    if (p !== 'granted') { track('Mitteilungen abgelehnt'); renderPush(); renderSpiel(); return; }
+  }
+  if (art === 'ab' && !HOME) { spNote = {bleibt: true, html: 'Für die Abfahrt fehlt noch dein Wohnort. <button class="lnkb" type="button" data-goset>Jetzt eintragen</button>'}; renderSpiel(); return; }
+  if (!SPIELE[k] && Object.keys(SPIELE).length >= SP_MAX) { spNote = {err: true, html: 'Es gehen höchstens ' + SP_MAX + ' Spiele mit eigener Auswahl.'}; renderSpiel(); return; }
+  const s = spStand(team, nr), x = {...SPIELE[k]};
+  if (art === 'std') { delete x.n; delete x.ab; delete x.tr; }
+  else if (art === 'ab') x.ab = s.ab ? 0 : 1;
+  else if (art === 'alle') { x.n = SP_NAMEN.map(a => a[0]).filter(a => a !== 'ab'); if (HOME) x.ab = 1; }
+  else x.n = s.n.includes(art) ? s.n.filter(a => a !== art) : [...s.n, art];
+  spSetze(k, team, g, x);
+  spNote = {html: 'Speichert …'}; renderSpiel();
+  if (await spSync()) track('Spiel-Mitteilung', {art});
+}
+// Merken, was von der Einstellung unter „Mehr“ abweicht
+function spSetze(k, team, g, x) {
+  const b = spBasis(team), ab = x.ab ?? b.includes('ab');
+  if (x.n && SP_NAMEN.every(([a]) => a === 'ab' || (a === 'hz' && nurPunkte(team)) || x.n.includes(a) === b.includes(a))) delete x.n;
+  if (x.ab != null && !!x.ab === b.includes('ab')) delete x.ab;
+  if (!ab || (b.includes('ab') && x.tr === spTreff(team))) delete x.tr;
+  if (x.n || x.ab != null || x.tr != null) SPIELE[k] = {...x, d: g.datum || '', z: g.zeit || '', geg: g.heim === D.team ? g.gast : g.heim}; else delete SPIELE[k];
+}
+// Treffen: Minuten vor dem Anpfiff je Mannschaft
+function treffen() { try { const v = JSON.parse(getPref('hb-treff') || '{}'); return v && typeof v === 'object' ? v : {}; } catch (e) { return {}; } }
+function spTreff(team) { return treffen()[team] ?? 45; }
+function merkeTreff(team, min) { setPref('hb-treff', JSON.stringify({...treffen(), [team]: min})); }
+const minuten = m => Math.max(0, Math.min(180, m));
+function setTreffen(um) {
+  const {team, nr} = DLG, k = spKey(), g = (D.spiele || []).find(s => String(s.nr) === String(nr)), s = spStand(team, nr); if (!g || !s.ab) return;
+  const tr = minuten(s.tr + um);
+  if (!spBasis(team).includes('ab')) merkeTreff(team, tr);            // Vorschlag fürs nächste Spiel
+  spSetze(k, team, g, {...SPIELE[k], tr});
+  if (KAL.g[k]) delete KAL.g[k].tr;                                   // gleiche Zeit im Kalender
+  kalMerken(); if (KAL.z) kalSpaeter();
+  spSpaeter(); renderSpiel();
+}
+function setTreffTeam(team, um) { merkeTreff(team, minuten(spTreff(team) + um)); spSpaeter(); if (KAL.z) kalSpaeter(); renderPush(); }
+function spSpaeter() { spNote = {html: 'Speichert …'}; spSichern(); clearTimeout(spUhr); spUhr = setTimeout(spSync, 700); }
+document.addEventListener('visibilitychange', () => { if (document.hidden && spUhr) spSync(); });
+// Beim Start und wenn die App länger zu war: vergangene Spiele austragen, neue Termine und Fahrzeiten übernehmen
+async function spAbgleich() {
+  if (perm() !== 'granted' || !(PUSHT.length || Object.keys(SPIELE).length)) return;
+  spZuletzt = Date.now();
+  const vor = JSON.stringify(SPIELE);
+  for (const [k, x] of Object.entries(SPIELE)) {
+    const [team, nr] = k.split(':'), d = await spTeam(team), g = d && (d.spiele || []).find(s => String(s.nr) === nr);
+    if (!d) continue;
+    if (!g || (g.datum && +when(g) < Date.now() - 864e5)) delete SPIELE[k]; else Object.assign(x, {d: g.datum || '', z: g.zeit || ''});
+  }
+  if (JSON.stringify(SPIELE) !== vor) spSichern();
+  renderPush();
+  try { await syncPush(pushOn(), false); spAlt = JSON.stringify(SPIELE); } catch (e) {}
 }
 // Favoriten geändert: Mitteilungen mitziehen (neuer Favorit bekommt sie, wenn bisher alle an waren)
 function pushFavChanged(id, on, before) {
@@ -1526,9 +1878,13 @@ function pushFavChanged(id, on, before) {
 // Beim Start still abgleichen (abgelaufene Abos erneuern, einmal im Monat bestätigen)
 function pushStartup() {
   chromeHinweisWeg();
+  setTimeout(kalAbgleich, 4000);
+  let kalZuletzt = Date.now();
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && Date.now() - kalZuletzt > 6 * 3600000) { kalZuletzt = Date.now(); kalAbgleich(); } });
   document.addEventListener('visibilitychange', () => { if (!document.hidden) chromeHinweisWeg(); });
-  if (!PUSH_OK || !PUSHT.length || perm() !== 'granted') return;
-  setTimeout(() => syncPush(pushOn(), false).catch(() => {}), 2500);
+  if (!PUSH_OK) return;
+  setTimeout(spAbgleich, 2500);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && Date.now() - spZuletzt > 6 * 3600000) spAbgleich(); });
 }
 // Übrig gebliebene Chrome-Hinweise "Website im Hintergrund aktualisiert" beim Öffnen der App wegräumen
 function chromeHinweisWeg() {
@@ -1536,16 +1892,167 @@ function chromeHinweisWeg() {
   navigator.serviceWorker.getRegistration().then(r => r && r.getNotifications ? r.getNotifications({tag: 'user_visible_auto_notification'}) : [])
     .then(l => l.forEach(n => n.close())).catch(() => {});
 }
-// Spiel aus einer Mitteilung öffnen (?t=Mannschaft&g=Spielnummer)
-async function openLink(t, g) {
+// Spiel aus einer Mitteilung öffnen (?t=Mannschaft&g=Spielnummer, mit l=1 gleich den Live-Ticker)
+// ---------- Kalender: persönliches Abo über den Dienst (worker/src/kalender.js), auf Wunsch mit der Abfahrt als eigenem Eintrag
+// KAL = {id: zufällige Kennung, m: {Mannschaft: 1 = mit Abfahrt}, g: {'Mannschaft:Nr': {a: 1 = Abfahrt im Kalender für nur dieses Spiel, tr: eigenes Treffen}}, z: zuletzt gespeichert, am: wann}
+let KAL = {}, KD = null, kalUhr = 0, kalLauf = Promise.resolve();
+try { KAL = JSON.parse(getPref('hb-kal') || '{}') || {}; } catch (e) {}
+if (!KAL.m || !KAL.g) KAL = {id: KAL.id, m: {}, g: {}, z: '', am: 0};
+const kalMerken = () => setPref('hb-kal', JSON.stringify(KAL));
+function kalUrl(team, nr) {
+  if (!/^[0-9a-f]{32}$/.test(KAL.id || '')) { KAL.id = [...crypto.getRandomValues(new Uint8Array(16))].map(b => b.toString(16).padStart(2, '0')).join(''); kalMerken(); }
+  return API + '/kalender/' + KAL.id + '/' + team + (nr == null ? '' : '-' + nr) + '.ics';
+}
+const kalTreff = (team, nr) => { const k = team + ':' + nr; return (KAL.g[k] || {}).tr ?? (SPIELE[k] || {}).tr ?? spTreff(team); };
+const kalOffen = (d, g) => (g.heim === d.team || g.gast === d.team) && g.datum && !has(g) && +when(g) > Date.now() - (g.zeit ? 90 * 60000 : 864e5);
+// Was der Dienst wissen muss: Minuten für Treffen und Fahrt, sonst nichts
+async function kalListe() {
+  let alt = {}; try { alt = JSON.parse(KAL.z || '{}'); } catch (e) {}
+  const m = {}, g = {}, f = {}, hallen = new Set(), ids = HOME ? [...new Set([...Object.keys(KAL.m), ...Object.keys(KAL.g).map(k => k.split(':')[0])])] : [];
+  await Promise.all(ids.map(spTeam));
+  for (const id of ids) {
+    const d = TD[id], tr = spTreff(id);
+    if (!d) {                                                        // gerade nicht ladbar: wie zuletzt
+      if (KAL.m[id] && alt.m && alt.m[id] != null) m[id] = alt.m[id];
+      for (const [k, v] of Object.entries(alt.g || {})) if (k.startsWith(id + ':')) g[k] = v;
+      for (const [h, v] of Object.entries(alt.f || {})) f[h] = f[h] ?? v;
+      continue;
+    }
+    if (KAL.m[id]) m[id] = tr;
+    for (const s of d.spiele || []) {
+      if (!kalOffen(d, s)) continue;
+      const nur = (KAL.g[id + ':' + s.nr] || {}).a ? 1 : 0, eigen = kalTreff(id, s.nr);
+      if (nur || (KAL.m[id] && eigen !== tr)) g[id + ':' + s.nr] = [eigen, nur];
+      if ((nur || KAL.m[id]) && s.halle) hallen.add(String(s.halle));
+    }
+  }
+  const l = [...hallen];
+  for (let i = 0; i < l.length; i += 4) await Promise.all(l.slice(i, i + 4).map(async h => {
+    let v = null; try { v = await within(fahrtMin(h), 12000); } catch (e) {}
+    v = v ?? (alt.f || {})[h]; if (v != null) f[h] = v;
+  }));
+  return {m, g, f};
+}
+async function kalSenden() {
+  const neu = await kalListe(), leer = !Object.keys(neu.m).length && !Object.values(neu.g).some(v => v[1]), js = leer ? '' : JSON.stringify(neu);
+  if (js === (KAL.z || '') && (leer || Date.now() - KAL.am < 60 * 864e5)) return;
+  kalUrl('x');
+  const r = await fetchT2(API + '/kalender', {id: KAL.id, ...(leer ? {} : neu)});
+  if (!r.ok) throw new Error('HTTP ' + r.status);
+  KAL.z = js; KAL.am = Date.now(); kalMerken();
+}
+async function fetchT2(url, daten) {
+  return within(fetch(url, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(daten)}), 20000);
+}
+// Nacheinander speichern, damit nie ein älterer Stand den neueren überschreibt
+const kalSync = () => (kalLauf = kalLauf.catch(() => {}).then(kalSenden));
+function kalSpaeter() { clearTimeout(kalUhr); kalUhr = setTimeout(async () => { kalUhr = 0; let err = false; try { await kalSync(); } catch (e) { err = true; } if (KD && !kalUhr) { KD.lauf = false; KD.err = err; renderKal(); } }, 600); }
+// Im Hintergrund: neue Termine, Hallen, Treffzeiten und den Wohnort übernehmen
+function kalAbgleich() {
+  if (!KAL.z && !Object.keys(KAL.m).length && !Object.keys(KAL.g).length) return;
+  for (const [k] of Object.entries(KAL.g)) { const [t, nr] = k.split(':'), d = TD[t], s = d && (d.spiele || []).find(x => String(x.nr) === nr); if (d && (!s || (s.datum && +when(s) < Date.now() - 864e5))) delete KAL.g[k]; }
+  kalMerken(); kalSync().catch(() => {});
+}
+document.addEventListener('visibilitychange', () => { if (document.hidden && kalUhr) { clearTimeout(kalUhr); kalUhr = 0; kalSync().then(() => { if (KD) { KD.lauf = false; renderKal(); } }).catch(() => {}); } });
+
+function openKal(team, nr) {
+  if (!TBY[team]) return;
+  KD = {team, nr: nr ?? null, nur: nr != null, lauf: false, err: false};
+  renderKal(); zeigeDlg($('kdlg')); $('kdlg').scrollTop = 0;
+  track('Kalender geöffnet', {mannschaft: TBY[team].label}); kalFahrt();
+}
+// Das Spiel, für das die Zeiten im Fenster stehen: das gewählte oder das nächste
+function kalBeispiel() {
+  const d = TD[KD.team]; if (!d) return null;
+  if (KD.nur) return (d.spiele || []).find(s => String(s.nr) === String(KD.nr)) || null;
+  return (d.spiele || []).filter(s => kalOffen(d, s) && s.zeit).sort((a, b) => when(a) - when(b))[0] || null;
+}
+async function kalFahrt() {
+  const kd = KD, g = kalBeispiel(); if (!g || !HOME) return;
+  let f = null; try { f = await fahrtMin(g.halle); } catch (e) {}
+  if (KD === kd && kalBeispiel() === g) { kd.fahrt = f; renderKal(); }
+}
+const kalAn = () => !!HOME && !!(KD.nur ? (KAL.g[KD.team + ':' + KD.nr] || {}).a : KAL.m[KD.team]);
+function kalSchalter() {
+  const k = KD.team + ':' + KD.nr, an = !kalAn();
+  if (KD.nur) KAL.g[k] = {...KAL.g[k], a: an ? 1 : 0}; else if (an) KAL.m[KD.team] = 1; else delete KAL.m[KD.team];
+  if (KD.nur && !an && KAL.g[k].tr == null) delete KAL.g[k];
+  kalMerken(); KD.lauf = true; KD.err = false; renderKal(); kalSpaeter(); track('Kalender: Abfahrt', {an: an ? 'ja' : 'nein'});
+}
+function kalStufe(um) {
+  const {team, nr, nur} = KD, k = team + ':' + nr;
+  if (nur) {
+    const tr = minuten(kalTreff(team, nr) + um), g = kalBeispiel();
+    if (g && spStand(team, nr).ab) { if (KAL.g[k]) delete KAL.g[k].tr; spSetze(k, team, g, {...SPIELE[k], tr}); spSpaeter(); renderSpiel(); }   // gleiche Zeit wie in der Mitteilung
+    else KAL.g[k] = {...KAL.g[k], tr};
+  } else { merkeTreff(team, minuten(spTreff(team) + um)); if (pushOn().includes(team) && artenAn().includes('ab')) spSpaeter(); renderPush(); }
+  kalMerken(); if (kalAn()) { KD.lauf = true; kalSpaeter(); } renderKal();
+}
+function renderKal() {
+  if (!KD) return;
+  const {team, nr, nur} = KD, t = TBY[team], d = TD[team], g = kalBeispiel(), an = kalAn(), url = kalUrl(team, nur ? nr : null), einzelnGoogle = nur && !IS_IOS;
+  const auf = [...$('k-body').querySelectorAll('details')].map(x => x.open), fokus = document.activeElement && document.activeElement.dataset ? document.activeElement.dataset.k : '';
+  const ende = x => '<details class="other"><summary>Abo beenden</summary><ol class="steps">' + steps(x) + '</ol></details>';
+  const kopie = art => '<button class="rbtn' + art + '" type="button" id="k-copy" data-url="' + esc(url) + '"' + (KD.lauf ? ' disabled' : '') + '>Link kopieren</button>';
+  const abo = KD.lauf ? '<button class="rbtn dark" type="button" id="k-abo" disabled>Wird vorbereitet …</button>' : '<a class="rbtn dark" id="k-abo" href="' + esc(url.replace('https:', 'webcal:')) + '">' + icon('cal') + (nur ? 'Spiel eintragen' : 'Kalender abonnieren') + '</a>';
+  const zu = '<button class="rbtn ghost" type="button" id="k-x">Schließen</button>';
+  const google = ['Am Computer <b>calendar.google.com</b> öffnen.', 'Links neben „Weitere Kalender“ auf <b>+</b> und dann auf <b>„Per URL“</b> klicken.', 'Den Link einfügen und <b>„Kalender hinzufügen“</b> anklicken.'];
+  const googleEnde = ['Am Computer <b>calendar.google.com</b> öffnen und oben rechts auf <b>„Einstellungen“</b> klicken.', 'Links den Kalender auswählen und auf <b>„Kalender entfernen“</b> klicken.'];
+  const iosEnde = ['Öffne die App <b>Kalender</b> und tippe auf die <b>Kalender-Taste</b>.', 'Tippe neben dem ESV-Kalender auf das <b>ⓘ</b>.', 'Tippe auf <b>„Abo beenden“</b> oder <b>„Kalender löschen“</b> und bestätige.'];
+  const wahl = nr == null ? '' : '<div class="spc kwahl"><button type="button" data-k="nur" aria-pressed="' + nur + '">Nur dieses Spiel</button><button type="button" data-k="alle" aria-pressed="' + !nur + '">Alle Spiele</button></div>';
+  const was = nur && g && d ? '<p><b>' + esc(t.label) + '</b> gegen ' + esc(g.heim === d.team ? g.gast : g.heim) + '<br>' + esc(longDate(when(g))) + (g.zeit ? ', Anwurf ' + g.zeit + ' Uhr' : ', Uhrzeit offen') + '</p>'
+    : '<p><b>' + esc(t.label) + ':</b> Alle Spiele stehen dann mit <b>Anwurfzeit</b> und Halle in deinem Kalender.' + (IS_ANDROID ? '' : ' Verlegte Spiele ändern sich von selbst.') + '</p>';
+  // Abfahrt: Schalter (Abo) oder zweiter Knopf (einzelnes Spiel bei Google), dazu das Treffen
+  const tr = nur ? kalTreff(team, nr) : spTreff(team), z = g && g.zeit && KD.fahrt != null ? spZeiten(g, tr, KD.fahrt) : null;
+  const zeile = !g ? '' : !g.zeit ? 'Die Abfahrt kommt dazu, sobald die Uhrzeit feststeht.' : z ? (nur ? '' : 'Nächstes Spiel: ') + '<b>Abfahrt&nbsp;' + z.los + '</b> · Treffen&nbsp;' + z.da + ' · Fahrt&nbsp;' + KD.fahrt + '&nbsp;Min.' : KD.fahrt === undefined ? 'Fahrzeit wird berechnet …' : 'Die Fahrzeit ist gerade nicht abrufbar.';
+  const treffBox = '<div class="tfb"><div class="spt"><span>Treffen an der Halle<br><small>vor dem Anwurf</small></span>' + stepper(tr, 'data-spk') + '</div>' + (zeile ? '<p class="spl">' + zeile + '</p>' : '') + '</div>';
+  const ab = !HOME ? '<button type="button" class="prow" data-goset><span class="pl"><b>Mit Abfahrtszeit</b><small>Dafür zuerst den Wohnort eintragen</small></span><span aria-hidden="true">›</span></button>'
+    : einzelnGoogle ? treffBox
+    : '<button type="button" class="prow" role="switch" data-k="ab" aria-checked="' + an + '"><span class="pl"><b>Mit Abfahrtszeit</b><small>Eigener Eintrag vor ' + (nur ? 'dem Spiel' : 'jedem Spiel') + '</small></span><span class="sw" aria-hidden="true"></span></button>' + (an ? treffBox : '');
+  const fehler = KD.err ? '<div class="pmsg err" role="alert">Die Abfahrt konnte nicht gespeichert werden. <button class="lnkb" type="button" data-k="nochmal">Noch einmal versuchen</button></div>' : '';
+  const kopf = wahl + was + (einzelnGoogle && g && !g.zeit ? '' : '<div class="kab">' + ab + '</div>') + fehler;
+  $('k-title').textContent = nr == null ? 'Spiele in den Kalender' : 'In den Kalender';
+  $('k-body').innerHTML = einzelnGoogle && g && d
+    ? kopf + '<div class="rbtns"><a class="rbtn dark" target="_blank" rel="noopener" data-k="g-an" href="' + esc(kalGoogle(d, t, g)) + '">' + icon('cal') + (g.zeit ? 'Anwurf ' + g.zeit + ' eintragen' : 'Termin eintragen') + '</a>' +
+      (z ? '<a class="rbtn" target="_blank" rel="noopener" data-k="g-ab" href="' + esc(kalGoogle(d, t, g, tr, KD.fahrt)) + '">' + icon('car') + 'Abfahrt ' + z.los + ' eintragen</a>' : '') + zu + '</div><p class="note" style="margin:12px 0 0">Öffnet Google Kalender. Wird das Spiel verlegt, musst du den Eintrag selbst ändern.</p>'
+    : IS_IOS
+    ? kopf + '<div class="rbtns">' + abo + (nur ? '' : kopie('')) + zu + '</div>' + (nur ? '<p class="note" style="margin:12px 0 0">Das iPhone legt dafür einen kleinen eigenen Kalender an. Wird das Spiel verlegt, ändert es sich von selbst.</p>' : '') + ende(iosEnde)
+    : IS_ANDROID
+    ? kopf + '<p>Bei Google Kalender richtest du das Abo einmal am Computer ein. Danach siehst du die Spiele auch auf dem Handy.</p><ol class="steps">' + steps(['Link kopieren und an deinen Computer schicken.', ...google]) + '</ol><div class="rbtns">' + kopie(' dark') + zu + '</div>' + ende(googleEnde) +
+      (nr == null ? '<p class="note" style="margin:12px 0 0">Nur ein einzelnes Spiel? Öffne das Spiel und tippe auf „In den Kalender“.</p>' : '')
+    : kopf + '<div class="rbtns">' + abo + kopie('') + zu + '</div><details class="other"><summary>So geht es mit Google Kalender</summary><ol class="steps">' + steps(['Hier auf „Link kopieren“ klicken.', ...google]) + '</ol></details>' + ende(googleEnde);
+  [...$('k-body').querySelectorAll('details')].forEach((x, i) => { x.open = !!auf[i]; });
+  if (fokus) { const x = $('k-body').querySelector('[data-k="' + fokus + '"]'); if (x) x.focus({preventScroll: true}); }
+}
+async function kalKopie(b) {
+  try { await navigator.clipboard.writeText(b.dataset.url); b.textContent = '✓ Link kopiert'; b.classList.remove('dark'); b.classList.add('ok'); }
+  catch (e) { b.textContent = b.dataset.url; b.style.userSelect = b.style.webkitUserSelect = 'text'; b.style.overflowWrap = 'anywhere'; }
+}
+// Ein Spiel oder seine Abfahrt als Termin bei Google Kalender vorausfüllen
+function kalGoogle(d, t, g, treff, fahrt) {
+  // Eigene Mannschaften heißen im Kalender immer „ESV“ mit Mannschaft, z. B. „ESV 1. Herren“ oder „ESV m. B-Jugend“ (wie in scripts/kalender.mjs)
+  const esv = n => { const x = n === d.team ? t : Object.values(TBY).find(y => y.team === n && y.group === t.group); return x ? 'ESV ' + (/^(männlich|weiblich)/.test(x.barSub || '') ? x.barSub[0] + '. ' + x.bar + x.barSub.slice(8) : x.label) : n; };
+  const paar = esv(g.heim) + ' – ' + esv(g.gast), an = +when(g), h = (d.hallen || {})[g.halle] || {}, u = x => new Date(x).toLocaleTimeString('de-DE', {hour: '2-digit', minute: '2-digit'});
+  const kurz = x => new Date(x).toISOString().replace(/[-:]|\.\d+/g, ''), tag = n => { const x = new Date(g.datum + 'T12:00:00Z'); x.setUTCDate(x.getUTCDate() + n); return x.toISOString().slice(0, 10).replace(/-/g, ''); };
+  const da = an - (treff || 0) * 60000, los = da - (fahrt || 0) * 60000, ab = treff != null;
+  return 'https://calendar.google.com/calendar/render?' + new URLSearchParams({action: 'TEMPLATE', location: h.adresse ? h.name + ', ' + h.adresse : '',
+    text: ab ? 'Abfahrt (Treffen ' + u(da) + '): ' + paar : (g.zeit ? 'Anwurf ' : '') + (daheim(d, g) ? 'Heimspiel: ' : 'Auswärtsspiel: ') + paar,
+    dates: ab ? kurz(los) + '/' + kurz(Math.max(da, los + 60000)) : g.zeit ? kurz(an) + '/' + kurz(an + (2 * (d.halbzeitMin || t.hz || 30) + 30) * 60000) : tag(0) + '/' + tag(1),
+    details: ab ? 'Abfahrt: ' + u(los) + ' Uhr\nTreffen an der Halle: ' + u(da) + ' Uhr\nAnwurf: ' + g.zeit + ' Uhr\n\nFahrt etwa ' + fahrt + ' Min. (Richtwert ohne aktuellen Verkehr).'
+      : paar + '\n' + t.label + ', ' + d.liga + '\n' + (g.zeit ? 'Anwurf: ' + g.zeit + ' Uhr' : 'Die Anwurfzeit steht noch nicht fest.') + '\n\nKurzfristige Änderungen sind möglich. Offizieller Termin und Spielort bei nuLiga:\n' + (d.teamSeite || (nuLinks(d).plan || {}).url || '')});
+}
+// Karte in der Detailansicht eines kommenden Spiels
+const kalKarte = (g, mine) => mine && kalOffen(D, g) ? '<button class="card full mz" type="button" id="kal-spiel">' + icon('cal') + '<span class="pl"><b>In den Kalender</b><small>Auf Wunsch mit Abfahrtszeit</small></span><span class="cv" aria-hidden="true">›</span></button>' : '';
+async function openLink(t, g, l) {
   if (!t || !/^[A-Za-z0-9]{1,16}$/.test(t)) return;
   const wait = async cond => { for (let i = 0; i < 60 && !cond(); i++) await new Promise(r => setTimeout(r, 250)); return cond(); };
   if (!(await wait(() => TBY[t]))) return;
   if (view !== t) go(t); else ensure(t);
   if (!g || !(await wait(() => TD[t]))) return;
-  ['idlg', 'ndlg', 'sdlg', 'adlg', 'rdlg'].forEach(id => { if ($(id).open) closeDlgId(id); });
+  ['idlg', 'ndlg', 'adlg', 'rdlg', 'kdlg'].forEach(id => { if ($(id).open) closeDlgId(id); });
   if ($('dlg').open) closeDlg();
-  openGame(t, g);
+  openGame(t, g, l ? {ticker: true, link: true} : undefined);
+  if (l && $('tick-card')) $('tick-card').scrollIntoView({block: 'start'});
 }
 let toastTimer = null;
 function toast(html, ms) {
@@ -1571,11 +2078,11 @@ const IN_APP = /FBAN|FBAV|FB_IAB|Instagram|LinkedInApp|Snapchat|Line\/|GSA\/|Tik
 const standalone = () => { try { return matchMedia('(display-mode: standalone)').matches || navigator.standalone === true; } catch (e) { return false; } };
 let installEvt = null, installBusy = false, installedHere = false;
 const installed = () => standalone() || installedHere;
-const installLabel = () => installEvt || (!IS_IOS && !IN_APP) ? 'App installieren' : 'Zum Home-Bildschirm hinzufügen';
+const installLabel = () => installEvt || (!IS_IOS && !IN_APP) ? 'App installieren' : 'Als App speichern';
 const installButton = (id, label) => '<button class="rbtn dark" id="' + id + '" type="button"><svg aria-hidden="true"><use href="#ic-addhome"/></svg>' + label + '</button>';
 function updateInstallUI() {
   const ready = !!installEvt && !installed();
-  $('s-home').lastChild.textContent = installLabel();
+  $('inst').querySelector('b').textContent = installLabel(); $('inst').hidden = installed();
   $('a2hs').querySelector('small').textContent = 'ESV-Symbol auf den ' + (IS_ANDROID ? 'Startbildschirm' : 'Home-Bildschirm');
   $('a2-go').textContent = IS_ANDROID && (!IN_APP || ready) ? 'Installieren' : 'Hinzufügen';
   if ($('idlg').open && (!IS_ANDROID || IN_APP || installed())) {
@@ -1588,7 +2095,6 @@ function updateInstallUI() {
   }
   if (installed()) {
     hideStrip();
-    if ($('sdlg').open) closeDlgId('sdlg');
   }
 }
 function markInstalled() {
@@ -1612,13 +2118,13 @@ window.addEventListener('beforeinstallprompt', e => {
 window.addEventListener('appinstalled', () => { track('App installiert'); markInstalled(); });
 function setPref(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
 function getPref(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
-function openDlg(id) { const d = $(id); try { d.showModal(); } catch (e) { d.setAttribute('open', ''); } }
+function openDlg(id) { zeigeDlg($(id)); }
 function closeDlgId(id) { const d = $(id); try { d.close(); } catch (e) { d.removeAttribute('open'); } }
 const K = (ic, t) => '<span class="k">' + (ic ? '<svg aria-hidden="true"><use href="#' + ic + '"/></svg>' : '') + (t ? esc(t) : '') + '</span>';
 function steps(list) { return list.map((x, i) => '<li><i>' + (i + 1) + '</i><span>' + x + '</span></li>').join(''); }
 async function addHome() {
   if (installBusy || installed()) return;
-  for (const id of ['sdlg', 'idlg', 'adlg']) if ($(id).open) closeDlgId(id);
+  for (const id of ['idlg', 'adlg']) if ($(id).open) closeDlgId(id);
   if (!installEvt) { showGuide(); return; }
   // Der Browser erlaubt pro Ereignis nur einen Aufruf direkt aus dem Tipp.
   const request = installEvt;
@@ -1660,7 +2166,7 @@ function guideData(force) {
     }
     st.push('Scrolle nach unten. Tippe auf ' + K('ic-addhome') + ' <b>„Zu Home-Bildschirm hinzufügen“</b>.',
       'Schalte <b>„Als Web-App öffnen“</b> ein, falls sichtbar. Tippe auf <b>„Hinzufügen“</b>.');
-    help = '<details class="other"><summary>Der Eintrag fehlt?</summary><ol class="steps">' + steps([
+    help = '<details class="other"><summary>„Zu Home-Bildschirm“ ist nicht da?</summary><ol class="steps">' + steps([
       'Scrolle im Teilen-Menü ganz nach unten und tippe auf <b>„Aktionen bearbeiten“</b>.',
       'Füge <b>„Zu Home-Bildschirm hinzufügen“</b> hinzu. Fehlt die Option auch dort, öffne den Link direkt in Safari.'
     ]) + '</ol></details>';
@@ -1685,7 +2191,7 @@ function guideData(force) {
 function highlightSteps(container) {
   if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const accent = getComputedStyle(document.documentElement).getPropertyValue('--acc').trim();
-  container.querySelectorAll(':scope > .steps > li').forEach((row, i) => {
+  container.querySelectorAll(':scope > .steps > li, .ibox > .steps > li').forEach((row, i) => {
     const target = row.querySelector('.k') || row.querySelector('i');
     if (target && target.animate && target.textContent !== '✓') {
       target.animate([{}, {backgroundColor: accent, transform: 'scale(1.13)'}, {}],
@@ -1700,7 +2206,7 @@ function showGuide() {
   $('a-title').textContent = IS_IOS ? 'Zum Home-Bildschirm hinzufügen' : 'App installieren';
   $('a-sub').textContent = sub;
   $('a-steps').innerHTML = steps(st) + (st.length > 1 ? '<li><i>✓</i><span>' + done + '</span></li>' : '');
-  $('a-btns').innerHTML = help + btns + '<button class="rbtn dark" id="a-ok" type="button">Verstanden</button>';
+  $('a-btns').innerHTML = help + btns + '<button class="rbtn dark" id="a-ok" type="button">Alles klar</button>';
   const ar = $('a-arrow'); ar.setAttribute('class', 'a2arrow ' + arrow);
   ar.style.display = arrow && !matchMedia('(prefers-reduced-motion: reduce)').matches ? 'block' : 'none';
   $('adlg').classList.toggle('mid', arrow === 'br');
@@ -1710,18 +2216,34 @@ function showGuide() {
   if ((arrow === 'br' && innerHeight - rect.bottom < 70) || (arrow === 'tr' && rect.top < 70)) ar.style.display = 'none';
   highlightSteps($('a-steps').parentElement);
 }
+// Dasselbe Fenster für das Willkommen beim ersten Besuch und für die Kurzanleitung unter „Mehr“
+let hilfe = false;
+const WILLKOMMEN = [
+  ['star', '<b>Alle Mannschaften</b> von den Herren bis zur <span style="white-space:nowrap">F-Jugend</span>'],
+  ['list', '<b>Spiele, Ergebnisse, Tabellen</b> und Live-Ticker'],
+  ['bell', '<b>Mitteilungen</b> bei Anpfiff, Endstand und Abfahrt'],
+  ['car', '<b>Fahrzeit und Route</b> zur Halle']];
+const ANLEITUNG = [
+  ['star', '<b>Favoriten:</b> Unter „Teams“ ganz rechts auf „Favoriten“ tippen, dann auf den Stern deiner Mannschaften.'],
+  ['home', '<b>Start:</b> Nächste Spiele, letzte Ergebnisse und Tabellenplätze deiner Favoriten.'],
+  ['list', '<b>Teams:</b> Oben die Mannschaft wählen, darunter stehen Spiele und Tabelle.'],
+  ['route', '<b>Spiel antippen:</b> Halle, Route und Formcheck, während des Spiels der Live-Ticker, danach Ergebnis und Spielbericht. Zum Schließen zur Seite wischen.'],
+  ['bell', '<b>Mitteilungen:</b> Unter „Mehr“ für ganze Mannschaften, im Spielfenster nur für dieses eine Spiel.'],
+  ['car', '<b>Abfahrt:</b> Unter „Mehr“ den Wohnort eintragen, dann „Abfahrt“ einschalten und euer Treffen einstellen. 10 Minuten vor dem Losfahren kommt eine Meldung.'],
+  ['cal', '<b>Kalender:</b> Unter „Teams“ auf „In den Kalender“ tippen. Einzelne Spiele übernimmst du im Spielfenster.']];
 function introHtml() {
+  if (hilfe && installed()) return '';
   if (standalone()) return '<p class="okline">✓ Du nutzt ESV Handball bereits als App vom Home-Bildschirm.</p>';
   if (installedHere) return '<p class="okline">Öffne ESV Handball über das App-Symbol.</p>';
   const g = guideData();
   const list = d => '<ol class="steps">' + steps(d.st) + '</ol>';
-  let h = '<h3 class="ih">Als App speichern</h3>';
-  if (!IS_IOS && !IS_ANDROID) h += '<p class="note" style="margin:0 0 10px">Dann startet ESV Handball wie eine richtige App: mit eigenem Symbol auf dem Startbildschirm und im Vollbild ohne Browserleiste.</p>';
+  let h = '<div class="ibox"><div class="ibh">' + icon('addhome') + '<div><h3>Als App speichern</h3><p>' + (IS_IOS ? 'Mit eigenem Symbol, ohne App Store. Mitteilungen gehen auf dem iPhone und iPad nur so.' : 'Mit eigenem Symbol und im Vollbild, ohne App Store.') + '</p></div></div>';
   if (IS_ANDROID && (!IN_APP || installEvt)) {
-    h += '<p class="note" style="margin:0 0 10px">Bestätige die Installation im Browser. Falls keine Abfrage erscheint, zeigen wir dir die Schritte.</p>';
+    h += '<p style="margin:0;font-size:14px">Bestätige die Installation im Browser. Falls keine Abfrage erscheint, zeigen wir dir die Schritte.</p>';
   } else {
     h += '<p style="margin:0 0 6px;font-weight:700;font-size:14px">' + esc(g.sub) + '</p>' + list(g) + g.help;
   }
+  h += '</div>';
   if (IS_IOS) h += '<details class="other"><summary>So geht es auf Android</summary>' + list(guideData('android')) + '</details>';
   else if (IS_ANDROID) h += '<details class="other"><summary>So geht es auf dem iPhone</summary>' + list(guideData('ios')) + '</details>';
   else h += '<details class="other"><summary>So geht es auf dem iPhone</summary>' + list(guideData('ios')) + '</details><details class="other"><summary>So geht es auf Android</summary>' + list(guideData('android')) + '</details>';
@@ -1733,43 +2255,44 @@ function introBtns() {
   return (offer ? installButton('i-inst', 'App installieren') : '') +
     (copy ? '<button class="rbtn" id="a-copy2" type="button">Link kopieren</button>' : '') +
     '<button class="rbtn' + (offer ? '' : ' dark') + '" id="i-ok" type="button">' +
-    (!installed() && (IS_ANDROID || IS_IOS) ? 'Im Browser weiter' : 'Los geht’s') + '</button>';
+    (hilfe ? 'Alles klar' : !installed() && (IS_ANDROID || IS_IOS) ? 'Im Browser weiter' : 'Los geht’s') + '</button>';
 }
-function openIntro() {
+function openIntro(alsHilfe) {
+  hilfe = alsHilfe === true;
+  $('i-title').textContent = hilfe ? 'Kurzanleitung' : 'Willkommen bei ESV Handball';
+  $('i-sub').textContent = hilfe ? 'So bedienst du die App' : 'Die Handball-App der Eickener SpVg und der JSG';
+  $('i-feat').innerHTML = (hilfe ? ANLEITUNG : WILLKOMMEN).map(([i, x]) => '<li><svg aria-hidden="true"><use href="#ic-' + i + '"/></svg><span>' + x + '</span></li>').join('');
   $('i-install').innerHTML = introHtml();
   $('i-btns').innerHTML = introBtns();
   openDlg('idlg');
   $('idlg').scrollTop = 0;
   highlightSteps($('i-install'));
   setPref('hb-intro1', 'gesehen');
-  track('Einführung gezeigt', {modus: standalone() ? 'Home-Bildschirm' : 'Browser'});
+  track(hilfe ? 'Kurzanleitung gezeigt' : 'Einführung gezeigt', {modus: standalone() ? 'Home-Bildschirm' : 'Browser'});
 }
 function maybeIntro() {
   if (getPref('hb-intro1')) return false;
-  setPref('hb-news-fahrzeit', 'gesehen');  // neue Nutzer lesen die Fahrzeit schon in der Einführung
   if (installed()) return false;
   setTimeout(() => { if (!installed() && !document.querySelector('dialog[open]')) openIntro(); }, 700);
   return true;
 }
-// Einmaliger Hinweis auf die Fahrzeit-Funktion für alle, die die App schon kennen
+// Einmaliges Fenster mit den Neuigkeiten für alle, die die App schon kennen. Frühere Fassungen haben beim ersten Start
+// immer 'hb-intro1' oder 'hb-news-fahrzeit' gesetzt; wer beides nicht hat, ist neu und braucht das Fenster nicht.
+const NEUES = 'hb-news-2612';
+if (!getPref('hb-intro1') && !getPref('hb-news-fahrzeit')) setPref(NEUES, 'gesehen');
 function maybeNews() {
-  if (getPref('hb-news-fahrzeit')) return;
-  if (HOME) { setPref('hb-news-fahrzeit', 'gesehen'); return; }  // Wohnort schon festgelegt: kennt die Funktion
+  if (getPref(NEUES)) return;
   setTimeout(() => {
-    if (getPref('hb-news-fahrzeit') || ['dlg', 'rdlg', 'idlg', 'sdlg', 'adlg'].some(id => $(id).open)) return;
-    setPref('hb-news-fahrzeit', 'gesehen');
+    if (getPref(NEUES) || document.querySelector('dialog[open]')) return;   // gerade etwas offen: beim nächsten Start
+    setPref(NEUES, 'gesehen');
     openDlg('ndlg');
-    track('Neuigkeit Fahrzeit gezeigt');
+    track('Neuigkeiten gezeigt');
   }, 900);
 }
 function hideStrip() { $('a2hs').hidden = true; document.body.classList.remove('has-a2hs'); }
 function maybeStrip() {
   if (installed() || !(IS_IOS || IS_ANDROID) || getPref('hb-a2hs')) return;
   setTimeout(() => { if (installed() || getPref('hb-a2hs') || installBusy) return; $('a2hs').hidden = false; document.body.classList.add('has-a2hs'); }, 1500);
-}
-function shareMenu() {
-  if (installed()) { share(); return; }
-  openDlg('sdlg');
 }
 updateInstallUI();
 async function copyAppLink(button) {
@@ -1808,7 +2331,7 @@ function setFilter(v) {
   render();
 }
 document.addEventListener('click', e => {
-  if (e.target.closest('[data-goset]')) { closeDlg(); go('einst'); return; }
+  if (e.target.closest('[data-goset]')) { closeDlgId('kdlg'); closeDlg(); goSet('set-home'); return; }
   const pr = e.target.closest('[data-push],[data-pushall]');
   if (pr) {
     if (pr.getAttribute('aria-disabled') === 'true') return;
@@ -1816,7 +2339,16 @@ document.addEventListener('click', e => {
     setPush(pr.hasAttribute('data-pushall') ? FAV.filter(id => TBY[id]) : [pr.dataset.push], on);
     return;
   }
+  const ar = e.target.closest('[data-art]');
+  if (ar) { if (ar.getAttribute('aria-disabled') !== 'true') setArt(ar.dataset.art, ar.getAttribute('aria-checked') !== 'true'); return; }
   if (e.target.closest('[data-pushtest]')) { testPush(); return; }
+  if (e.target.closest('[data-spklapp]')) { spOffen = !spOffen; renderSpiel(); return; }
+  const sz = e.target.closest('[data-sp]');
+  if (sz) { if (sz.getAttribute('aria-disabled') !== 'true') setSpiel(sz.dataset.sp); return; }
+  const sm = e.target.closest('[data-spm]');
+  if (sm) { if (sm.hasAttribute('data-spk')) kalStufe(+sm.dataset.spm); else if (sm.dataset.spmt) setTreffTeam(sm.dataset.spmt, +sm.dataset.spm); else setTreffen(+sm.dataset.spm); return; }
+  const sa = e.target.closest('[data-spauf]');
+  if (sa) { const [t, n] = sa.dataset.spauf.split(':'); ensure(t); Promise.resolve(PENDING[t]).then(() => { if (TD[t]) openGame(t, n, {meld: true}); }); return; }
   const tk = e.target.closest('#ticker-open');
   if (tk) { loadTicker(tk.dataset.url, 'knopf'); return; }
   const ts = e.target.closest('[data-tickauto]');
@@ -1826,6 +2358,7 @@ document.addEventListener('click', e => {
   if (tt) { if (TD[tt.dataset.tteam]) openGame(tt.dataset.tteam, tt.dataset.tnr, {ticker: true}); return; }
   if (e.target.closest('[data-goalle]')) { go('alle'); return; }
   if (e.target.closest('#push-box [data-guide]')) { showGuide(); return; }
+  if (e.target.closest('#sp-box [data-guide]')) { closeDlg(); showGuide(); return; }
   const hr = e.target.closest('[data-hres]');
   if (hr) { const x = HRES[+hr.dataset.hres]; if (x) setHome(x, 'Adresse'); return; }
   if (e.target.closest('#home-del')) { setHome(null); return; }
@@ -1835,7 +2368,7 @@ document.addEventListener('click', e => {
   const fv = e.target.closest('[data-fav]');
   if (fv) { setFav(fv.dataset.fav, !isFav(fv.dataset.fav)); return; }
   const mo = e.target.closest('[data-more]');
-  if (mo) { const k = view + mo.dataset.more; EXP[k] = !EXP[k]; render(); if (!EXP[k]) { const c = mo.dataset.more === 'up' ? $('upcoming') : $('results'); c.scrollIntoView({block: 'start'}); window.scrollBy(0, -120); } return; }
+  if (mo) { const k = view + mo.dataset.more; EXP[k] = !EXP[k]; render(); if (!EXP[k]) { const c = mo.dataset.more === 'up' ? $('upcoming') : $('results'); c.scrollIntoView({block: 'start'}); window.scrollBy(0, -$('kopf').offsetHeight - 50); } return; }
   const v = e.target.closest('[data-view]'); if (v) { go(v.dataset.view); return; }
   const gt = e.target.closest('[data-goto]'); if (gt) { sub = 'tabelle'; go(gt.dataset.goto); return; }
   const m = e.target.closest('[data-nr]'); if (m && m.dataset.team && TD[m.dataset.team]) openGame(m.dataset.team, m.dataset.nr);
@@ -1853,15 +2386,54 @@ $('r-copy').addEventListener('click', copyAddr);
 $('r-apple').addEventListener('click', () => setTimeout(closeRoute, 300));
 $('r-google').addEventListener('click', () => setTimeout(closeRoute, 300));
 $('rdlg').addEventListener('click', e => { if (e.target === $('rdlg')) closeRoute(); });
+$('kal').addEventListener('click', () => openKal(view));
+$('h-akt').addEventListener('click', () => {
+  const s = TD[view] && standTag(TD[view]); if (!s) return;
+  toast('<p style="margin:0"><b>Stand ' + s[0] + ', ' + s[1] + ' Uhr</b><br>' + (s[2] ? 'Die Daten sind älter als 24 Stunden.' : 'Ergebnisse und Tabelle sind aktuell.') + '</p>', 3500);
+});
+$('kdlg').addEventListener('click', e => { if (e.target === $('kdlg') || e.target.closest('#k-x')) closeDlgId('kdlg'); const b = e.target.closest('#k-copy'); if (b) kalKopie(b);
+  const k = (e.target.closest('[data-k]') || {dataset: {}}).dataset.k;
+  if (k === 'ab') kalSchalter(); else if (k === 'nochmal') { KD.lauf = true; KD.err = false; renderKal(); kalSpaeter(); }
+  else if ((k === 'nur' || k === 'alle') && KD.nur !== (k === 'nur')) { KD.nur = k === 'nur'; KD.fahrt = undefined; renderKal(); kalFahrt(); } });
+$('dlg').addEventListener('click', e => { if (e.target.closest('#kal-spiel') && DLG) openKal(DLG.team, DLG.nr); });
 $('dlg').addEventListener('click', e => { if (e.target === $('dlg')) closeDlg(); });
+// Spielfenster nach links oder rechts wegwischen: Es folgt dem Finger, ein deutlicher Wisch schließt es, ein kleiner springt zurück
+{
+  const dl = $('dlg'), ruhig = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let w = null, weg = 0;
+  const schieb = (x, weich) => { dl.style.transition = weich && !ruhig() ? 'transform .2s ease-out' : 'none'; dl.style.transform = x ? 'translateX(' + x + 'px)' : ''; };
+  dl.addEventListener('touchstart', e => {
+    if (weg) return;
+    if (w && w.quer) schieb(0, true);
+    const p = e.touches[0], vv = window.visualViewport;
+    w = e.touches.length === 1 && !(vv && vv.scale > 1.05) ? {x: p.clientX, y: p.clientY, dx: 0, v: 0, t: e.timeStamp, t0: e.timeStamp, quer: null} : null;
+  }, {passive: true});
+  dl.addEventListener('touchmove', e => {
+    if (!w || weg) return;
+    const p = e.touches[0], dx = p.clientX - w.x, dy = p.clientY - w.y;
+    if (w.quer === null) { if (Math.hypot(dx, dy) < 10) return; w.quer = Math.abs(dx) > Math.abs(dy) * 1.3; }
+    if (!w.quer) return;
+    if (e.cancelable) e.preventDefault();
+    const dt = e.timeStamp - w.t; if (dt > 0) w.v = (dx - w.dx) / dt;   // Tempo in Punkten je Millisekunde
+    w.dx = dx; w.t = e.timeStamp; schieb(dx);
+  }, {passive: false});
+  const los = e => {
+    if (!w || weg) return;
+    const a = w; w = null; if (!a.quer) return;
+    const r = Math.sign(a.dx), flott = e.timeStamp - a.t < 100 && a.v * r > 0 && Math.abs(a.dx) / Math.max(1, a.t - a.t0) > .3;
+    if (e.type === 'touchend' && (Math.abs(a.dx) > 110 && a.v * r > -.2 || Math.abs(a.dx) > 40 && flott)) {
+      if (ruhig()) { closeDlg(); return; }
+      schieb(r * (innerWidth / 2 + dl.offsetWidth / 2 + 20), true); weg = setTimeout(closeDlg, 200);
+    } else schieb(0, true);
+  };
+  dl.addEventListener('touchend', los); dl.addEventListener('touchcancel', los);
+  dl.addEventListener('close', () => { clearTimeout(weg); weg = 0; w = null; dl.style.transition = dl.style.transform = ''; });
+}
 $('dlg').addEventListener('close', () => { if (chartRO) { chartRO.disconnect(); chartRO = null; } DLG = null; if (liveDirty) { liveDirty = false; render(); } });
 $('f-me').addEventListener('click', () => setFilter(true));
 $('f-all').addEventListener('click', () => setFilter(false));
-$('share').addEventListener('click', shareMenu);
-$('share2').addEventListener('click', shareMenu);
-$('s-share').addEventListener('click', () => { closeDlgId('sdlg'); share(); });
-$('s-home').addEventListener('click', addHome);
-$('s-x').addEventListener('click', () => closeDlgId('sdlg'));
+$('share').addEventListener('click', share);
+$('inst').addEventListener('click', addHome);
 $('a2-go').addEventListener('click', addHome);
 $('a2-no').addEventListener('click', () => { setPref('hb-a2hs', 'ausgeblendet'); hideStrip(); });
 $('adlg').addEventListener('click', e => {
@@ -1869,16 +2441,15 @@ $('adlg').addEventListener('click', e => {
   if (e.target.closest('#a-inst')) { addHome(); return; }
   if (e.target.id === 'a-copy') copyAppLink(e.target);
 });
-$('sdlg').addEventListener('click', e => { if (e.target === $('sdlg')) closeDlgId('sdlg'); });
 $('idlg').addEventListener('click', e => {
   if (e.target === $('idlg') || e.target.closest('#i-ok')) { closeDlgId('idlg'); return; }
   if (e.target.closest('#i-inst')) { track('Einführung: installieren'); addHome(); return; }
   const c = e.target.closest('#a-copy2');
   if (c) copyAppLink(c);
 });
-$('intro2').addEventListener('click', openIntro);
+$('intro2').addEventListener('click', () => openIntro(true));
 $('ndlg').addEventListener('click', e => {
-  if (e.target.closest('#n-set')) { track('Neuigkeit Fahrzeit: Wohnort festlegen'); closeDlgId('ndlg'); go('einst'); return; }
+  if (e.target.closest('#n-hilfe')) { track('Neuigkeiten: Kurzanleitung'); closeDlgId('ndlg'); openIntro(true); return; }
   if (e.target === $('ndlg') || e.target.closest('#n-ok')) closeDlgId('ndlg');
 });
 $('home-form').addEventListener('submit', searchHome);
@@ -1888,13 +2459,13 @@ if ('serviceWorker' in navigator && location.protocol === 'https:' && /github\.i
   navigator.serviceWorker.addEventListener('message', e => {
     const d = e.data || {};
     if (d.type !== 'oeffne') return;
-    try { const u = new URL(d.url); track('Mitteilung geöffnet'); openLink(u.searchParams.get('t'), u.searchParams.get('g')); } catch (x) {}
+    try { const u = new URL(d.url); track('Mitteilung geöffnet'); openLink(u.searchParams.get('t'), u.searchParams.get('g'), u.searchParams.get('l')); } catch (x) {}
   });
 }
-const LINK = (() => { try { const q = new URLSearchParams(location.search); return q.get('t') ? {t: q.get('t'), g: q.get('g')} : null; } catch (e) { return null; } })();
+const LINK = (() => { try { const q = new URLSearchParams(location.search); return q.get('t') ? {t: q.get('t'), g: q.get('g'), l: q.get('l')} : null; } catch (e) { return null; } })();
 if (LINK) { try { history.replaceState(null, '', location.pathname); } catch (e) {} track('Mitteilung geöffnet'); }
 pushStartup();
-if (LINK) { setPref('hb-intro1', getPref('hb-intro1') || 'gesehen'); setPref('hb-news-fahrzeit', 'gesehen'); openLink(LINK.t, LINK.g); }
+if (LINK) { setPref('hb-intro1', getPref('hb-intro1') || 'gesehen'); openLink(LINK.t, LINK.g, LINK.l); }
 else if (!maybeIntro()) { maybeStrip(); maybeNews(); }
 trackOpen();
 $('toast').addEventListener('click', e => { if (e.target.closest('.trow')) $('toast').hidden = true; });
@@ -1903,6 +2474,27 @@ setInterval(() => { if (!document.hidden) load(); }, 5 * 60e3);
 // Live: solange ein Spiel unserer geladenen Mannschaften läuft, jeweils kurz nachdem nuLiga einen neuen Stand freigibt
 document.addEventListener('visibilitychange', () => { if (!document.hidden) pollLive(); });
 document.addEventListener('visibilitychange', tickerWach);
+// iPhone: Nach Sperren, App-Wechsel oder Tastatur bleiben Kopf und Menüleiste manchmal verschoben stehen (Fehler in iOS).
+// Seite einmal kurz aus- und einblenden, dann rechnet das iPhone beide neu aus. Dazwischen wird nichts gezeichnet, die Stelle bleibt.
+const IPHONE = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+let richtT = [], beruehrt = false;
+function leistenRichten() {
+  const a = document.activeElement;
+  if (document.hidden || beruehrt || document.querySelector('dialog[open]') || (a && a.matches('input:not([type=checkbox]),select,textarea'))) return;
+  const y = window.scrollY, b = document.body, t = $('teambar').scrollLeft;
+  b.style.display = 'none'; void b.offsetHeight; b.style.display = '';
+  $('teambar').scrollLeft = t; window.scrollTo(0, y);
+}
+function richtenBald() {
+  if (!IPHONE) return;
+  richtT.forEach(clearTimeout); beruehrt = false;
+  richtT = [60, 450, 1000].map(ms => setTimeout(leistenRichten, ms));   // das iPhone braucht nach dem Aufwachen einen Moment
+}
+document.addEventListener('touchstart', () => { beruehrt = true; }, {passive: true});   // nicht stören, wenn schon gewischt wird
+document.addEventListener('visibilitychange', () => { if (!document.hidden) richtenBald(); });
+window.addEventListener('pageshow', e => { if (e.persisted) richtenBald(); });
+document.addEventListener('focusout', e => { if (e.target.matches('input:not([type=checkbox]),select,textarea')) richtenBald(); });
+document.addEventListener('close', richtenBald, true);   // Fenster zu
 planLive(3000);
 document.addEventListener('change', e => { if (e.target && e.target.id === 'ticker-auto') setTickAuto(e.target.checked); });
 const tick = setInterval(() => { if (!$('dlg').open) render(); }, 60e3);

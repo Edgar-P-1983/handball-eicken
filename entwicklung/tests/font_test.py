@@ -20,7 +20,7 @@ async def main():
             await ctx.route('https://edgar-p-1983.github.io/**', serve)
             await ctx.route('https://cloud.umami.is/**', lambda r: r.fulfill(body='', content_type='text/javascript'))
             await ctx.route(re.compile(r'https://esv-handball\..*'), lambda r: r.fulfill(status=404))
-            await pg.add_init_script("localStorage.setItem('hb-intro1','g');localStorage.setItem('hb-news-fahrzeit','g');localStorage.setItem('hb-a2hs','x');localStorage.setItem('hb-fav','[\"herren1\"]')")
+            await pg.add_init_script("localStorage.setItem('hb-intro1','g');localStorage.setItem('hb-news-2612','g');localStorage.setItem('hb-a2hs','x');localStorage.setItem('hb-fav','[\"herren1\"]')")
             await pg.goto(ORIGIN); await pg.wait_for_timeout(1500)
             await pg.evaluate("document.fonts.ready")
             st = await pg.evaluate("[...document.fonts].map(f => f.family + ' ' + f.weight + ' ' + f.status)")

@@ -3,6 +3,7 @@ const code = fs.readFileSync(new URL('../../sw.js', import.meta.url), 'utf8');
 const L = {}; let liste = [], abfragen = 0;
 const mk = (tag) => ({tag, closed: false, close() { this.closed = true; liste = liste.filter(x => x !== this); }});
 const self = {
+  navigator: {userAgent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 26_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko)'},
   addEventListener: (t, f) => (L[t] = f),
   registration: {scope: 'https://x/handball-eicken/',
     // Mitteilung taucht erst 400 ms nach dem Anzeigen in der Liste auf (wie bei installierten Apps unter Android)

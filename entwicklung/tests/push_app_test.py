@@ -51,12 +51,12 @@ async def ctx_page(b, w=390, init='', ua=None, nopush=False):
     await ctx.route('https://edgar-p-1983.github.io/**', serve)
     await ctx.route(re.compile(r'https://esv-handball\..*workers\.dev/.*'), worker)
     await ctx.route('https://cloud.umami.is/**', lambda r: r.fulfill(body='window.umami={track:function(n,d){(window.__ev=window.__ev||[]).push(n)}}', content_type='text/javascript'))
-    await pg.add_init_script("localStorage.setItem('hb-intro1','g');localStorage.setItem('hb-news-fahrzeit','g');localStorage.setItem('hb-a2hs','x');" + init)
+    await pg.add_init_script("localStorage.setItem('hb-intro1','g');localStorage.setItem('hb-news-2612','g');localStorage.setItem('hb-a2hs','x');" + init)
     if nopush: await pg.add_init_script("delete window.PushManager;")
     else: await pg.add_init_script(MOCK)
     return ctx, pg, errs
 async def state(pg):
-    return await pg.evaluate("""[...document.querySelectorAll('#push-box .prow')].map(b => (b.dataset.push||'ALLE') + '=' + b.getAttribute('aria-checked') + (b.classList.contains('part')?'~':'') + (b.dataset.pushall!==undefined ? ' (' + b.querySelector('small').textContent + ')' : '')).join(' | ')""")
+    return await pg.evaluate("""[...document.querySelectorAll('#push-box .prow:not([data-art])')].map(b => (b.dataset.push||'ALLE') + '=' + b.getAttribute('aria-checked') + (b.classList.contains('part')?'~':'') + (b.dataset.pushall!==undefined ? ' (' + b.querySelector('small').textContent + ')' : '')).join(' | ')""")
 def last_sub():
     s = [c for c in CALLS if c[1] == '/push/subscribe']
     return s[-1][2]['teams'] if s else None
@@ -66,13 +66,13 @@ async def main():
         # 1) ohne Favoriten
         ctx, pg, errs = await ctx_page(b)
         await pg.goto(ORIGIN); await pg.wait_for_timeout(800)
-        await pg.click('#setbtn'); await pg.wait_for_timeout(300)
+        await pg.click('#setbtn'); await pg.evaluate("document.querySelectorAll('.fold').forEach(d => d.open = true)"); await pg.wait_for_timeout(300)
         print('1 ohne Favoriten:', (await pg.inner_text('#push-box')).replace('\n', ' ')[:90])
         await ctx.close()
         # 2) Favoriten, einschalten
         ctx, pg, errs = await ctx_page(b, init="localStorage.setItem('hb-fav','[\"herren1\",\"mC\",\"wD\"]');")
         await pg.goto(ORIGIN); await pg.wait_for_timeout(900)
-        await pg.click('#setbtn'); await pg.wait_for_timeout(300)
+        await pg.click('#setbtn'); await pg.evaluate("document.querySelectorAll('.fold').forEach(d => d.open = true)"); await pg.wait_for_timeout(300)
         print('2 Start:', await state(pg))
         await pg.screenshot(path='/tmp/p_1_off.png', full_page=True)
         await pg.click('[data-pushall]'); await pg.wait_for_timeout(600)
@@ -86,14 +86,14 @@ async def main():
         # neuer Favorit, wenn nicht alle an → bleibt aus
         await pg.evaluate("setFav('mD', true)"); await pg.wait_for_timeout(400)
         print('6 mD neu (nicht alle an):', last_sub(), '| hb-push:', await pg.evaluate("localStorage.getItem('hb-push')"))
-        await pg.click('#setbtn'); await pg.wait_for_timeout(200)
+        await pg.click('#setbtn'); await pg.evaluate("document.querySelectorAll('.fold').forEach(d => d.open = true)"); await pg.wait_for_timeout(200)
         await pg.click('[data-pushall]'); await pg.wait_for_timeout(500)
         print('7 Alle an:', last_sub())
         await pg.evaluate("setFav('mE', true)"); await pg.wait_for_timeout(500)
         print('8 mE neu (alle an):', last_sub())
         await pg.evaluate("setFav('herren1', false)"); await pg.wait_for_timeout(500)
         print('9 herren1 entfernt:', last_sub())
-        await pg.click('#setbtn'); await pg.wait_for_timeout(200)
+        await pg.click('#setbtn'); await pg.evaluate("document.querySelectorAll('.fold').forEach(d => d.open = true)"); await pg.wait_for_timeout(200)
         await pg.click('[data-pushall]'); await pg.wait_for_timeout(500)
         print('10 Alle aus:', await state(pg), '| abgemeldet:', [c[1] for c in CALLS][-1], '| unsub:', await pg.evaluate('window.__unsub'))
         # Neustart mit Push an: stiller Abgleich nur einmal
@@ -107,14 +107,14 @@ async def main():
         # 12) abgelehnt
         ctx, pg, errs = await ctx_page(b, init="localStorage.setItem('hb-fav','[\"herren1\"]');localStorage.setItem('__perm','denied');")
         await pg.goto(ORIGIN); await pg.wait_for_timeout(800)
-        await pg.click('#setbtn'); await pg.wait_for_timeout(200)
+        await pg.click('#setbtn'); await pg.evaluate("document.querySelectorAll('.fold').forEach(d => d.open = true)"); await pg.wait_for_timeout(200)
         await pg.click('[data-pushall]'); await pg.wait_for_timeout(400)
         print('12 abgelehnt:', (await pg.inner_text('#push-box')).replace('\n', ' ')[:110])
         await ctx.close()
         # 13) iPhone im Browser (ohne PushManager)
         ctx, pg, errs = await ctx_page(b, ua='Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1 Mobile/15E148 Safari/604.1', init="localStorage.setItem('hb-fav','[\"herren1\"]');", nopush=True)
         await pg.goto(ORIGIN); await pg.wait_for_timeout(800)
-        await pg.click('#setbtn'); await pg.wait_for_timeout(200)
+        await pg.click('#setbtn'); await pg.evaluate("document.querySelectorAll('.fold').forEach(d => d.open = true)"); await pg.wait_for_timeout(200)
         print('13 iPhone Browser:', (await pg.inner_text('#push-box')).replace('\n', ' ')[:120])
         await pg.screenshot(path='/tmp/p_3_ios.png', full_page=True)
         await pg.click('#push-box [data-guide]'); await pg.wait_for_timeout(300)
@@ -132,8 +132,8 @@ async def main():
         # 16) schmal
         ctx, pg, errs = await ctx_page(b, w=320, init="localStorage.setItem('hb-fav','[\"herren1\",\"mC\",\"wD\"]');localStorage.setItem('__permNow','granted');localStorage.setItem('hb-push','[\"herren1\",\"wD\"]');")
         await pg.goto(ORIGIN); await pg.wait_for_timeout(900)
-        await pg.click('#setbtn'); await pg.wait_for_timeout(300)
-        await pg.evaluate("document.getElementById('push-card').scrollIntoView()")
+        await pg.click('#setbtn'); await pg.evaluate("document.querySelectorAll('.fold').forEach(d => d.open = true)"); await pg.wait_for_timeout(300)
+        await pg.evaluate("document.getElementById('set-push').scrollIntoView()")
         await pg.screenshot(path='/tmp/p_5_320.png')
         print('16 schmal:', await state(pg), '| overflow', await pg.evaluate("document.documentElement.scrollWidth > 320"), '| Fehler:', errs)
         await ctx.close(); await b.close()

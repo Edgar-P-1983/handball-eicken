@@ -814,35 +814,17 @@ APP_URL = 'https://edgar-p-1983.github.io/handball-eicken/'
 PUSH_MAX_AGE_DAYS = 7  # ältere Ergebnisse (z. B. spät nachgetragen) nicht mehr per Push melden
 
 
-# Ungefähre Zeichenbreiten der iPhone-Systemschrift (in Schriftgröße), um abzuschätzen,
-# ob eine Zeile in eine Mitteilung passt. Abgeglichen mit Bildschirmfotos: Auf großen iPhones
-# passen etwa 15,9, auf normalen (6,1") etwa 13,6 – Grenze daher 13,5.
-_BREITE = {**{c: 0.55 for c in 'abcdeghknopqsuvxyzäöüß'}, **{c: 0.36 for c in 'fjrt'},
-           **{c: 0.25 for c in "il.,:;|!'"}, **{c: 0.82 for c in 'mw'},
-           **{c: 0.66 for c in 'ABCDEFGHKNOPRSTUVXYZÄÖÜ'}, **{c: 0.85 for c in 'MW'},
-           **{c: 0.32 for c in 'IJL'}, **{c: 0.58 for c in '0123456789'}, ' ': 0.27, '-': 0.38}
-ZEILE_MAX = 13.5
-
-
-def textbreite(t):
-    return sum(_BREITE.get(ch, 1.0 if ord(ch) > 0x2000 else 0.6) for ch in t)
-
-
-def kurzname(c):
-    """„w. E-Jugend“, „m. C-Jugend“, „1. Herren“ – passt in die Titelzeile einer Mitteilung."""
-    sub = (c.get('barSub') or '').strip()
-    for g in ('weiblich', 'männlich'):
-        if sub.lower().startswith(g) and c.get('bar'):
-            return f'{g[0]}. {c["bar"]}{sub[len(g):]}'
-    return c.get('label') or c.get('id', '')
+def titelname(c):
+    """„Männl. E“, „Weibl. C“, „1. Herren“ – wie in der Leiste der App."""
+    h = {'männlich': 'Männl. ', 'weiblich': 'Weibl. '}.get(c.get('barSub') or '')
+    return h + c['bar'][0] if h and c.get('bar') else c.get('label') or c.get('id', '')
 
 
 def push_event(c, N, g, now, alter_pruefen=True):
     """Mitteilung für ein Ergebnis der eigenen Mannschaft, sonst None.
-    Kurz, damit im iPhone-Banner nichts abgeschnitten wird (Ergebnis aus unserer Sicht):
-      🏆 Sieg 24:9
-      ESV w. E-Jugend vs
-      HSG Grönegau-Melle"""
+    Ergebnis aus unserer Sicht, aufgebaut wie im Dienst (worker/src/texte.js):
+      Weibl. E · Sieg 24:9
+      gegen HSG Grönegau-Melle"""
     me = N.get('team')
     if not me or me not in (g.get('heim'), g.get('gast')):
         return None
@@ -865,16 +847,11 @@ def push_event(c, N, g, now, alter_pruefen=True):
     tore = b.get('tore') if re.fullmatch(r'\d+:\d+', b.get('tore') or '') else ''
     if not points_only:
         tore = f'{h}:{a}'
-    emo, wort = {'S': ('🏆', 'Sieg'), 'N': ('😔', 'Niederlage'), 'U': ('🤝', 'Unentschieden')}[erg]
+    art, wort = {'S': ('erg', 'Sieg'), 'N': ('ende', 'Verloren'), 'U': ('remis', 'Remis')}[erg]   # art = Bild, siehe sw.js
     stand = f'{wort} {eigen(tore)}' if tore else wort
     gegner = re.sub(r'\s+e\.\s?V\.', '', g['gast'] if heim else g['heim']).strip()
-    kurz = kurzname(c)
-    # Nur zwei Zeilen: Titel mit Sieg/Niederlage und Ergebnis, darunter Mannschaft und Gegner
-    # Eine Zeile, wenn sie sicher passt, sonst Umbruch nach „vs“ (nie mitten im Namen)
-    eine = f'ESV {kurz} vs {gegner}'
-    return {'team': c['id'], 'nr': str(g['nr']), 'title': f'{emo} {stand}',
-            'body': eine if textbreite(eine) <= ZEILE_MAX else f'ESV {kurz} vs\n{gegner}',
-            'kurz': f'{emo} {stand} · ESV {kurz} vs {gegner}',
+    titel = f'{titelname(c)} · {stand}'
+    return {'team': c['id'], 'nr': str(g['nr']), 'title': titel, 'body': f'gegen {gegner}', 'kurz': f'{titel} gegen {gegner}', 'art': art,
             'tag': f'erg-{c["id"]}-{g["nr"]}', 'url': f'{APP_URL}?t={c["id"]}&g={g["nr"]}'}
 
 
@@ -905,7 +882,7 @@ def letzte_meldung(c, N, now):
     for g in reversed(own):
         ev = push_event(c, N, g, now, alter_pruefen=False)
         if ev:
-            return {k: ev[k] for k in ('title', 'body', 'url', 'tag')}
+            return {k: ev[k] for k in ('title', 'body', 'url', 'tag', 'art')}
     return None
 
 

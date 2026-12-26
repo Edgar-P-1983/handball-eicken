@@ -10,7 +10,7 @@
 
 import {sendPush} from './push.js';
 import {uhrDE} from './nuliga.js';
-import {APP, ZEILE_MAX, textbreite, kurzname, titelname, paarung} from './texte.js';
+import {APP, titelname, gegen} from './texte.js';
 
 export const SUBJECT = APP;  // Kontakt-Angabe für die Push-Dienste (VAPID „sub“)
 // Endstand, Halbzeit, Anpfiff, Erinnerung, Spiel verlegt
@@ -75,16 +75,13 @@ export function kuerze(c, d) {
     const h = (d.hallen || {})[g.halle];
     spiele[g.nr] = {d: g.datum || '', z: g.zeit || '', h: g.halle || '', hn: h && h.name || '', heim, dh: g.daheim ?? heim, gg: heim ? g.gast : g.heim, m: +g.meeting || 0, aus: !!g.ergebnis};
   }
-  return {club: String(c.club || ''), group: String(c.group || ''), kurz: kurzname(c), titel: titelname(c), hz: d.halbzeitMin || 30,
+  return {club: String(c.club || ''), group: String(c.group || ''), titel: titelname(c), hz: d.halbzeitMin || 30,
     punkte: !(d.tabelle || []).some(r => 'tore' in r), spiele};
 }
 
 const link = (team, nr, live) => APP + '?t=' + team + (nr ? '&g=' + nr : '') + (live ? '&l=1' : '');
 const TAGE = ['So.', 'Mo.', 'Di.', 'Mi.', 'Do.', 'Fr.', 'Sa.'];
-function termin(d, z, vorn) {
-  const lang = TAGE[new Date(d + 'T12:00:00Z').getUTCDay()] + ' ' + d.slice(8) + '.' + d.slice(5, 7) + '.' + (z ? ', ' + z : '');
-  return vorn + (textbreite(vorn + lang) <= ZEILE_MAX ? lang : lang.slice(4));
-}
+const termin = (d, z) => TAGE[new Date(d + 'T12:00:00Z').getUTCDay()] + ' ' + d.slice(8) + '.' + d.slice(5, 7) + '.' + (z ? ', ' + z + ' Uhr' : '');
 
 // ---------- Verlegte Spiele: Tag, Uhrzeit oder Halle geändert
 export function aenderungen(alt, neu, heute) {
@@ -98,14 +95,13 @@ export function aenderungen(alt, neu, heute) {
       const zeit = o.d !== g.d || o.z !== g.z, halle = !!g.h && !!o.h && o.h !== g.h;
       if (!zeit && !halle) continue;
       if (!g.d && o.d < heute) continue;
-      const p = paarung(n.kurz, g.gg);
-      const title = !zeit ? '📍 Neue Halle'
-        : !g.d ? '📅 Spiel abgesetzt'
-        : termin(g.d, g.z, o.d && o.d !== g.d ? '📅 Verlegt: ' : o.d && o.z ? '📅 Neue Zeit: ' : '📅 Termin: ');
-      const dazu = !g.d ? '\nNeuer Termin offen' : halle && g.hn ? '\n' + g.hn : '';
-      mein.push({team, nr, title, body: (dazu ? p.eine : p.body) + dazu, kurz: title + ' · ' + p.eine, tag: 'neu-' + team + '-' + nr, url: link(team, nr)});
+      const was = !zeit ? 'Neue Halle' : !g.d ? 'Spiel abgesetzt' : !o.d ? 'Termin steht fest' : o.d !== g.d ? 'Spiel verlegt'
+        : !g.z ? 'Uhrzeit wieder offen' : o.z ? 'Neue Uhrzeit' : 'Uhrzeit steht fest';
+      const wann = zeit && g.d ? termin(g.d, g.z) : '';
+      const zeilen = [gegen(g.gg), !g.d ? 'Neuer Termin offen' : wann && (o.d && o.z ? 'Neu: ' : '') + wann, g.d && halle && g.hn];
+      mein.push({team, nr, title: n.titel + ' · ' + was, body: zeilen.filter(Boolean).join('\n'), kurz: n.titel + ' ' + gegen(g.gg) + ': ' + (wann || was), tag: 'neu-' + team + '-' + nr, url: link(team, nr)});
     }
-    if (mein.length > 5) out.push({team, nr: '0', nrs: mein.map(e => e.nr), title: '📅 Neuer Spielplan', body: 'ESV ' + n.kurz + ': ' + mein.length + ' Spiele geändert', kurz: '📅 ESV ' + n.kurz + ': ' + mein.length + ' Spiele', tag: 'neu-' + team, url: link(team)});
+    if (mein.length > 5) out.push({team, nr: '0', nrs: mein.map(e => e.nr), title: n.titel + ' · Neuer Spielplan', body: mein.length + ' Spiele geändert', kurz: n.titel + ': ' + mein.length + ' Spiele geändert', tag: 'neu-' + team, url: link(team)});
     else out.push(...mein);
   }
   return out;
@@ -116,9 +112,8 @@ export function erinnerungen(teams, tag) {
   const out = [];
   for (const [team, n] of Object.entries(teams)) for (const [nr, g] of Object.entries(n.spiele)) {
     if (g.d !== tag || g.aus) continue;
-    const p = paarung(n.kurz, g.gg);
-    out.push({z: g.z, e: {team, nr, title: '🤾 Morgen ' + (g.z ? g.z + ' ' : '') + (g.dh ?? g.heim ? 'Heimspiel' : 'auswärts'), body: p.body,
-      kurz: (g.z ? g.z + ' ' : '') + p.eine, tag: 'vor-' + tag, url: link(team, nr)}});
+    out.push({z: g.z, e: {team, nr, title: n.titel + ' · Morgen' + (g.z ? ' ' + g.z : ''), body: gegen(g.gg) + (g.dh ? '\nHeimspiel' : '\nAuswärtsspiel'),
+      kurz: (g.z ? g.z + ' ' : '') + n.titel + ' ' + gegen(g.gg), tag: 'vor-' + tag, url: link(team, nr)}});
   }
   return out.sort((a, b) => (a.z || '99').localeCompare(b.z || '99')).map(x => x.e);
 }
@@ -133,7 +128,7 @@ export function abfahrten(teams, subs, t) {
     const an = zeitpunkt(g.d, g.z), da = an - treff * 60000, los = da - (fahrt || 0) * 60000, meld = los - VOR_ABFAHRT * 60000;
     if (t > los || meld > t + 6 * 60000) continue;      // schon vorbei oder erst bei einem späteren Aufruf
     out.push({art: 'ab', id: 'ab:' + [s.k, team, nr, g.d, g.z, treff, fahrt].join(':'), nur: s.k, ab: Math.max(t, meld), v: treff + '+' + fahrt, events: [{team, nr,
-      title: (n.titel || n.kurz) + ' · Abfahrt ' + uhr(los), body: 'gegen ' + g.gg.replace(/\s+e\.\s?V\./g, '') + '\nTreffen ' + uhr(da) + ', Anpfiff ' + g.z, tag: 'ab-' + team + '-' + nr, url: link(team, nr)}]});
+      title: n.titel + ' · Abfahrt ' + uhr(los), body: gegen(g.gg) + '\nTreffen ' + uhr(da) + ', Anpfiff ' + g.z, tag: 'ab-' + team + '-' + nr, url: link(team, nr)}]});
   }
   return out;
 }
@@ -145,19 +140,18 @@ export function zuBewachen(teams, t) {
     if (!g.m || !g.d || !g.z) continue;
     const an = zeitpunkt(g.d, g.z), bis = an + (2 * n.hz + 90) * 60000;
     if (t < an - 15 * 60000 || t > bis) continue;
-    const p = paarung(n.kurz, g.gg);
     (out[n.club] = out[n.club] || []).push({k: team + ':' + nr + ':' + g.d, team, nr, m: String(g.m), an, bis, hz: n.hz, heim: g.heim, punkte: n.punkte,
-      body: p.body, eine: p.eine, url: link(team, nr), live: link(team, nr, true)});
+      name: n.titel, body: gegen(g.gg), url: link(team, nr), live: link(team, nr, true)});
   }
   return out;
 }
 
 // Mehrere Meldungen einer Art zu einer Mitteilung zusammenfassen
 export function zusammen(art, ev) {
-  if (ev.length === 1) return {title: ev[0].title, body: ev[0].body, tag: ev[0].tag, url: ev[0].url, ...(art === 'ab' ? {art} : {})};
+  if (ev.length === 1) return {title: ev[0].title, body: ev[0].body, tag: ev[0].tag, url: ev[0].url, art: ev[0].bild || art};
   const mehr = ev.length > 5, zeilen = ev.slice(0, mehr ? 4 : 5).map(e => e.kurz);
   if (mehr) zeilen.push('… und ' + (ev.length - 4) + ' weitere');
-  return {title: art === 'vor' ? '🤾 Morgen ' + ev.length + ' Spiele' : '📅 ' + ev.length + ' Spiele geändert', body: zeilen.join('\n'), tag: art === 'vor' ? ev[0].tag : 'neu-mehrere', url: APP};
+  return {title: art === 'vor' ? 'Morgen ' + ev.length + ' Spiele' : ev.length + ' Spiele geändert', body: zeilen.join('\n'), tag: art === 'vor' ? ev[0].tag : 'neu-mehrere', url: APP, art};
 }
 
 export class Versand {

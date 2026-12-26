@@ -29,10 +29,10 @@ async def main():
             await ctx.route('https://edgar-p-1983.github.io/**', serve)
             await ctx.route('https://cloud.umami.is/**', lambda r: r.fulfill(body='', content_type='text/javascript'))
             await ctx.route(re.compile(r'https://esv-handball\..*'), lambda r: r.fulfill(status=404))
-            await pg.add_init_script("localStorage.setItem('hb-intro1','g');localStorage.setItem('hb-news-fahrzeit','g');localStorage.setItem('hb-a2hs','x');localStorage.setItem('hb-fav','[\"herren1\",\"wC\",\"mE\"]')")
+            await pg.add_init_script("localStorage.setItem('hb-intro1','g');localStorage.setItem('hb-news-2612','g');localStorage.setItem('hb-a2hs','x');localStorage.setItem('hb-fav','[\"herren1\",\"wC\",\"mE\"]')")
             await pg.goto(ORIGIN); await pg.wait_for_timeout(1000)
             if css: await pg.add_style_tag(content=css)
-            await pg.click('.tbtn[data-view="herren1"]'); await pg.wait_for_timeout(400)
+            await pg.click('#nav-teams'); await pg.click('.tbtn[data-view="herren1"]'); await pg.wait_for_timeout(400)
             hero = pg.locator('#v-team .hero').first
             if not await hero.count(): hero = pg.locator('.hero').first
             await hero.screenshot(path=f'/tmp/k_{tag}_{w}.png')
