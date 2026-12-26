@@ -313,7 +313,12 @@ html.tipp :focus-visible:not(input){outline:none!important}  /* Rahmen um das au
 #kdlg .spl b{color:var(--ink)}
 #kdlg .prow[aria-checked=true] .sw{background:var(--acc)}
 #kdlg .pmsg{margin:0 0 14px}
-#kal{margin-top:10px}
+#kal{all:unset;box-sizing:border-box;cursor:pointer;flex:none;display:inline-flex;align-items:center;gap:7px;min-height:40px;margin:-2px 0;padding:0 15px 0 12px;border-radius:999px;font-size:14px;font-weight:700;white-space:nowrap;background:var(--acc);color:var(--accInk);-webkit-tap-highlight-color:transparent;transition:transform .08s ease}
+#kal[hidden]{display:none}
+#kal:active{transform:scale(.96)}
+#kal:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+#kal svg{width:18px;height:18px;flex:none}
+@media(max-width:369px){#kal span{display:none}}
 .rs{padding:18px 16px 14px}
 .rs h3{margin:0 0 10px;font-size:17px}
 .raddr{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:12px;background:var(--soft);box-shadow:inset 0 0 0 1px var(--line)}
@@ -579,8 +584,7 @@ body.has-a2hs .toast{bottom:calc(var(--floor) + 76px)}
    <div class="card hero" id="next"></div>
    <div class="chips" role="group" aria-label="Spiele filtern"><button class="chip" id="f-me" type="button" aria-pressed="true">Nur unsere Spiele</button><button class="chip" id="f-all" type="button" aria-pressed="false">Alle Spiele der Liga</button></div>
    <div class="lists">
-    <div><div class="sec">Kommende Spiele</div><div class="card" id="upcoming"></div>
-     <button class="card mz" id="kal" type="button"><svg aria-hidden="true"><use href="#ic-cal"/></svg><span class="pl"><b>Spiele in den Kalender</b><small>Auf Wunsch mit Abfahrtszeit</small></span><span class="cv" aria-hidden="true">›</span></button></div>
+    <div><div class="sec">Kommende Spiele<button id="kal" type="button" aria-label="Alle Spiele in den Kalender"><svg aria-hidden="true"><use href="#ic-cal"/></svg><b><span>In den </span>Kalender</b></button></div><div class="card" id="upcoming"></div></div>
     <div><div class="sec">Ergebnisse <small>Tippen für den Spielbericht</small></div><div class="card" id="results"></div></div>
    </div>
    <a class="offi" id="off-spiele" target="_blank" rel="noopener" hidden></a>
@@ -714,7 +718,7 @@ body.has-a2hs .toast{bottom:calc(var(--floor) + 76px)}
 {
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const BUILD = '20261226223714';
+const BUILD = '20261226231303';
 let TEAMS = [], TBY = {}, IDX = null;
 let FAV = [];
 try { FAV = JSON.parse(localStorage.getItem('hbt-fav') || '[]'); if (!Array.isArray(FAV)) FAV = []; } catch (e) { FAV = []; }
