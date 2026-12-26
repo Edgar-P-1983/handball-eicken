@@ -32,14 +32,21 @@ const warte = ms => new Promise(r => setTimeout(r, ms));
 async function ersatzWeg() {
   try { (await self.registration.getNotifications({tag: CHROME_ERSATZ})).forEach(n => n.close()); } catch (x) {}
 }
+// Eigenes Icon je Art (Ordner meldung). Apple zeigt statt dessen immer das App-Wappen, dort kommt ein Zeichen vor den Text
+const ZEICHEN = {an: '🔴', hz: '⏱️', erg: '🏆', ende: '🏁', vor: '🔔', neu: '📅'};
+const APPLE = /AppleWebKit/.test(self.navigator.userAgent) && !/Chrome|Chromium|Android/.test(self.navigator.userAgent);
+function artVon(d) {
+  let a = d.art; try { a = a || new URL(d.url).searchParams.get('a'); } catch (x) {}
+  return Object.prototype.hasOwnProperty.call(ZEICHEN, a) ? a : '';
+}
 self.addEventListener('push', e => {
   let d = {};
   try { d = e.data ? e.data.json() : {}; } catch (x) { d = {body: e.data ? e.data.text() : ''}; }
-  const tag = d.tag || undefined;
+  const tag = d.tag || undefined, art = artVon(d);
   e.waitUntil((async () => {
-    await self.registration.showNotification(d.title || 'ESV Handball', {
+    await self.registration.showNotification((art && APPLE ? ZEICHEN[art] + ' ' : '') + (d.title || 'ESV Handball'), {
       body: d.body || '',
-      icon: 'icon-192.png',
+      icon: art ? 'meldung/' + art + '.png' : 'icon-192.png',
       badge: 'badge-96.png',
       tag,
       renotify: !!tag,

@@ -659,7 +659,7 @@ body.has-a2hs .toast{bottom:calc(var(--floor) + 76px)}
 {
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const BUILD = '20261226161141';
+const BUILD = '20261226164146';
 let TEAMS = [], TBY = {}, IDX = null;
 let FAV = [];
 try { FAV = JSON.parse(localStorage.getItem('hbt-fav') || '[]'); if (!Array.isArray(FAV)) FAV = []; } catch (e) { FAV = []; }
@@ -1540,19 +1540,21 @@ function setArt(k, on) {
 // Beispiele für die Test-Mitteilungen: das letzte Ergebnis und das nächste Spiel eines Favoriten
 async function beispiele() {
   const out = [], an = artenAn(), url = (id, g, l) => SHARE_URL + '?t=' + id + '&g=' + g.nr + (l ? '&l=1' : '');
+  const dazu = (k, title, body, url, a) => out.push({k, title, body: body + ' (Beispiel)', url: url + '&a=' + (a || k)});   // a = Icon, siehe sw.js
   for (const id of pushOn()) {
     if (!TD[id]) { ensure(id); if (PENDING[id]) await within(PENDING[id], 8000).catch(() => {}); }
     const d = TD[id], t = TBY[id]; if (!d || !t) continue;
     const da = k => an.includes(k) && !out.some(x => x.k === k), lm = d.letzteMeldung;
-    if (da('erg') && lm && lm.title) out.push({k: 'erg', title: lm.title, body: lm.body, url: lm.url});
+    const name = {männlich: 'Männl. ' + t.bar[0], weiblich: 'Weibl. ' + t.bar[0]}[t.barSub] || t.label;
+    const erg = lm && /(Sieg|Niederlage|Unentschieden) (\d+:\d+)/.exec(lm.title || '');
+    if (da('erg') && erg && lm.url) dazu('erg', name + ' · ' + erg[1].replace('Unentschieden', 'Remis') + ' ' + erg[2], 'gegen ' + String(lm.body || '').split(/ vs\s/).pop(), lm.url, erg[1] === 'Sieg' ? 'erg' : 'ende');
     const g = (d.spiele || []).filter(x => (x.heim === d.team || x.gast === d.team) && x.datum && x.zeit && !x.ergebnis && when(x) > new Date()).sort((a, b) => when(a) - when(b))[0];
     if (!g) continue;
-    const kurz = /^[wm]/.test(t.barSub || '') ? t.barSub[0] + '. ' + t.bar : t.label;
-    const heim = g.heim === d.team, body = 'ESV ' + kurz + ' vs\n' + (heim ? g.gast : g.heim), tag = g.datum.slice(8) + '.' + g.datum.slice(5, 7) + '.';
-    if (da('hz')) out.push({k: 'hz', title: '⏸️ Halbzeit 12:10', body: body + ' (Beispiel)', url: url(id, g, true)});
-    if (da('an')) out.push({k: 'an', title: '🔴 Jetzt live', body: body + ' (Beispiel)', url: url(id, g, true)});
-    if (da('vor')) out.push({k: 'vor', title: '🤾 Morgen ' + g.zeit + ' ' + (heim ? 'Heimspiel' : 'auswärts'), body: body + ' (Beispiel)', url: url(id, g)});
-    if (da('neu')) out.push({k: 'neu', title: '📅 Verlegt: ' + tag + ', ' + g.zeit, body: body + ' (Beispiel)', url: url(id, g)});
+    const heim = g.heim === d.team, geg = 'gegen ' + (heim ? g.gast : g.heim), tag = new Date(when(g)).toLocaleDateString('de-DE', {weekday: 'short'}).replace('.', '') + '. ' + g.datum.slice(8) + '.' + g.datum.slice(5, 7) + '.';
+    if (da('hz')) dazu('hz', name + ' · Halbzeit 12:10', geg, url(id, g, true));
+    if (da('an')) dazu('an', name + ' · Jetzt live', geg, url(id, g, true));
+    if (da('vor')) dazu('vor', name + ' · Morgen ' + g.zeit, (heim ? 'zu Hause ' : 'auswärts ') + geg, url(id, g));
+    if (da('neu')) dazu('neu', name + ' · Spiel verlegt', 'Neu: ' + tag + ', ' + g.zeit + ' Uhr\n' + geg, url(id, g));
   }
   return out.map(({k, ...x}) => x);
 }
@@ -1999,6 +2001,27 @@ setInterval(() => { if (!document.hidden) load(); }, 5 * 60e3);
 // Live: solange ein Spiel unserer geladenen Mannschaften läuft, jeweils kurz nachdem nuLiga einen neuen Stand freigibt
 document.addEventListener('visibilitychange', () => { if (!document.hidden) pollLive(); });
 document.addEventListener('visibilitychange', tickerWach);
+// iPhone: Nach Sperren, App-Wechsel oder Tastatur bleiben Kopf und Menüleiste manchmal verschoben stehen (Fehler in iOS).
+// Seite einmal kurz aus- und einblenden, dann rechnet das iPhone beide neu aus. Dazwischen wird nichts gezeichnet, die Stelle bleibt.
+const IPHONE = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+let richtT = [], beruehrt = false;
+function leistenRichten() {
+  const a = document.activeElement;
+  if (document.hidden || beruehrt || document.querySelector('dialog[open]') || (a && a.matches('input:not([type=checkbox]),select,textarea'))) return;
+  const y = window.scrollY, b = document.body, t = $('teambar').scrollLeft;
+  b.style.display = 'none'; void b.offsetHeight; b.style.display = '';
+  $('teambar').scrollLeft = t; window.scrollTo(0, y);
+}
+function richtenBald() {
+  if (!IPHONE) return;
+  richtT.forEach(clearTimeout); beruehrt = false;
+  richtT = [60, 450, 1000].map(ms => setTimeout(leistenRichten, ms));   // das iPhone braucht nach dem Aufwachen einen Moment
+}
+document.addEventListener('touchstart', () => { beruehrt = true; }, {passive: true});   // nicht stören, wenn schon gewischt wird
+document.addEventListener('visibilitychange', () => { if (!document.hidden) richtenBald(); });
+window.addEventListener('pageshow', e => { if (e.persisted) richtenBald(); });
+document.addEventListener('focusout', e => { if (e.target.matches('input:not([type=checkbox]),select,textarea')) richtenBald(); });
+document.addEventListener('close', richtenBald, true);   // Fenster zu
 planLive(3000);
 document.addEventListener('change', e => { if (e.target && e.target.id === 'ticker-auto') setTickAuto(e.target.checked); });
 const tick = setInterval(() => { if (!$('dlg').open) render(); }, 60e3);
