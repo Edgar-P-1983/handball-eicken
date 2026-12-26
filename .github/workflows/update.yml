@@ -134,8 +134,6 @@ jobs:
           cp -r data _site/
           # Kalender-Abo: je Mannschaft eine Datei unter /kalender/; ein Fehler hier darf die App nicht aufhalten
           node scripts/kalender.mjs data _site/kalender || echo "::warning::Kalender unvollständig"
-          # Testseite unter /test/ (eigene App-Fassung, gleiche Daten); Ordner test löschen = Testseite weg
-          if [ -d test ]; then cp -r test _site/; cp -r data fonts apple-touch-icon.png icon-192.png icon-512.png esv-rund.png badge-96.png _site/test/; fi
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with:
