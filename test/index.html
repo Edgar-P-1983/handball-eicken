@@ -38,9 +38,11 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 /* Schrift Inter liegt in der App selbst (SIL Open Font License, fonts/OFL.txt) – keine Verbindung zu Google */
 @font-face{font-family:Inter;font-style:normal;font-display:swap;font-weight:100 900;src:url(fonts/inter-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:Inter;font-style:normal;font-display:swap;font-weight:100 900;src:url(fonts/inter-latin-ext-wght-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums;overflow-x:clip;padding:var(--st) env(safe-area-inset-right) var(--nb) var(--nl)}
-/* Streifen hinter der Uhrzeit, damit beim Scrollen nichts durchscheint */
-body::before{content:"";position:fixed;top:0;left:0;right:0;height:var(--st);background:#fff;z-index:5}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums;overflow-x:clip;padding:0 env(safe-area-inset-right) var(--nb) var(--nl)}
+/* Kopf (Titel und Teamleiste) steht überall fest. iOS 26 färbt damit auch den Bereich hinter der Uhrzeit weiß, meldet dort aber keinen Rand. */
+#kopf{position:sticky;top:0;z-index:4;padding-top:var(--st);background:#fff;box-shadow:env(safe-area-inset-right) 0 #fff}
+/* Handy quer: wenig Höhe, dort bleibt nur die Teamleiste stehen */
+@media(max-height:480px){#kopf.mit{top:-60px}}
 a{color:inherit}
 button{font:inherit;color:inherit}
 svg.i{width:16px;height:16px;flex:none}
@@ -62,7 +64,7 @@ svg.i{width:16px;height:16px;flex:none}
 .icon-btn{all:unset;cursor:pointer;width:44px;height:44px;display:grid;place-items:center;border-radius:12px}
 .icon-btn svg{width:22px;height:22px}
 .icon-btn:disabled{opacity:.5;cursor:wait}
-.teams{position:sticky;top:var(--st);z-index:4;background:#fff;border-bottom:1px solid var(--line)}
+.teams{background:#fff;border-bottom:1px solid var(--line)}
 .teamsin{max-width:760px;margin:0 auto;display:flex;padding:8px 8px 9px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .teamsin::-webkit-scrollbar{display:none}
 /* Teamleiste (nur unter „Teams“): Favoriten als Kacheln, letzter Punkt führt zur Favoritenliste */
@@ -85,8 +87,6 @@ svg.i{width:16px;height:16px;flex:none}
  .mnav{top:0;right:auto;width:var(--nl);height:auto;flex-direction:column;justify-content:flex-start;gap:8px;padding:calc(16px + var(--st)) 6px 16px calc(6px + env(safe-area-inset-left));border-top:0;border-right:1px solid var(--line)}
  .mnav button{flex:none;width:100%;height:64px}
 }
-/* iPhone quer: weißer Kopf bis zum rechten Bildschirmrand */
-.bar,.teams{box-shadow:env(safe-area-inset-right) 0 #fff}
 /* Seite „Mehr“: Zeilen, lange Texte klappen auf */
 .mz{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:12px;width:100%;min-height:62px;padding:9px 14px}
 .mlist>*+*{border-top:1px solid var(--line)}
@@ -96,7 +96,7 @@ svg.i{width:16px;height:16px;flex:none}
 .mz small{display:block;font-size:13px;line-height:1.35;color:var(--muted);overflow-wrap:anywhere}
 .mz .cv{flex:none;color:#a9b0b8;font-size:22px;line-height:1;transition:rotate .15s}
 .mz::-webkit-details-marker{display:none}
-.fold{scroll-margin-top:calc(12px + var(--st))}
+.fold{scroll-margin-top:calc(80px + var(--st))}
 .fold[open]>.mz .cv{rotate:90deg}
 .fold .fb{padding:2px 14px 18px}
 .fold .fb .sec{font-size:15px;margin:18px 0 8px}
@@ -249,7 +249,7 @@ body.has-upd main{padding-bottom:84px}
 .toast .trow{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:8px 10px;margin-top:6px;border-radius:10px;background:rgba(255,255,255,.1)}
 .toast .trow small{display:block;opacity:.75;font-size:12px}
 .toast .trow b{display:block;font-size:14px}
-dialog{border:0;border-radius:18px;padding:0;top:var(--st);bottom:var(--sb);width:min(680px,calc(100% - 16px));max-height:calc(100dvh - 16px - var(--st) - var(--sb));background:var(--bg);color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.3)}
+dialog{border:0;border-radius:18px;padding:0;top:var(--st);bottom:var(--sb);width:min(680px,calc(100% - 16px));max-height:calc(100% - 16px - var(--st) - var(--sb));background:var(--bg);color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.3)}
 dialog::backdrop{background:rgba(20,24,28,.5)}
 .dhd{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 6px 8px 16px;background:#fff;border-bottom:1px solid var(--line)}
 .dhd .tt{display:flex;align-items:center;gap:8px;font-weight:800;font-size:15px}
@@ -302,7 +302,7 @@ dialog::backdrop{background:rgba(20,24,28,.5)}
 /* Teilen-Menü und Anleitung zum Home-Bildschirm */
 #sdlg,#adlg{width:min(460px,calc(100% - 16px));margin:auto auto 8px;background:var(--card)}
 #adlg.mid{margin:auto}
-#idlg,#ndlg{width:min(480px,calc(100% - 16px));max-height:calc(100dvh - 24px - var(--st) - var(--sb));overflow:auto;margin:auto;background:var(--card)}
+#idlg,#ndlg{width:min(480px,calc(100% - 16px));max-height:calc(100% - 24px - var(--st) - var(--sb));overflow:auto;margin:auto;background:var(--card)}
 .feat{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:10px}
 .feat li{display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:start;font-size:14.5px;line-height:1.4}
 .feat svg{width:22px;height:22px;margin:1px 0 0 3px;color:#f5b800}
@@ -367,7 +367,7 @@ body.has-a2hs .toast{bottom:calc(var(--floor) + 76px)}
  #v-team>.subtabs{display:none}
  #p-spiele[hidden],#p-tabelle[hidden]{display:block!important}
  #p-spiele{grid-column:1}
- #p-tabelle{grid-column:2;grid-row:2;position:sticky;top:calc(92px + var(--st))}
+ #p-tabelle{grid-column:2;grid-row:2;position:sticky;top:calc(150px + var(--st))}
  .lists{display:block}
 }
 @media(prefers-reduced-motion:no-preference){.m{transition:background .15s}}
@@ -477,6 +477,7 @@ body.has-a2hs .toast{bottom:calc(var(--floor) + 76px)}
  <symbol id="ic-pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.2" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></g></symbol>
  <symbol id="ic-route" viewBox="0 0 24 24"><path d="M12 21s-7-6.1-7-11.5A7 7 0 0 1 19 9.5C19 14.9 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="12" cy="9.5" r="2.5" fill="currentColor"/></symbol>
 </svg>
+<div id="kopf">
 <header class="bar" id="bar">
  <div class="barin">
   <div class="brand">
@@ -486,6 +487,7 @@ body.has-a2hs .toast{bottom:calc(var(--floor) + 76px)}
  </div>
 </header>
 <nav class="teams" id="teams" aria-label="Favoriten" hidden><div class="teamsin" role="tablist" id="teambar"></div></nav>
+</div>
 <main>
  <section id="v-uebersicht" hidden>
   <div class="ov-e" id="ov-empty" hidden></div>
@@ -646,7 +648,7 @@ body.has-a2hs .toast{bottom:calc(var(--floor) + 76px)}
 {
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const BUILD = '20261226142842';
+const BUILD = '20261226143703';
 let TEAMS = [], TBY = {}, IDX = null;
 let FAV = [];
 try { FAV = JSON.parse(localStorage.getItem('hbt-fav') || '[]'); if (!Array.isArray(FAV)) FAV = []; } catch (e) { FAV = []; }
@@ -1006,7 +1008,7 @@ function renderBar() {
   // Teamleiste nur unter „Teams“: in der Kachel Buchstabe oder Nummer, darunter „Männl. B“ oder „2. Herren“
   const leiste = fav.length > 0 && !!(t || view === 'alle');
   const kachel = (v, an, label, zeichen, text) => '<button class="tbtn" role="tab" type="button" data-view="' + v + '" aria-selected="' + an + '" aria-label="' + esc(label) + '"><i>' + zeichen + '</i>' + esc(text) + '</button>';
-  $('teams').hidden = !leiste; $('bar').classList.toggle('solo', !leiste);
+  $('teams').hidden = !leiste; $('bar').classList.toggle('solo', !leiste); $('kopf').classList.toggle('mit', leiste);
   $('teambar').innerHTML = fav.map(id => { const x = TBY[id], a = x.bar[0], h = {männlich: 'Männl. ', weiblich: 'Weibl. '}[x.barSub]; return kachel(id, id === view, x.label, esc(h ? a : x.label[0]), h ? h + a : x.label); }).join('') +
     kachel('alle', view === 'alle', 'Favoriten wählen', starSvg(false), 'Favoriten');
   const sel = $('teambar').querySelector('.tbtn[aria-selected=true]');
@@ -1916,7 +1918,7 @@ document.addEventListener('click', e => {
   const fv = e.target.closest('[data-fav]');
   if (fv) { setFav(fv.dataset.fav, !isFav(fv.dataset.fav)); return; }
   const mo = e.target.closest('[data-more]');
-  if (mo) { const k = view + mo.dataset.more; EXP[k] = !EXP[k]; render(); if (!EXP[k]) { const c = mo.dataset.more === 'up' ? $('upcoming') : $('results'); c.scrollIntoView({block: 'start'}); window.scrollBy(0, -120 - parseFloat(getComputedStyle(document.body).paddingTop)); } return; }
+  if (mo) { const k = view + mo.dataset.more; EXP[k] = !EXP[k]; render(); if (!EXP[k]) { const c = mo.dataset.more === 'up' ? $('upcoming') : $('results'); c.scrollIntoView({block: 'start'}); window.scrollBy(0, -$('kopf').offsetHeight - 50); } return; }
   const v = e.target.closest('[data-view]'); if (v) { go(v.dataset.view); return; }
   const gt = e.target.closest('[data-goto]'); if (gt) { sub = 'tabelle'; go(gt.dataset.goto); return; }
   const m = e.target.closest('[data-nr]'); if (m && m.dataset.team && TD[m.dataset.team]) openGame(m.dataset.team, m.dataset.nr);
