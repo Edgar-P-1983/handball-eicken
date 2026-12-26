@@ -5,7 +5,7 @@ import path from 'node:path';
 // .js des Dienstes als ES-Module laden
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'nuliga-'));
 fs.writeFileSync(path.join(tmp, 'package.json'), '{"type":"module"}');
-for (const f of ['index.js', 'live.js', 'push.js', 'nuliga.js']) fs.copyFileSync('worker/src/' + f, path.join(tmp, f));
+for (const f of ['index.js', 'live.js', 'push.js', 'nuliga.js', 'texte.js', 'versand.js']) fs.copyFileSync('worker/src/' + f, path.join(tmp, f));
 const {default: dienst, NuligaStand} = await import('file://' + path.join(tmp, 'index.js').replace(/\\/g, '/'));
 let fehler = 0;
 const ok = (n, x, info) => { console.log((x ? 'OK     ' : 'FEHLER ') + n + (x || info === undefined ? '' : ' ' + JSON.stringify(info))); if (!x) fehler++; };

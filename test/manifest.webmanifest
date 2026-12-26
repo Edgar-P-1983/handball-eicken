@@ -1,0 +1,24 @@
+{
+  "name": "ESV Test",
+  "short_name": "ESV Test",
+  "description": "Spielplan, Ergebnisse und Tabellen aller Handball-Mannschaften der Eickener SpVg und der JSG Eicken-Buer-Oldendorf.",
+  "id": "./",
+  "start_url": "./",
+  "lang": "de",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

@@ -144,6 +144,7 @@ jobs:
           echo "notify:  $(curl -s -m 30 -X POST -H "Authorization: Bearer $NOTIFY_KEY" -H 'Content-Type: application/json' --data '{"events":[]}' "$DIENST_URL/notify")"
           echo "anstoss: $(curl -s -m 15 -H "Authorization: Bearer $NOTIFY_KEY" "$DIENST_URL/anstoss")"
           echo "nuliga:  $(curl -s -m 60 -H "Authorization: Bearer $NOTIFY_KEY" "$DIENST_URL/nuliga")"
+          echo "versand: $(curl -s -m 30 -H "Authorization: Bearer $NOTIFY_KEY" "$DIENST_URL/versand")"
           # Schlüssel für den Anstoß prüfen: darf er die Automatik sehen?
           if [ -n "$GH_DISPATCH_TOKEN" ]; then
             echo "GitHub-Schlüssel: $(curl -s -o /dev/null -w '%{http_code}' -H "Authorization: Bearer $GH_DISPATCH_TOKEN" -H 'Accept: application/vnd.github+json' https://api.github.com/repos/Edgar-P-1983/handball-eicken/actions/workflows/update.yml)"

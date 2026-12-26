@@ -21,10 +21,20 @@ id = "KV_ID_PLATZHALTER"
 name = "NULIGA_STAND"
 class_name = "NuligaStand"
 
+# Warteschlange für Mitteilungen (verlegte Spiele, Erinnerungen, Anpfiff, Halbzeit, Endstand)
+[[durable_objects.bindings]]
+name = "VERSAND"
+class_name = "Versand"
+
 [[migrations]]
 tag = "v1"
 new_sqlite_classes = ["NuligaStand"]
 
-# Alle 5 Minuten: Automatik anstoßen, wenn gerade ein Spiel der eigenen Mannschaften vorbei ist
+[[migrations]]
+tag = "v2"
+new_sqlite_classes = ["Versand"]
+
+# Alle 5 Minuten: verlegte Spiele und Erinnerungen melden, laufende Spiele bewachen und die Automatik
+# anstoßen, wenn gerade ein Spiel der eigenen Mannschaften vorbei ist
 [triggers]
 crons = ["*/5 * * * *"]

@@ -20,8 +20,8 @@ Antworten auf Deutsch, kurz und ohne Fachjargon.
 | Veröffentlicht | `index.html`, `sw.js`, `manifest.webmanifest`, `version.json`, Icons, `badge-96.png`, `fonts/`, `data/` | Pages wird von `.github/workflows/update.yml` zusammengestellt |
 | Daten | `scripts/update.py` → `data/*.json` | liest bisher die öffentlichen nuLiga-Seiten |
 | Automatik | `.github/workflows/update.yml` | Daten alle 15 min/täglich; jeder Push auf `main` = kompletter Lauf mit Veröffentlichung |
-| Cloudflare Worker | `worker/` (`index.js`, `nuliga.js` = Live-Stand aus der offiziellen Schnittstelle, `live.js` = Reserve aus dem Spielplan, `push.js`), Deploy über `.github/workflows/dienst.yml` | Fahrzeit, Adresssuche, `/live`, Web Push, Anstoß der Daten-Automatik (Cron */5) |
-| Tests | `entwicklung/tests/` | aus dem Repo-Hauptordner starten; `live_ep_test.mjs`/`live_zeit_test.mjs` brauchen eine lokale Kopie der nuLiga-Spielplanseite (`NULIGA_DUMP`), die bewusst nicht im Repo liegt |
+| Cloudflare Worker | `worker/` (`index.js`, `nuliga.js` = Live-Stand aus der offiziellen Schnittstelle, `live.js` = Reserve aus dem Spielplan, `push.js`, `versand.js` = Warteschlange für Mitteilungen: verlegt, Erinnerung, Anpfiff, Halbzeit, Endstand; `texte.js`), Deploy über `.github/workflows/dienst.yml` | Fahrzeit, Adresssuche, `/live`, Web Push, Anstoß der Daten-Automatik (Cron */5) |
+| Tests | `entwicklung/tests/` | aus dem Repo-Hauptordner starten; Mitteilungen: `node entwicklung/tests/versand_test.mjs`; `live_ep_test.mjs`/`live_zeit_test.mjs` brauchen eine lokale Kopie der nuLiga-Spielplanseite (`NULIGA_DUMP`), die bewusst nicht im Repo liegt |
 
 **Ablauf einer App-Änderung:** `entwicklung/src.html` ändern → Build → JS-Syntax prüfen (Skripte aus `index.html` mit `node --check`) → `git diff` kurz ansehen (Design nur ändern, wenn gewünscht) → Commit auf `main` → Workflow „Daten aktualisieren und Seite veröffentlichen“ abwarten → Live-`version.json` muss die neue BUILD-Nummer zeigen. Bei Cloud-Sitzungen ggf. Branch + Pull Request, Edgar gibt frei.
 

@@ -4,28 +4,32 @@
 //   GET /route?from=lat,lon&to=lat,lon   → {km, min}        Fahrstrecke und Fahrzeit mit dem Auto
 //   GET /geocode?q=Text                  → {results:[{label, lat, lon}]}
 //   GET  /push/key                       → {key}            öffentlicher Schlüssel für Mitteilungen
-//   POST /push/subscribe {sub, teams}    → Mitteilungen für diese Mannschaften (leere Liste = abmelden)
+//   POST /push/subscribe {sub, teams, arten} → Mitteilungen für diese Mannschaften (leere Liste = abmelden),
+//                                          arten: erg, hz, an, vor, neu (siehe versand.js)
 //   POST /push/unsubscribe {endpoint}    → abmelden
-//   POST /push/test {endpoint, title?, body?, url?} → Test-Mitteilung an genau dieses Gerät
-//                                          (die App schickt das letzte Ergebnis als Beispiel mit)
+//   POST /push/test {endpoint, liste?}   → Test-Mitteilungen an genau dieses Gerät
+//                                          (die App schickt je eingeschalteter Art ein Beispiel mit)
 //   POST /notify {events, after}         → nur für die GitHub-Automatik (Bearer NOTIFY_KEY)
 //   GET /live?team=wC                    → {stand, spiele:{nr:{erg, datum, meeting, direkt?, ende?}}} Live-Stände
 //                                          eigener Spiele aus der offiziellen Schnittstelle (nuliga.js), sonst
 //                                          aus dem öffentlichen nuLiga-Spielplan
 //   GET /nuliga                          → Prüfung der Schnittstelle (Bearer NOTIFY_KEY), nur Statuscodes
-//   Zeitplan alle 5 Minuten              → stößt die GitHub-Automatik an, wenn gerade ein Spiel der
+//   GET /versand                         → Prüfung der Warteschlange (Bearer NOTIFY_KEY), nur Zahlen
+//   Zeitplan alle 5 Minuten              → verlegte Spiele, Erinnerungen, laufende Spiele (versand.js); stößt die GitHub-Automatik an, wenn gerade ein Spiel der
 //                                          eigenen Mannschaften zu Ende ist (data/fenster.json)
 //
 // Die Fahrzeit kommt von openrouteservice (HeiGIT, Heidelberg). Der Schlüssel dafür liegt nur hier
 // als Secret und ist in der App nicht sichtbar. Antworten gibt es nur für die App selbst (Origin).
 // Für die Fahrzeit wird nichts gespeichert und nichts protokolliert. Für Mitteilungen speichert der
 // Dienst je Gerät nur die anonyme Empfangsadresse des Push-Dienstes (Apple, Google, Mozilla …),
-// deren Schlüssel und die gewählten Mannschaften – beim Abschalten wird alles gelöscht.
+// deren Schlüssel, die gewählten Mannschaften und Arten – beim Abschalten wird alles gelöscht.
 
 import {vapid, sendPush} from './push.js';
 import {parseLive, seitenZeit} from './live.js';
 import {NuligaStand, vereinsStand, laufende, eintraege, TAKT} from './nuliga.js';
-export {NuligaStand};
+import {Versand, versand, listSubs, will, ARTEN, SUBJECT} from './versand.js';
+import {APP} from './texte.js';
+export {NuligaStand, Versand};
 
 const ORIGINS = ['https://edgar-p-1983.github.io'];
 const ORS = 'https://api.heigit.org/openrouteservice/v2/directions/driving-car/json';
@@ -133,8 +137,6 @@ async function geocode(url, env) {
 }
 
 // ---------- Mitteilungen (Web Push)
-const APP = 'https://edgar-p-1983.github.io/handball-eicken/';
-const SUBJECT = APP;  // Kontakt-Angabe für die Push-Dienste (VAPID „sub“)
 const PUSH_HOSTS = /(^|\.)(fcm\.googleapis\.com|push\.services\.mozilla\.com|push\.apple\.com|notify\.windows\.com)$/;
 const BATCH = 6;      // Geräte pro Aufruf (Cloudflare Free: 50 Unteranfragen, 10 ms Rechenzeit)
 
@@ -185,14 +187,16 @@ async function subscribe(req, env) {
   const s = cleanSub(b.sub);
   if (!s) throw new Fehler(400, 'abo');
   const k = await subKey(s.e);
-  let teams = cleanTeams(b.teams);
+  let teams = cleanTeams(b.teams), arten = Array.isArray(b.arten) ? ARTEN.filter(x => b.arten.includes(x)) : null;
   if (typeof b.old === 'string' && b.old && b.old !== s.e) {
     const ok = await subKey(b.old);
-    if (!Array.isArray(b.teams)) { const o = await env.PUSH.get(ok, 'json'); teams = cleanTeams(o && o.t); }
+    if (!Array.isArray(b.teams)) { const o = await env.PUSH.get(ok, 'json'); teams = cleanTeams(o && o.t); if (!arten && o) arten = o.n; }
     await env.PUSH.delete(ok);
   }
-  if (!teams.length) { await env.PUSH.delete(k); return {ok: true, teams: []}; }
-  const rec = {e: s.e, p: s.p, a: s.a, t: teams, d: new Date().toISOString().slice(0, 10)};
+  if (!teams.length || (arten && !arten.length)) { await env.PUSH.delete(k); return {ok: true, teams: []}; }
+  // Ältere Fassung der App ohne Auswahl: bisherige Arten behalten
+  if (!arten) { const o = await env.PUSH.get(k, 'json'); arten = o && o.n; }
+  const rec = {e: s.e, p: s.p, a: s.a, t: teams, ...(arten ? {n: arten} : {}), d: new Date().toISOString().slice(0, 10)};
   const js = JSON.stringify(rec);
   await env.PUSH.put(k, js, {metadata: js.length <= 1000 ? rec : {gross: 1}});
   return {ok: true, teams};
@@ -217,13 +221,14 @@ async function testPush(req, env) {
   LAST_TEST.set(k, now);
   const rec = await env.PUSH.get(k, 'json');
   if (!rec) throw new Fehler(404, 'nicht-angemeldet');
-  const eigen = typeof b.title === 'string' && b.title.trim() && typeof b.body === 'string';
-  const st = await sendPush(env, rec, eigen ? {
-    title: b.title.slice(0, 90), body: b.body.slice(0, 240), tag: 'test',
-    url: typeof b.url === 'string' && b.url.startsWith(APP) ? b.url.slice(0, 300) : APP,
-  } : {
-    title: '🔔 Test geklappt!', body: 'So kommen Mitteilungen zu neuen Ergebnissen an.', tag: 'test', url: APP,
-  }, SUBJECT, {ttl: 600, urgency: 'high'});
+  const sauber = x => x && typeof x.title === 'string' && x.title.trim() && typeof x.body === 'string';
+  const liste = (Array.isArray(b.liste) ? b.liste : [b]).filter(sauber).slice(0, ARTEN.length).map((x, i) => ({
+    title: x.title.slice(0, 90), body: x.body.slice(0, 240), tag: i ? 'test-' + i : 'test',
+    url: typeof x.url === 'string' && x.url.startsWith(APP) ? x.url.slice(0, 300) : APP,
+  }));
+  if (!liste.length) liste.push({title: '🔔 Test geklappt!', body: 'So kommen Mitteilungen von ESV Handball an.', tag: 'test', url: APP});
+  let st = 0;
+  for (const x of liste) { st = await sendPush(env, rec, x, SUBJECT, {ttl: 600, urgency: 'high'}); if (st < 200 || st >= 300) break; }
   if (st === 404 || st === 410) { await env.PUSH.delete(k); throw new Fehler(410, 'abgelaufen'); }
   if (st < 200 || st >= 300) throw new Fehler(502, 'push-' + st);
   return {ok: true};
@@ -242,22 +247,6 @@ function cleanEvent(e) {
     tag: String(e.tag || ('erg-' + team + '-' + nr)).slice(0, 64),
     url,
   };
-}
-
-async function listSubs(env) {
-  const out = [];
-  let cursor;
-  for (let i = 0; i < 20; i++) {
-    const r = await env.PUSH.list({prefix: 's:', cursor});
-    for (const k of r.keys) {
-      let m = k.metadata;
-      if (!m || !m.e) m = await env.PUSH.get(k.name, 'json');
-      if (m && m.e && Array.isArray(m.t)) out.push({k: k.name, e: m.e, p: m.p, a: m.a, t: m.t});
-    }
-    if (r.list_complete) break;
-    cursor = r.cursor;
-  }
-  return out.sort((x, y) => (x.k < y.k ? -1 : 1));
 }
 
 function gleich(a, b) {
@@ -281,10 +270,13 @@ async function notify(req, env) {
     const seen = new Set(recent);
     events = events.filter(e => !seen.has(e.id) && seen.add(e.id));
     if (events.length) await env.PUSH.put('n:recent', JSON.stringify(recent.concat(events.map(e => e.id)).slice(-1000)));
+    // Endstand kam schon direkt nach dem Abpfiff: nur noch melden, wenn das Ergebnis korrigiert wurde
+    const live = events.length ? (await versand(env, '/gemeldet')) || {} : {};
+    events = events.filter(e => !live[e.id] || live[e.id].title !== e.title).map(e => live[e.id] ? {...e, title: e.title + ' (korrigiert)', kurz: e.kurz + ' (korrigiert)'} : e);
   }
   if (!events.length) return {events: [], total: 0, sent: 0, failed: 0, removed: 0, next: null};
   const teams = new Set(events.map(e => e.team));
-  const subs = (await listSubs(env)).filter(s => s.t.some(t => teams.has(t)) && s.k > after);
+  const subs = (await listSubs(env)).filter(s => will(s, 'erg') && s.t.some(t => teams.has(t)) && s.k > after);
   const page = subs.slice(0, BATCH);
   const res = {sent: 0, failed: 0, removed: 0, codes: {}};
   for (let i = 0; i < page.length; i += 6) {
@@ -442,6 +434,11 @@ async function anstossStatus(req, env) {
   return {eingerichtet: !!env.GH_DISPATCH_TOKEN, letzter: await env.PUSH.get('a:status', 'json')};
 }
 
+async function versandStatus(req, env) {
+  if (!env.NOTIFY_KEY || !gleich(req.headers.get('Authorization') || '', 'Bearer ' + env.NOTIFY_KEY)) throw new Fehler(401, 'zugang');
+  return (await versand(env, '/status')) || {ok: false};
+}
+
 const PUSH_ROUTES = {
   'GET /push/key': (req, env) => pushKey(env),
   'POST /push/subscribe': subscribe,
@@ -451,6 +448,7 @@ const PUSH_ROUTES = {
 
 export default {
   async scheduled(event, env, ctx) {
+    ctx.waitUntil(versand(env, '/takt'));
     ctx.waitUntil(anstoss(env, event && event.scheduledTime ? event.scheduledTime : Date.now()).catch(() => {}));
   },
 
@@ -468,6 +466,9 @@ export default {
     }
     if (req.method === 'GET' && url.pathname === '/nuliga') {
       try { return json(await nuligaPruefen(req, env), 200, {}); } catch (e) { return json({error: e.code || 'fehler'}, e.status || 500, {}); }
+    }
+    if (req.method === 'GET' && url.pathname === '/versand') {
+      try { return json(await versandStatus(req, env), 200, {}); } catch (e) { return json({error: e.code || 'fehler'}, e.status || 500, {}); }
     }
     if (req.method === 'POST' && url.pathname === '/anstoss/jetzt') {
       try { return json(await anstossJetzt(req, env), 200, {}); } catch (e) { return json({error: e.code || 'fehler'}, e.status || 500, {}); }
