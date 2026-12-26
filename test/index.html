@@ -59,6 +59,14 @@ svg.i{width:16px;height:16px;flex:none}
 .hstar svg{width:23px;height:23px}
 .hstar.on{color:#f5b800}
 @media(max-width:355px){.brand h1{font-size:19px}}
+/* Datenstand oben rechts: grün bis 24 Stunden, danach orange mit Datum; schmale Handys zeigen nur den Punkt, damit der Name in einer Zeile bleibt */
+.akt{all:unset;box-sizing:border-box;position:relative;cursor:pointer;flex:none;display:inline-flex;align-items:center;gap:8px;height:30px;padding:0 12px 0 11px;border-radius:999px;background:#eef1f4;font-size:13px;font-weight:600;white-space:nowrap;-webkit-tap-highlight-color:transparent}
+.akt::after{content:"";position:absolute;inset:-8px -6px}
+.akt i{flex:none;width:9px;height:9px;border-radius:50%;background:#2f9e44;box-shadow:0 0 0 3px rgba(47,158,68,.16)}
+.akt.alt i{background:#e8590c;box-shadow:0 0 0 3px rgba(232,89,12,.16)}
+.akt:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+@media(max-width:429px){.akt{width:9px;height:9px;padding:0;margin-right:3px;background:none}.akt span{display:none}.akt::after{inset:-18px -14px}}
+@media(max-width:359px){.barin{position:relative}.akt{position:absolute;top:14px;right:8px;margin:0}.akt::after{inset:-12px -8px -18px -7px}}
 .ov-a>.sec{margin-top:6px}
 .grow{flex:1}
 .icon-btn{all:unset;cursor:pointer;width:44px;height:44px;display:grid;place-items:center;border-radius:12px}
@@ -124,8 +132,6 @@ main{max-width:760px;margin:0 auto;padding:20px 12px 40px}
 .facts b{display:block;margin-top:2px;font-size:clamp(15px,4.8vw,21px);font-weight:800;line-height:1.2;white-space:nowrap}
 .facts i{font-style:normal;font-size:clamp(11px,2.9vw,13px);font-weight:500;color:var(--muted)}
 .tabk{align-items:baseline}
-#tabstand{flex:none;white-space:nowrap}
-#tabstand{display:none}
 .subtabs{display:flex;background:var(--card);border-radius:12px;padding:3px;margin-top:16px;box-shadow:0 1px 2px rgba(0,0,0,.05)}
 .sub{all:unset;cursor:pointer;flex:1;text-align:center;min-height:40px;display:grid;place-items:center;border-radius:9px;font-weight:700;font-size:14px;color:var(--muted)}
 .sub[aria-selected=true]{background:var(--ink);color:#fff}
@@ -408,7 +414,6 @@ body.has-a2hs .toast{bottom:calc(var(--floor) + 76px)}
  #v-team{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:0 28px;align-items:start}
  #v-team>.banner{grid-column:1/-1;grid-row:1}
  #v-team>.banner.mt{display:none}  /* Platz, Punkte und Tore stehen hier schon in der Tabelle daneben */
- #tabstand{display:block}
  #p-spiele>.sec:first-child,#p-tabelle>.sec:first-child{margin-top:4px}
  #v-team>.subtabs{display:none}
  #p-spiele[hidden],#p-tabelle[hidden]{display:block!important}
@@ -560,6 +565,7 @@ body.has-a2hs .toast{bottom:calc(var(--floor) + 76px)}
   <div class="brand">
    <span class="crest l img"><img src="esv-rund.png" alt="Wappen der Eickener SpVg"></span>
    <div class="grow"><div class="ht"><h1 id="h-title">ESV Handball</h1><button class="hstar" id="h-star" type="button" hidden></button></div><p id="h-sub">Eickener SpVg · JSG Eicken-Buer-Oldendorf</p></div>
+   <button class="akt" id="h-akt" type="button" hidden><i aria-hidden="true"></i><span></span></button>
   </div>
  </div>
 </header>
@@ -590,7 +596,7 @@ body.has-a2hs .toast{bottom:calc(var(--floor) + 76px)}
    <a class="offi" id="off-spiele" target="_blank" rel="noopener" hidden></a>
   </div>
   <div id="p-tabelle">
-   <div class="sec tabk"><span id="tabtitle">Tabelle</span><small id="tabstand"></small></div>
+   <div class="sec tabk"><span id="tabtitle">Tabelle</span></div>
    <div class="card" style="overflow-x:auto"><table><thead id="thead"></thead><tbody id="tab"></tbody></table></div>
    <a class="offi" id="off-tab" target="_blank" rel="noopener" hidden></a>
    <p class="note" id="tabnote"></p>
@@ -718,7 +724,7 @@ body.has-a2hs .toast{bottom:calc(var(--floor) + 76px)}
 {
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const BUILD = '20261226231303';
+const BUILD = '20261226234338';
 let TEAMS = [], TBY = {}, IDX = null;
 let FAV = [];
 try { FAV = JSON.parse(localStorage.getItem('hbt-fav') || '[]'); if (!Array.isArray(FAV)) FAV = []; } catch (e) { FAV = []; }
@@ -747,6 +753,7 @@ const has = g => !g.live && /^\d+:\d+$/.test(g.ergebnis || '');
 // Zwischenstand aus nuScoreLive (Spiel läuft oder Spielbericht noch nicht da)
 const liveSc = g => g.live && /^\d+:\d+$/.test(g.ergebnis || '') ? g.ergebnis.split(':').map(Number) : null;
 const isMe = g => g.heim === D.team || g.gast === D.team;
+const daheim = (d, g) => g.daheim ?? g.heim === d.team;   // bei Spielfesten (F-Jugend) zählt die Halle, siehe update.py
 const short = n => n === D.team ? (D.kurz || 'Wir') : n;
 function outcome(g, team) { const [a, b] = g.ergebnis.split(':').map(Number); if (a === b) return 'U'; return (a > b) === (g.heim === team) ? 'S' : 'N'; }
 const hall = id => (D.hallen && D.hallen[id]) || {name: 'Halle ' + id, adresse: ''};
@@ -887,7 +894,7 @@ function openGame(teamId, nr, opt) {
   const g = (D.spiele || []).find(s => String(s.nr) === String(nr));
   if (!g) return;
   DLG = {team: teamId, nr};
-  const h = hall(g.halle), mine = isMe(g), home = g.heim === D.team, b = g.bericht, A = b ? analyse(b) : null;
+  const h = hall(g.halle), mine = isMe(g), home = daheim(D, g), b = g.bericht, A = b ? analyse(b) : null;
   const sc = tore(g);
   const P = mine ? (g.gast === D.team ? 'G' : 'H') : (sc && sc[1] > sc[0] ? 'G' : 'H');
   const pn = P === 'H' ? g.heim : g.gast, on = P === 'H' ? g.gast : g.heim;
@@ -964,7 +971,7 @@ function openGame(teamId, nr, opt) {
 function closeDlg() { const dl = $('dlg'); if (chartRO) { chartRO.disconnect(); chartRO = null; } try { dl.close(); } catch (e) { dl.removeAttribute('open'); } DLG = null; if (liveDirty) { liveDirty = false; render(); } }
 
 function matchRow(g, now, showTeam) {
-  const d = when(g), mine = isMe(g), home = g.heim === D.team, h = hall(g.halle), lsc = liveSc(g), sc = tore(g) || lsc, done = has(g);
+  const d = when(g), mine = isMe(g), home = daheim(D, g), h = hall(g.halle), lsc = liveSc(g), sc = tore(g) || lsc, done = has(g);
   const live = !done && !g.ende && g.datum && g.zeit && d.getTime() <= now && d.getTime() + DAUER() > now;
   const st = esc(g.zeit || '–') + (live ? '<small><span class="pill live" style="padding:1px 7px;margin-top:3px">Live</span></small>' : '<small>' + (done ? 'Ende' : lsc ? 'vorläufig' : g.datum && d.getTime() + DAUER() <= now ? 'Ergebnis folgt' : '') + '</small>');
   const tl = n => '<div class="tl' + (n === D.team ? ' me' : '') + '">' + crest(n, 's') + '<span>' + esc(n) + '</span></div>';
@@ -981,7 +988,7 @@ function grouped(list, now) {
   return out;
 }
 function heroCard(g, now, showTeam) {
-  const d = when(g), h = hall(g.halle), home = g.heim === D.team, live = !g.ende && g.datum && d.getTime() <= now;
+  const d = when(g), h = hall(g.halle), home = daheim(D, g), live = !g.ende && g.datum && d.getTime() <= now;
   const tk = isMe(g) && (liveSc(g) || imFenster(D, g)) && tickerUrl(T.id, g);
   const side = n => '<div class="t' + (n === D.team ? ' me' : '') + '">' + crest(n, 'l') + weich(n) + '</div>';
   return '<div class="card hero tap' + (home ? ' home' : '') + '" role="button" tabindex="0" data-team="' + T.id + '" data-nr="' + esc(g.nr) + '" aria-label="Details: ' + esc(g.heim + ' gegen ' + g.gast) + '"><div class="top">' + (showTeam ? tpill(T) : '') + '<span>' + esc(longDate(d)) + '</span>' + (live ? '<span class="pill live">Live</span>' : '') + '</div>' +
@@ -991,10 +998,10 @@ function heroCard(g, now, showTeam) {
 }
 const standTxt = (d, kurz) => { const x = new Date(d.stand); return isNaN(x) ? '–' : kurz ? x.toLocaleString('de-DE', {day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit'}) + ' Uhr' : x.toLocaleString('de-DE', {dateStyle: 'medium', timeStyle: 'short'}) + ' Uhr'; };
 
-// Stand der Daten als [Tag, Uhrzeit]: „heute“ oder das Datum
+// Stand der Daten als [Tag, Uhrzeit, älter als 24 Stunden]: „heute“ oder das Datum
 function standTag(d) {
   const x = new Date(d.stand); if (isNaN(x)) return null;
-  return [rel(x) === 'Heute' ? 'heute' : x.toLocaleDateString('de-DE', {day: '2-digit', month: '2-digit'}), x.toLocaleTimeString('de-DE', {hour: '2-digit', minute: '2-digit'})];
+  return [rel(x) === 'Heute' ? 'heute' : x.toLocaleDateString('de-DE', {day: '2-digit', month: '2-digit'}), x.toLocaleTimeString('de-DE', {hour: '2-digit', minute: '2-digit'}), Date.now() - x > 864e5];
 }
 const favTeams = () => FAV.filter(id => TBY[id]).map(id => TBY[id]);
 const starSvg = on => '<svg aria-hidden="true"><use href="#ic-star' + (on ? '' : '-o') + '"/></svg>';
@@ -1047,15 +1054,14 @@ function offi(id, l, label) {
 }
 function renderTeam(now) {
   const t = TBY[view]; use(view);
-  if (!D) { $('banner').classList.remove('mt'); $('banner').innerHTML = '<div class="empty">Daten werden geladen …</div>'; $('p-spiele').hidden = true; $('p-tabelle').hidden = true; ensure(view); return; }
+  if (!D) { $('banner').classList.remove('mt'); $('banner').hidden = false; $('banner').innerHTML = '<div class="empty">Daten werden geladen …</div>'; $('p-spiele').hidden = true; $('p-tabelle').hidden = true; ensure(view); return; }
   const nl = nuLinks(D);
   offi('off-spiele', nl.plan, 'Offizieller Spielplan'); offi('off-tab', nl.tab, 'Offizielle Tabelle');
   const tb = D.tabelle || [], me = tb.find(r => r.team === D.team), s = teamStats(D.team);
   const fact = (k, v) => '<div><small>' + k + '</small><b>' + v + '</b></div>';
   const mitToren = s.n && (!tb.length || tb.some(r => r.tore));  // E- und F-Jugend: nur Punkte, dort stehen stattdessen die Spiele
-  const st = standTag(D);
-  const facts = (me ? fact('Platz', esc(me.platz) + '. <i>von ' + tb.length + '</i>') + fact('Punkte', esc(me.punkte)) + (mitToren ? '' : fact('Spiele', esc(me.spiele))) : '') + (mitToren ? fact('Tore', s.f + ':' + s.a) : '') + (st ? fact('Stand ' + st[0], st[1]) : '');
-  $('banner').classList.toggle('mt', !!me); $('tabstand').textContent = st ? 'Stand ' + st[0] + ', ' + st[1] + ' Uhr' : '';
+  const facts = (me ? fact('Platz', esc(me.platz) + '. <i>von ' + tb.length + '</i>') + fact('Punkte', esc(me.punkte)) + (mitToren ? '' : fact('Spiele', esc(me.spiele))) : '') + (mitToren ? fact('Tore', s.f + ':' + s.a) : '');
+  $('banner').classList.toggle('mt', !!me); $('banner').hidden = !facts;
   $('banner').innerHTML = '<div class="facts">' + facts + '</div>';
   $('s-spiele').setAttribute('aria-selected', String(sub === 'spiele')); $('s-tabelle').setAttribute('aria-selected', String(sub === 'tabelle'));
   $('p-spiele').hidden = sub !== 'spiele'; $('p-tabelle').hidden = sub !== 'tabelle';
@@ -1095,6 +1101,8 @@ function renderBar() {
   $('h-sub').textContent = t ? t.liga || t.verein : neu ? 'Eickener SpVg · JSG Eicken-Buer-Oldendorf' : 'ESV Handball' + (sai ? ' · Saison ' + sai : '');
   const st = $('h-star'); st.hidden = !t;
   if (t) { const fv = isFav(t.id); st.dataset.fav = t.id; st.classList.toggle('on', fv); st.setAttribute('aria-pressed', String(fv)); st.setAttribute('aria-label', fv ? 'Aus den Favoriten entfernen' : 'Zu den Favoriten hinzufügen'); st.innerHTML = starSvg(fv); }
+  const sd = t && TD[t.id] && standTag(TD[t.id]), ak = $('h-akt'); ak.hidden = !sd;
+  if (sd) { ak.classList.toggle('alt', sd[2]); ak.lastChild.textContent = sd[2] ? sd[0] : 'Aktuell'; ak.setAttribute('aria-label', (sd[2] ? 'Daten älter als 24 Stunden' : 'Daten aktuell') + ', Stand ' + sd[0] + ', ' + sd[1] + ' Uhr'); }
   // Teamleiste nur unter „Teams“: auf dem Trikot Buchstabe oder Nummer, darunter „Männl. B“ oder „2. Herren“
   const leiste = fav.length > 0 && !!(t || view === 'alle');
   const trikot = z => '<svg class="trk" viewBox="0 0 54 46" aria-hidden="true"><use href="#ic-trikot"/><text x="27" y="33">' + esc(z) + '</text></svg>';
@@ -1651,7 +1659,7 @@ async function beispiele() {
     const heim = g.heim === d.team, geg = heim ? g.gast : g.heim, tag = new Date(when(g)).toLocaleDateString('de-DE', {weekday: 'short'}).replace('.', '') + '. ' + g.datum.slice(8) + '.' + g.datum.slice(5, 7) + '.';
     if (da('hz') && (d.tabelle || []).some(r => 'tore' in r)) dazu('hz', name + ' · Halbzeit 12:10', geg, url(id, g, true));
     if (da('an')) dazu('an', name + ' · Jetzt live', geg, url(id, g, true));
-    if (da('vor')) dazu('vor', name + ' · Morgen ' + g.zeit, geg + (heim ? '\nHeimspiel' : '\nAuswärtsspiel'), url(id, g));
+    if (da('vor')) dazu('vor', name + ' · Morgen ' + g.zeit, geg + (daheim(d, g) ? '\nHeimspiel' : '\nAuswärtsspiel'), url(id, g));
     if (da('neu')) dazu('neu', name + ' · Spiel verlegt', geg + '\nNeu: ' + tag + ', ' + g.zeit + ' Uhr', url(id, g));
   }
   return out.map(({k, ...x}) => x);
@@ -2027,7 +2035,7 @@ function kalGoogle(d, t, g, treff, fahrt) {
   const kurz = x => new Date(x).toISOString().replace(/[-:]|\.\d+/g, ''), tag = n => { const x = new Date(g.datum + 'T12:00:00Z'); x.setUTCDate(x.getUTCDate() + n); return x.toISOString().slice(0, 10).replace(/-/g, ''); };
   const da = an - (treff || 0) * 60000, los = da - (fahrt || 0) * 60000, ab = treff != null;
   return 'https://calendar.google.com/calendar/render?' + new URLSearchParams({action: 'TEMPLATE', location: h.adresse ? h.name + ', ' + h.adresse : '',
-    text: ab ? 'Abfahrt (Treffen ' + u(da) + '): ' + paar : (g.zeit ? 'Anwurf ' : '') + (g.heim === d.team ? 'Heimspiel: ' : 'Auswärtsspiel: ') + paar,
+    text: ab ? 'Abfahrt (Treffen ' + u(da) + '): ' + paar : (g.zeit ? 'Anwurf ' : '') + (daheim(d, g) ? 'Heimspiel: ' : 'Auswärtsspiel: ') + paar,
     dates: ab ? kurz(los) + '/' + kurz(Math.max(da, los + 60000)) : g.zeit ? kurz(an) + '/' + kurz(an + (2 * (d.halbzeitMin || t.hz || 30) + 30) * 60000) : tag(0) + '/' + tag(1),
     details: ab ? 'Abfahrt: ' + u(los) + ' Uhr\nTreffen an der Halle: ' + u(da) + ' Uhr\nAnwurf: ' + g.zeit + ' Uhr\n\nFahrt etwa ' + fahrt + ' Min. (Richtwert ohne aktuellen Verkehr).'
       : paar + '\n' + t.label + ', ' + d.liga + '\n' + (g.zeit ? 'Anwurf: ' + g.zeit + ' Uhr' : 'Die Anwurfzeit steht noch nicht fest.') + '\n\nKurzfristige Änderungen sind möglich. Offizieller Termin und Spielort bei nuLiga:\n' + (d.teamSeite || (nuLinks(d).plan || {}).url || '')});
@@ -2221,7 +2229,7 @@ const ANLEITUNG = [
   ['route', '<b>Spiel antippen:</b> Halle, Route und Formcheck, während des Spiels der Live-Ticker, danach Ergebnis und Spielbericht. Zum Schließen zur Seite wischen.'],
   ['bell', '<b>Mitteilungen:</b> Unter „Mehr“ für ganze Mannschaften, im Spielfenster nur für dieses eine Spiel.'],
   ['car', '<b>Abfahrt:</b> Unter „Mehr“ den Wohnort eintragen, dann „Abfahrt“ einschalten und euer Treffen einstellen. 10 Minuten vor dem Losfahren kommt eine Meldung.'],
-  ['cal', '<b>Kalender:</b> Im Spielfenster ein Spiel, unter „Teams“ alle Spiele übernehmen, auf Wunsch mit Abfahrtszeit.']];
+  ['cal', '<b>Kalender:</b> Unter „Teams“ auf „In den Kalender“ tippen. Einzelne Spiele übernimmst du im Spielfenster.']];
 function introHtml() {
   if (hilfe && installed()) return '';
   if (standalone()) return '<p class="okline">✓ Du nutzt ESV Handball bereits als App vom Home-Bildschirm.</p>';
@@ -2377,6 +2385,10 @@ $('r-apple').addEventListener('click', () => setTimeout(closeRoute, 300));
 $('r-google').addEventListener('click', () => setTimeout(closeRoute, 300));
 $('rdlg').addEventListener('click', e => { if (e.target === $('rdlg')) closeRoute(); });
 $('kal').addEventListener('click', () => openKal(view));
+$('h-akt').addEventListener('click', () => {
+  const s = TD[view] && standTag(TD[view]); if (!s) return;
+  toast('<p style="margin:0"><b>Stand ' + s[0] + ', ' + s[1] + ' Uhr</b><br>' + (s[2] ? 'Die Daten sind älter als 24 Stunden.' : 'Ergebnisse und Tabelle sind aktuell.') + '</p>', 3500);
+});
 $('kdlg').addEventListener('click', e => { if (e.target === $('kdlg') || e.target.closest('#k-x')) closeDlgId('kdlg'); const b = e.target.closest('#k-copy'); if (b) kalKopie(b);
   const k = (e.target.closest('[data-k]') || {dataset: {}}).dataset.k;
   if (k === 'ab') kalSchalter(); else if (k === 'nochmal') { KD.lauf = true; KD.err = false; renderKal(); kalSpaeter(); }

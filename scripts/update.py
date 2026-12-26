@@ -269,6 +269,25 @@ def team_page(html, team):
     return ''
 
 
+def heim_nach_halle(games, team, hallen):
+    """Spielfeste (mehrere eigene Spiele am selben Tag in derselben Halle, z. B. F-Jugend): nuLiga wechselt dort
+    Heim und Gast einfach ab. Ob es ein Heimspiel ist, sagt dann die Halle. „daheim“ steht nur an Spielen,
+    bei denen das von nuLiga abweicht; Ergebnisse gelten weiter nach heim und gast."""
+    eigene = [g for g in games if team in (g['heim'], g['gast']) and g['datum'] and g['halle']]
+    tag = lambda g: (g['datum'], g['halle'])
+    zahl = {}
+    for g in eigene:
+        zahl[tag(g)] = zahl.get(tag(g), 0) + 1
+    unsere = {g['halle'] for g in eigene if g['heim'] == team and zahl[tag(g)] == 1}
+    for g in eigene:
+        if zahl[tag(g)] < 2:
+            continue
+        # ohne einzelnes Heimspiel als Anhaltspunkt: Halle in Melle
+        ist = g['halle'] in unsere if unsere else bool(re.search(r'\b4932[468]\b', (hallen.get(g['halle']) or {}).get('adresse', '')))
+        if ist != (g['heim'] == team):
+            g['daheim'] = ist
+
+
 # ---------------------------------------------------------------- Halle
 def parse_court(html):
     s = soup_of(html)
@@ -668,6 +687,7 @@ def update_team(c, D, now, pool):
     N['tabelle'] = tabelle
     N['spiele'] = games
     N['hallen'] = hallen
+    heim_nach_halle(games, team, hallen)
     N['halbzeitMin'] = infer_hz(N, HZ_DEFAULT.get(c.get('alter', 'A'), 30))
     for g in games:
         if ist_live(N, g, now):
@@ -914,16 +934,30 @@ def fenster(cfgs, now):
     return {'fenster': out}
 
 
+ABGLEICH_H = 10  # GitHub lässt geplante Läufe oft aus: ist der letzte Komplettabgleich so lange her, holt ihn der nächste Lauf nach
+
+
+def abgleich_faellig(index, now):
+    try:
+        return now - dt.datetime.fromisoformat(index['abgleich']) >= dt.timedelta(hours=ABGLEICH_H)
+    except (KeyError, TypeError, ValueError):
+        return True
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--mode', choices=['auto', 'daily', 'force'], default='auto')
     args = ap.parse_args()
-    global API_AN
-    API_AN = args.mode != 'auto'
     now = now_berlin()
     stamp = now.replace(second=0, microsecond=0).isoformat()
     os.makedirs(DATA, exist_ok=True)
     index = load_json(INDEX, {'stand': '', 'teams': []})
+    nachgeholt = args.mode == 'auto' and abgleich_faellig(index, now)
+    if nachgeholt:
+        log(f'Letzter Komplettabgleich {index.get("abgleich", "unbekannt")}: wird jetzt nachgeholt')
+        args.mode = 'daily'
+    global API_AN
+    API_AN = args.mode != 'auto'
     cfgs = index['teams']
     if args.mode != 'auto':
         try:
@@ -1007,9 +1041,13 @@ def main():
     if fw != load_json(FENSTER, None):
         write_json(FENSTER, fw)
         changed_files.append(FENSTER)
-    new_index = {'stand': index.get('stand', ''), 'teams': entries}
+    alles_fehlt = bool(errors) and len(errors) >= len(cfgs)
+    new_index = {'stand': index.get('stand', ''), 'abgleich': index.get('abgleich', ''), 'teams': entries}
+    if args.mode != 'auto':   # nuLiga gar nicht erreichbar: in 2 Stunden wieder versuchen, nicht bei jedem Lauf
+        new_index['abgleich'] = (now.replace(second=0, microsecond=0) - dt.timedelta(hours=ABGLEICH_H - 2)).isoformat() if alles_fehlt else stamp
     if new_index['teams'] != index.get('teams') or changed_files:
         new_index['stand'] = stamp
+    if new_index != index:
         write_json(INDEX, new_index)
         changed_files.append(INDEX)
     if not changed_files and not errors:
@@ -1027,7 +1065,7 @@ def main():
     for e in errors:
         print(f'::warning::{e}')
     # Nur abbrechen, wenn gar nichts ging – sonst werden die übrigen Mannschaften gespeichert
-    if errors and args.mode != 'auto' and len(errors) >= len(cfgs):
+    if alles_fehlt and args.mode != 'auto' and not nachgeholt:
         sys.exit(1)
 
 

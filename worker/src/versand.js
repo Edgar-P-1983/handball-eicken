@@ -73,7 +73,7 @@ export function kuerze(c, d) {
     const heim = g.heim === d.team;
     if (!d.team || (!heim && g.gast !== d.team)) continue;
     const h = (d.hallen || {})[g.halle];
-    spiele[g.nr] = {d: g.datum || '', z: g.zeit || '', h: g.halle || '', hn: h && h.name || '', heim, gg: heim ? g.gast : g.heim, m: +g.meeting || 0, aus: !!g.ergebnis};
+    spiele[g.nr] = {d: g.datum || '', z: g.zeit || '', h: g.halle || '', hn: h && h.name || '', heim, dh: g.daheim ?? heim, gg: heim ? g.gast : g.heim, m: +g.meeting || 0, aus: !!g.ergebnis};
   }
   return {club: String(c.club || ''), group: String(c.group || ''), kurz: kurzname(c), titel: titelname(c), hz: d.halbzeitMin || 30,
     punkte: !(d.tabelle || []).some(r => 'tore' in r), spiele};
@@ -117,7 +117,7 @@ export function erinnerungen(teams, tag) {
   for (const [team, n] of Object.entries(teams)) for (const [nr, g] of Object.entries(n.spiele)) {
     if (g.d !== tag || g.aus) continue;
     const p = paarung(n.kurz, g.gg);
-    out.push({z: g.z, e: {team, nr, title: '🤾 Morgen ' + (g.z ? g.z + ' ' : '') + (g.heim ? 'Heimspiel' : 'auswärts'), body: p.body,
+    out.push({z: g.z, e: {team, nr, title: '🤾 Morgen ' + (g.z ? g.z + ' ' : '') + (g.dh ?? g.heim ? 'Heimspiel' : 'auswärts'), body: p.body,
       kurz: (g.z ? g.z + ' ' : '') + p.eine, tag: 'vor-' + tag, url: link(team, nr)}});
   }
   return out.sort((a, b) => (a.z || '99').localeCompare(b.z || '99')).map(x => x.e);

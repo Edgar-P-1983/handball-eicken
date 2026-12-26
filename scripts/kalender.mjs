@@ -67,7 +67,8 @@ function kalender(c, D) {
     }
     // „Anwurf Heimspiel: ESV m. B-Jugend – TuS Haren II“, nach dem Spiel „Heimspiel: ESV m. B-Jugend – TuS Haren II 28:25 (gewonnen)“
     // Eigene Mannschaften heißen im Kalender immer „ESV“ mit Mannschaft, auch die der JSG Eicken-Buer-Oldendorf (Wunsch von Edgar)
-    const art = heim ? 'Heimspiel' : 'Auswärtsspiel', paar = [g.heim, g.gast].map(n => esv(n, c)).join(' – ');
+    const art = g.daheim ?? heim ? 'Heimspiel' : 'Auswärtsspiel',   // daheim: Spielfest, da zählt die Halle (update.py)
+      paar = [g.heim, g.gast].map(n => esv(n, c)).join(' – ');
     const [a, b] = fertig ? g.ergebnis.split(':').map(Number) : [], aus = a === b ? 'unentschieden' : (a > b) === heim ? 'gewonnen' : 'verloren';
     z.push('SUMMARY:' + text((zeit && !fertig ? 'Anwurf ' : '') + art + ': ' + paar + (fertig ? ' ' + g.ergebnis + ' (' + aus + ')' : zeit ? '' : ' (Uhrzeit offen)')));
     const wo = [h.name, h.adresse].filter(Boolean).join(', ');
