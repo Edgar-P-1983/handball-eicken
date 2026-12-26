@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-26T20:55:00+01:00",
+ "stand": "2026-12-26T21:32:00+01:00",
  "saison": "2026/27",
  "team": "JSG Eicken-Buer-Oldendorf",
  "kurz": "JSG",
@@ -434,5 +434,6 @@
    "name": "Schulzentrum Bohmte",
    "adresse": "Jahnstraße, 49163 Bohmte"
   }
- }
+ },
+ "teamSeite": "https://hvnb-handball.liga.nu/cgi-bin/WebObjects/nuLigaHBDE.woa/wa/teamPortrait?teamtable=2273814"
 }

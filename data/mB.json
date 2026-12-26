@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-26T20:55:00+01:00",
+ "stand": "2026-12-26T21:32:00+01:00",
  "saison": "2026/27",
  "team": "JSG Eicken-Buer-Oldendorf",
  "kurz": "JSG",
@@ -1459,5 +1459,6 @@
   "body": "ESV m. B-Jugend vs\nJMSG Teuto Osnabrück",
   "url": "https://edgar-p-1983.github.io/handball-eicken/?t=mB&g=39",
   "tag": "erg-mB-39"
- }
+ },
+ "teamSeite": "https://hvnb-handball.liga.nu/cgi-bin/WebObjects/nuLigaHBDE.woa/wa/teamPortrait?teamtable=2221442"
 }

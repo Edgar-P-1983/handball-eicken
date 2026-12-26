@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-26T20:55:00+01:00",
+ "stand": "2026-12-26T21:32:00+01:00",
  "saison": "2026/27",
  "team": "Eickener SpVg",
  "kurz": "ESV",
@@ -2772,5 +2772,6 @@
   "body": "ESV 1. Herren vs\nTV 01 Bohmte",
   "url": "https://edgar-p-1983.github.io/handball-eicken/?t=herren1&g=105063",
   "tag": "erg-herren1-105063"
- }
+ },
+ "teamSeite": "https://hvnb-handball.liga.nu/cgi-bin/WebObjects/nuLigaHBDE.woa/wa/teamPortrait?teamtable=2220705"
 }
