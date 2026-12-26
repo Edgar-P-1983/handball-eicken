@@ -301,8 +301,11 @@ html.tipp :focus-visible:not(input){outline:none!important}  /* Rahmen um das au
 .dl a.route{background:var(--ink);color:#fff;box-shadow:none}
 .dl button.route{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:10px;background:var(--ink);color:#fff;font-weight:600;font-size:14px}
 .dl button.route svg,.hero .foot button svg{width:18px;height:18px}
-#rdlg{width:min(460px,calc(100% - 16px));margin:auto auto 8px;background:var(--card)}
-@media(min-width:700px){#rdlg{margin:auto}}
+#rdlg,#kdlg{width:min(460px,calc(100% - 16px));margin:auto auto 8px;background:var(--card)}
+@media(min-width:700px){#rdlg,#kdlg{margin:auto}}
+#kdlg p{margin:0 0 14px;font-size:15px;line-height:1.45}
+#kdlg .other{margin:12px 0 0}
+#kal{margin-top:10px}
 .rs{padding:18px 16px 14px}
 .rs h3{margin:0 0 10px;font-size:17px}
 .raddr{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:12px;background:var(--soft);box-shadow:inset 0 0 0 1px var(--line)}
@@ -416,6 +419,8 @@ body.has-a2hs .toast{bottom:calc(var(--floor) + 76px)}
 .trip:empty{display:none}
 .trip button{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 12px;border-radius:10px;font-size:13px;font-weight:600;color:var(--ink);background:var(--soft);box-shadow:inset 0 0 0 1px var(--line)}
 .trip button svg{width:18px;height:18px}
+.trip.kalz{margin-top:10px}
+.trip a{display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:0 12px;border-radius:10px;font-size:14px;font-weight:600;color:var(--ink);text-decoration:none;background:var(--soft);box-shadow:inset 0 0 0 1px var(--line)}
 .trip button.route{flex:none;min-height:42px;padding:0 12px;font-size:14px;font-weight:700;background:var(--ink);color:#fff;box-shadow:none}
 /* Einstellungen */
 .lbl{display:block;font-size:13px;font-weight:700;color:var(--muted);margin:16px 0 6px}
@@ -534,6 +539,7 @@ body.has-a2hs .toast{bottom:calc(var(--floor) + 76px)}
  <symbol id="ic-gear" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></g></symbol>
  <symbol id="ic-car" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17H4a1 1 0 0 1-1-1v-3.2a1.5 1.5 0 0 1 .9-1.4L6 10.5l1.6-3.4A2 2 0 0 1 9.4 6h5.2a2 2 0 0 1 1.8 1.1l1.6 3.4 2.1.9a1.5 1.5 0 0 1 .9 1.4V16a1 1 0 0 1-1 1h-1M9 17h6M6.5 10.5h11"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></g></symbol>
  <symbol id="ic-pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.2" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></g></symbol>
+ <symbol id="ic-cal" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 2.8v4M16 2.8v4M12 12.5v5M9.5 15h5"/></g></symbol>
  <symbol id="ic-route" viewBox="0 0 24 24"><path d="M12 21s-7-6.1-7-11.5A7 7 0 0 1 19 9.5C19 14.9 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="12" cy="9.5" r="2.5" fill="currentColor"/></symbol>
 </svg>
 <div id="kopf">
@@ -566,7 +572,8 @@ body.has-a2hs .toast{bottom:calc(var(--floor) + 76px)}
    <div class="card hero" id="next"></div>
    <div class="chips" role="group" aria-label="Spiele filtern"><button class="chip" id="f-me" type="button" aria-pressed="true">Nur unsere Spiele</button><button class="chip" id="f-all" type="button" aria-pressed="false">Alle Spiele der Liga</button></div>
    <div class="lists">
-    <div><div class="sec">Kommende Spiele</div><div class="card" id="upcoming"></div></div>
+    <div><div class="sec">Kommende Spiele</div><div class="card" id="upcoming"></div>
+     <button class="card mz" id="kal" type="button"><svg aria-hidden="true"><use href="#ic-cal"/></svg><span class="pl"><b>Spiele in den Kalender</b><small>Verlegte Spiele ändern sich von selbst</small></span><span class="cv" aria-hidden="true">›</span></button></div>
     <div><div class="sec">Ergebnisse <small>Tippen für den Spielbericht</small></div><div class="card" id="results"></div></div>
    </div>
    <a class="offi" id="off-spiele" target="_blank" rel="noopener" hidden></a>
@@ -619,6 +626,7 @@ body.has-a2hs .toast{bottom:calc(var(--floor) + 76px)}
    <p class="note" style="margin:0">Fahrzeit zur Halle: Hast du unter Mehr einen Wohnort hinterlegt, schickt die App nur dessen auf etwa 100 m gerundete Koordinaten zusammen mit der Halle an einen kleinen Dienst der App bei Cloudflare. Der lässt die Strecke von openrouteservice (HeiGIT, Heidelberg) berechnen. Bei der Adresssuche geht der eingegebene Text an diesen Dienst und an OpenStreetMap. Gespeichert oder protokolliert wird dabei nichts.</p>
    <p class="note" style="margin:6px 0 0">Live: Läuft gerade ein Spiel, fragt die App über denselben Dienst den Stand bei nuLiga ab – ohne Angaben über dich. Den offiziellen Live-Ticker lädt die App nur auf deinen Tipp – auch auf eine Mitteilung zu Anpfiff oder Halbzeit – oder, wenn du es unter Mehr eingeschaltet hast, automatisch bei laufenden Spielen. Dann kommt er direkt von nuLiga (als Ausschnitt), samt der dort angezeigten Spielernamen, und es gelten deren Datenschutzhinweise. Deine Wahl bleibt nur auf deinem Gerät gespeichert.</p>
    <p class="note" style="margin:6px 0 0">Mitteilungen: Schaltest du sie ein, speichert derselbe Dienst die anonyme Empfangsadresse, die dein Gerät vom Push-Dienst seines Herstellers (Apple, Google oder Mozilla) bekommt, und welche Mitteilungen du für welche Mannschaften und Spiele willst. Für die Meldung zur Abfahrt kommen nur die Minuten für Treffen und Fahrt zu den nächsten Spielen dazu – kein Name und kein Wohnort. Schaltest du alle Mitteilungen aus, wird alles gelöscht.</p>
+   <p class="note" style="margin:6px 0 0">Kalender: Abonnierst du die Spiele, holt dein Kalender die Datei mit dem Spielplan regelmäßig direkt von der Internetadresse der App bei GitHub. Mit „In den Kalender“ bei einem einzelnen Spiel gehen nur die Spieldaten an Google Kalender.</p>
    <p class="note" style="margin:12px 0 0">Routen lassen sich in Apple Karten oder Google Maps öffnen; die Hallenadressen stammen von nuLiga, kurzfristige Änderungen sind möglich. Die App selbst zeigt und speichert bewusst keine Spielernamen. Der eingeblendete Live-Ticker ist ein Ausschnitt der nuLiga-Seite und kann Namen von Spielerinnen und Spielern enthalten. Verbindlich sind die Angaben auf nuLiga.</p>
    </div></details>
   </div>
@@ -671,6 +679,12 @@ body.has-a2hs .toast{bottom:calc(var(--floor) + 76px)}
  </div>
  <svg class="a2arrow" id="a-arrow" viewBox="0 0 24 24" aria-hidden="true" style="display:none"><path d="M12 3v15M5.5 12 12 19l6.5-7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
 </dialog>
+<dialog id="kdlg" aria-labelledby="k-title">
+ <div class="rs">
+  <h3 id="k-title">Spiele in den Kalender</h3>
+  <div id="k-body"></div>
+ </div>
+</dialog>
 <dialog id="rdlg" aria-labelledby="r-title">
  <div class="rs">
   <h3 id="r-title">Route zur Halle</h3>
@@ -693,7 +707,7 @@ body.has-a2hs .toast{bottom:calc(var(--floor) + 76px)}
 {
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const BUILD = '20261226195506';
+const BUILD = '20261226205432';
 let TEAMS = [], TBY = {}, IDX = null;
 let FAV = [];
 try { FAV = JSON.parse(localStorage.getItem('hbt-fav') || '[]'); if (!Array.isArray(FAV)) FAV = []; } catch (e) { FAV = []; }
@@ -916,7 +930,7 @@ function openGame(teamId, nr, opt) {
       '<a href="' + esc(tu) + '" target="_blank" rel="noopener" id="ticker-ext" aria-label="Live-Ticker bei nuLiga in neuem Fenster öffnen">nuLiga ↗</a></div>' +
       '<div class="tkb" id="ticker-box"><p class="note" id="dlg-next">' + nextTxt(g) + '</p>' + (tickLoad ? '' : '<button class="rbtn dark" type="button" id="ticker-open" data-url="' + esc(tu) + '">' + icon('list') + 'Live-Ticker anzeigen</button>' +
       '<label class="tauto"><input type="checkbox" id="ticker-auto"> Künftig bei laufenden Spielen direkt laden</label>') + '</div></div>' : '';
-    html = '<div class="card full"><div class="dsc">' + side(g.heim) + '<div class="big" id="dlg-live">' + (lv ? liveBig(g) : esc(g.zeit || '–') + '<small>' + (g.datum ? (g.zeit ? 'Anwurf' : 'Uhrzeit offen') : 'Termin offen') + '</small>') + '</div>' + side(g.gast) + '</div>' + where + '<div class="trip" id="trip" aria-live="polite">' + routeBtn(T.id, g.halle) + '</div></div>' + tick + spKarte(g, mine) +
+    html = '<div class="card full"><div class="dsc">' + side(g.heim) + '<div class="big" id="dlg-live">' + (lv ? liveBig(g) : esc(g.zeit || '–') + '<small>' + (g.datum ? (g.zeit ? 'Anwurf' : 'Uhrzeit offen') : 'Termin offen') + '</small>') + '</div>' + side(g.gast) + '</div>' + where + '<div class="trip" id="trip" aria-live="polite">' + routeBtn(T.id, g.halle) + '</div>' + kalSpiel(g) + '</div>' + tick + spKarte(g, mine) +
       '<div class="card full"><h3>Formcheck</h3><div class="cmp">' + hd +
       row('Tabellenplatz', pl(g.heim), pl(g.gast)) + row('Punkte', pk(g.heim), pk(g.gast)) + row('Siege–Unent.–Niederl.', sun(g.heim), sun(g.gast)) +
       row('Letzte 3 Spiele', last(L), last(R)) + '</div>' +
@@ -1045,6 +1059,7 @@ function renderTeam(now) {
   const played = gs.filter(has).reverse();
   const form = tm => played.filter(g => g.heim === tm || g.gast === tm).slice(0, 5).reverse().map(g => { const o = outcome(g, tm); return '<i class="' + o + '" title="' + LANG[o] + ' gegen ' + esc(g.heim === tm ? g.gast : g.heim) + '"></i>'; }).join('');
   const goals = tb.some(r => r.tore), sgn = d => d > 0 ? '+' + d : String(d);
+  $('kal').hidden = !gs.some(g => isMe(g) && g.datum);
   $('tabtitle').textContent = D.liga;
   $('thead').closest('table').classList.toggle('wide', goals);
   $('thead').closest('table').classList.toggle('nou', !tb.some(r => +r.u > 0));
@@ -1851,13 +1866,46 @@ function chromeHinweisWeg() {
     .then(l => l.forEach(n => n.close())).catch(() => {});
 }
 // Spiel aus einer Mitteilung öffnen (?t=Mannschaft&g=Spielnummer, mit l=1 gleich den Live-Ticker)
+// ---------- Kalender: Abo je Mannschaft (Dateien aus scripts/kalender.mjs), auf Android und am Computer auch einzelne Spiele
+const kalUrl = id => SHARE_URL + 'kalender/' + id + '.ics';
+function openKal(id) {
+  const t = TBY[id]; if (!t) return;
+  const ende = x => '<details class="other"><summary>Abo beenden</summary><ol class="steps">' + steps(x) + '</ol></details>';
+  const kopie = art => '<button class="rbtn' + art + '" type="button" id="k-copy" data-url="' + esc(kalUrl(id)) + '">Link kopieren</button>';
+  const abo = '<a class="rbtn dark" id="k-abo" href="' + esc(kalUrl(id).replace('https:', 'webcal:')) + '">' + icon('cal') + 'Kalender abonnieren</a>';
+  const zu = '<button class="rbtn ghost" type="button" id="k-x">Schließen</button>';
+  const google = ['Am Computer <b>calendar.google.com</b> öffnen.', 'Links neben „Weitere Kalender“ auf <b>+</b> und dann auf <b>„Per URL“</b> klicken.', 'Den Link einfügen und <b>„Kalender hinzufügen“</b> anklicken.'];
+  const googleEnde = ['Am Computer <b>calendar.google.com</b> öffnen und oben rechts auf <b>„Einstellungen“</b> klicken.', 'Links den Kalender auswählen und auf <b>„Kalender entfernen“</b> klicken.'];
+  const was = '<p><b>' + esc(t.label) + ':</b> Alle Spiele stehen dann mit <b>Anwurfzeit</b> und Halle in deinem Kalender. ';
+  $('k-body').innerHTML = IS_IOS
+    ? was + 'Verlegte Spiele ändern sich von selbst.</p><div class="rbtns">' + abo + kopie('') + zu + '</div>' +
+      ende(['Öffne die App <b>Kalender</b> und tippe auf die <b>Kalender-Taste</b>.', 'Tippe neben dem ESV-Kalender auf das <b>ⓘ</b>.', 'Tippe auf <b>„Abo beenden“</b> oder <b>„Kalender löschen“</b> und bestätige.'])
+    : IS_ANDROID
+    ? was + 'Bei Google Kalender richtest du das Abo einmal am Computer ein. Danach siehst du die Spiele auch auf dem Handy.</p><ol class="steps">' + steps(['Link kopieren und an deinen Computer schicken.', ...google]) + '</ol><div class="rbtns">' + kopie(' dark') + zu + '</div>' + ende(googleEnde) +
+      '<p class="note" style="margin:12px 0 0">Nur ein einzelnes Spiel? Öffne das Spiel und tippe auf „In den Kalender“.</p>'
+    : was + 'Verlegte Spiele ändern sich von selbst.</p><div class="rbtns">' + abo + kopie('') + zu + '</div><details class="other"><summary>So geht es mit Google Kalender</summary><ol class="steps">' + steps(['Hier auf „Link kopieren“ klicken.', ...google]) + '</ol></details>' + ende(googleEnde);
+  zeigeDlg($('kdlg'));
+  track('Kalender geöffnet', {mannschaft: t.label});
+}
+async function kalKopie(b) {
+  try { await navigator.clipboard.writeText(b.dataset.url); b.textContent = '✓ Link kopiert'; b.classList.remove('dark'); b.classList.add('ok'); }
+  catch (e) { b.textContent = b.dataset.url; b.style.userSelect = b.style.webkitUserSelect = 'text'; b.style.overflowWrap = 'anywhere'; }
+}
+// Ein Spiel als Termin bei Google Kalender vorausfüllen; auf dem iPhone übernimmt das Abo diese Aufgabe
+function kalSpiel(g) {
+  if (IS_IOS || !isMe(g) || !g.datum || has(g)) return '';
+  const h = hall(g.halle), kurz = d => d.toISOString().replace(/[-:]|\.\d+/g, ''), tag = n => { const d = new Date(g.datum + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10).replace(/-/g, ''); };
+  const q = new URLSearchParams({action: 'TEMPLATE', text: (g.zeit ? 'Anwurf ' : '') + g.heim + ' – ' + g.gast, dates: g.zeit ? kurz(when(g)) + '/' + kurz(new Date(+when(g) + (2 * HZM() + 30) * 6e4)) : tag(0) + '/' + tag(1),
+    location: h.adresse ? h.name + ', ' + h.adresse : '', details: T.label + ', ' + D.liga + '\n' + (g.zeit ? 'Anwurf: ' + g.zeit + ' Uhr' : 'Die Anwurfzeit steht noch nicht fest.') + '\nAngaben von nuLiga, kurzfristige Änderungen sind möglich.\n' + SHARE_URL + '?t=' + T.id + '&g=' + g.nr});
+  return '<div class="trip kalz"><a href="' + esc('https://calendar.google.com/calendar/render?' + q) + '" target="_blank" rel="noopener">' + icon('cal') + 'In den Kalender</a></div>';
+}
 async function openLink(t, g, l) {
   if (!t || !/^[A-Za-z0-9]{1,16}$/.test(t)) return;
   const wait = async cond => { for (let i = 0; i < 60 && !cond(); i++) await new Promise(r => setTimeout(r, 250)); return cond(); };
   if (!(await wait(() => TBY[t]))) return;
   if (view !== t) go(t); else ensure(t);
   if (!g || !(await wait(() => TD[t]))) return;
-  ['idlg', 'ndlg', 'adlg', 'rdlg'].forEach(id => { if ($(id).open) closeDlgId(id); });
+  ['idlg', 'ndlg', 'adlg', 'rdlg', 'kdlg'].forEach(id => { if ($(id).open) closeDlgId(id); });
   if ($('dlg').open) closeDlg();
   openGame(t, g, l ? {ticker: true, link: true} : undefined);
   if (l && $('tick-card')) $('tick-card').scrollIntoView({block: 'start'});
@@ -2089,7 +2137,7 @@ function maybeNews() {
   if (getPref('hbt-news-fahrzeit')) return;
   if (HOME) { setPref('hbt-news-fahrzeit', 'gesehen'); return; }  // Wohnort schon festgelegt: kennt die Funktion
   setTimeout(() => {
-    if (getPref('hbt-news-fahrzeit') || ['dlg', 'rdlg', 'idlg', 'adlg'].some(id => $(id).open)) return;
+    if (getPref('hbt-news-fahrzeit') || ['dlg', 'rdlg', 'idlg', 'adlg', 'kdlg'].some(id => $(id).open)) return;
     setPref('hbt-news-fahrzeit', 'gesehen');
     openDlg('ndlg');
     track('Neuigkeit Fahrzeit gezeigt');
@@ -2192,6 +2240,8 @@ $('r-copy').addEventListener('click', copyAddr);
 $('r-apple').addEventListener('click', () => setTimeout(closeRoute, 300));
 $('r-google').addEventListener('click', () => setTimeout(closeRoute, 300));
 $('rdlg').addEventListener('click', e => { if (e.target === $('rdlg')) closeRoute(); });
+$('kal').addEventListener('click', () => openKal(view));
+$('kdlg').addEventListener('click', e => { if (e.target === $('kdlg') || e.target.closest('#k-x')) closeDlgId('kdlg'); const b = e.target.closest('#k-copy'); if (b) kalKopie(b); });
 $('dlg').addEventListener('click', e => { if (e.target === $('dlg')) closeDlg(); });
 // Spielfenster nach links oder rechts wegwischen: Es folgt dem Finger, ein deutlicher Wisch schließt es, ein kleiner springt zurück
 {

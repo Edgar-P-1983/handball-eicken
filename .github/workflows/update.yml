@@ -16,6 +16,9 @@ on:
   schedule:
     - cron: '*/15 * * * *'
     - cron: '23 3 * * *'
+    # Mittags und abends noch einmal alles abgleichen, damit verlegte Spiele am selben Tag auffallen
+    - cron: '23 10 * * *'
+    - cron: '23 16 * * *'
   push:
     branches: [main]
   workflow_dispatch:
@@ -63,7 +66,7 @@ jobs:
         run: |
           if [ "$EVENT" = "workflow_dispatch" ] && echo "$INPUT_MODE" | grep -qx 'auto\|daily\|force'; then MODE=$INPUT_MODE
           elif [ "$EVENT" = "push" ]; then MODE=force
-          elif [ "$SCHEDULE" = "23 3 * * *" ]; then MODE=daily
+          elif [ "$SCHEDULE" = "23 3 * * *" ] || [ "$SCHEDULE" = "23 10 * * *" ] || [ "$SCHEDULE" = "23 16 * * *" ]; then MODE=daily
           else MODE=auto; fi
           echo "Modus: $MODE"
           python3 -m pip install -q --user --break-system-packages beautifulsoup4 || true
@@ -129,6 +132,8 @@ jobs:
           cp index.html version.json manifest.webmanifest apple-touch-icon.png icon-192.png icon-512.png esv-rund.png badge-96.png sw.js .nojekyll _site/
           cp -r fonts _site/
           cp -r data _site/
+          # Kalender-Abo: je Mannschaft eine Datei unter /kalender/; ein Fehler hier darf die App nicht aufhalten
+          node scripts/kalender.mjs data _site/kalender || echo "::warning::Kalender unvollständig"
           # Testseite unter /test/ (eigene App-Fassung, gleiche Daten); Ordner test löschen = Testseite weg
           if [ -d test ]; then cp -r test _site/; cp -r data fonts apple-touch-icon.png icon-192.png icon-512.png esv-rund.png badge-96.png _site/test/; fi
       - uses: actions/configure-pages@v6
@@ -164,3 +169,8 @@ jobs:
             [ -n "$NEXT" ] || break
             BODY=$(echo "$R" | jq -c --arg n "$NEXT" '{events: .events, after: $n}')
           done
+
+      # Zum Schluss, damit ein Fehler hier weder die Seite noch die Mitteilungen aufhält: Der Lauf wird rot, GitHub meldet es per E-Mail
+      - name: Kalender online prüfen
+        if: "!cancelled() && (steps.deploy1.outcome == 'success' || steps.deploy.outcome == 'success')"
+        run: node scripts/kalender.mjs --pruefen data
