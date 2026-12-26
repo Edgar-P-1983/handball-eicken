@@ -465,13 +465,15 @@ body.has-a2hs .toast{bottom:calc(var(--floor) + 76px)}
 .pmsg.err{background:#fdecec;box-shadow:inset 0 0 0 1px #f1b7b9;color:#7a1d21}
 .pmsg .btn{margin-top:10px}
 .ptest{margin-top:12px}
-.sph{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:2px 10px;min-height:28px}
-.sph h3{margin:0!important}
+#sp-box{padding:0}
+#sp-box .spb{padding:0 16px 14px}
+#sp-box .mz[aria-expanded=true] .cv{rotate:90deg}
+.sph{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:2px 10px;min-height:28px;margin-top:8px}
 .sph small{font-size:12.5px;color:var(--muted)}
 .sph button{all:unset;cursor:pointer;font-size:13px;font-weight:700;padding:5px 0;text-decoration:underline;text-underline-offset:3px}
-.spc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.spc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:4px}
 .spc button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:5px;min-height:42px;padding:0 4px;border-radius:14px;font-size:14px;font-weight:650;color:var(--muted);background:var(--soft);box-shadow:inset 0 0 0 1px var(--line);-webkit-user-select:none;user-select:none;touch-action:manipulation}
-.spc button[aria-pressed=true]{color:#12673a;background:#e4f5eb;box-shadow:inset 0 0 0 1.5px #1f9d55}
+.spc button[aria-pressed=true]{color:var(--ink);background:var(--accSoft);box-shadow:inset 0 0 0 2px var(--accLine)}
 .spc button[aria-pressed=true]::before{content:"✓";font-weight:800}
 .spc button:focus-visible,.sph button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .spt{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px}
@@ -683,7 +685,7 @@ body.has-a2hs .toast{bottom:calc(var(--floor) + 76px)}
 {
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const BUILD = '20261226174721';
+const BUILD = '20261226181558';
 let TEAMS = [], TBY = {}, IDX = null;
 let FAV = [];
 try { FAV = JSON.parse(localStorage.getItem('hbt-fav') || '[]'); if (!Array.isArray(FAV)) FAV = []; } catch (e) { FAV = []; }
@@ -914,7 +916,7 @@ function openGame(teamId, nr, opt) {
   $('dlg-body').innerHTML = html;
   const dl = $('dlg'); try { if (!dl.open) dl.showModal(); } catch (e) { dl.setAttribute('open', ''); }
   dl.scrollTop = 0;
-  if (tripHall) { fillTrip(tripHall, teamId); spStart(g); }
+  if (tripHall) { fillTrip(tripHall, teamId); spStart(g, opt && opt.meld); }
   if (tickLoad) loadTicker($('tick-card').dataset.url, tickLoad);
   if (A) { const svg = $('chart'), hzm = HZM(), draw = () => drawChart(svg, A, P, short(pn), short(on), hzm); if (chartRO) chartRO.disconnect(); chartRO = new ResizeObserver(draw); chartRO.observe(svg); draw(); }
 }
@@ -1475,7 +1477,7 @@ let pushBusy = false, pushNote = null;
 // Spiele mit eigener Auswahl: 'Mannschaft:Nummer' → {n: Arten, ab: Abfahrt 1/0, tr: Treffen vor Anpfiff (Minuten), d, z, geg}.
 // Was fehlt, gilt wie unter „Mehr“ eingestellt. SPL ist die Liste, die der Dienst zuletzt bekommen hat.
 const SP_VOR = 10, SP_NAH = 5, SP_MAX = 30;    // Minuten vor dem Losfahren (wie VOR_ABFAHRT im Dienst); Spiele je Mannschaft im Voraus; Spiele mit eigener Auswahl
-let SPIELE = {}, SPL = [], spAlt = '{}', spNoch = false, spNote = null, spFahrt, spUhr = 0, spZuletzt = 0;
+let SPIELE = {}, SPL = [], spAlt = '{}', spNoch = false, spNote = null, spFahrt, spOffen = false, spUhr = 0, spZuletzt = 0;
 try {
   SPIELE = JSON.parse(localStorage.getItem('hbt-spiele') || '{}') || {}; if (typeof SPIELE !== 'object' || Array.isArray(SPIELE)) SPIELE = {};
   for (const x of Object.values(SPIELE)) if ('a' in x) { if (x.a) x.n = ['erg', 'hz', 'an', 'vor', 'neu']; if (!x.ab) delete x.ab; delete x.a; delete x.f; }   // erste Fassung
@@ -1680,24 +1682,25 @@ const stepper = (min, dazu) => '<div class="stp"><button type="button" data-spm=
 function renderSpiel() {
   const box = $('sp-box'), k = spKey(); if (!box || !k) return;
   const g = (D.spiele || []).find(s => String(s.nr) === String(DLG.nr)); if (!g) return;
-  const msg = (cls, html) => '<div class="pmsg ' + cls + '">' + html + '</div>', kopf = r => '<div class="sph"><h3>Mitteilungen für dieses Spiel</h3>' + r + '</div>';
-  if (!PUSH_OK) { box.innerHTML = kopf('') + msg('warn', 'Auf dem iPhone und iPad geht das nur, wenn ESV Handball als App auf dem Home-Bildschirm liegt.<br><button class="btn" type="button" data-guide>So geht das</button>'); return; }
-  if (perm() === 'denied') { box.innerHTML = kopf('') + msg('warn', blockiert()); return; }
+  const msg = (cls, html) => '<div class="pmsg ' + cls + '">' + html + '</div>', zeig = (info, innen) => { box.innerHTML = '<button type="button" class="mz" data-spklapp aria-expanded="' + spOffen + '">' + icon('bell') + '<span class="pl"><b>Mitteilungen für dieses Spiel</b><small>' + info + '</small></span><span class="cv" aria-hidden="true">›</span></button>' + (spOffen ? '<div class="spb">' + innen + '</div>' : ''); };
+  if (!PUSH_OK) { zeig('Nur als App auf dem Home-Bildschirm', msg('warn', 'Auf dem iPhone und iPad geht das nur, wenn ESV Handball als App auf dem Home-Bildschirm liegt.<br><button class="btn" type="button" data-guide>So geht das</button>')); return; }
+  if (perm() === 'denied') { zeig('Blockiert', msg('warn', blockiert())); return; }
   const s = spStand(DLG.team, DLG.nr), punkte = nurPunkte(DLG.team), gestartet = g.datum && g.zeit && +when(g) < Date.now();
-  let html = kopf(spNote && !spNote.err && !spNote.bleibt ? '<small role="status">' + spNote.html + '</small>' : s.eigen ? '<button type="button" data-sp="std">Zurücksetzen</button>' : !s.n.length && !s.ab ? '<button type="button" data-sp="alle">Alle an</button>' : '<small>wie unter „Mehr“</small>') +
-    '<div class="spc">' + SP_NAMEN.filter(([a]) => !(a === 'hz' && punkte) && !(a === 'ab' && gestartet)).map(([a, name]) => '<button type="button" data-sp="' + a + '" aria-pressed="' + (a === 'ab' ? s.ab : s.n.includes(a)) + '">' + spName(a, name, DLG.team) + '</button>').join('') + '</div>';
+  const wahl = SP_NAMEN.filter(([a]) => !(a === 'hz' && punkte) && !(a === 'ab' && gestartet)), an = wahl.filter(([a]) => a === 'ab' ? s.ab : s.n.includes(a)).length;
+  const z = s.ab && !gestartet && spFahrt != null && g.datum && g.zeit ? spZeiten(g, s.tr, spFahrt) : null;
+  let html = '<div class="spc">' + wahl.map(([a, name]) => '<button type="button" data-sp="' + a + '" aria-pressed="' + (a === 'ab' ? s.ab : s.n.includes(a)) + '">' + spName(a, name, DLG.team) + '</button>').join('') + '</div>';
   if (s.ab && !gestartet) {
     html += '<div class="spt"><span>Treffen an der Halle<br><small>vor dem Anpfiff</small></span>' + stepper(s.tr, '') + '</div>';
-    const z = spFahrt != null && g.datum && g.zeit ? spZeiten(g, s.tr, spFahrt) : null;
     html += '<p class="spl">' + (z ? (z.vorbei ? 'Die Zeit zum Losfahren (' + z.los + ') ist schon vorbei.' : '<span><b>Losfahren ' + z.los + '</b></span> · <span>Meldung ' + z.meld + '</span> · <span>Fahrt ' + spFahrt + ' Min.</span>') :
       !g.datum || !g.zeit ? 'Die Meldung kommt, sobald die Uhrzeit feststeht.' : spFahrt === undefined ? 'Fahrzeit wird berechnet …' : 'Die Fahrzeit ist gerade nicht abrufbar.') + '</p>';
   }
   if (spNote && (spNote.err || spNote.bleibt)) html += '<p class="note"' + (spNote.err ? ' style="color:#7a1d21"' : '') + ' role="status">' + spNote.html + '</p>';
-  box.innerHTML = html;
+  html += '<div class="sph"><small role="status">' + (spNote && !spNote.err && !spNote.bleibt ? spNote.html : s.eigen ? 'Nur für dieses Spiel geändert' : 'Eingestellt wie unter „Mehr“') + '</small>' + (s.eigen ? '<button type="button" data-sp="std">Zurücksetzen</button>' : !an ? '<button type="button" data-sp="alle">Alle an</button>' : '') + '</div>';
+  zeig((!an ? 'Aus' : an === wahl.length ? 'Alle an' : an + ' von ' + wahl.length + ' an') + (z && !z.vorbei ? ' · Losfahren ' + z.los : ''), html);
 }
-async function spStart(g) {
+async function spStart(g, offen) {
   const box = $('sp-box'); if (!box) return;
-  spFahrt = undefined; spNote = null; renderSpiel();
+  spFahrt = undefined; spNote = null; spOffen = !!offen; renderSpiel();
   let f = null; try { f = await fahrtMin(g.halle); } catch (e) {}
   if ($('sp-box') !== box) return;
   spFahrt = f; renderSpiel();
@@ -2107,12 +2110,13 @@ document.addEventListener('click', e => {
   const ar = e.target.closest('[data-art]');
   if (ar) { if (ar.getAttribute('aria-disabled') !== 'true') setArt(ar.dataset.art, ar.getAttribute('aria-checked') !== 'true'); return; }
   if (e.target.closest('[data-pushtest]')) { testPush(); return; }
+  if (e.target.closest('[data-spklapp]')) { spOffen = !spOffen; renderSpiel(); return; }
   const sz = e.target.closest('[data-sp]');
   if (sz) { if (sz.getAttribute('aria-disabled') !== 'true') setSpiel(sz.dataset.sp); return; }
   const sm = e.target.closest('[data-spm]');
   if (sm) { if (sm.dataset.spmt) setTreffTeam(sm.dataset.spmt, +sm.dataset.spm); else setTreffen(+sm.dataset.spm); return; }
   const sa = e.target.closest('[data-spauf]');
-  if (sa) { const [t, n] = sa.dataset.spauf.split(':'); ensure(t); Promise.resolve(PENDING[t]).then(() => { if (TD[t]) openGame(t, n); }); return; }
+  if (sa) { const [t, n] = sa.dataset.spauf.split(':'); ensure(t); Promise.resolve(PENDING[t]).then(() => { if (TD[t]) openGame(t, n, {meld: true}); }); return; }
   const tk = e.target.closest('#ticker-open');
   if (tk) { loadTicker(tk.dataset.url, 'knopf'); return; }
   const ts = e.target.closest('[data-tickauto]');
