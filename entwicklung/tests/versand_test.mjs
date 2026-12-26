@@ -22,7 +22,7 @@ ok('nachts bis 8 Uhr warten', tagsueber(zeitpunkt('2027-01-09', '04:23')) === ze
 
 // ---------- Geräte: entschlüsseln wie ein Browser
 const u64 = b => Buffer.from(b).toString('base64url');
-const geraete = {}, post = [];
+const geraete = {}, post = [], neue = [], NEUE = new Set(['einz', 'fahr', 'beid', 'umgest', 'aus', 'spaet']);   // neue: Geräte mit einzelnen Spielen
 function geraet(name) {
   const ecdh = crypto.createECDH('prime256v1'); ecdh.generateKeys();
   const auth = crypto.randomBytes(16), endpoint = 'https://web.push.apple.com/' + name;
@@ -57,7 +57,7 @@ const live = {};       // meetingId → {h, a, hh, hg}
 let apiAus = false, apiLeer = false, abfragen = 0, anmeldungen = 0;
 globalThis.fetch = async (u, o = {}) => {
   u = String(u);
-  if (geraete[u]) { const g = geraete[u]; post.push({t: now, an: g.name, ttl: +o.headers.TTL, eilig: o.headers.Urgency, ...lesen(Buffer.from(o.body), g)}); return new Response('', {status: g.status}); }
+  if (geraete[u]) { const g = geraete[u]; (NEUE.has(g.name) ? neue : post).push({t: now, an: g.name, ttl: +o.headers.TTL, eilig: o.headers.Urgency, ...lesen(Buffer.from(o.body), g)}); return new Response('', {status: g.status}); }
   if (u.includes('/data/teams.json')) return Response.json(T);
   if (u.includes('/data/fenster.json')) return Response.json({fenster: []});
   const m = /\/data\/(\w+)\.json/.exec(u); if (m) return Response.json(D[m[1]]);
@@ -116,6 +116,16 @@ await anmelden(papa, ['herren3'], ['vor', 'neu']);
 await anmelden(weg, ['mB'], ['vor']); weg.status = 410;
 for (let i = 0; i < 25; i++) await anmelden(geraet('v' + i), ['mB'], ['hz']);
 
+// Einzelne Spiele: [Mannschaft, Spiel, alle Meldungen, Treffen, Fahrt]
+const einz = geraet('einz'), fahr = geraet('fahr'), beid = geraet('beid'), umgest = geraet('umgest'), aus = geraet('aus'), spaet = geraet('spaet');
+const spiel = async (g, teams, arten, spiele) => (await app('/push/subscribe', {sub: {endpoint: g.endpoint, keys: g.keys}, teams, arten, spiele})).json();
+const titel = n => neue.filter(x => x.an === n).map(x => uhr(x.t).slice(-8, -3) + ' ' + x.title);
+await spiel(einz, [], ['erg'], [['mB', 39, 1, null, null], ['mB', '45', 1, null, null]]);
+await spiel(fahr, [], ['erg'], [['mB', '39', 0, 60, 36]]);
+await spiel(beid, ['mF'], ['vor'], [['herren3', '60', 1, 45, 25], ['mB', '45', 0, 60, 30]]);
+const murks = await spiel(aus, [], ['erg'], [['mB', '1', 0, null, 5], ['<x>', '1', 1], 'x', ['mB', '2', 0, 999, 5], [['a'], '3', 1]]);
+ok('unsinnige Spiele werden verworfen, leeres Abo nicht gespeichert', !murks.teams.length && !murks.spiele && ![...kvm.values()].some(x => x.v.includes('/aus"')), murks);
+
 // ---------- Freitag: Plan wird gemerkt, noch nichts gemeldet
 await bis(Z('08', '18:30'));
 ok('erster Blick auf den Spielplan: keine Meldung', post.length === 0, post);
@@ -168,6 +178,13 @@ ok('keine Namen gespeichert', !stellen.some(s => [...s.m.values()].join().includ
 ok('nur eine Anmeldung je Verein, höchstens 3 Abfragen pro Minute', anmeldungen === 2 && abfragen < 3 * 310, [anmeldungen, abfragen]);
 const vorher = abfragen; await bis(Z('10', '21:00')); ok('nach den Spielen keine Abfragen mehr', abfragen - vorher < 5, abfragen - vorher);
 
+// ---------- Einzelne Spiele und Abfahrt
+neue.forEach(x => console.log('         ' + uhr(x.t) + '  ' + x.an.padEnd(6) + x.title + ' | ' + x.body.replace(/\n/g, ' / ')));
+ok('nur dieses Spiel: verlegt, Erinnerung, Anpfiff, Halbzeit, Endstand', titel('einz').join('|').replace(/ (So\. )?24\.01\., 14:00/, '') === '08:00 📅 Verlegt:|18:00 🤾 Morgen 15:30 Heimspiel|15:30 🔴 Jetzt live|' + titel('einz').slice(3).join('|') && titel('einz').length === 5 && /Halbzeit 10:8/.test(titel('einz')[3]) && /Sieg 26:21/.test(titel('einz')[4]), titel('einz'));
+const f1 = neue.filter(x => x.an === 'fahr');
+ok('Abfahrt: genau einmal, 10 Minuten vorher, mit Treffen und Anpfiff', f1.length === 1 && titel('fahr')[0] === '13:44 Männl. B · Abfahrt 13:54' && f1[0].body === 'gegen TuS Haren II\nTreffen 14:30, Anpfiff 15:30' && f1[0].art === 'ab' && f1[0].eilig === 'high' && /t=mB&g=39$/.test(f1[0].url), f1);
+ok('Spiel und Abfahrt zusammen, dazu die Mannschaft mF nur mit Erinnerung', titel('beid')[0] === '18:00 🤾 Morgen 2 Spiele' && titel('beid')[1] === '11:40 3. Herren · Abfahrt 11:50' && titel('beid').length === 5, titel('beid'));
+
 // ---------- Später kommt das amtliche Ergebnis über die GitHub-Automatik
 post.length = 0;
 const notify = async e => (await dienst.fetch(new Request('https://d/notify', {method: 'POST', headers: {Authorization: 'Bearer K'}, body: JSON.stringify({events: e})}), env)).json();
@@ -188,6 +205,25 @@ await anmelden(umzug, ['mB'], []); ok('alle Arten aus: Abo gelöscht', ![...kvm.
 const s = await (await dienst.fetch(new Request('https://d/versand', {headers: {Authorization: 'Bearer K'}}), env)).json();
 ok('Prüfung zeigt nur Zahlen', s.plan.mannschaften === 3 && s.letzte.length > 5 && !JSON.stringify(s).includes('push.apple'), s);
 ok('Prüfung nur mit Zugang', (await dienst.fetch(new Request('https://d/versand'), env)).status === 401);
+
+// ---------- 24. Januar: verlegtes Spiel, Einstellungen kurz vor der Meldung geändert
+neue.length = 0; now = Z('24', '08:00'); naechsterCron = now;
+await spiel(umgest, [], ['erg'], [['mB', '45', 0, 90, 20]]);            // Abfahrt 12:10, Meldung 12:00
+await spiel(aus, [], ['erg'], [['mB', '45', 0, 60, 50]]);               // ebenso
+await bis(Z('24', '11:57'));
+ok('vorher nichts', neue.length === 0, neue);
+await spiel(umgest, [], ['erg'], [['mB', '45', 0, 60, 20]]);            // jetzt Abfahrt 12:40
+await spiel(aus, [], ['erg'], []);
+await spiel(spaet, [], ['erg'], [['mB', '45', 0, 90, 25]]);             // Abfahrt 12:05: Meldung wäre 11:55 gewesen
+await bis(Z('24', '13:55'));
+ok('neue Uhrzeit nach der Verlegung gilt', titel('beid').join() === '12:20 Männl. B · Abfahrt 12:30', titel('beid'));
+ok('Treffen kurz vorher geändert: nur die neue Zeit', titel('umgest').join() === '12:30 Männl. B · Abfahrt 12:40', titel('umgest'));
+ok('kurz vorher ausgeschaltet: keine Meldung, Abo gelöscht', !titel('aus').length && ![...kvm.values()].some(x => x.v.includes('/aus"')), titel('aus'));
+ok('spät eingeschaltet: Meldung kommt noch vor der Abfahrt', titel('spaet').join() === '12:00 Männl. B · Abfahrt 12:05', titel('spaet'));
+const um2 = geraet('beid2'); NEUE.add('beid2'); await app('/push/subscribe', {sub: {endpoint: um2.endpoint, keys: um2.keys}, old: beid.endpoint});
+const r2 = JSON.parse([...kvm.values()].map(x => x.v).find(x => x.includes('/beid2"')) || '{}');
+ok('Umzug behält einzelne Spiele, ältere App ebenso', (r2.g || []).length === 2 && r2.t.join() === 'mF', r2);
+await anmelden(um2, ['mF', 'mB'], ['vor']); ok('ältere App ohne Spiele löscht sie nicht', JSON.parse([...kvm.values()].map(x => x.v).find(x => x.includes('/beid2"'))).g.length === 2);
 
 // ---------- Einzelfälle der Überwachung
 const lauf = (g, l) => l.flatMap(([m, s]) => neuigkeiten(g, s, g.an + m * 60000).map(x => x + '@' + m));

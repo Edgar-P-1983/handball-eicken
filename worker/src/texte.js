@@ -17,6 +17,9 @@ export function kurzname(t) {
   return t.label || t.id || '';
 }
 
+// „Männl. E“, „Weibl. C“, „1. Herren“ – wie in der Leiste der App
+export const titelname = t => ({männlich: 'Männl. ', weiblich: 'Weibl. '}[t.barSub] && t.bar ? {männlich: 'Männl. ', weiblich: 'Weibl. '}[t.barSub] + t.bar[0] : t.label || t.id || '');
+
 // Eine Zeile, wenn sie sicher passt, sonst Umbruch nach „vs“ (nie mitten im Namen)
 export function paarung(kurz, gegner) {
   const g = String(gegner || '').replace(/\s+e\.\s?V\./g, '').trim();

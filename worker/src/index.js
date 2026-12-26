@@ -4,8 +4,9 @@
 //   GET /route?from=lat,lon&to=lat,lon   → {km, min}        Fahrstrecke und Fahrzeit mit dem Auto
 //   GET /geocode?q=Text                  → {results:[{label, lat, lon}]}
 //   GET  /push/key                       → {key}            öffentlicher Schlüssel für Mitteilungen
-//   POST /push/subscribe {sub, teams, arten} → Mitteilungen für diese Mannschaften (leere Liste = abmelden),
-//                                          arten: erg, hz, an, vor, neu (siehe versand.js)
+//   POST /push/subscribe {sub, teams, arten, spiele} → Mitteilungen für diese Mannschaften und einzelne Spiele
+//                                          (alles leer = abmelden), arten: erg, hz, an, vor, neu (siehe versand.js),
+//                                          spiele: [[Mannschaft, Spielnummer, 1/0, Treffen, Fahrt], …] in Minuten
 //   POST /push/unsubscribe {endpoint}    → abmelden
 //   POST /push/test {endpoint, liste?}   → Test-Mitteilungen an genau dieses Gerät
 //                                          (die App schickt je eingeschalteter Art ein Beispiel mit)
@@ -22,12 +23,13 @@
 // als Secret und ist in der App nicht sichtbar. Antworten gibt es nur für die App selbst (Origin).
 // Für die Fahrzeit wird nichts gespeichert und nichts protokolliert. Für Mitteilungen speichert der
 // Dienst je Gerät nur die anonyme Empfangsadresse des Push-Dienstes (Apple, Google, Mozilla …),
-// deren Schlüssel, die gewählten Mannschaften und Arten – beim Abschalten wird alles gelöscht.
+// deren Schlüssel, die gewählten Mannschaften, Arten und einzelnen Spiele, für die Abfahrt dazu die Minuten
+// für Treffen und Fahrt (nie den Wohnort) – beim Abschalten wird alles gelöscht.
 
 import {vapid, sendPush} from './push.js';
 import {parseLive, seitenZeit} from './live.js';
 import {NuligaStand, vereinsStand, laufende, eintraege, TAKT} from './nuliga.js';
-import {Versand, versand, listSubs, will, ARTEN, SUBJECT} from './versand.js';
+import {Versand, versand, listSubs, passt, ARTEN, SUBJECT} from './versand.js';
 import {APP} from './texte.js';
 export {NuligaStand, Versand};
 
@@ -168,6 +170,18 @@ function cleanTeams(t) {
   return [...new Set(t.filter(x => typeof x === 'string' && /^[A-Za-z0-9]{1,16}$/.test(x)))].slice(0, 30);
 }
 
+// Einzelne Spiele: [Mannschaft, Spielnummer, alle Meldungen 1/0, Treffen vor dem Anpfiff, Fahrt] – Minuten oder null
+function cleanSpiele(l) {
+  const min = x => Number.isInteger(x) && x >= 0 && x <= 240 ? x : null, da = new Set(), out = [];
+  for (const x of Array.isArray(l) ? l.slice(0, 40) : []) {
+    if (!Array.isArray(x) || typeof x[0] !== 'string' || !/^[A-Za-z0-9]{1,16}$/.test(x[0]) || !/^[A-Za-z0-9-]{1,24}$/.test(String(x[1])) || da.has(x[0] + ':' + x[1])) continue;
+    const treff = min(x[3]), fahrt = treff == null ? null : min(x[4]);
+    if (!x[2] && treff == null) continue;
+    da.add(x[0] + ':' + x[1]); out.push([x[0], String(x[1]), x[2] ? 1 : 0, treff, fahrt]);
+  }
+  return out.slice(0, 20);
+}
+
 async function subKey(endpoint) {
   const h = new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(endpoint)));
   return 's:' + [...h.slice(0, 16)].map(b => b.toString(16).padStart(2, '0')).join('');
@@ -187,19 +201,21 @@ async function subscribe(req, env) {
   const s = cleanSub(b.sub);
   if (!s) throw new Fehler(400, 'abo');
   const k = await subKey(s.e);
+  let spiele = Array.isArray(b.spiele) ? cleanSpiele(b.spiele) : null;
   let teams = cleanTeams(b.teams), arten = Array.isArray(b.arten) ? ARTEN.filter(x => b.arten.includes(x)) : null;
   if (typeof b.old === 'string' && b.old && b.old !== s.e) {
     const ok = await subKey(b.old);
-    if (!Array.isArray(b.teams)) { const o = await env.PUSH.get(ok, 'json'); teams = cleanTeams(o && o.t); if (!arten && o) arten = o.n; }
+    if (!Array.isArray(b.teams)) { const o = await env.PUSH.get(ok, 'json'); teams = cleanTeams(o && o.t); if (!arten && o) arten = o.n; if (!spiele && o) spiele = o.g; }
     await env.PUSH.delete(ok);
   }
-  if (!teams.length || (arten && !arten.length)) { await env.PUSH.delete(k); return {ok: true, teams: []}; }
-  // Ältere Fassung der App ohne Auswahl: bisherige Arten behalten
-  if (!arten) { const o = await env.PUSH.get(k, 'json'); arten = o && o.n; }
-  const rec = {e: s.e, p: s.p, a: s.a, t: teams, ...(arten ? {n: arten} : {}), d: new Date().toISOString().slice(0, 10)};
+  // Ältere Fassung der App ohne Auswahl: bisherige Arten und Spiele behalten
+  if (!arten || !spiele) { const o = await env.PUSH.get(k, 'json'); arten = arten || (o && o.n); spiele = spiele || (o && o.g) || []; }
+  if (arten && !arten.length) teams = [];
+  if (!teams.length && !spiele.length) { await env.PUSH.delete(k); return {ok: true, teams: []}; }
+  const rec = {e: s.e, p: s.p, a: s.a, t: teams, ...(arten ? {n: arten} : {}), ...(spiele.length ? {g: spiele} : {}), d: new Date().toISOString().slice(0, 10)};
   const js = JSON.stringify(rec);
   await env.PUSH.put(k, js, {metadata: js.length <= 1000 ? rec : {gross: 1}});
-  return {ok: true, teams};
+  return {ok: true, teams, spiele: spiele.length};
 }
 
 async function unsubscribe(req, env) {
@@ -222,7 +238,7 @@ async function testPush(req, env) {
   const rec = await env.PUSH.get(k, 'json');
   if (!rec) throw new Fehler(404, 'nicht-angemeldet');
   const sauber = x => x && typeof x.title === 'string' && x.title.trim() && typeof x.body === 'string';
-  const liste = (Array.isArray(b.liste) ? b.liste : [b]).filter(sauber).slice(0, ARTEN.length).map((x, i) => ({
+  const liste = (Array.isArray(b.liste) ? b.liste : [b]).filter(sauber).slice(0, ARTEN.length + 1).map((x, i) => ({
     title: x.title.slice(0, 90), body: x.body.slice(0, 240), tag: i ? 'test-' + i : 'test',
     url: typeof x.url === 'string' && x.url.startsWith(APP) ? x.url.slice(0, 300) : APP,
   }));
@@ -275,13 +291,12 @@ async function notify(req, env) {
     events = events.filter(e => !live[e.id] || live[e.id].title !== e.title).map(e => live[e.id] ? {...e, title: e.title + ' (korrigiert)', kurz: e.kurz + ' (korrigiert)'} : e);
   }
   if (!events.length) return {events: [], total: 0, sent: 0, failed: 0, removed: 0, next: null};
-  const teams = new Set(events.map(e => e.team));
-  const subs = (await listSubs(env)).filter(s => will(s, 'erg') && s.t.some(t => teams.has(t)) && s.k > after);
+  const subs = (await listSubs(env)).filter(s => s.k > after && events.some(e => passt(s, 'erg', e)));
   const page = subs.slice(0, BATCH);
   const res = {sent: 0, failed: 0, removed: 0, codes: {}};
   for (let i = 0; i < page.length; i += 6) {
     await Promise.all(page.slice(i, i + 6).map(async s => {
-      const mine = events.filter(e => s.t.includes(e.team));
+      const mine = events.filter(e => passt(s, 'erg', e));
       const payload = mine.length === 1
         ? {title: mine[0].title, body: mine[0].body, tag: mine[0].tag, url: mine[0].url}
         : {title: '🤾 ' + mine.length + ' neue Ergebnisse', body: mine.map(e => e.kurz).join('\n'), tag: 'erg-mehrere', url: APP};

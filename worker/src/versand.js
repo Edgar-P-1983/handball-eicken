@@ -4,23 +4,33 @@
 // Warteschlange. Der Zeitplan ruft sie alle 5 Minuten auf. Sie
 //   - vergleicht den Spielplan mit dem vorherigen und meldet verlegte Spiele (nie nachts),
 //   - erinnert ab 18 Uhr an die Spiele von morgen,
+//   - meldet einzelnen Geräten die Abfahrt zu einem Spiel (Zeit aus Treffen und Fahrt, von der App geschickt),
 //   - lässt laufende Spiele überwachen (nuliga.js meldet Anpfiff, Halbzeit und Endstand hierher).
 // Verschickt wird in kleinen Gruppen, damit die Grenzen von Cloudflare (50 Abrufe je Aufruf) halten.
 
 import {sendPush} from './push.js';
 import {uhrDE} from './nuliga.js';
-import {APP, ZEILE_MAX, textbreite, kurzname, paarung} from './texte.js';
+import {APP, ZEILE_MAX, textbreite, kurzname, titelname, paarung} from './texte.js';
 
 export const SUBJECT = APP;  // Kontakt-Angabe für die Push-Dienste (VAPID „sub“)
 // Endstand, Halbzeit, Anpfiff, Erinnerung, Spiel verlegt
 export const ARTEN = ['erg', 'hz', 'an', 'vor', 'neu'];
-const TTL = {erg: 6 * 3600, hz: 1200, an: 900, vor: 4 * 3600, neu: 86400};   // so lange darf der Push-Dienst es versuchen
+const TTL = {erg: 6 * 3600, hz: 1200, an: 900, vor: 4 * 3600, neu: 86400, ab: 1200};   // so lange darf der Push-Dienst es versuchen
 const GRUPPE = 10;           // Geräte je Durchgang
 const PLAN_NEU = 3 * 3600000;
 const TAG = 86400000;
+export const VOR_ABFAHRT = 10;   // Minuten, die die Meldung vor der Abfahrt kommt
 
 // Wer noch nichts ausgewählt hat (Anmeldung vor den neuen Arten), bekommt nur Ergebnisse
 export const will = (s, art) => Array.isArray(s.n) ? s.n.includes(art) : art === 'erg';
+
+// Einzelne Spiele eines Geräts: g = [[Mannschaft, Spielnummer, alle Meldungen 1/0, Treffen, Fahrt], …] (Minuten oder null)
+const einzeln = (s, team, nr) => (s.g || []).find(x => x[0] === team && x[1] === String(nr));
+// Will dieses Gerät diese Meldung – über die Mannschaft oder nur für dieses Spiel?
+export function passt(s, art, e) {
+  if (s.t.includes(e.team) && will(s, art)) return true;
+  return [e.nr, ...(e.nrs || [])].some(nr => (einzeln(s, e.team, nr) || [])[2]);
+}
 
 export async function listSubs(env) {
   const out = [];
@@ -30,7 +40,7 @@ export async function listSubs(env) {
     for (const k of r.keys) {
       let m = k.metadata;
       if (!m || !m.e) m = await env.PUSH.get(k.name, 'json');
-      if (m && m.e && Array.isArray(m.t)) out.push({k: k.name, e: m.e, p: m.p, a: m.a, t: m.t, n: m.n});
+      if (m && m.e && Array.isArray(m.t)) out.push({k: k.name, e: m.e, p: m.p, a: m.a, t: m.t, n: m.n, g: m.g});
     }
     if (r.list_complete) break;
     cursor = r.cursor;
@@ -63,7 +73,7 @@ export function kuerze(c, d) {
     const h = (d.hallen || {})[g.halle];
     spiele[g.nr] = {d: g.datum || '', z: g.zeit || '', h: g.halle || '', hn: h && h.name || '', heim, gg: heim ? g.gast : g.heim, m: +g.meeting || 0, aus: !!g.ergebnis};
   }
-  return {club: String(c.club || ''), group: String(c.group || ''), kurz: kurzname(c), hz: d.halbzeitMin || 30,
+  return {club: String(c.club || ''), group: String(c.group || ''), kurz: kurzname(c), titel: titelname(c), hz: d.halbzeitMin || 30,
     punkte: !(d.tabelle || []).some(r => 'tore' in r), spiele};
 }
 
@@ -93,7 +103,7 @@ export function aenderungen(alt, neu, heute) {
       const dazu = !g.d ? '\nNeuer Termin offen' : halle && g.hn ? '\n' + g.hn : '';
       mein.push({team, nr, title, body: (dazu ? p.eine : p.body) + dazu, kurz: title + ' · ' + p.eine, tag: 'neu-' + team + '-' + nr, url: link(team, nr)});
     }
-    if (mein.length > 5) out.push({team, nr: '0', title: '📅 Neuer Spielplan', body: 'ESV ' + n.kurz + ': ' + mein.length + ' Spiele geändert', kurz: '📅 ESV ' + n.kurz + ': ' + mein.length + ' Spiele', tag: 'neu-' + team, url: link(team)});
+    if (mein.length > 5) out.push({team, nr: '0', nrs: mein.map(e => e.nr), title: '📅 Neuer Spielplan', body: 'ESV ' + n.kurz + ': ' + mein.length + ' Spiele geändert', kurz: '📅 ESV ' + n.kurz + ': ' + mein.length + ' Spiele', tag: 'neu-' + team, url: link(team)});
     else out.push(...mein);
   }
   return out;
@@ -109,6 +119,21 @@ export function erinnerungen(teams, tag) {
       kurz: (g.z ? g.z + ' ' : '') + p.eine, tag: 'vor-' + tag, url: link(team, nr)}});
   }
   return out.sort((a, b) => (a.z || '99').localeCompare(b.z || '99')).map(x => x.e);
+}
+
+// ---------- Abfahrt: je Gerät und Spiel, kurz bevor man losfahren muss
+export const abfahrtBald = (teams, t) => Object.values(teams).some(n => Object.values(n.spiele).some(g => { const a = g.d && g.z && !g.aus ? zeitpunkt(g.d, g.z) : 0; return a > t && a < t + 9 * 3600000; }));
+export function abfahrten(teams, subs, t) {
+  const out = [], uhr = x => new Date(uhrDE(x)).toISOString().slice(11, 16);
+  for (const s of subs) for (const [team, nr, , treff, fahrt] of s.g || []) {
+    const n = teams[team], g = n && n.spiele[nr];
+    if (!g || treff == null || !g.d || !g.z || g.aus) continue;
+    const an = zeitpunkt(g.d, g.z), da = an - treff * 60000, los = da - (fahrt || 0) * 60000, meld = los - VOR_ABFAHRT * 60000;
+    if (t > los || meld > t + 6 * 60000) continue;      // schon vorbei oder erst bei einem späteren Aufruf
+    out.push({art: 'ab', id: 'ab:' + [s.k, team, nr, g.d, g.z, treff, fahrt].join(':'), nur: s.k, ab: Math.max(t, meld), v: treff + '+' + fahrt, events: [{team, nr,
+      title: (n.titel || n.kurz) + ' · Abfahrt ' + uhr(los), body: 'gegen ' + g.gg.replace(/\s+e\.\s?V\./g, '') + '\nTreffen ' + uhr(da) + ', Anpfiff ' + g.z, tag: 'ab-' + team + '-' + nr, url: link(team, nr)}]});
+  }
+  return out;
 }
 
 // ---------- Spiele, die gerade laufen können, je Verein (für die Überwachung in nuliga.js)
@@ -127,7 +152,7 @@ export function zuBewachen(teams, t) {
 
 // Mehrere Meldungen einer Art zu einer Mitteilung zusammenfassen
 export function zusammen(art, ev) {
-  if (ev.length === 1) return {title: ev[0].title, body: ev[0].body, tag: ev[0].tag, url: ev[0].url};
+  if (ev.length === 1) return {title: ev[0].title, body: ev[0].body, tag: ev[0].tag, url: ev[0].url, ...(art === 'ab' ? {art} : {})};
   const mehr = ev.length > 5, zeilen = ev.slice(0, mehr ? 4 : 5).map(e => e.kurz);
   if (mehr) zeilen.push('… und ' + (ev.length - 4) + ' weitere');
   return {title: art === 'vor' ? '🤾 Morgen ' + ev.length + ' Spiele' : '📅 ' + ev.length + ' Spiele geändert', body: zeilen.join('\n'), tag: art === 'vor' ? ev[0].tag : 'neu-mehrere', url: APP};
@@ -153,10 +178,10 @@ export class Versand {
     const q = (await this.st.get('q')) || [], ids = (await this.st.get('ids')) || {}, erg = (await this.st.get('erg')) || {};
     let neu = 0;
     for (const x of items) {
-      if (!ARTEN.includes(x.art) || !x.events || !x.events.length || (x.id && ids[x.id])) continue;
+      if ((!ARTEN.includes(x.art) && x.art !== 'ab') || !x.events || !x.events.length || (x.id && ids[x.id])) continue;
       if (x.id) ids[x.id] = t;
       if (x.art === 'erg') for (const e of x.events) erg[e.team + ':' + e.nr] = {title: e.title, t};
-      q.push({n: t + '-' + q.length + '-' + neu++, art: x.art, events: x.events, ab: x.ab || 0, after: '', ok: 0, fehler: 0});
+      q.push({n: t + '-' + q.length + '-' + neu++, art: x.art, events: x.events, ab: x.ab || 0, after: '', ok: 0, fehler: 0, ...(x.nur ? {nur: x.nur, v: x.v} : {})});
     }
     for (const k of Object.keys(ids)) if (t - ids[k] > 4 * TAG) delete ids[k];
     for (const k of Object.keys(erg)) if (t - erg[k].t > 8 * TAG) delete erg[k];
@@ -172,12 +197,13 @@ export class Versand {
     const x = ((await this.st.get('q')) || []).find(y => y.ab <= t);
     if (x) {
       if (!this.abo || t - this.abo.t > 60000) this.abo = {t, liste: await listSubs(this.env)};
-      const teams = new Set(x.events.map(e => e.team));
-      const offen = this.abo.liste.filter(s => s.k > x.after && will(s, x.art) && s.t.some(y => teams.has(y)));
+      // Abfahrt: nur an das eine Gerät, und nur wenn Treffen und Fahrt noch so eingestellt sind
+      const mag = (s, e) => { if (!x.nur) return passt(s, x.art, e); const y = einzeln(s, e.team, e.nr); return !!y && y[3] + '+' + y[4] === x.v; };
+      const offen = this.abo.liste.filter(s => s.k > x.after && (!x.nur || s.k === x.nur) && x.events.some(e => mag(s, e)));
       await Promise.all(offen.slice(0, GRUPPE).map(async s => {
-        const eilig = x.art === 'an' || x.art === 'hz' || x.art === 'erg';
+        const eilig = x.art === 'an' || x.art === 'hz' || x.art === 'erg' || x.art === 'ab';
         let st = 0;
-        try { st = await sendPush(this.env, s, zusammen(x.art, x.events.filter(e => s.t.includes(e.team))), SUBJECT, {ttl: TTL[x.art], urgency: eilig ? 'high' : 'normal'}); } catch (e) {}
+        try { st = await sendPush(this.env, s, zusammen(x.art, x.events.filter(e => mag(s, e))), SUBJECT, {ttl: TTL[x.art], urgency: eilig ? 'high' : 'normal'}); } catch (e) {}
         if (st >= 200 && st < 300) { x.ok++; return; }
         x.fehler++;
         if (st === 404 || st === 410) { try { await this.env.PUSH.delete(s.k); } catch (e) {} }
@@ -215,6 +241,9 @@ export class Versand {
     if (b.h >= 18 && b.h < 21) {
       const morgen = plusTag(b.tag), ev = erinnerungen(plan.teams, morgen);
       if (ev.length) await this.auf([{art: 'vor', id: 'vor:' + morgen, events: ev}], t);
+    }
+    if (abfahrtBald(plan.teams, t)) {
+      try { const ab = abfahrten(plan.teams, await listSubs(this.env), t); if (ab.length) { this.abo = null; await this.auf(ab, t); } } catch (e) {}
     }
     const w = zuBewachen(plan.teams, t), ns = this.env.NULIGA_STAND;
     if (ns) for (const [club, spiele] of Object.entries(w)) {

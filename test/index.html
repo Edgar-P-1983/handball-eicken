@@ -465,6 +465,20 @@ body.has-a2hs .toast{bottom:calc(var(--floor) + 76px)}
 .pmsg.err{background:#fdecec;box-shadow:inset 0 0 0 1px #f1b7b9;color:#7a1d21}
 .pmsg .btn{margin-top:10px}
 .ptest{margin-top:12px}
+.spt{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px}
+.spt>span{font-size:15px;font-weight:700;line-height:1.25}
+.spt>span small{display:block;font-size:12.5px;font-weight:500;color:var(--muted)}
+.stp{display:flex;align-items:center;flex:none;border-radius:14px;background:var(--soft);box-shadow:inset 0 0 0 1px var(--line)}
+.stp button{all:unset;box-sizing:border-box;cursor:pointer;width:48px;height:48px;text-align:center;font-size:24px;font-weight:600;line-height:46px;border-radius:14px;-webkit-user-select:none;user-select:none;touch-action:manipulation}
+.stp button:disabled{opacity:.3;cursor:default}
+.stp button:focus-visible{outline:3px solid var(--acc);outline-offset:-2px}
+.stp b{min-width:62px;text-align:center;font-size:16px;font-variant-numeric:tabular-nums}
+.spz{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:14px 0 0;padding:12px 4px;border-radius:12px;background:var(--soft);text-align:center;list-style:none}
+.spz b{display:block;font-size:16px;font-variant-numeric:tabular-nums}
+.spz small{display:block;font-size:12px;color:var(--muted);line-height:1.3}
+.spz .los{border-radius:10px;box-shadow:0 0 0 2px var(--acc)}
+#sp-box .note{margin:10px 0 0}
+@media (max-width:345px){.spz{gap:3px;padding:12px 2px}.spz small{font-size:10.5px}}
 .tbtn:focus-visible,.hres .opt:focus-visible,.prow:focus-visible,.hcur button:focus-visible,.trip button:focus-visible,.rbtn:focus-visible,.btn:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 </style>
 </head>
@@ -569,7 +583,7 @@ body.has-a2hs .toast{bottom:calc(var(--floor) + 76px)}
    <p class="note" style="margin:0 0 6px">Deine Favoriten und Einstellungen bleiben nur auf deinem Gerät gespeichert.</p>
    <p class="note" style="margin:0">Fahrzeit zur Halle: Hast du unter Mehr einen Wohnort hinterlegt, schickt die App nur dessen auf etwa 100 m gerundete Koordinaten zusammen mit der Halle an einen kleinen Dienst der App bei Cloudflare. Der lässt die Strecke von openrouteservice (HeiGIT, Heidelberg) berechnen. Bei der Adresssuche geht der eingegebene Text an diesen Dienst und an OpenStreetMap. Gespeichert oder protokolliert wird dabei nichts.</p>
    <p class="note" style="margin:6px 0 0">Live: Läuft gerade ein Spiel, fragt die App über denselben Dienst den Stand bei nuLiga ab – ohne Angaben über dich. Den offiziellen Live-Ticker lädt die App nur auf deinen Tipp – auch auf eine Mitteilung zu Anpfiff oder Halbzeit – oder, wenn du es unter Mehr eingeschaltet hast, automatisch bei laufenden Spielen. Dann kommt er direkt von nuLiga (als Ausschnitt), samt der dort angezeigten Spielernamen, und es gelten deren Datenschutzhinweise. Deine Wahl bleibt nur auf deinem Gerät gespeichert.</p>
-   <p class="note" style="margin:6px 0 0">Mitteilungen: Schaltest du sie ein, speichert derselbe Dienst die anonyme Empfangsadresse, die dein Gerät vom Push-Dienst seines Herstellers (Apple, Google oder Mozilla) bekommt, und welche Mitteilungen du für welche Mannschaften willst – keinen Namen und keinen Wohnort. Schaltest du alle Mitteilungen aus, wird alles gelöscht.</p>
+   <p class="note" style="margin:6px 0 0">Mitteilungen: Schaltest du sie ein, speichert derselbe Dienst die anonyme Empfangsadresse, die dein Gerät vom Push-Dienst seines Herstellers (Apple, Google oder Mozilla) bekommt, und welche Mitteilungen du für welche Mannschaften und Spiele willst. Für die Meldung zur Abfahrt kommen nur die Minuten für Treffen und Fahrt dazu – kein Name und kein Wohnort. Schaltest du alle Mitteilungen aus, wird alles gelöscht.</p>
    <p class="note" style="margin:12px 0 0">Routen lassen sich in Apple Karten oder Google Maps öffnen; die Hallenadressen stammen von nuLiga, kurzfristige Änderungen sind möglich. Die App selbst zeigt und speichert bewusst keine Spielernamen. Der eingeblendete Live-Ticker ist ein Ausschnitt der nuLiga-Seite und kann Namen von Spielerinnen und Spielern enthalten. Verbindlich sind die Angaben auf nuLiga.</p>
    </div></details>
   </div>
@@ -659,7 +673,7 @@ body.has-a2hs .toast{bottom:calc(var(--floor) + 76px)}
 {
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const BUILD = '20261226170910';
+const BUILD = '20261226172902';
 let TEAMS = [], TBY = {}, IDX = null;
 let FAV = [];
 try { FAV = JSON.parse(localStorage.getItem('hbt-fav') || '[]'); if (!Array.isArray(FAV)) FAV = []; } catch (e) { FAV = []; }
@@ -874,7 +888,7 @@ function openGame(teamId, nr, opt) {
       '<a href="' + esc(tu) + '" target="_blank" rel="noopener" id="ticker-ext" aria-label="Live-Ticker bei nuLiga in neuem Fenster öffnen">nuLiga ↗</a></div>' +
       '<div class="tkb" id="ticker-box"><p class="note" id="dlg-next">' + nextTxt(g) + '</p>' + (tickLoad ? '' : '<button class="rbtn dark" type="button" id="ticker-open" data-url="' + esc(tu) + '">' + icon('list') + 'Live-Ticker anzeigen</button>' +
       '<label class="tauto"><input type="checkbox" id="ticker-auto"> Künftig bei laufenden Spielen direkt laden</label>') + '</div></div>' : '';
-    html = '<div class="card full"><div class="dsc">' + side(g.heim) + '<div class="big" id="dlg-live">' + (lv ? liveBig(g) : esc(g.zeit || '–') + '<small>' + (g.datum ? (g.zeit ? 'Anwurf' : 'Uhrzeit offen') : 'Termin offen') + '</small>') + '</div>' + side(g.gast) + '</div>' + where + '<div class="trip" id="trip" aria-live="polite">' + routeBtn(T.id, g.halle) + '</div></div>' + tick +
+    html = '<div class="card full"><div class="dsc">' + side(g.heim) + '<div class="big" id="dlg-live">' + (lv ? liveBig(g) : esc(g.zeit || '–') + '<small>' + (g.datum ? (g.zeit ? 'Anwurf' : 'Uhrzeit offen') : 'Termin offen') + '</small>') + '</div>' + side(g.gast) + '</div>' + where + '<div class="trip" id="trip" aria-live="polite">' + routeBtn(T.id, g.halle) + '</div></div>' + tick + spKarte(g, mine) +
       '<div class="card full"><h3>Formcheck</h3><div class="cmp">' + hd +
       row('Tabellenplatz', pl(g.heim), pl(g.gast)) + row('Punkte', pk(g.heim), pk(g.gast)) + row('Siege–Unent.–Niederl.', sun(g.heim), sun(g.gast)) +
       row('Letzte 3 Spiele', last(L), last(R)) + '</div>' +
@@ -890,7 +904,7 @@ function openGame(teamId, nr, opt) {
   $('dlg-body').innerHTML = html;
   const dl = $('dlg'); try { if (!dl.open) dl.showModal(); } catch (e) { dl.setAttribute('open', ''); }
   dl.scrollTop = 0;
-  if (tripHall) fillTrip(tripHall, teamId);
+  if (tripHall) { fillTrip(tripHall, teamId); spStart(g); }
   if (tickLoad) loadTicker($('tick-card').dataset.url, tickLoad);
   if (A) { const svg = $('chart'), hzm = HZM(), draw = () => drawChart(svg, A, P, short(pn), short(on), hzm); if (chartRO) chartRO.disconnect(); chartRO = new ResizeObserver(draw); chartRO.observe(svg); draw(); }
 }
@@ -1241,6 +1255,7 @@ function setHome(h, art) {
   try { if (HOME) localStorage.setItem('hbt-home', JSON.stringify(HOME)); else localStorage.removeItem('hbt-home'); localStorage.removeItem('hbt-rt'); } catch (e) {}
   HRES = []; $('home-res').innerHTML = ''; $('home-q').value = '';
   renderEinst();
+  if (Object.values(SPIELE).some(x => x.ab)) spPflege().then(neu => neu && spSync());
   if (HOME) { track('Wohnort gespeichert', {art}); loadGeo(); toast('<p style="margin:0">Wohnort gespeichert. Tippe auf ein kommendes Spiel, dann siehst du Entfernung und Fahrzeit.</p>', 5000); }
   else toast('<p style="margin:0">Wohnort entfernt.</p>');
 }
@@ -1446,6 +1461,11 @@ const ARTEN = [['erg', 'Endstand', 'Direkt nach dem Abpfiff'], ['hz', 'Halbzeits
 // Wer schon vorher Mitteilungen hatte, bekommt weiter nur Ergebnisse
 let PUSHA = (() => { let a = null; try { a = JSON.parse(localStorage.getItem('hbt-push-art') || 'null'); } catch (e) {} return Array.isArray(a) ? ARTEN.map(x => x[0]).filter(k => a.includes(k)) : PUSHT.length ? ['erg'] : []; })();
 let pushBusy = false, pushNote = null;
+// Einzelne Spiele: 'Mannschaft:Nummer' → {a: alle Meldungen, ab: Abfahrt, tr: Treffen vor Anpfiff, f: Fahrt (Minuten), d, z, geg}
+const SP_VOR = 10, SP_MAX = 20;          // Minuten vor dem Losfahren (wie VOR_ABFAHRT im Dienst); höchstens so viele Spiele
+let SPIELE = {}, spAlt = '{}', spNoch = false, spNote = null, spFahrt, spUhr = 0;
+try { SPIELE = JSON.parse(localStorage.getItem('hbt-spiele') || '{}') || {}; if (typeof SPIELE !== 'object' || Array.isArray(SPIELE)) SPIELE = {}; spAlt = JSON.stringify(SPIELE); } catch (e) { SPIELE = {}; }
+const spListe = () => perm() === 'granted' ? Object.entries(SPIELE).map(([k, x]) => [...k.split(':'), x.a ? 1 : 0, x.ab ? x.tr : null, x.ab ? x.f : null]) : [];
 const perm = () => (PUSH_OK ? Notification.permission : 'unsupported');
 const pushOn = () => perm() === 'granted' ? FAV.filter(id => PUSHT.includes(id)) : [];
 const artenAn = () => pushOn().length ? (PUSHA.length ? PUSHA : ['erg']) : [];
@@ -1473,7 +1493,8 @@ async function syncPush(teams, force, arten) {
   const reg = await within(navigator.serviceWorker.ready, 15000);
   let sub = await reg.pushManager.getSubscription();
   const prev = getPref('hbt-push-ep') || '';
-  if (!teams.length) {
+  const spiele = spListe();
+  if (!teams.length && !spiele.length) {
     const ep = sub ? sub.endpoint : prev;
     if (ep) await postJ('/push/unsubscribe', {endpoint: ep}).catch(() => {});
     if (sub) await sub.unsubscribe().catch(() => {});
@@ -1484,9 +1505,9 @@ async function syncPush(teams, force, arten) {
   const has = sub && sub.options && sub.options.applicationServerKey;
   if (sub && has && bytesToB64u(sub.options.applicationServerKey) !== key) { await sub.unsubscribe().catch(() => {}); sub = null; }
   if (!sub) sub = await reg.pushManager.subscribe({userVisibleOnly: true, applicationServerKey: b64uToBytes(key)});
-  const sig = sub.endpoint + '|' + teams.slice().sort().join(',') + '|' + arten.join(',') + '|' + new Date().toISOString().slice(0, 7);
+  const sig = sub.endpoint + '|' + teams.slice().sort().join(',') + '|' + arten.join(',') + '|' + JSON.stringify(spiele) + '|' + new Date().toISOString().slice(0, 7);
   if (!force && getPref('hbt-push-sync') === sig) return sub;
-  await postJ('/push/subscribe', {sub: sub.toJSON(), teams, arten, old: prev && prev !== sub.endpoint ? prev : undefined});
+  await postJ('/push/subscribe', {sub: sub.toJSON(), teams, arten, spiele, old: prev && prev !== sub.endpoint ? prev : undefined});
   setPref('hbt-push-sync', sig); setPref('hbt-push-ep', sub.endpoint);
   return sub;
 }
@@ -1517,6 +1538,7 @@ async function pushStand(teams, arten, text) {
     pushNote = {cls: 'err', html: pushErr(e)};
   }
   pushBusy = false; renderPush();
+  if (spNoch) spSync();
 }
 // Mannschaften an oder aus
 function setPush(ids, on) {
@@ -1541,17 +1563,22 @@ function setArt(k, on) {
 async function beispiele() {
   const out = [], an = artenAn(), url = (id, g, l) => SHARE_URL + '?t=' + id + '&g=' + g.nr + (l ? '&l=1' : '');
   const dazu = (k, title, body, url, a) => out.push({k, title, body: 'gegen ' + body.replace(/\s+e\.\s?V\./g, ''), url: url + '&a=' + (a || k)});   // a = Icon, siehe sw.js
-  for (const id of pushOn()) {
+  const einzeln = Object.entries(SPIELE).map(([k, x]) => ({id: k.split(':')[0], nr: k.split(':')[1], x}));
+  for (const id of new Set([...pushOn(), ...einzeln.map(s => s.id)])) {
     if (!TD[id]) { ensure(id); if (PENDING[id]) await within(PENDING[id], 8000).catch(() => {}); }
     const d = TD[id], t = TBY[id]; if (!d || !t) continue;
-    const da = k => an.includes(k) && !out.some(x => x.k === k), lm = d.letzteMeldung;
+    const mein = einzeln.filter(s => s.id === id), alle = mein.find(s => s.x.a), los = mein.find(s => s.x.ab);
+    const da = k => (alle || (pushOn().includes(id) && an.includes(k))) && !out.some(x => x.k === k), lm = d.letzteMeldung;
     const name = {männlich: 'Männl. ' + t.bar[0], weiblich: 'Weibl. ' + t.bar[0]}[t.barSub] || t.label;
     const erg = lm && /(Sieg|Niederlage|Unentschieden) (\d+:\d+)/.exec(lm.title || '');
     if (da('erg') && erg && lm.url) dazu('erg', name + ' · ' + ({Unentschieden: 'Remis', Niederlage: 'Verloren'}[erg[1]] || erg[1]) + ' ' + erg[2], String(lm.body || '').split(/ vs\s/).pop(), lm.url, {Sieg: 'erg', Niederlage: 'ende', Unentschieden: 'remis'}[erg[1]]);
-    const g = (d.spiele || []).filter(x => (x.heim === d.team || x.gast === d.team) && x.datum && x.zeit && !x.ergebnis && when(x) > new Date()).sort((a, b) => when(a) - when(b))[0];
+    const offen = (d.spiele || []).filter(x => (x.heim === d.team || x.gast === d.team) && x.datum && x.zeit && !x.ergebnis && when(x) > new Date()).sort((a, b) => when(a) - when(b));
+    const lg = los && offen.find(x => String(x.nr) === los.nr);
+    if (lg && !out.some(x => x.k === 'ab')) { const z = spZeiten(lg, los.x.tr, los.x.f); dazu('ab', name + ' · Abfahrt ' + z.los, (lg.heim === d.team ? lg.gast : lg.heim) + '\nTreffen ' + z.da + ', Anpfiff ' + lg.zeit, url(id, lg)); }
+    const g = (alle && !pushOn().includes(id) && offen.find(x => String(x.nr) === alle.nr)) || offen[0];
     if (!g) continue;
     const heim = g.heim === d.team, geg = heim ? g.gast : g.heim, tag = new Date(when(g)).toLocaleDateString('de-DE', {weekday: 'short'}).replace('.', '') + '. ' + g.datum.slice(8) + '.' + g.datum.slice(5, 7) + '.';
-    if (da('hz')) dazu('hz', name + ' · Halbzeit 12:10', geg, url(id, g, true));
+    if (da('hz') && (d.tabelle || []).some(r => 'tore' in r)) dazu('hz', name + ' · Halbzeit 12:10', geg, url(id, g, true));
     if (da('an')) dazu('an', name + ' · Jetzt live', geg, url(id, g, true));
     if (da('vor')) dazu('vor', name + ' · Morgen ' + g.zeit, geg + (heim ? '\nHeimspiel' : '\nAuswärtsspiel'), url(id, g));
     if (da('neu')) dazu('neu', name + ' · Spiel verlegt', geg + '\nNeu: ' + tag + ', ' + g.zeit + ' Uhr', url(id, g));
@@ -1577,10 +1604,11 @@ async function testPush() {
   }
   pushBusy = false; renderPush();
 }
+const blockiert = () => '<b>Mitteilungen sind blockiert.</b> Du kannst sie in den Einstellungen deines Geräts wieder erlauben' + (IS_IOS ? ' (Einstellungen → Mitteilungen → ESV Handball)' : IS_ANDROID ? ' (lange auf das App-Symbol tippen → App-Info → Benachrichtigungen)' : ' (Schloss-Symbol neben der Adresse → Benachrichtigungen)') + '. Danach diese Seite neu öffnen.';
 function renderPush() {
   const box = $('push-box'); if (!box) return;
   const an = PUSH_OK && perm() === 'granted' ? pushOn().filter(id => TBY[id] && isFav(id)).length : 0;
-  $('push-st').textContent = an ? 'An für ' + (an === 1 ? '1 Mannschaft' : an + ' Mannschaften') : 'Endstand, Anpfiff, Erinnerung und mehr';
+  $('push-st').textContent = an ? 'An für ' + (an === 1 ? '1 Mannschaft' : an + ' Mannschaften') : spListe().length ? 'An für ' + (spListe().length === 1 ? '1 Spiel' : spListe().length + ' Spiele') : 'Endstand, Anpfiff, Erinnerung und mehr';
   const msg = (cls, html) => '<div class="pmsg ' + cls + '">' + html + '</div>';
   if (!PUSH_OK) {
     box.innerHTML = IS_IOS && !standalone()
@@ -1589,12 +1617,14 @@ function renderPush() {
     return;
   }
   if (perm() === 'denied') {
-    box.innerHTML = msg('warn', '<b>Mitteilungen sind blockiert.</b> Du kannst sie in den Einstellungen deines Geräts wieder erlauben' + (IS_IOS ? ' (Einstellungen → Mitteilungen → ESV Handball)' : IS_ANDROID ? ' (lange auf das App-Symbol tippen → App-Info → Benachrichtigungen)' : ' (Schloss-Symbol neben der Adresse → Benachrichtigungen)') + '. Danach diese Seite neu öffnen.');
+    box.innerHTML = msg('warn', blockiert());
     return;
   }
-  const favs = FAV.filter(id => TBY[id]);
+  const favs = FAV.filter(id => TBY[id]), sp = Object.entries(SPIELE).filter(([k]) => TBY[k.split(':')[0]]).sort((a, b) => ((a[1].d || '9') + a[1].z).localeCompare((b[1].d || '9') + b[1].z));
+  const einz = sp.length ? '<h3 class="ph">Einzelne Spiele</h3><div class="prows">' + sp.map(([k, x]) => { const T = TBY[k.split(':')[0]]; return '<button type="button" class="prow" data-spauf="' + esc(k) + '"><span class="dot" style="background:' + T.dot + '"></span><span class="pl"><b>' + esc(T.label) + '</b><small>' + (x.d ? esc(new Date(x.d + 'T12:00').toLocaleDateString('de-DE', {weekday: 'short', day: '2-digit', month: '2-digit'})) : 'Termin offen') + ' · ' + esc(x.geg || '') + '</small><small>' + [x.a && 'Alles zum Spiel', x.ab && 'Abfahrt'].filter(Boolean).join(' · ') + '</small></span><span aria-hidden="true">›</span></button>'; }).join('') + '</div>' : '';
+  const test = '<button class="rbtn ptest" type="button" data-pushtest' + (pushBusy ? ' disabled' : '') + '><svg aria-hidden="true"><use href="#ic-bell"/></svg>' + (artenAn().length > 1 || sp.length ? 'Beispiele an mich senden' : 'Test-Mitteilung senden') + '</button>';
   if (!favs.length) {
-    box.innerHTML = msg('', 'Lege zuerst deine <b>Favoriten</b> fest: Tippe bei einer Mannschaft auf den Stern ★. Danach kannst du hier die Mitteilungen einschalten.<br><button class="btn" type="button" data-goalle>Mannschaften anzeigen</button>');
+    box.innerHTML = (einz && einz + (pushNote ? msg(pushNote.cls, pushNote.html) : '') + test) + msg('', 'Lege zuerst deine <b>Favoriten</b> fest: Tippe bei einer Mannschaft auf den Stern ★. Danach kannst du hier die Mitteilungen einschalten.<br><button class="btn" type="button" data-goalle>Mannschaften anzeigen</button>');
     return;
   }
   const on = pushOn(), n = favs.filter(id => on.includes(id)).length;
@@ -1602,10 +1632,115 @@ function renderPush() {
   const all = '<button type="button" class="prow all' + (n && n < favs.length ? ' part' : '') + '" role="switch" aria-checked="' + (n === favs.length) + '" data-pushall' + dis + '><span class="pl"><b>Alle Favoriten</b><small>' + (n === 0 ? 'Aus' : n === favs.length ? 'Für alle ' + favs.length + ' Favoriten an' : n + ' von ' + favs.length + ' an') + '</small></span><span class="sw" aria-hidden="true"></span></button>';
   const arten = ARTEN.map(([k, name, info]) => '<button type="button" class="prow" role="switch" aria-checked="' + artenAn().includes(k) + '" data-art="' + k + '"' + dis + '><span class="pl"><b>' + name + '</b><small>' + info + '</small></span><span class="sw" aria-hidden="true"></span></button>').join('');
   const rows = favs.map(id => { const t = TBY[id]; return '<button type="button" class="prow" role="switch" aria-checked="' + on.includes(id) + '" data-push="' + id + '"' + dis + '><span class="dot" style="background:' + t.dot + '"></span><span class="pl"><b>' + esc(t.label) + '</b><small>' + esc(t.liga || '') + '</small></span><span class="sw" aria-hidden="true"></span></button>'; }).join('');
-  box.innerHTML = '<h3 class="ph">Worüber?</h3><div class="prows">' + arten + '</div><h3 class="ph">Für welche Mannschaften?</h3><div class="prows">' + all + '<div class="pdiv"></div>' + rows + '</div>' +
+  box.innerHTML = '<h3 class="ph">Worüber?</h3><div class="prows">' + arten + '</div><h3 class="ph">Für welche Mannschaften?</h3><div class="prows">' + all + '<div class="pdiv"></div>' + rows + '</div>' + einz +
     (pushNote ? msg(pushNote.cls, pushNote.html) : '') +
-    (n ? '<button class="rbtn ptest" type="button" data-pushtest' + (pushBusy ? ' disabled' : '') + '><svg aria-hidden="true"><use href="#ic-bell"/></svg>' + (artenAn().length > 1 ? 'Beispiele an mich senden' : 'Test-Mitteilung senden') + '</button>' : '') +
+    (n || sp.length ? test : '') +
     (IS_IOS && n ? '<p class="note" style="margin:10px 0 0">Tipp: Erscheint nichts, unter Einstellungen → Mitteilungen → ESV Handball prüfen, ob „Mitteilungen erlauben“ an ist und der Fokus-Modus sie nicht ausblendet.</p>' : '');
+}
+// ---------- Mitteilungen nur für ein Spiel, dazu die Abfahrt (Karte im Spielfenster)
+const spKey = () => DLG ? DLG.team + ':' + DLG.nr : '';
+function spZeiten(g, tr, f) {
+  const u = m => new Date(+when(g) - m * 60000).toLocaleTimeString('de-DE', {hour: '2-digit', minute: '2-digit'});
+  return {da: u(tr), los: u(tr + f), meld: u(tr + f + SP_VOR), vorbei: +when(g) - (tr + f) * 60000 < Date.now()};
+}
+async function fahrtMin(hallId) {
+  if (!HOME) return null;
+  const pos = (await loadGeo())[hallId];
+  if (!pos || !isFinite(pos.lat) || !isFinite(pos.lon)) return null;
+  return Math.min(240, Math.round((await travel(pos)).min));
+}
+const spKarte = (g, mine) => mine && !has(g) && (!g.datum || +when(g) > Date.now() - 90 * 60000) && (PUSH_OK || (IS_IOS && !standalone())) ? '<div class="card full" id="sp-box" aria-live="polite"></div>' : '';
+function renderSpiel() {
+  const box = $('sp-box'), k = spKey(); if (!box || !k) return;
+  const g = (D.spiele || []).find(s => String(s.nr) === String(DLG.nr)); if (!g) return;
+  const x = SPIELE[k] || {}, msg = (cls, html) => '<div class="pmsg ' + cls + '">' + html + '</div>', kopf = '<h3>Mitteilungen für dieses Spiel</h3>';
+  if (!PUSH_OK) { box.innerHTML = kopf + msg('warn', 'Auf dem iPhone und iPad geht das nur, wenn ESV Handball als App auf dem Home-Bildschirm liegt.<br><button class="btn" type="button" data-guide>So geht das</button>'); return; }
+  if (perm() === 'denied') { box.innerHTML = kopf + msg('warn', blockiert()); return; }
+  const erlaubt = perm() === 'granted', punkte = !(D.tabelle || []).some(r => 'tore' in r);
+  const zeile = (art, an, name, info, zu) => '<button type="button" class="prow" role="switch" aria-checked="' + !!an + '" data-sp="' + art + '"' + (zu ? ' aria-disabled="true"' : '') + '><span class="pl"><b>' + name + '</b><small>' + info + '</small></span><span class="sw" aria-hidden="true"></span></button>';
+  // Hat die ganze Mannschaft schon alle Arten, gibt es hier nichts mehr zu schalten
+  const schon = erlaubt && pushOn().includes(DLG.team) && artenAn().length === ARTEN.length && !x.a;
+  let html = kopf + '<div class="prows" style="margin-top:10px">' + (schon ? '<p class="note" style="margin:0">✓ Für alle Spiele dieser Mannschaft schon eingeschaltet.</p>' : zeile('a', erlaubt && x.a, 'Alles zum Spiel', punkte ? 'Erinnerung, Anpfiff, Ergebnis, Verlegung' : 'Erinnerung, Anpfiff, Halbzeit, Endstand, Verlegung'));
+  const ab = erlaubt && x.ab, gestartet = g.datum && g.zeit && +when(g) < Date.now();
+  if (!gestartet) {
+    if (!HOME) html += '<button type="button" class="prow" data-goset><span class="pl"><b>Abfahrt</b><small>Dafür zuerst den Wohnort eintragen</small></span><span aria-hidden="true">›</span></button>';
+    else html += zeile('ab', ab, 'Abfahrt', !g.zeit || !g.datum ? 'Geht, sobald die Uhrzeit feststeht' : spFahrt === undefined && !ab ? 'Fahrzeit wird berechnet …' : spFahrt === null && !ab ? 'Die Fahrzeit ist gerade nicht abrufbar' : 'Meldung ' + SP_VOR + ' Min. vor dem Losfahren', !ab && (!g.zeit || !g.datum || spFahrt == null));
+  }
+  html += '</div>';
+  if (ab && !gestartet && g.zeit && g.datum) {
+    const z = spZeiten(g, x.tr, x.f), m = (zeit, l, c) => '<li' + (c ? ' class="los"' : '') + '><b>' + zeit + '</b><small>' + l + '</small></li>';
+    html += '<div class="spt"><span>Treffen an der Halle<small>vor dem Anpfiff</small></span><div class="stp"><button type="button" data-spm="-5" aria-label="5 Minuten weniger"' + (x.tr <= 0 ? ' disabled' : '') + '>−</button><b aria-live="polite">' + x.tr + ' Min.</b><button type="button" data-spm="5" aria-label="5 Minuten mehr"' + (x.tr >= 180 ? ' disabled' : '') + '>+</button></div></div>' +
+      '<ul class="spz">' + m(z.meld, 'Meldung') + m(z.los, 'Losfahren', true) + m(z.da, 'Treffen') + m(g.zeit, 'Anpfiff') + '</ul>' +
+      '<p class="note">' + (z.vorbei ? 'Die Zeit zum Losfahren ist schon vorbei, es kommt keine Meldung mehr.' : 'Gerechnet mit ca. ' + x.f + ' Min. Fahrt, ohne aktuellen Verkehr. Wird das Spiel verlegt, rechnet die App neu.') + '</p>';
+  }
+  if (spNote) html += '<p class="note' + (spNote.err ? ' err' : '') + '"' + (spNote.err ? ' style="color:#7a1d21"' : '') + '>' + spNote.html + '</p>';
+  box.innerHTML = html;
+}
+async function spStart(g) {
+  const k = spKey(), box = $('sp-box'); if (!box) return;
+  spFahrt = undefined; spNote = null; renderSpiel();
+  let f = null; try { f = await fahrtMin(g.halle); } catch (e) {}
+  if ($('sp-box') !== box) return;
+  spFahrt = f;
+  const x = SPIELE[k];
+  if (x && x.ab && f != null && (x.f !== f || x.d !== g.datum || x.z !== g.zeit)) { Object.assign(x, {f, d: g.datum || '', z: g.zeit || ''}); spSync(); }
+  renderSpiel();
+}
+const spSichern = () => setPref('hbt-spiele', JSON.stringify(SPIELE));
+// Zum Dienst schicken; Änderungen während des Schickens gehen gleich hinterher
+async function spSync() {
+  clearTimeout(spUhr); spUhr = 0; spSichern();
+  if (pushBusy) { spNoch = true; return false; }
+  pushBusy = true; let ok = true;
+  try {
+    do { spNoch = false; const stand = JSON.stringify(SPIELE); await syncPush(pushOn(), true); spAlt = stand; } while (spNoch);
+    spNote = Object.keys(SPIELE).length ? {html: '✓ Gespeichert'} : null;
+  } catch (e) { ok = false; spNoch = false; SPIELE = JSON.parse(spAlt); spSichern(); spNote = {err: true, html: pushErr(e)}; }
+  pushBusy = false; renderPush(); renderSpiel();
+  return ok;
+}
+async function setSpiel(art) {
+  const k = spKey(), g = (D.spiele || []).find(s => String(s.nr) === String(DLG.nr)); if (!g) return;
+  const alt = SPIELE[k] || {}, an = !(perm() === 'granted' && alt[art]);
+  // Erlaubnis zuerst und direkt im Tipp abfragen (iPhone verlangt das)
+  if (an && Notification.permission !== 'granted') {
+    let p = 'default';
+    try { p = await Notification.requestPermission(); } catch (e) { p = Notification.permission; }
+    if (p !== 'granted') { track('Mitteilungen abgelehnt'); renderPush(); renderSpiel(); return; }
+  }
+  if (an && !SPIELE[k] && Object.keys(SPIELE).length >= SP_MAX) { spNote = {err: true, html: 'Es gehen höchstens ' + SP_MAX + ' einzelne Spiele.'}; renderSpiel(); return; }
+  const x = {...alt, [art]: an ? 1 : 0, d: g.datum || '', z: g.zeit || '', geg: g.heim === D.team ? g.gast : g.heim};
+  if (art === 'ab' && an) { x.tr = alt.tr ?? spTreff(DLG.team); x.f = spFahrt; }
+  if (x.a || x.ab) SPIELE[k] = x; else delete SPIELE[k];
+  spNote = {html: 'Wird gespeichert …'}; renderSpiel();
+  if (await spSync()) track(art === 'ab' ? 'Abfahrt ' + (an ? 'eingeschaltet' : 'ausgeschaltet') : 'Spiel-Mitteilung ' + (an ? 'eingeschaltet' : 'ausgeschaltet'));
+}
+// Zuletzt gewähltes Treffen je Mannschaft als Vorschlag
+function spTreff(team) { try { const v = JSON.parse(getPref('hbt-treff') || '{}'); return v[team] ?? v.zuletzt ?? 45; } catch (e) { return 45; } }
+function setTreffen(um) {
+  const x = SPIELE[spKey()]; if (!x || !x.ab) return;
+  x.tr = Math.max(0, Math.min(180, x.tr + um));
+  let v = {}; try { v = JSON.parse(getPref('hbt-treff') || '{}') || {}; } catch (e) {}
+  v[DLG.team] = v.zuletzt = x.tr; setPref('hbt-treff', JSON.stringify(v));
+  spNote = {html: 'Wird gespeichert …'}; spSichern(); renderSpiel();
+  clearTimeout(spUhr); spUhr = setTimeout(spSync, 700);
+}
+document.addEventListener('visibilitychange', () => { if (document.hidden && spUhr) spSync(); });
+// Vergangene Spiele austragen, verlegte und neue Fahrzeiten übernehmen (beim Start und nach neuem Wohnort)
+async function spPflege() {
+  const vor = JSON.stringify(SPIELE);
+  for (const [k, x] of Object.entries(SPIELE)) {
+    const [team, nr] = k.split(':');
+    if (!TD[team]) { ensure(team); if (PENDING[team]) await within(PENDING[team], 8000).catch(() => {}); }
+    const d = TD[team], g = d && (d.spiele || []).find(s => String(s.nr) === nr);
+    if (!d) continue;
+    if (!g || g.ergebnis || (g.datum && +when(g) < Date.now() - 864e5)) { delete SPIELE[k]; continue; }
+    Object.assign(x, {d: g.datum || '', z: g.zeit || ''});
+    if (x.ab && !HOME) { x.ab = 0; if (!x.a) delete SPIELE[k]; }
+    else if (x.ab) { try { const f = await fahrtMin(g.halle); if (f != null) x.f = f; } catch (e) {} }
+  }
+  if (JSON.stringify(SPIELE) === vor) return false;
+  spSichern(); renderPush(); return true;
 }
 // Favoriten geändert: Mitteilungen mitziehen (neuer Favorit bekommt sie, wenn bisher alle an waren)
 function pushFavChanged(id, on, before) {
@@ -1623,8 +1758,8 @@ function pushFavChanged(id, on, before) {
 function pushStartup() {
   chromeHinweisWeg();
   document.addEventListener('visibilitychange', () => { if (!document.hidden) chromeHinweisWeg(); });
-  if (!PUSH_OK || !PUSHT.length || perm() !== 'granted') return;
-  setTimeout(() => syncPush(pushOn(), false).catch(() => {}), 2500);
+  if (!PUSH_OK || perm() !== 'granted' || !(PUSHT.length || spListe().length)) return;
+  setTimeout(() => spPflege().then(() => syncPush(pushOn(), false)).catch(() => {}), 2500);
 }
 // Übrig gebliebene Chrome-Hinweise "Website im Hintergrund aktualisiert" beim Öffnen der App wegräumen
 function chromeHinweisWeg() {
@@ -1916,6 +2051,12 @@ document.addEventListener('click', e => {
   const ar = e.target.closest('[data-art]');
   if (ar) { if (ar.getAttribute('aria-disabled') !== 'true') setArt(ar.dataset.art, ar.getAttribute('aria-checked') !== 'true'); return; }
   if (e.target.closest('[data-pushtest]')) { testPush(); return; }
+  const sz = e.target.closest('[data-sp]');
+  if (sz) { if (sz.getAttribute('aria-disabled') !== 'true') setSpiel(sz.dataset.sp); return; }
+  const sm = e.target.closest('[data-spm]');
+  if (sm) { setTreffen(+sm.dataset.spm); return; }
+  const sa = e.target.closest('[data-spauf]');
+  if (sa) { const [t, n] = sa.dataset.spauf.split(':'); ensure(t); Promise.resolve(PENDING[t]).then(() => { if (TD[t]) openGame(t, n); }); return; }
   const tk = e.target.closest('#ticker-open');
   if (tk) { loadTicker(tk.dataset.url, 'knopf'); return; }
   const ts = e.target.closest('[data-tickauto]');
@@ -1925,6 +2066,7 @@ document.addEventListener('click', e => {
   if (tt) { if (TD[tt.dataset.tteam]) openGame(tt.dataset.tteam, tt.dataset.tnr, {ticker: true}); return; }
   if (e.target.closest('[data-goalle]')) { go('alle'); return; }
   if (e.target.closest('#push-box [data-guide]')) { showGuide(); return; }
+  if (e.target.closest('#sp-box [data-guide]')) { closeDlg(); showGuide(); return; }
   const hr = e.target.closest('[data-hres]');
   if (hr) { const x = HRES[+hr.dataset.hres]; if (x) setHome(x, 'Adresse'); return; }
   if (e.target.closest('#home-del')) { setHome(null); return; }
