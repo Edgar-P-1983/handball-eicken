@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-26T23:46:00+01:00",
+ "stand": "2026-12-27T00:00:00+01:00",
  "saison": "2026/27",
  "team": "JSG Eicken-Buer-Oldendorf",
  "altersklasse": "Weibliche C-Jugend",
@@ -2740,10 +2740,11 @@
  "mannschaft": "Weibliche C-Jugend",
  "verein": "JSG Eicken-Buer-Oldendorf",
  "letzteMeldung": {
-  "title": "😔 Niederlage 11:25",
-  "body": "ESV w. C-Jugend vs\nSSC Dodesheide",
+  "title": "Weibl. C · Verloren 11:25",
+  "body": "gegen SSC Dodesheide",
   "url": "https://edgar-p-1983.github.io/handball-eicken/?t=wC&g=23",
-  "tag": "erg-wC-23"
+  "tag": "erg-wC-23",
+  "art": "ende"
  },
  "teamSeite": "https://hvnb-handball.liga.nu/cgi-bin/WebObjects/nuLigaHBDE.woa/wa/teamPortrait?teamtable=2222024"
 }

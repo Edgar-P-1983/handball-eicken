@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-26T23:46:00+01:00",
+ "stand": "2026-12-27T00:00:00+01:00",
  "saison": "2026/27",
  "team": "Eickener SpVg",
  "kurz": "ESV",
@@ -2768,10 +2768,11 @@
  "berichtUrl": "https://hvnb-handball.liga.nu/cgi-bin/WebObjects/nuLigaHBDE.woa/wa/groupMeetingReport?championship=HVNB+26%2F27&group=489364&meeting=",
  "berichtPdf": "https://hvnb-handball.liga.nu/cgi-bin/WebObjects/nuLigaDokumentHBDE.woa/wa/nuDokument?dokument=meetingReportHB&meeting=",
  "letzteMeldung": {
-  "title": "🏆 Sieg 38:33",
-  "body": "ESV 1. Herren vs\nTV 01 Bohmte",
+  "title": "1. Herren · Sieg 38:33",
+  "body": "gegen TV 01 Bohmte",
   "url": "https://edgar-p-1983.github.io/handball-eicken/?t=herren1&g=105063",
-  "tag": "erg-herren1-105063"
+  "tag": "erg-herren1-105063",
+  "art": "erg"
  },
  "teamSeite": "https://hvnb-handball.liga.nu/cgi-bin/WebObjects/nuLigaHBDE.woa/wa/teamPortrait?teamtable=2220705"
 }

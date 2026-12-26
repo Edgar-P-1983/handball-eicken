@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-26T23:46:00+01:00",
+ "stand": "2026-12-27T00:00:00+01:00",
  "saison": "2026/27",
  "team": "Eickener SpVg III",
  "kurz": "ESV",
@@ -1944,10 +1944,11 @@
   }
  },
  "letzteMeldung": {
-  "title": "😔 Niederlage 26:29",
-  "body": "ESV 3. Herren vs\nVfL Bad Iburg II",
+  "title": "3. Herren · Verloren 26:29",
+  "body": "gegen VfL Bad Iburg II",
   "url": "https://edgar-p-1983.github.io/handball-eicken/?t=herren3&g=40",
-  "tag": "erg-herren3-40"
+  "tag": "erg-herren3-40",
+  "art": "ende"
  },
  "teamSeite": "https://hvnb-handball.liga.nu/cgi-bin/WebObjects/nuLigaHBDE.woa/wa/teamPortrait?teamtable=2213283"
 }

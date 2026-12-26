@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-26T23:46:00+01:00",
+ "stand": "2026-12-27T00:00:00+01:00",
  "saison": "2026/27",
  "team": "Eickener SpVg II",
  "kurz": "ESV",
@@ -2245,10 +2245,11 @@
   }
  },
  "letzteMeldung": {
-  "title": "🏆 Sieg 47:13",
-  "body": "ESV 2. Herren vs\nTSG 07 Burg Gretesch III",
+  "title": "2. Herren · Sieg 47:13",
+  "body": "gegen TSG 07 Burg Gretesch III",
   "url": "https://edgar-p-1983.github.io/handball-eicken/?t=herren2&g=45",
-  "tag": "erg-herren2-45"
+  "tag": "erg-herren2-45",
+  "art": "erg"
  },
  "teamSeite": "https://hvnb-handball.liga.nu/cgi-bin/WebObjects/nuLigaHBDE.woa/wa/teamPortrait?teamtable=2213282"
 }
