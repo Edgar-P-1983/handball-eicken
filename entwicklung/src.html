@@ -313,7 +313,14 @@ html.tipp :focus-visible:not(input){outline:none!important}  /* Rahmen um das au
 #kdlg p{margin:0 0 14px;font-size:15px;line-height:1.45}
 #kdlg .other{margin:12px 0 0}
 .spc.kwahl{grid-template-columns:repeat(2,minmax(0,1fr));margin:0 0 14px}
-#kal-spiel{padding:9px 14px}
+/* Mitteilungen und Kalender im Spiel-Fenster: Zeichen auf gelber Kachel */
+#sp-box>.mz,#kal-spiel{min-height:72px;padding:11px 14px;gap:14px}
+.ktl{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:14px;background:var(--acc);color:var(--accInk)}
+.ktl svg{width:26px;height:26px}
+:is(#sp-box>.mz,#kal-spiel) :is(b,small,.cv){color:var(--ink)}
+:is(#sp-box>.mz,#kal-spiel) b{font-size:16.5px;font-weight:800}
+:is(#sp-box>.mz,#kal-spiel) small{font-size:14px;color:#4a525a}
+:is(#sp-box>.mz,#kal-spiel) .cv{font-size:26px}
 .kab{display:grid;gap:8px;margin:0 0 14px}
 .kab .tfb{padding-top:6px}
 #kdlg .kab .spl{margin:8px 0 0}
@@ -1748,7 +1755,7 @@ const stepper = (min, dazu) => '<div class="stp"><button type="button" data-spm=
 function renderSpiel() {
   const box = $('sp-box'), k = spKey(); if (!box || !k) return;
   const g = (D.spiele || []).find(s => String(s.nr) === String(DLG.nr)); if (!g) return;
-  const msg = (cls, html) => '<div class="pmsg ' + cls + '">' + html + '</div>', zeig = (info, innen) => { box.innerHTML = '<button type="button" class="mz" data-spklapp aria-expanded="' + spOffen + '">' + icon('bell') + '<span class="pl"><b>Mitteilungen für dieses Spiel</b><small>' + info + '</small></span><span class="cv" aria-hidden="true">›</span></button>' + (spOffen ? '<div class="spb">' + innen + '</div>' : ''); };
+  const msg = (cls, html) => '<div class="pmsg ' + cls + '">' + html + '</div>', zeig = (info, innen) => { box.innerHTML = '<button type="button" class="mz" data-spklapp aria-expanded="' + spOffen + '">' + '<span class="ktl">' + icon('bell') + '</span><span class="pl"><b>Mitteilungen für dieses Spiel</b><small>' + info + '</small></span><span class="cv" aria-hidden="true">›</span></button>' + (spOffen ? '<div class="spb">' + innen + '</div>' : ''); };
   if (!PUSH_OK) { zeig('Nur als App auf dem Home-Bildschirm', msg('warn', 'Auf dem iPhone und iPad geht das nur, wenn ESV Handball als App auf dem Home-Bildschirm liegt.<br><button class="btn" type="button" data-guide>So geht das</button>')); return; }
   if (perm() === 'denied') { zeig('Blockiert', msg('warn', blockiert())); return; }
   const s = spStand(DLG.team, DLG.nr), punkte = nurPunkte(DLG.team), gestartet = g.datum && g.zeit && +when(g) < Date.now();
@@ -2051,7 +2058,7 @@ function kalGoogle(d, t, g, treff, fahrt) {
       : paar + '\n' + t.label + ', ' + d.liga + '\n' + (g.zeit ? 'Anwurf: ' + g.zeit + ' Uhr' : 'Die Anwurfzeit steht noch nicht fest.') + '\n\nKurzfristige Änderungen sind möglich. Offizieller Termin und Spielort bei nuLiga:\n' + (d.teamSeite || (nuLinks(d).plan || {}).url || '')});
 }
 // Karte in der Detailansicht eines kommenden Spiels
-const kalKarte = (g, mine) => mine && kalOffen(D, g) ? '<button class="card full mz" type="button" id="kal-spiel">' + icon('cal') + '<span class="pl"><b>In den Kalender</b><small>Auf Wunsch mit Abfahrtszeit</small></span><span class="cv" aria-hidden="true">›</span></button>' : '';
+const kalKarte = (g, mine) => mine && kalOffen(D, g) ? '<button class="card full mz" type="button" id="kal-spiel"><span class="ktl">' + icon('cal') + '</span><span class="pl"><b>In den Kalender</b><small>Auf Wunsch mit Abfahrtszeit</small></span><span class="cv" aria-hidden="true">›</span></button>' : '';
 async function openLink(t, g, l) {
   if (!t || !/^[A-Za-z0-9]{1,16}$/.test(t)) return;
   const wait = async cond => { for (let i = 0; i < 60 && !cond(); i++) await new Promise(r => setTimeout(r, 250)); return cond(); };
