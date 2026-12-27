@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-27T18:01:00+01:00",
+ "stand": "2026-12-27T21:48:00+01:00",
  "saison": "2026/27",
  "team": "JSG Eicken-Buer-Oldendorf",
  "kurz": "JSG",
@@ -516,6 +516,15 @@
    "ergebnis": ""
   },
   {
+   "nr": 44,
+   "datum": "2027-04-15",
+   "zeit": "18:00",
+   "halle": "808125",
+   "heim": "TV 01 Bohmte",
+   "gast": "TSV Wallenhorst",
+   "ergebnis": ""
+  },
+  {
    "nr": 41,
    "datum": "2027-04-17",
    "zeit": "10:00",
@@ -542,15 +551,6 @@
    "gast": "HSG Grönegau-Melle",
    "ergebnis": "",
    "meeting": 8501058
-  },
-  {
-   "nr": 44,
-   "datum": "2027-04-18",
-   "zeit": "17:00",
-   "halle": "808125",
-   "heim": "TV 01 Bohmte",
-   "gast": "TSV Wallenhorst",
-   "ergebnis": ""
   },
   {
    "nr": 45,
