@@ -132,6 +132,8 @@ jobs:
           cp index.html version.json manifest.webmanifest apple-touch-icon.png icon-192.png icon-512.png esv-rund.png badge-96.png sw.js .nojekyll _site/
           cp -r fonts meldung _site/
           cp -r data _site/
+          # Kleine Testseite für das Kalender-Abo auf Android; Ordner kalendertest löschen = Seite weg
+          if [ -d kalendertest ]; then cp -r kalendertest _site/; fi
           # Kalender-Abo: je Mannschaft eine Datei unter /kalender/; ein Fehler hier darf die App nicht aufhalten
           node scripts/kalender.mjs data _site/kalender || echo "::warning::Kalender unvollständig"
       - uses: actions/configure-pages@v6
