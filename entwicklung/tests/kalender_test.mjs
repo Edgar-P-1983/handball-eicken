@@ -71,6 +71,8 @@ ok('ganze Mannschaft dann ohne Abfahrt', !(await (await hol('/kalender/' + id + 
 ok('unbekanntes Spiel: leerer, gültiger Kalender', lesen(s = await (await hol('/kalender/' + id + '/mB-999.ics')).text()).length === 0 && /^BEGIN:VCALENDAR[\s\S]*END:VCALENDAR\r\n$/.test(s));
 await schick({id, m: {mB: 45}, f: {}});
 ok('Fahrzeit unbekannt: keine falsche Abfahrt', !(await (await hol('/kalender/' + id + '/mB.ics')).text()).includes('UID:ab-'));
+{ const r = await hol('/kalender/' + id + '/mB.ics?datei'), s = await r.text(), z = [...s.matchAll(/DTSTART:(\d{8}T\d{6}Z)/g)].map(x => x[1]), jetzt = new Date().toISOString().replace(/[-:]|\.\d+/g, ''), alle = await (await hol('/kalender/' + id + '/mB.ics')).text();
+  ok('Datei fürs Handy: zum Herunterladen, nur kommende Spiele (' + z.length + ')', /^attachment; filename="Spiele-mB\.ics"$/.test(r.headers.get('Content-Disposition')) && z.length > 0 && z.every(x => x >= jetzt) && s.endsWith('END:VCALENDAR\r\n') && z.length === [...alle.matchAll(/DTSTART:(\d{8}T\d{6}Z)/g)].filter(x => x[1] >= jetzt).length); }
 await schick({id});
 ok('ausschalten löscht den Eintrag', !KV.has('k:' + id));
 

@@ -236,9 +236,14 @@ tr.me td.tm{font-weight:700}
 .star svg{width:26px;height:26px}
 .star.on{color:#f5b800}
 body.has-a2hs .btn.done{bottom:calc(var(--floor) + 76px)}
-.btn.done{display:flex;width:100%;justify-content:center;margin:16px 0 8px;min-height:50px;font-size:16px;position:sticky;bottom:var(--floor);box-shadow:0 8px 20px rgba(0,0,0,.2)}
+.btn.done{display:flex;box-sizing:border-box;width:100%;justify-content:center;margin:16px 0 8px;min-height:50px;font-size:16px;position:sticky;bottom:var(--floor);box-shadow:0 8px 20px rgba(0,0,0,.2)}
 .hintbox{margin:4px 0 4px;padding:12px 14px;border-radius:14px;background:#fff6d6;color:#5c4800;font-size:14px;line-height:1.45}
 .hintbox h3{margin:0 0 4px;font-size:16px;color:var(--ink)}
+.wahl{padding:26px 20px 22px;text-align:center}
+.wahl>svg{width:44px;height:44px;color:var(--acc)}
+.wahl h3{margin:8px 0 6px;font-size:19px}
+.wahl p{margin:0 auto 18px;max-width:380px;color:var(--muted)}
+.wahl .btn{width:100%;max-width:380px;box-sizing:border-box;justify-content:center;min-height:50px;font-size:16px}
 .hintbox svg{width:17px;height:17px;vertical-align:-3px;color:#f5b800}
 .upd{position:fixed;left:calc(50% + var(--nl)/2);bottom:var(--floor);transform:translateX(-50%);z-index:5;width:min(520px,calc(100% - var(--nl) - 16px));display:flex;align-items:center;gap:10px;padding:10px 10px 10px 12px;border-radius:16px;background:#fff;box-shadow:0 10px 30px rgba(0,0,0,.18),inset 0 0 0 1.5px var(--accLine)}
 .upd[hidden]{display:none}
@@ -726,12 +731,12 @@ body.has-a2hs .toast{bottom:calc(var(--floor) + 76px)}
 {
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const BUILD = '20261226235658';
+const BUILD = '20261227105321';
 let TEAMS = [], TBY = {}, IDX = null;
 let FAV = [];
 try { FAV = JSON.parse(localStorage.getItem('hb-fav') || '[]'); if (!Array.isArray(FAV)) FAV = []; } catch (e) { FAV = []; }
 const isFav = id => FAV.includes(id);
-let picking = !FAV.length;  // Erstauswahl: Liste bleibt offen, bis „Fertig“ getippt wird
+let picking = !FAV.length;  // Erstauswahl unter „Teams“: „Fertig“ führt zurück zum Start
 
 const WT = ['So','Mo','Di','Mi','Do','Fr','Sa'];
 const LANG = {S:'Sieg', N:'Niederlage', U:'Unentschieden'};
@@ -1016,15 +1021,18 @@ function teamList() {
       '<button type="button" class="star' + (f ? ' on' : '') + '" data-fav="' + t.id + '" aria-pressed="' + f + '" aria-label="' + esc(t.label) + (f ? ' aus den Favoriten entfernen' : ' zu den Favoriten hinzufügen') + '">' + starSvg(f) + '</button></div>';
   }).join('') + '</div>').join('') || '<div class="card empty">Mannschaften werden geladen …</div>';
 }
-function renderAlle() { $('alle-list').innerHTML = teamList(); }
+function renderAlle() {
+  const n = favTeams().length;
+  $('alle-list').innerHTML = teamList() + (picking && n ? '<button class="btn done" type="button" id="pick-done">Fertig – ' + (n === 1 ? '1 Favorit' : n + ' Favoriten') + ' anzeigen</button>' : '');
+}
 function renderOverview(now) {
   const nexts = [], lasts = [], cards = [], fav = favTeams();
-  const empty = !fav.length || picking;
+  const empty = !fav.length;
   $('ov-empty').hidden = !empty;
   for (const c of ['.ov-a', '.ov-b', '.ov-c']) document.querySelector(c).hidden = empty;
   if (empty) {
-    $('ov-empty').innerHTML = '<div class="hintbox"><h3>Willkommen bei ESV Handball!</h3>Wähle deine Mannschaften mit <svg aria-hidden="true"><use href="#ic-star-o"/></svg> aus. Sie stehen dann unter „Teams“ oben in der Leiste, und hier siehst du ihre nächsten Spiele und Ergebnisse auf einen Blick.</div>' + teamList() +
-      (fav.length ? '<button class="btn done" type="button" id="pick-done">Fertig – ' + (fav.length === 1 ? '1 Favorit' : fav.length + ' Favoriten') + ' anzeigen</button>' : '');
+    $('ov-empty').innerHTML = FAV.length && !TEAMS.length ? '<div class="card empty">Mannschaften werden geladen …</div>'
+      : '<div class="card wahl"><svg aria-hidden="true"><use href="#ic-star"/></svg><h3>Willkommen bei ESV Handball!</h3><p>Wähle deine Mannschaften als Favoriten. Dann siehst du hier ihre nächsten Spiele, Ergebnisse und Tabellenplätze.</p><button class="btn" type="button" data-goalle>Favoriten wählen</button></div>';
     return;
   }
   for (const t of fav) {
@@ -1098,7 +1106,7 @@ function renderInfos() {
 function renderBar() {
   const fav = FAV.filter(id => TBY[id]), t = TBY[view];
   // Kopf: Titel der Seite, bei einer Mannschaft mit Stern
-  const neu = view === 'uebersicht' && (!fav.length || picking), sai = (t || TEAMS[0] || {}).saison;
+  const neu = view === 'uebersicht' && !fav.length, sai = (t || TEAMS[0] || {}).saison;
   $('h-title').textContent = t ? t.label : neu ? 'ESV Handball' : {alle: 'Alle Mannschaften', einst: 'Mehr'}[view] || 'Übersicht';
   $('h-sub').textContent = t ? t.liga || t.verein : neu ? 'Eickener SpVg · JSG Eicken-Buer-Oldendorf' : 'ESV Handball' + (sai ? ' · Saison ' + sai : '');
   const st = $('h-star'); st.hidden = !t;
@@ -1133,7 +1141,7 @@ function render() {
 }
 
 function go(v) {
-  if (v !== 'uebersicht' && FAV.length) picking = false;
+  picking = v === 'alle' && !favTeams().length;
   view = v; try { localStorage.setItem('hb-view', v); } catch (e) {}
   if (TBY[v]) ensure(v);
   render(); window.scrollTo(0, 0);
@@ -1177,7 +1185,7 @@ function setFav(id, on) {
   pushFavChanged(id, on, before);
   try { localStorage.setItem('hb-fav', JSON.stringify(FAV)); } catch (e) {}
   track(on ? 'Favorit hinzugefügt' : 'Favorit entfernt', {mannschaft: t.label});
-  toast('<p style="margin:0">' + (on ? '★ ' + esc(t.label) + ' ist jetzt ein Favorit.' : esc(t.label) + ' aus den Favoriten entfernt.') + '</p>', 2200);
+  if (!(picking && view === 'alle')) toast('<p style="margin:0">' + (on ? '★ ' + esc(t.label) + ' ist jetzt ein Favorit.' : esc(t.label) + ' aus den Favoriten entfernt.') + '</p>', 2200);
   if (on) ensure(id);
   render();
 }
@@ -1994,10 +2002,13 @@ function renderKal() {
   const auf = [...$('k-body').querySelectorAll('details')].map(x => x.open), fokus = document.activeElement && document.activeElement.dataset ? document.activeElement.dataset.k : '';
   const ende = x => '<details class="other"><summary>Abo beenden</summary><ol class="steps">' + steps(x) + '</ol></details>';
   const kopie = art => '<button class="rbtn' + art + '" type="button" id="k-copy" data-url="' + esc(url) + '"' + (KD.lauf ? ' disabled' : '') + '>Link kopieren</button>';
-  const abo = KD.lauf ? '<button class="rbtn dark" type="button" id="k-abo" disabled>Wird vorbereitet …</button>' : '<a class="rbtn dark" id="k-abo" href="' + esc(url.replace('https:', 'webcal:')) + '">' + icon('cal') + (nur ? 'Spiel eintragen' : 'Kalender abonnieren') + '</a>';
+  const knopf = (id, art, ziel, text, neu) => KD.lauf ? '<button class="rbtn' + art + '" type="button" disabled>Wird vorbereitet …</button>' : '<a class="rbtn' + art + '" id="' + id + '" href="' + esc(ziel) + '"' + (neu ? ' target="_blank" rel="noopener"' : '') + '>' + icon('cal') + text + '</a>';
+  const webcal = url.replace('https:', 'webcal:'), abo = knopf('k-abo', ' dark', webcal, nur ? 'Spiel eintragen' : 'Kalender abonnieren');
+  // Google fragt bei dieser Adresse nur noch „Kalender hinzufügen?“. Die Kalender-Adresse muss dafür unverschlüsselt mit webcal:// dahinterstehen.
+  // Auf Android gezielt Chrome öffnen, weil die Google-Kalender-App mit dem Link nichts anfangen kann.
+  const gSeite = 'https://calendar.google.com/calendar/r?cid=' + webcal, gChrome = gSeite.replace('https:', 'intent:') + '#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=' + encodeURIComponent(gSeite) + ';end';
   const zu = '<button class="rbtn ghost" type="button" id="k-x">Schließen</button>';
-  const google = ['Am Computer <b>calendar.google.com</b> öffnen.', 'Links neben „Weitere Kalender“ auf <b>+</b> und dann auf <b>„Per URL“</b> klicken.', 'Den Link einfügen und <b>„Kalender hinzufügen“</b> anklicken.'];
-  const googleEnde = ['Am Computer <b>calendar.google.com</b> öffnen und oben rechts auf <b>„Einstellungen“</b> klicken.', 'Links den Kalender auswählen und auf <b>„Kalender entfernen“</b> klicken.'];
+  const googleEnde = [(IS_ANDROID ? 'In Chrome' : 'Am Computer') + ' <b>calendar.google.com</b> öffnen und oben rechts über das Zahnrad zu den <b>„Einstellungen“</b> gehen.', 'Links den Kalender auswählen und <b>„Kalender entfernen“</b> wählen.'];
   const iosEnde = ['Öffne die App <b>Kalender</b> und tippe auf die <b>Kalender-Taste</b>.', 'Tippe neben dem ESV-Kalender auf das <b>ⓘ</b>.', 'Tippe auf <b>„Abo beenden“</b> oder <b>„Kalender löschen“</b> und bestätige.'];
   const wahl = nr == null ? '' : '<div class="spc kwahl"><button type="button" data-k="nur" aria-pressed="' + nur + '">Nur dieses Spiel</button><button type="button" data-k="alle" aria-pressed="' + !nur + '">Alle Spiele</button></div>';
   const was = nur && g && d ? '<p><b>' + esc(t.label) + '</b> gegen ' + esc(g.heim === d.team ? g.gast : g.heim) + '<br>' + esc(longDate(when(g))) + (g.zeit ? ', Anwurf ' + g.zeit + ' Uhr' : ', Uhrzeit offen') + '</p>'
@@ -2018,9 +2029,10 @@ function renderKal() {
     : IS_IOS
     ? kopf + '<div class="rbtns">' + abo + (nur ? '' : kopie('')) + zu + '</div>' + (nur ? '<p class="note" style="margin:12px 0 0">Das iPhone legt dafür einen kleinen eigenen Kalender an. Wird das Spiel verlegt, ändert es sich von selbst.</p>' : '') + ende(iosEnde)
     : IS_ANDROID
-    ? kopf + '<p>Bei Google Kalender richtest du das Abo einmal am Computer ein. Danach siehst du die Spiele auch auf dem Handy.</p><ol class="steps">' + steps(['Link kopieren und an deinen Computer schicken.', ...google]) + '</ol><div class="rbtns">' + kopie(' dark') + zu + '</div>' + ende(googleEnde) +
+    ? kopf + '<div class="rbtns">' + knopf('k-abo', ' dark', gChrome, 'Kalender abonnieren') + zu + '</div><p class="note" style="margin:12px 0 0">Google Kalender öffnet sich. Tippe dort auf <b>„Hinzufügen“</b>.</p>' +
+      '<details class="other"><summary>Klappt es nicht?</summary><div style="padding:0 12px 12px"><p>Melde dich in Chrome mit deinem Google-Konto an und versuche es noch einmal.</p><p>Oder trage alle kommenden Spiele einmalig ein: Knopf antippen, dann <b>„Öffnen“</b> und <b>„Speichern“</b>. Verlegte Spiele musst du dann selbst ändern.</p>' + knopf('k-datei', '', url + '?datei', 'Alle Spiele eintragen') + '</div></details>' + ende(googleEnde) +
       (nr == null ? '<p class="note" style="margin:12px 0 0">Nur ein einzelnes Spiel? Öffne das Spiel und tippe auf „In den Kalender“.</p>' : '')
-    : kopf + '<div class="rbtns">' + abo + kopie('') + zu + '</div><details class="other"><summary>So geht es mit Google Kalender</summary><ol class="steps">' + steps(['Hier auf „Link kopieren“ klicken.', ...google]) + '</ol></details>' + ende(googleEnde);
+    : kopf + '<div class="rbtns">' + knopf('k-goo', ' dark', gSeite, 'Mit Google Kalender', true) + knopf('k-abo', '', webcal, 'Mit Apple Kalender oder Outlook') + kopie('') + zu + '</div>' + ende(googleEnde);
   [...$('k-body').querySelectorAll('details')].forEach((x, i) => { x.open = !!auf[i]; });
   if (fokus) { const x = $('k-body').querySelector('[data-k="' + fokus + '"]'); if (x) x.focus({preventScroll: true}); }
 }
@@ -2364,7 +2376,7 @@ document.addEventListener('click', e => {
   if (e.target.closest('#home-del')) { setHome(null); return; }
   const rt = e.target.closest('[data-rhall]');
   if (rt) { openRoute(rt.dataset.rteam, rt.dataset.rhall); return; }
-  if (e.target.closest('#pick-done')) { picking = false; render(); window.scrollTo(0, 0); return; }
+  if (e.target.closest('#pick-done')) { go('uebersicht'); return; }
   const fv = e.target.closest('[data-fav]');
   if (fv) { setFav(fv.dataset.fav, !isFav(fv.dataset.fav)); return; }
   const mo = e.target.closest('[data-more]');

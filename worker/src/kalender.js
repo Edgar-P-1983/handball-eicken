@@ -1,6 +1,7 @@
 // Persönlicher Kalender: der Spielplan aus scripts/kalender.mjs, auf Wunsch mit der Abfahrt als eigenem Eintrag vor jedem Spiel.
 //   GET  /kalender/<Kennung>/<Mannschaft>.ics       → alle Spiele
 //   GET  /kalender/<Kennung>/<Mannschaft>-<Nr>.ics  → nur dieses Spiel
+//        …?datei                                → zum einmaligen Eintragen (Android, falls das Abo nicht klappt): als Datei, nur kommende Spiele
 //   POST /kalender {id, m, g, f}                    → Abfahrt einstellen, alles in Minuten (leer = löschen):
 //          m: {Mannschaft: Treffen vor dem Anwurf}, f: {Halle: Fahrzeit},
 //          g: {"Mannschaft:Nr": [Treffen, 1 = Abfahrt auch im Kalender für nur dieses Spiel]}
@@ -58,8 +59,8 @@ export function abfahrt(roh, treff, fahrt, stand) {
     'END:VEVENT'].map(falten).join('\r\n') + '\r\n';
 }
 
-// Spielplan zusammensetzen: alle Spiele oder nur eins, dazu die Abfahrten aus dem gespeicherten Eintrag
-export function zusammen(ics, team, nr, rec) {
+// Spielplan zusammensetzen: alle Spiele oder nur eins, dazu die Abfahrten aus dem gespeicherten Eintrag; mit „ab“ nur Spiele nach diesem Zeitpunkt
+export function zusammen(ics, team, nr, rec, ab) {
   const i = ics.indexOf('BEGIN:VEVENT'), kopf = i < 0 ? ics.slice(0, ics.lastIndexOf('END:VCALENDAR')) : ics.slice(0, i);
   const evs = i < 0 ? [] : ics.slice(i, ics.lastIndexOf('END:VCALENDAR')).split(/(?=BEGIN:VEVENT\r\n)/);
   const g = (rec && rec.g) || {}, m = (rec && rec.m) || {}, f = (rec && rec.f) || {};
@@ -67,6 +68,7 @@ export function zusammen(ics, team, nr, rec) {
   for (const ev of evs) {
     const n = (/^[^-]+-[^-]+-(.+)@/.exec(feld(ev, 'UID')) || [])[1];
     if (nr != null && n !== nr) continue;
+    if (ab) { const d = feld(ev, 'DTSTART'), t = zeit(d); if (t ? t < ab : d < utc(ab).slice(0, 8)) continue; }
     const x = g[team + ':' + n], treff = nr != null ? (x && x[1] ? x[0] : null) : m[team] == null ? null : x ? x[0] : m[team];
     if (nr != null) { const d = feld(ev, 'DTSTART'), t = zeit(d), s = t ? new Date(uhrDE(t)).toISOString().slice(0, 10).replace(/-/g, '') : d; tag = ' am ' + s.slice(6, 8) + '.' + s.slice(4, 6) + '.'; }
     aus += (treff == null ? '' : abfahrt(ev, treff, f[feld(ev.replace(/\r\n /g, ''), 'X-ESV-HALLE')], rec.z)) + ev;
@@ -80,7 +82,8 @@ export async function kalender(url, env) {
   const [, id, team, nr] = ADRESSE.exec(url.pathname);
   // Speicher nicht erreichbar: Fehler statt eines Kalenders ohne Abfahrt, dann behält das Gerät die letzte Fassung
   const [ics, rec] = await Promise.all([spielplan(team), env.PUSH ? env.PUSH.get('k:' + id, 'json') : null]);
-  return new Response(zusammen(ics, team, nr, rec), {headers: {'Content-Type': 'text/calendar; charset=utf-8', 'Cache-Control': 'private, max-age=300', 'X-Content-Type-Options': 'nosniff', 'X-Robots-Tag': 'noindex'}});
+  const datei = url.searchParams.has('datei');
+  return new Response(zusammen(ics, team, nr, rec, datei ? Date.now() : 0), {headers: {...(datei ? {'Content-Disposition': 'attachment; filename="Spiele-' + team + '.ics"'} : {}), 'Content-Type': 'text/calendar; charset=utf-8', 'Cache-Control': 'private, max-age=300', 'X-Content-Type-Options': 'nosniff', 'X-Robots-Tag': 'noindex'}});
 }
 
 const auswahl = (o, schluessel, wert, max) => Object.fromEntries(Object.entries(o && typeof o === 'object' && !Array.isArray(o) ? o : {}).filter(([k, v]) => schluessel.test(k) && wert(v)).slice(0, max));
