@@ -35,15 +35,23 @@
 :root{--st:env(safe-area-inset-top);--sb:calc(env(safe-area-inset-bottom)*.5);--nb:calc(58px + var(--sb));--nl:0px;--floor:calc(var(--nb) + 10px);color-scheme:light;--bg:#f2f3f5;--card:#fff;--ink:#1c2024;--muted:#687079;--line:#e7e9ec;--soft:#f6f7f8;--win:#1f9d55;--loss:#e5484d;--draw:#8a9199;
  --acc:#ffcc00;--accInk:#1c2024;--accSoft:#fff2b8;--accLine:#f5d24a}
 *{box-sizing:border-box;min-width:0}
-html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;height:100%;overflow:hidden}
 /* Schrift Inter liegt in der App selbst (SIL Open Font License, fonts/OFL.txt) – keine Verbindung zu Google */
 @font-face{font-family:Inter;font-style:normal;font-display:swap;font-weight:100 900;src:url(fonts/inter-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:Inter;font-style:normal;font-display:swap;font-weight:100 900;src:url(fonts/inter-latin-ext-wght-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums;overflow-x:clip;padding:0 env(safe-area-inset-right) var(--nb) var(--nl)}
+/* Die Seite selbst bewegt sich nie: Kopf und Hauptmenü sind feste Teile, nur #roll dazwischen lässt sich wischen.
+   (Mit position:fixed hat das iPhone die Menüleiste manchmal mitten ins Bild gesetzt.) */
+body{position:relative;height:100%;display:grid;grid-template:auto minmax(0,1fr) auto/minmax(0,1fr);margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums;overflow:hidden}
+#roll{grid-row:2;overflow:hidden auto;padding-right:env(safe-area-inset-right);outline:0;--floor:10px}
 /* Kopf (Titel und Teamleiste) steht überall fest. iOS 26 färbt damit auch den Bereich hinter der Uhrzeit weiß, meldet dort aber keinen Rand. */
-#kopf{position:sticky;top:0;z-index:4;padding-top:var(--st);background:#fff;box-shadow:env(safe-area-inset-right) 0 #fff}
-/* Handy quer: wenig Höhe, dort bleibt nur die Teamleiste stehen */
-@media(max-height:480px){#kopf.mit{top:-60px}}
+#kopf{grid-row:1;position:relative;z-index:4;padding:var(--st) env(safe-area-inset-right) 0 0;background:#fff}
+/* Handy quer: wenig Höhe, dort stehen Titel und Teamleiste nebeneinander */
+@media(max-height:480px) and (min-width:600px) and (orientation:landscape){
+ #kopf.mit{display:flex;align-items:center;border-bottom:1px solid var(--line)}
+ #kopf.mit .bar{flex:0 1 auto;max-width:48%}
+ #kopf.mit .barin{padding:6px 8px 6px 16px}
+ #kopf.mit .teams{flex:1;border:0}
+}
 a{color:inherit}
 button{font:inherit;color:inherit}
 svg.i{width:16px;height:16px;flex:none}
@@ -87,7 +95,7 @@ svg.i{width:16px;height:16px;flex:none}
 .tbtn[aria-selected=true] .trk{color:#14171a;--tf:#ffd21a;--tr:#d9ab00;--tk:#c99e00;--ta:#1f5fc4}
 .tbtn:focus-visible{outline:3px solid var(--acc);outline-offset:-1px;border-radius:12px}
 /* Hauptmenü: Start, Teams, Mehr */
-.mnav{position:fixed;left:0;right:0;bottom:0;z-index:4;box-sizing:border-box;height:var(--nb);display:flex;justify-content:center;padding:4px 8px var(--sb);background:#fff;border-top:1px solid var(--line)}
+.mnav{grid-row:3;position:relative;z-index:4;box-sizing:border-box;height:var(--nb);display:flex;justify-content:center;padding:4px 8px var(--sb);background:#fff;border-top:1px solid var(--line)}
 .mnav button{all:unset;box-sizing:border-box;cursor:pointer;flex:1;max-width:190px;height:50px;display:grid;justify-items:center;align-content:center;gap:2px;font-size:12px;font-weight:600;color:var(--muted)}
 .mnav span{display:grid;place-items:center;width:60px;height:30px;border-radius:99px}
 .mnav svg{width:23px;height:23px}
@@ -96,7 +104,10 @@ svg.i{width:16px;height:16px;flex:none}
 .mnav button:focus-visible{outline:3px solid var(--ink);outline-offset:-3px;border-radius:12px}
 @media(min-width:600px) and (orientation:landscape){
  :root{--nb:0px;--nl:calc(92px + env(safe-area-inset-left));--floor:max(10px,env(safe-area-inset-bottom))}
- .mnav{top:0;right:auto;width:var(--nl);height:auto;flex-direction:column;justify-content:flex-start;gap:8px;padding:calc(16px + var(--st)) 6px 16px calc(6px + env(safe-area-inset-left));border-top:0;border-right:1px solid var(--line)}
+ body{grid-template-columns:var(--nl) minmax(0,1fr)}
+ #kopf,#roll{grid-column:2}
+ #roll{--floor:max(10px,env(safe-area-inset-bottom))}
+ .mnav{grid-area:1/1/-1/2;height:auto;flex-direction:column;justify-content:flex-start;gap:8px;padding:calc(16px + var(--st)) 6px 16px calc(6px + env(safe-area-inset-left));border-top:0;border-right:1px solid var(--line)}
  .mnav button{flex:none;width:100%;height:64px}
 }
 /* Seite „Mehr“: Zeilen, lange Texte klappen auf */
@@ -110,7 +121,7 @@ svg.i{width:16px;height:16px;flex:none}
 .mz small{display:block;font-size:13px;line-height:1.35;color:var(--muted);overflow-wrap:anywhere}
 .mz .cv{flex:none;color:#a9b0b8;font-size:22px;line-height:1;transition:rotate .15s}
 .mz::-webkit-details-marker{display:none}
-.fold{scroll-margin-top:calc(80px + var(--st))}
+.fold{scroll-margin-top:14px}
 .fold[open]>.mz .cv{rotate:90deg}
 .fold .fb{padding:2px 14px 18px}
 .fold .fb .sec{font-size:15px;margin:18px 0 8px}
@@ -245,7 +256,7 @@ body.has-a2hs .btn.done{bottom:calc(var(--floor) + 76px)}
 .wahl p{margin:0 auto 18px;max-width:380px;color:var(--muted)}
 .wahl .btn{width:100%;max-width:380px;box-sizing:border-box;justify-content:center;min-height:50px;font-size:16px}
 .hintbox svg{width:17px;height:17px;vertical-align:-3px;color:#f5b800}
-.upd{position:fixed;left:calc(50% + var(--nl)/2);bottom:var(--floor);transform:translateX(-50%);z-index:5;width:min(520px,calc(100% - var(--nl) - 16px));display:flex;align-items:center;gap:10px;padding:10px 10px 10px 12px;border-radius:16px;background:#fff;box-shadow:0 10px 30px rgba(0,0,0,.18),inset 0 0 0 1.5px var(--accLine)}
+.upd{position:absolute;left:calc(50% + var(--nl)/2);bottom:var(--floor);transform:translateX(-50%);z-index:5;width:min(520px,calc(100% - var(--nl) - 16px));display:flex;align-items:center;gap:10px;padding:10px 10px 10px 12px;border-radius:16px;background:#fff;box-shadow:0 10px 30px rgba(0,0,0,.18),inset 0 0 0 1.5px var(--accLine)}
 .upd[hidden]{display:none}
 .upd .ui{flex:none;width:38px;height:38px;border-radius:50%;background:var(--acc);color:var(--accInk);display:grid;place-items:center}
 .upd .ui svg{width:22px;height:22px}
@@ -267,7 +278,7 @@ body.has-upd main{padding-bottom:84px}
 .lrow small{color:var(--muted)}
 .btn{all:unset;cursor:pointer;display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:12px;background:var(--ink);color:#fff;font-weight:700}
 .cmd{font-weight:700;background:var(--soft);border-radius:8px;padding:2px 8px;user-select:all}
-.toast{position:fixed;left:calc(50% + var(--nl)/2);bottom:calc(var(--floor) + 6px);transform:translateX(-50%);width:min(460px,calc(100% - var(--nl) - 24px));background:var(--ink);color:#fff;border-radius:14px;padding:14px 16px;box-shadow:0 12px 30px rgba(0,0,0,.25);z-index:5;font-size:14px}
+.toast{position:absolute;left:calc(50% + var(--nl)/2);bottom:calc(var(--floor) + 6px);transform:translateX(-50%);width:min(460px,calc(100% - var(--nl) - 24px));background:var(--ink);color:#fff;border-radius:14px;padding:14px 16px;box-shadow:0 12px 30px rgba(0,0,0,.25);z-index:5;font-size:14px}
 .toast p{margin:0 0 10px}
 .toast{text-align:center}
 .toast .row{display:flex;flex-wrap:wrap;gap:8px}
@@ -381,7 +392,7 @@ html.tipp :focus-visible:not(input){outline:none!important}  /* Rahmen um das au
 @keyframes a2b{from{translate:0 -8px}to{translate:0 4px}}
 @keyframes a2t{from{translate:0 8px}to{translate:0 -4px}}
 /* Hinweis-Streifen */
-.a2hs{position:fixed;left:calc(50% + var(--nl)/2);bottom:var(--floor);transform:translateX(-50%);z-index:4;width:min(520px,calc(100% - var(--nl) - 16px));display:flex;align-items:center;gap:10px;padding:10px 8px 10px 10px;border-radius:16px;background:var(--card);box-shadow:0 10px 30px rgba(0,0,0,.18),inset 0 0 0 1px var(--line)}
+.a2hs{position:absolute;left:calc(50% + var(--nl)/2);bottom:var(--floor);transform:translateX(-50%);z-index:4;width:min(520px,calc(100% - var(--nl) - 16px));display:flex;align-items:center;gap:10px;padding:10px 8px 10px 10px;border-radius:16px;background:var(--card);box-shadow:0 10px 30px rgba(0,0,0,.18),inset 0 0 0 1px var(--line)}
 .a2hs[hidden]{display:none}
 .a2hs img{width:40px;height:40px;border-radius:10px;flex:none}
 .a2hs .tx{flex:1;min-width:0;line-height:1.3}
@@ -424,7 +435,7 @@ body.has-a2hs .toast{bottom:calc(var(--floor) + 76px)}
  #v-team>.subtabs{display:none}
  #p-spiele[hidden],#p-tabelle[hidden]{display:block!important}
  #p-spiele{grid-column:1;grid-row:2}
- #p-tabelle{grid-column:2;grid-row:2;position:sticky;top:calc(150px + var(--st))}
+ #p-tabelle{grid-column:2;grid-row:2;position:sticky;top:16px}
  .lists{display:block}
 }
 @media(min-width:1000px) and (max-width:1279px){#v-team{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 20px}#p-tabelle :is(td,th){padding-inline:4px}#p-tabelle td.pl,#p-tabelle th:first-child{padding-left:10px}#p-tabelle td.pk,#p-tabelle th:last-child{padding-right:12px}#p-tabelle .nou .u{display:none}#p-tabelle td.tm div{gap:6px}}
@@ -577,6 +588,7 @@ body.has-a2hs .toast{bottom:calc(var(--floor) + 76px)}
 </header>
 <nav class="teams" id="teams" aria-label="Favoriten" hidden><div class="teamsin" role="tablist" id="teambar"></div></nav>
 </div>
+<div id="roll" tabindex="-1">
 <main>
  <section id="v-uebersicht" hidden>
   <div class="ov-e" id="ov-empty" hidden></div>
@@ -655,6 +667,7 @@ body.has-a2hs .toast{bottom:calc(var(--floor) + 76px)}
   </div>
  </section>
 </main>
+</div>
 <nav class="mnav" id="mnav" aria-label="Hauptmenü">
  <button type="button" data-view="uebersicht"><span><svg aria-hidden="true"><use href="#ic-home"/></svg></span>Start</button>
  <button type="button" data-view="alle" id="nav-teams"><span><svg aria-hidden="true"><use href="#ic-list"/></svg></span>Teams</button>
@@ -731,7 +744,7 @@ body.has-a2hs .toast{bottom:calc(var(--floor) + 76px)}
 {
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const BUILD = '20261227105321';
+const BUILD = '20261227163127';
 let TEAMS = [], TBY = {}, IDX = null;
 let FAV = [];
 try { FAV = JSON.parse(localStorage.getItem('hb-fav') || '[]'); if (!Array.isArray(FAV)) FAV = []; } catch (e) { FAV = []; }
@@ -1144,7 +1157,7 @@ function go(v) {
   picking = v === 'alle' && !favTeams().length;
   view = v; try { localStorage.setItem('hb-view', v); } catch (e) {}
   if (TBY[v]) ensure(v);
-  render(); window.scrollTo(0, 0);
+  render(); $('roll').scrollTop = 0;
 }
 let loading = false, lastLoad = 0;
 const PENDING = {};
@@ -2380,7 +2393,7 @@ document.addEventListener('click', e => {
   const fv = e.target.closest('[data-fav]');
   if (fv) { setFav(fv.dataset.fav, !isFav(fv.dataset.fav)); return; }
   const mo = e.target.closest('[data-more]');
-  if (mo) { const k = view + mo.dataset.more; EXP[k] = !EXP[k]; render(); if (!EXP[k]) { const c = mo.dataset.more === 'up' ? $('upcoming') : $('results'); c.scrollIntoView({block: 'start'}); window.scrollBy(0, -$('kopf').offsetHeight - 50); } return; }
+  if (mo) { const k = view + mo.dataset.more; EXP[k] = !EXP[k]; render(); if (!EXP[k]) { const c = mo.dataset.more === 'up' ? $('upcoming') : $('results'); c.scrollIntoView({block: 'start'}); $('roll').scrollTop -= 50; } return; }
   const v = e.target.closest('[data-view]'); if (v) { go(v.dataset.view); return; }
   const gt = e.target.closest('[data-goto]'); if (gt) { sub = 'tabelle'; go(gt.dataset.goto); return; }
   const m = e.target.closest('[data-nr]'); if (m && m.dataset.team && TD[m.dataset.team]) openGame(m.dataset.team, m.dataset.nr);
@@ -2493,10 +2506,21 @@ let richtT = [], beruehrt = false;
 function leistenRichten() {
   const a = document.activeElement;
   if (document.hidden || beruehrt || document.querySelector('dialog[open]') || (a && a.matches('input:not([type=checkbox]),select,textarea'))) return;
-  const y = window.scrollY, b = document.body, t = $('teambar').scrollLeft;
+  const y = $('roll').scrollTop, b = document.body, t = $('teambar').scrollLeft;
   b.style.display = 'none'; void b.offsetHeight; b.style.display = '';
-  $('teambar').scrollLeft = t; window.scrollTo(0, y);
+  $('teambar').scrollLeft = t; $('roll').scrollTop = y; window.scrollTo(0, 0);
 }
+// Schiebt das iPhone doch einmal die ganze Seite weg (etwa für die Tastatur), danach wieder an den Anfang
+window.addEventListener('scroll', () => {
+  const a = document.activeElement;
+  if (window.scrollY && !(a && a.matches('input:not([type=checkbox]),select,textarea'))) window.scrollTo(0, 0);
+}, {passive: true});
+// Tastatur am Computer: Bild auf/ab und Pfeile bewegen den Inhalt auch, wenn gerade nichts darin ausgewählt ist
+document.addEventListener('keydown', e => {
+  const o = $('roll'), h = o.clientHeight * .9, d = {PageDown: h, PageUp: -h, ArrowDown: 60, ArrowUp: -60, End: 1e6, Home: -1e6}[e.key];
+  if (!d || e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey || o.contains(document.activeElement) || document.querySelector('dialog[open]')) return;
+  e.preventDefault(); o.scrollBy(0, d);
+});
 function richtenBald() {
   if (!IPHONE) return;
   richtT.forEach(clearTimeout); beruehrt = false;
