@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-27T21:48:00+01:00",
+ "stand": "2026-12-28T12:49:00+01:00",
  "saison": "2026/27",
  "team": "JSG Eicken-Buer-Oldendorf",
  "kurz": "JSG",
@@ -203,15 +203,6 @@
    "ergebnis": ""
   },
   {
-   "nr": 7,
-   "datum": "2027-01-23",
-   "zeit": "12:30",
-   "halle": "808135",
-   "heim": "SG Teuto Handball II",
-   "gast": "TSV Wallenhorst",
-   "ergebnis": ""
-  },
-  {
    "nr": 8,
    "datum": "2027-01-23",
    "zeit": "14:00",
@@ -367,6 +358,15 @@
    "gast": "TV 01 Bohmte",
    "ergebnis": "",
    "meeting": 8501072
+  },
+  {
+   "nr": 7,
+   "datum": "2027-02-28",
+   "zeit": "11:15",
+   "halle": "808135",
+   "heim": "SG Teuto Handball II",
+   "gast": "TSV Wallenhorst",
+   "ergebnis": ""
   },
   {
    "nr": 25,

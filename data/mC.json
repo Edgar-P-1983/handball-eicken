@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-27T21:48:00+01:00",
+ "stand": "2026-12-28T12:49:00+01:00",
  "saison": "2026/27",
  "team": "JSG Eicken-Buer-Oldendorf",
  "kurz": "JSG",
@@ -274,6 +274,15 @@
    "meeting": 8500188
   },
   {
+   "nr": 22,
+   "datum": "2027-03-07",
+   "zeit": "15:00",
+   "halle": "808177",
+   "heim": "THC Westerkappeln",
+   "gast": "TV 01 Bohmte",
+   "ergebnis": ""
+  },
+  {
    "nr": 17,
    "datum": "2027-03-13",
    "zeit": "15:15",
@@ -319,15 +328,6 @@
    "gast": "SV Eversburg",
    "ergebnis": "",
    "meeting": 8500197
-  },
-  {
-   "nr": 22,
-   "datum": "2027-04-11",
-   "zeit": "11:30",
-   "halle": "808177",
-   "heim": "THC Westerkappeln",
-   "gast": "TV 01 Bohmte",
-   "ergebnis": ""
   },
   {
    "nr": 23,
