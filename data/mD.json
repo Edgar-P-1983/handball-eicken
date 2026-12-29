@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-29T01:41:00+01:00",
+ "stand": "2026-12-29T12:16:00+01:00",
  "saison": "2026/27",
  "team": "JSG Eicken-Buer-Oldendorf",
  "kurz": "JSG",
@@ -163,17 +163,7 @@
    "ergebnis": ""
   },
   {
-   "nr": 5,
-   "datum": "2027-02-05",
-   "zeit": "",
-   "halle": "",
-   "heim": "TuS Bramsche",
-   "gast": "JSG Eicken-Buer-Oldendorf",
-   "ergebnis": "",
-   "meeting": 8500356
-  },
-  {
-   "nr": 7,
+   "nr": 6,
    "datum": "2027-02-06",
    "zeit": "15:30",
    "halle": "803109",
@@ -182,7 +172,7 @@
    "ergebnis": ""
   },
   {
-   "nr": 8,
+   "nr": 7,
    "datum": "2027-02-07",
    "zeit": "16:00",
    "halle": "809107",
@@ -191,7 +181,17 @@
    "ergebnis": ""
   },
   {
-   "nr": 6,
+   "nr": 5,
+   "datum": "2027-02-10",
+   "zeit": "17:50",
+   "halle": "808128",
+   "heim": "TuS Bramsche",
+   "gast": "JSG Eicken-Buer-Oldendorf",
+   "ergebnis": "",
+   "meeting": 8500356
+  },
+  {
+   "nr": 8,
    "datum": "2027-02-14",
    "zeit": "14:30",
    "halle": "808158",
@@ -349,16 +349,6 @@
   },
   {
    "nr": 25,
-   "datum": "2027-04-23",
-   "zeit": "",
-   "halle": "803109",
-   "heim": "SC Union Emlichheim",
-   "gast": "JSG Eicken-Buer-Oldendorf",
-   "ergebnis": "",
-   "meeting": 8500372
-  },
-  {
-   "nr": 26,
    "datum": "2027-04-24",
    "zeit": "17:00",
    "halle": "803126",
@@ -367,13 +357,23 @@
    "ergebnis": ""
   },
   {
-   "nr": 27,
+   "nr": 26,
    "datum": "2027-04-25",
    "zeit": "12:00",
    "halle": "809108",
    "heim": "TV Dinklage",
    "gast": "SG Teuto Handball II",
    "ergebnis": ""
+  },
+  {
+   "nr": 27,
+   "datum": "2027-04-25",
+   "zeit": "14:30",
+   "halle": "803109",
+   "heim": "SC Union Emlichheim",
+   "gast": "JSG Eicken-Buer-Oldendorf",
+   "ergebnis": "",
+   "meeting": 8500372
   },
   {
    "nr": 28,
