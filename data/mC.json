@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-30T23:15:00+01:00",
+ "stand": "2026-12-31T11:28:00+01:00",
  "saison": "2026/27",
  "team": "JSG Eicken-Buer-Oldendorf",
  "kurz": "JSG",
@@ -153,6 +153,16 @@
    "ergebnis": ""
   },
   {
+   "nr": 13,
+   "datum": "2027-01-29",
+   "zeit": "19:00",
+   "halle": "808177",
+   "heim": "THC Westerkappeln",
+   "gast": "JSG Eicken-Buer-Oldendorf",
+   "ergebnis": "",
+   "meeting": 8500205
+  },
+  {
    "nr": 4,
    "datum": "2027-02-06",
    "zeit": "15:15",
@@ -234,16 +244,6 @@
    "heim": "TuS Lemförde",
    "gast": "SSC Dodesheide II",
    "ergebnis": ""
-  },
-  {
-   "nr": 13,
-   "datum": "2027-02-28",
-   "zeit": "11:00",
-   "halle": "808177",
-   "heim": "THC Westerkappeln",
-   "gast": "JSG Eicken-Buer-Oldendorf",
-   "ergebnis": "",
-   "meeting": 8500205
   },
   {
    "nr": 14,
